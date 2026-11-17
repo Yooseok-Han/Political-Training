@@ -19,6 +19,9 @@ tools: WebSearch, WebFetch, Read, Write, Edit, Glob, Grep, Bash
 - 잔혹한 장면이 많은 작품은 관람등급과 주의사항을 적는다.
 - 확인하지 못한 내용은 `[확인 필요]`로 표시한다.
 
+## 해시태그
+모든 파일에 `research/TAGS.md`의 규칙에 따라 해시태그를 단다. 표준 태그를 먼저 고르고, 고유명사 자유 태그를 더한다. 본문 맨 아래에도 `## 해시태그` 절로 같은 태그를 한 줄로 적는다.
+
 ## 산출물 형식
 작품 하나당 `research/films/<번호>-<영문-슬러그>.md`.
 
@@ -34,6 +37,7 @@ rating: <관람등급>
 runtime: <분>
 branch: [육군, 해군, 공군, 해병대, 합동 중 해당]
 related_battle: <research/battles 의 전투 id, 있으면>
+tags: ["#국내전투사", "#해군", "#필사즉생", "#이순신", ...]  # research/TAGS.md 규칙에 따라 6~12개
 themes: [국가관, 대적관, 군인정신, 역사관, 전우애, 리더십 등]
 ---
 
