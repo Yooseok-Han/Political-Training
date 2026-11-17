@@ -29,4 +29,6 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 - 디자인: 깔끔하고 절제된 군 교육 톤, 다크모드 지원, 휴대폰 폭(360px)에서도 가로 스크롤 없음, 인쇄용 CSS.
 - GitHub Pages로 바로 배포 가능하도록 상대 경로만 사용한다.
 
+PPT 슬라이드와 프롬프트 기반 슬라이드 편집기는 `slide-builder` 에이전트가 만든다. 카드와 상세 페이지에 [PPT 받기] [슬라이드 편집] 버튼 자리를 두고, `site/data/decks/<id>.json`·`site/slides/<id>.pptx`·`site/editor.html?id=<id>` 경로 규칙을 따른다.
+
 작업이 끝나면 `README.md`에 사이트 구조와 로컬에서 여는 방법, 자료 추가 방법을 적는다.
