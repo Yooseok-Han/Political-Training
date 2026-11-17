@@ -28,7 +28,13 @@ tools: Read, Write, Edit, Glob, Grep, Bash
   - 각 자료 상세 페이지와 편집기에 [1:1 문의] 버튼 → 자료 id가 자동으로 채워진 문의 양식(문의 유형: 사실 오류 / 내용 개선 / 슬라이드 오류 / 기타, 내용, 선택 연락처).
   - 문의 내용은 공개되지 않고 관리자만 볼 수 있어야 한다. 다른 사용자에게 보이는 목록·카운트를 만들지 않는다.
   - '싫어요' 같은 공개 부정 지표는 만들지 않는다.
-- 저장소: 정적 사이트라 서버가 없으므로, 좋아요 수 저장과 문의 접수는 `site/js/feedback.js` 한 곳에 **어댑터**로 분리한다 (`getLikes(ids)`, `toggleLike(id)`, `submitInquiry(payload)`). 어떤 저장 서비스를 쓸지는 `site/data/feedback-config.json`에서 고른다. 설정이 비어 있으면 좋아요는 그 브라우저 안에서만 동작하고 '공유 집계 미설정'으로 표시, 문의 버튼은 설정된 연락 경로(이메일 등) 안내로 대신한다.
+- 저장소: 정적 사이트라 서버가 없으므로, 좋아요 수 저장과 문의 접수는 `site/js/feedback.js` 한 곳에 **어댑터**로 분리한다 (`getLikes(ids)`, `toggleLike(id)`, `submitInquiry(payload)`). 어떤 저장 서비스를 쓸지는 `site/data/feedback-config.json`에서 고른다. **기본 저장 서비스는 Firebase(무료 요금제, Cloud Firestore)**로 결정됐다.
+  - Firebase JS SDK(모듈식, CDN, 버전 고정)를 쓴다. 웹 설정값(apiKey, projectId 등)은 `feedback-config.json`에 넣는다(공개돼도 되는 값).
+  - 컬렉션: `likes/{materialId}` (`count` — `increment()`로 원자적 증감), `likes/{materialId}/voters/{voterId}` (중복 방지), `inquiries/{autoId}` (materialId, type, message, contact, createdAt).
+  - 사용자 식별: Firebase **익명 인증**의 uid를 voterId로 쓴다(로그인 없이 1인 1회).
+  - `firestore.rules`: likes는 누구나 읽기, 본인 voter 문서만 생성·삭제, count는 ±1만 허용. inquiries는 **생성만 허용, 읽기·수정·삭제 불가**(관리자는 Firebase 콘솔에서 확인). 필드 길이·유형 검증 포함.
+  - `docs/FIREBASE_SETUP.md`: 관리자가 Firebase 프로젝트 생성 → Firestore·익명 인증 켜기 → 규칙 배포 → 설정값 붙여넣기까지 단계별 안내, 문의 확인 방법, 무료 한도 안내.
+  - 설정이 비어 있으면 좋아요는 그 브라우저 안에서만 동작하고 '공유 집계 미설정'으로 표시, 문의 버튼은 설정된 연락 경로(이메일 등) 안내로 대신한다.
 
 ## 산출물 (site/ 폴더, 외부 빌드 도구 없이 동작하는 정적 사이트)
 - `site/index.html`: 한 눈에 보는 대시보드. **국내/국제**·**군별(육군/해군/공군/해병대/합동)**·시대·주제(국가관/대적관/군인정신/역사관) 필터 — 각 군이 자기 군 사례만 골라 볼 수 있게, 전투 카드(이름, 날짜, 한 줄 요약), 연표.
