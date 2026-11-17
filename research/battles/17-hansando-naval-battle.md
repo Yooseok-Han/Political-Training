@@ -1,10 +1,14 @@
 ---
 id: hansando-naval-battle
 title: 한산도대첩
+scope: 국내
+country: 조선, 일본
 era: 조선
 branch: [해군]
 date: 1592-07-08 (음력) ~ 1592-07-10 (음력, 안골포 해전 포함 시) / 양력 1592-08-14
 place: 경상도 거제 견내량 ~ 한산도 앞바다
+tags: ["#국내전투사", "#해군", "#조선", "#해전", "#포위섬멸", "#지형활용", "#리더십", "#대적관", "#이순신", "#학익진", "#한산도대첩", "#임진왜란"]
+keywords: ["이순신 장군", "한산대첩", "학익진", "견내량", "와키자카", "판옥선", "거북선", "임진왜란 3대첩", "유인 작전", "넓은 바다로 끌어낸", "59척", "제해권", "수륙병진 저지", "이억기", "원균"]
 themes: [대적관, 군인정신, 역사관]
 ---
 
@@ -66,3 +70,6 @@ themes: [대적관, 군인정신, 역사관]
 - (단서) itwiki 「한산도 대첩」(한국민족문화대백과사전 인용): https://itwiki.kr/w/%ED%95%9C%EC%82%B0%EB%8F%84_%EB%8C%80%EC%B2%A9
 - (단서) Wikipedia, Battle of Hansan Island: https://en.wikipedia.org/wiki/Battle_of_Hansan_Island
 - (수치 차이 참고) The News Lens: https://www.thenewslens.com/article/74077
+
+## 해시태그
+#국내전투사 #해군 #조선 #해전 #포위섬멸 #지형활용 #리더십 #대적관 #이순신 #학익진 #한산도대첩 #임진왜란

@@ -1,10 +1,14 @@
 ---
 id: korea-strait-naval-battle
 title: 대한해협해전 (백두산함)
+scope: 국내
+country: 대한민국, 북한
 era: 6·25전쟁
 branch: [해군]
 date: 1950-06-25 (밤) ~ 1950-06-26 (새벽)
 place: 부산 앞바다 대한해협
+tags: ["#국내전투사", "#해군", "#6·25전쟁", "#해전", "#후방차단", "#준비태세", "#임무완수", "#애국심", "#백두산함", "#대한해협해전", "#최용남"]
+keywords: ["백두산함", "PC-701", "6·25 첫 승전", "부산 앞바다", "무장수송선 격침", "600명", "해군 최초 전투함", "국민 성금", "손원일", "전병익", "김창학", "조타수", "부산항 방어", "개전 첫날"]
 themes: [국가관, 대적관, 군인정신]
 ---
 
@@ -69,3 +73,6 @@ themes: [국가관, 대적관, 군인정신]
 - 세계일보(2025-10-05) 칼럼: https://www.segye.com/newsView/20251005505046
 - 위드카뉴스, 「포탄 100발로 600명 태운 적함 격침한 '그날의 해전'」: https://car.withnews.kr/military/the-history-victory-battle-korea-strait
 - (단서) Wikipedia, Battle of Korea Strait: https://en.wikipedia.org/wiki/Battle_of_Korea_Strait
+
+## 해시태그
+#국내전투사 #해군 #6·25전쟁 #해전 #후방차단 #준비태세 #임무완수 #애국심 #백두산함 #대한해협해전 #최용남

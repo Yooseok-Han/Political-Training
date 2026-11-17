@@ -1,10 +1,14 @@
 ---
 id: first-yeonpyeong-naval-battle
 title: 제1연평해전
+scope: 국내
+country: 대한민국, 북한
 era: 북한도발·현대
 branch: [해군]
 date: 1999-06-15
 place: 서해 연평도 서방 북방한계선(NLL) 인근 해상
+tags: ["#국내전투사", "#해군", "#북한도발", "#해전", "#도발대응", "#교전수칙", "#준비태세", "#대적관", "#연평해전", "#참수리325", "#NLL"]
+keywords: ["제1연평해전", "1999년 연평해전", "서해교전", "북방한계선", "꽃게철", "밀어내기", "차단기동", "어뢰정 격침", "14분", "안지영", "참수리 고속정", "완승", "서해 NLL"]
 themes: [대적관, 군인정신, 국가관]
 ---
 
@@ -68,3 +72,6 @@ themes: [대적관, 군인정신, 국가관]
 - 머니투데이(2026-03-14), 「'연평해전 승리 주역' 참수리 325호 퇴역→폐기」: https://www.mt.co.kr/society/2026/03/14/2026031417053549089
 - 한국민족문화대백과사전 관련 항목(검색 결과로 확인): https://encykorea.aks.ac.kr/Article/E0066633
 - (단서) Wikipedia, First Battle of Yeonpyeong: https://en.wikipedia.org/wiki/First_Battle_of_Yeonpyeong
+
+## 해시태그
+#국내전투사 #해군 #북한도발 #해전 #도발대응 #교전수칙 #준비태세 #대적관 #연평해전 #참수리325 #NLL

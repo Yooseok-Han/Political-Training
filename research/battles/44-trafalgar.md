@@ -7,6 +7,8 @@ country: 영국 vs 프랑스·스페인 연합
 branch: [해군]
 date: 1805-10-21 ~ 1805-10-21
 place: 스페인 남서부 트라팔가르곶 앞바다(대서양)
+tags: ["#국제전투사", "#해군", "#근세", "#해전", "#리더십", "#임무완수", "#지휘통제", "#솔선수범", "#넬슨", "#나폴레옹전쟁"]
+keywords: ["트라팔가르", "Trafalgar", "Battle of Trafalgar", "넬슨 제독", "Horatio Nelson", "빅토리함", "HMS Victory", "England expects", "모든 이가 의무를 다하기를", "넬슨 터치", "Nelson Touch", "나폴레옹", "빌뇌브", "영국 해군", "Royal Navy", "임무형 지휘", "지휘관 전사"]
 themes: [국가관, 군인정신]
 ---
 
@@ -73,3 +75,6 @@ themes: [국가관, 군인정신]
 - HISTORY.com, "Battle of Trafalgar"(RMG 사상자 수치 인용): https://www.history.com/articles/battle-of-trafalgar
 
 ※ 작성 기준일 2026-11-17. 원문 페이지 직접 열람이 차단되어 웹 검색 결과 요약으로 교차 확인했다. 교재 확정 전 원문 대조를 권장한다.
+
+## 해시태그
+#국제전투사 #해군 #근세 #해전 #리더십 #임무완수 #지휘통제 #솔선수범 #넬슨 #나폴레옹전쟁
