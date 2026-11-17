@@ -79,7 +79,7 @@ function parseSections(body) {
   for (const line of body.split('\n')) {
     const h2 = line.match(/^##\s+(.+)$/);
     const h3 = line.match(/^###\s+(.+)$/);
-    if (h2) { name = h2[1].trim(); sub = null; secs[name] = { lines: [], subs: {} }; continue; }
+    if (h2) { name = h2[1].trim().replace(/\s*\(.*\)\s*$/, ''); sub = null; secs[name] = { lines: [], subs: {} }; continue; }
     if (h3 && name) { sub = h3[1].trim(); secs[name].subs[sub] = []; continue; }
     if (!name || /^#\s/.test(line)) continue;
     if (sub) secs[name].subs[sub].push(line); else secs[name].lines.push(line);
