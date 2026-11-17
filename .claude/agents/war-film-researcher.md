@@ -37,7 +37,7 @@ rating: <관람등급>
 runtime: <분>
 branch: [육군, 해군, 공군, 해병대, 합동 중 해당]
 related_battle: <research/battles 의 전투 id, 있으면>
-tags: ["#국내전투사", "#해군", "#필사즉생", "#이순신", ...]  # research/TAGS.md 규칙에 따라 6~12개
+tags: ["#전쟁영화", "#국내전투사", "#해군", "#필사즉생", "#이순신", ...]  # research/TAGS.md 규칙에 따라 6~12개
 themes: [국가관, 대적관, 군인정신, 역사관, 전우애, 리더십 등]
 ---
 
