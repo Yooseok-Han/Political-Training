@@ -1,0 +1,103 @@
+rules_version = '2';
+
+// 정신전력교육 자료 — 좋아요(공개 집계) + 1:1 문의(비공개 접수)
+// 배포: Firebase 콘솔 > Firestore Database > 규칙 탭에 붙여넣고 [게시] (docs/FIREBASE_SETUP.md)
+//
+//  likes/{materialId}                { count }        누구나 읽기. ±1만, 본인 voter 문서 생성·삭제와 같은 배치에서만 바뀜
+//  likes/{materialId}/voters/{uid}   { createdAt }    본인(익명 인증 uid)만 생성·삭제. 1인 1회
+//  inquiries/{autoId}                { materialId, type, message, contact, createdAt }
+//                                    생성만 허용. 읽기·수정·삭제 불가(관리자는 Firebase 콘솔에서 확인)
+//  그 밖의 모든 경로는 막는다.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function validMaterialId(id) {
+      return id is string && id.matches('^[a-z0-9][a-z0-9-]{0,79}$');
+    }
+    function likePath(materialId) {
+      return /databases/$(database)/documents/likes/$(materialId);
+    }
+    function voterPath(materialId) {
+      return /databases/$(database)/documents/likes/$(materialId)/voters/$(request.auth.uid);
+    }
+
+    match /likes/{materialId} {
+      allow read: if true;
+
+      // 첫 좋아요: count 1로 생성 + 같은 배치에서 내 voter 문서 생성
+      allow create: if signedIn()
+        && validMaterialId(materialId)
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count == 1
+        && !exists(voterPath(materialId))
+        && existsAfter(voterPath(materialId));
+
+      // 좋아요 +1(내 voter 문서 생성) 또는 -1(내 voter 문서 삭제)만 허용
+      allow update: if signedIn()
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && (
+          (request.resource.data.count == resource.data.count + 1
+            && !exists(voterPath(materialId))
+            && existsAfter(voterPath(materialId)))
+          ||
+          (request.resource.data.count == resource.data.count - 1
+            && request.resource.data.count >= 0
+            && exists(voterPath(materialId))
+            && !existsAfter(voterPath(materialId)))
+        );
+
+      allow delete: if false;
+
+      match /voters/{voterId} {
+        // 내 투표 여부 확인용(다른 사람의 투표 기록은 볼 수 없음)
+        allow get: if signedIn() && request.auth.uid == voterId;
+        allow list: if false;
+
+        allow create: if signedIn()
+          && request.auth.uid == voterId
+          && validMaterialId(materialId)
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.createdAt == request.time
+          && (
+            (!exists(likePath(materialId)) && getAfter(likePath(materialId)).data.count == 1)
+            ||
+            (exists(likePath(materialId))
+              && getAfter(likePath(materialId)).data.count == get(likePath(materialId)).data.count + 1)
+          );
+
+        allow delete: if signedIn()
+          && request.auth.uid == voterId
+          && exists(likePath(materialId))
+          && getAfter(likePath(materialId)).data.count == get(likePath(materialId)).data.count - 1;
+
+        allow update: if false;
+      }
+    }
+
+    match /inquiries/{inquiryId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['materialId', 'type', 'message', 'contact', 'createdAt'])
+        && request.resource.data.keys().hasAll(['materialId', 'type', 'message', 'contact', 'createdAt'])
+        && validMaterialId(request.resource.data.materialId)
+        && request.resource.data.type in ['fact', 'improve', 'slide', 'etc']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() <= 100
+        && request.resource.data.createdAt == request.time;
+
+      // 문의는 공개하지 않는다. 관리자는 Firebase 콘솔(관리자 권한은 규칙을 거치지 않음)에서만 본다.
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

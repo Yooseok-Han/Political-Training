@@ -411,8 +411,10 @@
   }
   function loadSourceText() {
     if (state.sourceText != null) return Promise.resolve(state.sourceText);
-    // 저장소 루트를 웹으로 열었을 때: site/../research/... 경로
-    return fetch('../' + state.deck.source).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; })
+    // 1) site/ 폴더만 배포했을 때: site/research/... 사본(npm run data가 복사)
+    // 2) 저장소 루트를 웹으로 열었을 때: site/../research/... 원본
+    function get(url) { return fetch(url).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t && !/^\s*<!doctype/i.test(t) ? t : null; }).catch(function () { return null; }); }
+    return get(state.deck.source).then(function (t) { return t || get('../' + state.deck.source); })
       .then(function (t) { state.sourceText = t || ''; return state.sourceText; });
   }
   function systemPrompt(deckJson, source) {
