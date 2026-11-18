@@ -540,7 +540,7 @@
         s.addText(pptxText(p), {
           x: p.x, y: p.y, w: p.w, h: p.h, fontFace: FONT, fontSize: p.size, color: p.color,
           align: p.align, valign: p.valign, margin: Math.round(INSET * PT_PER_IN),
-          lineSpacingMultiple: LINE, fit: 'shrink', paraSpaceBefore: 0, paraSpaceAfter: 0
+          lineSpacingMultiple: LINE, paraSpaceBefore: 0, paraSpaceAfter: 0
         });
       }
     });
