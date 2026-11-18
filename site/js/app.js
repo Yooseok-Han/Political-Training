@@ -107,13 +107,13 @@ export function card(item, decks, { why = [], tagLimit = 5 } = {}) {
   const shown = tags.slice(0, tagLimit);
   const more = tags.length - shown.length;
   return `<li class="card" data-id="${esc(item.id)}">
-    <div class="badges">${kindBadge(item)}${item.kind === 'film' ? `<span class="badge">${esc(item.scope)}</span>` : ''}${branchBadges(item.branch)}</div>
+    <div class="card-top"><div class="badges">${kindBadge(item)}${item.kind === 'film' ? `<span class="badge">${esc(item.scope)}</span>` : ''}${branchBadges(item.branch)}</div>${likeButton(item.id, { compact: true })}</div>
     <h3 class="card-title"><a href="${itemHref(item)}">${esc(item.title)}</a></h3>
     <p class="card-meta">${esc(itemMeta(item))}</p>
     <p class="card-summary">${esc(item.summary)}</p>
     ${why.length ? `<p class="match">연관: ${why.map(esc).join(' ')}</p>` : ''}
     <ul class="tags" aria-label="해시태그">${shown.map((t) => `<li>${tagChip(t)}</li>`).join('')}${more > 0 ? `<li><a class="tag more" href="${itemHref(item)}#tags">+${more}</a></li>` : ''}</ul>
-    <div class="card-actions">${likeButton(item.id, { compact: true })}${deckButtons(item.id, decks)}</div>
+    <div class="card-actions">${deckButtons(item.id, decks)}</div>
   </li>`;
 }
 

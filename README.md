@@ -1,2 +1,107 @@
-# Political-Training
-정훈교육
+# Political-Training — 장병 정신전력교육 자료실
+
+간부가 교육장에서 띄워 진행하고, 장병이 휴대폰으로도 보는 정신전력교육 자료(전투사 + 전쟁사 영화) 정적 웹사이트입니다.
+빌드 도구 없이 `site/` 폴더만 웹 서버에 올리면 동작하고, 모든 경로는 상대 경로라 GitHub Pages에 바로 배포할 수 있습니다.
+
+- 내용은 `research/`의 검증 자료에서만 가져옵니다. 원 자료의 `[확인 필요]` 표시는 화면에 노란 표시로 그대로 보입니다.
+- 디자인 기준: `docs/DESIGN_REFERENCES.md`의 '디자인 결정'과 `site/css/tokens.css`(본문 Pretendard GOV, 표어·짧은 제목 Black Han Sans).
+
+## 사이트 구조
+
+```
+research/                 원 자료(마크다운) — 사이트 데이터의 유일한 출처
+  battles/*.md            전투사 (frontmatter: id, title, scope, era, branch, date, tags, keywords, themes …)
+  films/*.md              전쟁사 영화·드라마 (related_battle로 전투와 연결)
+  TAGS.md                 해시태그 사전 + 연관어(문장 검색용)
+tools/
+  build-site-data.mjs     npm run data   research → site/data/*.json + site/research/ 사본
+  build-decks.mjs         npm run decks  research → site/data/decks/<id>.json (슬라이드 덱 초안)
+  build-slides.mjs        npm run slides 덱 JSON → site/slides/<id>.pptx
+firestore.rules           좋아요·문의 Firestore 보안 규칙
+docs/
+  DESIGN_REFERENCES.md    디자인 조사와 결정
+  FIREBASE_SETUP.md       좋아요·1:1 문의 저장소(Firebase) 설정 안내
+  screenshots/            화면 캡처(대시보드 데스크톱·모바일, 상세, 검색 결과)
+site/                     ← 이 폴더만 배포
+  index.html              대시보드: 통합 검색(해시태그·문장·연관 검색어·자동완성), 국내/국제·군별·주제·시대 필터,
+                          정렬(기본·시대순·좋아요 많은 순·가나다순), 인기 자료(군별·주제별), 자료 카드, 연표
+  battle.html?id=<id>     전투 상세: 요약 → 도입 질문 → 전투 이야기(배경·참전 세력·전개·결과·인물) → 교훈
+                          (+우리 군이 배울 점) → 토의 → 퀴즈(눌러서 정답) → 관련 영화 → 출처 → 해시태그
+  films.html              전쟁영화 목록(국내/국제·군별·형식 필터, 문장 검색)
+  film.html?id=<id>       영화 상세: 실제 역사 배경, 사실과 각색 비교, 교육 활용 장면, 교훈, 토의, 상영 팁, 관련 전투
+  tags.html               해시태그 목록(분류별, 태그별 자료 수, 연관어 사전)
+  guide.html              교관 진행 가이드(50분 진행 예시, 영화 활용 진행 예시, 군별 추천 구성, 전투 선택 요령)
+  editor.html?id=<id>     슬라이드 편집기(직접 편집 + Claude 수정 요청, PPTX 내보내기)
+  script.html?id=<id>     발표 대본(인쇄용)
+  css/tokens.css          디자인 토큰      css/site.css  사이트 화면(다크모드·360px·인쇄 포함)  css/editor.css  편집기
+  js/app.js               공통(데이터·카드·좋아요 버튼·문의 창)   js/search.js  검색 엔진
+  js/feedback.js          좋아요·문의 어댑터 getLikes(ids) / toggleLike(id) / submitInquiry(payload)
+  js/index.js battle.js film.js films.js tags.js guide.js detail.js   페이지별 스크립트
+  data/battles.json films.json synonyms.json   ← npm run data 가 생성 (손으로 고치지 않음)
+  data/feedback-config.json                    ← 좋아요·문의 저장소 설정(Firebase)
+  data/decks/<id>.json, data/decks/index.json  ← npm run decks
+  slides/<id>.pptx                             ← npm run slides
+  research/                                    ← npm run data 가 복사한 원 자료 사본(편집기가 읽음)
+```
+
+자료 카드·상세 페이지의 버튼은 경로 규칙 `slides/<id>.pptx`, `editor.html?id=<id>`, `script.html?id=<id>`를 따르고,
+`data/decks/index.json`에 덱이 있을 때만 켜집니다.
+
+### 검색
+
+- 해시태그: 검색창에 `#리`처럼 치면 태그 자동완성. 여러 태그를 고르면 모두 붙은 자료만 남습니다(AND). 카드·상세의 태그 칩을 누르면 그 태그로 검색됩니다.
+- 문장 검색: "수적으로 불리한데 이긴 해전"처럼 입력하면 낱말로 나누고 조사를 뗀 뒤, `TAGS.md` 연관어 사전(`synonyms.json`)·자료별 `keywords`·제목·요약·본문과 맞춰 점수순으로 보여 줍니다. 찾은 표준 태그는 **연관 검색어** 칩으로 뜨고, 누르면 그 태그로 좁혀집니다. 입력하는 동안에도 연관 검색어를 제안합니다.
+- 검색 상태는 주소에 남습니다: `index.html?tag=리더십&tag=해전`, `index.html?q=후임+챙기는+선임&branch=육군`.
+
+## 로컬에서 열기
+
+`fetch`로 JSON을 읽으므로 파일을 더블클릭(file://)하지 말고 웹 서버로 엽니다.
+
+```bash
+npm install           # 처음 한 번 (PPTX 생성·편집기 점검용 패키지)
+npm run data          # research → site/data (자료가 바뀔 때마다)
+npx serve site        # http://localhost:3000
+# 또는: python3 -m http.server -d site 8000
+```
+
+저장소 루트를 서버로 열어도(`npx serve .` → `/site/`) 동작합니다.
+
+## 자료 추가·수정 절차
+
+1. `research/battles/NN-<slug>.md` 또는 `research/films/NN-<slug>.md`를 기존 파일과 같은 형식으로 추가·수정합니다.
+   - frontmatter의 `id`가 페이지 주소가 됩니다(영문 소문자·숫자·하이픈).
+   - `tags`는 `research/TAGS.md`의 표준 태그를 먼저 쓰고 자유 태그를 더합니다. 문장 검색용 낱말은 `keywords`에 넣습니다.
+   - 절 제목(`## 한 줄 요약`, `## 전개`, `## 정신전력 교훈`, `## 토의 질문`, `## 퀴즈`, `## 출처` …, 영화는 `## 사실과 각색` 아래 `### 사실에 가까운 부분`/`### 각색·창작된 부분`)을 지킵니다.
+   - 영화는 `related_battle: <전투 id>`로 전투와 서로 링크됩니다.
+2. `npm run data` — 사이트 데이터·연관어 사전 생성, `site/research/` 사본 갱신. 빠진 절·잘못된 연결은 경고로 알려 줍니다.
+3. `npm run decks` — 슬라이드 덱 초안(JSON) 생성. 교관이 편집기에서 고친 덱은 `--force` 없이는 덮어쓰지 않습니다.
+4. `npm run slides` — PPTX 생성, `data/decks/index.json` 갱신.
+5. 로컬에서 확인한 뒤 커밋·배포합니다.
+
+## 좋아요·1:1 문의 (Firebase)
+
+- 좋아요는 공개 집계(1인 1회, 다시 누르면 취소), 부정적 의견·개선 요청은 비공개 1:1 문의로만 받습니다. 댓글·싫어요는 없습니다.
+- 저장 코드는 `site/js/feedback.js` 한 곳(어댑터)이고, 설정은 `site/data/feedback-config.json`입니다. 기본 저장소는 Firebase 무료 요금제(Cloud Firestore + 익명 인증)입니다.
+- 설정 방법·보안 규칙 배포·문의 확인·무료 한도: **`docs/FIREBASE_SETUP.md`**.
+- 설정이 비어 있으면 좋아요는 그 브라우저 안에서만 동작하고 '공유 집계 미설정'으로 표시합니다. 문의는 `inquiryFallback.email`(있으면 메일 앱) 또는 `inquiryFallback.note` 안내로 대신합니다.
+
+## 슬라이드 편집기와 API 키
+
+- `editor.html`의 'Claude에게 수정 요청'은 브라우저에서 Anthropic API를 직접 부릅니다. 각 교관이 자기 API 키를 편집기 화면에 넣습니다.
+- 키는 사이트·저장소에 넣지 않습니다. '이 브라우저에 저장'을 켜면 그 브라우저의 localStorage에만 남고, [키 지우기]로 지울 수 있습니다. 공용 PC에서는 저장을 끄세요.
+- 키가 없어도 직접 편집, PPTX·JSON 내보내기, 대본 보기는 모두 됩니다.
+- 편집기는 원 자료를 `site/research/…`(배포본) → `../research/…`(저장소 루트로 연 경우) 순서로 읽습니다.
+
+## GitHub Pages 배포
+
+`site/` 폴더만 배포합니다. 생성물(`site/data/*.json`, `site/research/`, `site/slides/`)도 커밋해야 합니다.
+
+- **Actions로 배포(권장)**: 저장소 Settings → Pages → Source를 'GitHub Actions'로 두고, `actions/upload-pages-artifact`의 `path: site`로 올리는 워크플로를 씁니다(필요하면 그 전에 `npm ci && npm run data` 단계를 넣습니다).
+- **브랜치로 배포**: `site/` 내용을 `gh-pages` 브랜치 루트에 올립니다. 예: `git subtree push --prefix site origin gh-pages`.
+- 모든 경로가 상대 경로라 `https://<계정>.github.io/<저장소>/`처럼 하위 경로에서도 동작합니다.
+- Firebase를 쓰면 Authentication의 승인된 도메인에 `<계정>.github.io`를 넣습니다.
+
+## 점검
+
+- `npm run test:editor` — 편집기·대본 페이지 점검(Playwright, 전역 설치).
+- 웹폰트는 jsDelivr(`pretendard-gov@1.3.9`, `@fontsource/black-han-sans@5.3.0`)에서 버전을 고정해 불러옵니다. 막힌 망에서는 시스템 글꼴(맑은 고딕 등)로 대체됩니다.

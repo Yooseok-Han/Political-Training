@@ -140,7 +140,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card .tags .tag { min-height: 26px; padding: 1px 9px; font-size: var(--text-xs); }
 .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--color-divider); }
 .card-actions .btn.sm { padding: 5px 10px; }
-.card-actions .like-btn { order: 9; margin-left: auto; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-top .like-btn { position: relative; z-index: 1; flex: none; min-height: 30px; padding: 3px 10px; }
 .card .match { font-size: var(--text-xs); color: var(--color-accent); font-weight: var(--weight-semibold); margin: 0; }
 
 /* ---------------------------------------------------------------- 대시보드 */
@@ -174,7 +175,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .suggest [role="option"] .why { color: var(--color-text-tertiary); font-size: var(--text-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .suggest [role="option"][aria-selected="true"], .suggest [role="option"]:hover { background: var(--color-accent-soft); color: var(--color-accent); }
 .related { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: var(--space-3); }
-.related-label { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--color-text-secondary); margin-right: 4px; }
+.related-label { line-height: 30px; font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--color-text-secondary); margin-right: 4px; }
 
 .filters { display: grid; gap: 10px; margin: var(--space-6) 0 0; padding: var(--space-4) var(--space-5); }
 @media (min-width: 1024px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); } }
@@ -391,7 +392,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------------- 인쇄 */
 @media print {
-  :root { --color-bg: #fff; --color-surface: #fff; color-scheme: light; }
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --color-bg: #fff; --color-surface: #fff; --color-surface-sunken: #f3f4f6; --color-surface-hover: #fff;
+    --color-border: #b9c0c9; --color-divider: #d0d5db; --color-border-strong: #8a929c;
+    --color-text: #000; --color-text-secondary: #222; --color-text-tertiary: #444;
+    --color-accent: #1f3f78; --color-accent-soft: #eef2f8; --color-on-accent: #fff;
+    --color-success: #1d5a2f; --color-success-soft: #fff; --color-warning: #6b4600; --color-warning-soft: #fff;
+    --branch-army: #333; --branch-army-soft: #fff; --branch-navy: #333; --branch-navy-soft: #fff;
+    --branch-airforce: #333; --branch-airforce-soft: #fff; --branch-marine: #333; --branch-marine-soft: #fff;
+    --branch-joint: #333; --branch-joint-soft: #fff;
+  }
+  .badge { border: 1px solid #999; }
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.55; }
   .site-header, .site-footer, .toc, .actions, .card-actions, .search, .filters, .popular, .no-print, .theme-btn, .like-note, .quiz button, dialog { display: none !important; }
   .container { max-width: none; padding: 0; }
