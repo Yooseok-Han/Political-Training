@@ -381,7 +381,7 @@
       var items = slide.body || [];
       var q = items[0] || { text: '' };
       out.push(rect(CONTENT.x, CONTENT.y, CONTENT.w, CONTENT.h, th.accentSoft, { radius: 0.08 }));
-      out.push(textBox(CONTENT.x + 0.3, CONTENT.y + 0.05, 1.2, 1.2, [para([run('“', { bold: true, color: th.accentMid })])], { size: 80, role: 'marker' }));
+      out.push(textBox(CONTENT.x + 0.3, CONTENT.y + 0.05, 1.4, 1.4, [para([run('\u201C', { bold: true, color: th.accentMid })])], { size: 60, role: 'marker' }));
       var ps = [para([run(q.text || '', { bold: true })], { align: 'center' })];
       if (q.label) ps.push(para([run('— ' + q.label, { color: th.muted })], { rel: 0.55, spaceBefore: 16, align: 'center' }));
       items.slice(1).forEach(function (it, i) { ps.push(para(itemRuns(it, th), { rel: 0.5, spaceBefore: 10, item: i + 1 })); });
