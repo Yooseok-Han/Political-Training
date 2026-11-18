@@ -68,6 +68,13 @@ themes: [대적관, 군인정신, 국가관]
    ① 명절에도 경계태세 유지 ② 예비군 동원체계의 중요성 ③ 정보 판단의 고정관념 경계 ④ 전차는 방어전에 쓸모가 없다
    - 정답: ④ / 해설: 이스라엘 전차는 준비된 진지에서 방어의 핵심 역할을 했다.
 
+## 참고 논문
+- 김태형, 「중동전쟁과 핵위기의 역학: 1973년 욤키푸르 전쟁의 확전 과정과 핵사용 위험 분석」, 『세계지역연구논총(한국세계지역학회)』 44권 3호, 2026. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=303cf0e00a7d9f37b36097776a77e665 (서지만 확인 — 전쟁 전체의 확전 과정 분석)
+- 최무룡, 「주요 전쟁 별 전차 손실 원인 및 FPV 드론 위협 분석에 따른 생존성 향상 방안 연구」, 『문화기술의 융합(국제문화기술진흥원)』 10권 6호, 2024. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=9e90841670cf04197ecd42904f0c5d65 (서지만 확인 — 전차 손실 원인 비교(욤키푸르 전쟁 포함 여부 원문 확인 필요))
+- Ze'ev Almog(해군대학 편집실 역), 「이스라엘 해군, 열세를 뒤집다」, 『海洋戰略(해군대학)』 96호, 1997. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=d0ad6a475aebdb16ffe0bdc3ef48d419 (초록 일부 확인 — 1973년 전쟁의 이스라엘 해군 작전(골란 지상전과는 별개 전선))
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - HistorySkills, "The Valley of Tears: Israel's desperate defence of the Golan Heights during the Yom Kippur War": https://www.historyskills.com/classroom/modern-history/valley-of-tears/
 - Ynetnews, "'Do I see cowards here?': Yom Kippur War hero recounts…"(카할라니 인터뷰): https://ynetnews.com/magazine/article/s10gftit3

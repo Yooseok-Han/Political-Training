@@ -69,6 +69,13 @@ themes: [군인정신, 대적관, 국가관]
    ① 연합국이 해협 장악에 성공했다 ② 질병으로 인한 사상자가 많았다 ③ 철수는 큰 손실 없이 이루어졌다 ④ 해군 단독 돌파 시도가 먼저 있었다
    - 정답: ① / 해설: 연합국은 목표를 이루지 못하고 철수했다.
 
+## 참고 논문
+- 이내주, 「영국 갈리폴리 원정작전(1915년)의 패인(敗因) 고찰」, 『군사(국방부 군사편찬연구소)』 88호, 2013. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=ca1a8a27533ef5c77ecd42904f0c5d65 (서지만 확인)
+- 이내주, 「처칠, 키치너, 그리고 해밀턴의 삼중주? —1915년 영국군 갈리폴리 원정 실패 책임을 중심으로—」, 『영국연구(영국사학회)』 20권, 2008. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=5c555976bebf6455ffe0bdc3ef48d419 (서지만 확인)
+- 김영조, 「現代 上陸作戰敎理의 淵源」, 『海洋戰略(해군대학)』 56호, 1988. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=884863b9cd0ec859ffe0bdc3ef48d419 (서지만 확인 — 갈리폴리 실패가 상륙작전 교리 발전에 미친 영향을 확인할 때 참고)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - Imperial War Museums(IWM), "What you need to know about the Gallipoli campaign": https://www.iwm.org.uk/history/first-world-war/gallipoli/what-you-need-to-know-about-the-gallipoli-campaign
 - IWM, "Dardanelles campaign": https://www.iwm.org.uk/history/first-world-war/gallipoli/dardanelles-campaign

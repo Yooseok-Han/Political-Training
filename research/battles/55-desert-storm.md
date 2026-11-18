@@ -71,6 +71,13 @@ themes: [대적관, 국가관]
    ① 이스라엘 점령 ② 이스라엘을 전쟁에 끌어들여 다국적군 연합을 분열시키려 함 ③ 유엔 승인 획득 ④ 사우디 지원
    - 정답: ② / 해설: 아랍 국가가 포함된 연합의 결속을 흔들려는 목적이었다.
 
+## 참고 논문
+- 정호섭, 「우주항공력, 해양력, 합동작전의 측면에서 본 걸프전」, 『국방정책연구(한국국방연구원)』 46호, 1999. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=41451307d66a053bffe0bdc3ef48d419 (서지만 확인)
+- 이표규, 「1990년 걸프전 시 미 해병대의 해상차단작전 분석」, 『군사(국방부 군사편찬연구소)』 122호, 2022. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=ab12b077975bfee2c85d2949c297615a (초록 일부 확인 — 제13해병원정대 등의 해상차단작전 분석)
+- 김정기, 「걸프 戰爭의 敎訓과 軍需發展 方向」, 『海洋戰略(해군대학)』 71호, 1991. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=f37256b93caf19f5ffe0bdc3ef48d419 (서지만 확인)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - 미 국방부 Gulflink(.mil), "Gulf War Fast Facts": https://gulflink.health.mil/story/time_fast_factsjsp.shtml
 - GlobalSecurity.org, "Desert Storm statistics": https://www.globalsecurity.org/military//ops/desert_storm-stats.htm

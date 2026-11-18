@@ -71,6 +71,13 @@ themes: [국가관, 대적관, 군인정신]
    ① 아르헨티나가 섬을 계속 지배했다 ② 6월 14일 아르헨티나군이 항복했다 ③ 영국 항공모함이 침몰했다 ④ 전쟁이 1년 넘게 이어졌다
    - 정답: ② / 해설: 4월 2일 점령 후 74일 만인 6월 14일 아르헨티나군이 스탠리에서 항복했다.
 
+## 참고 논문
+- 김경민, 「포클랜드 전쟁을 통해서 본 잠재적 위협에 대한 대응과 딜레마」, 『군사(국방부 군사편찬연구소)』 131호, 2024. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=09e3e63da4c515d47f7a54760bb41745 (초록 확인 — 포클랜드 전쟁을 본질적으로 해군 중심 원정작전으로 보고, 1981년 국방백서(존 노트)의 해군력 감축 계획과 전쟁 양상의 관계를 분석)
+- 김재엽, 「독도 방어 능력의 발전 방향: 포클랜드 전쟁의 교훈을 중심으로」, 『국가안보와 전략(국가안보전략연구원)』 13권 3호, 2013. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=601c33a041ded043b36097776a77e665 (서지만 확인 — 도서 방어 교훈 적용 사례)
+- 김종민, 「포클랜드戰爭 敎訓」, 『海洋戰略(해군대학)』 26호, 1983. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=e34c70fd367de1b6ffe0bdc3ef48d419 (서지만 확인)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - Imperial War Museums(IWM), "A short history of the Falklands War": https://www.iwm.org.uk/history/a-short-history-of-the-falklands-war
 - IWM, "Falklands Conflict": https://www.iwm.org.uk/history/cold-war/falklands-conflict

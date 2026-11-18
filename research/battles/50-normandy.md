@@ -70,6 +70,13 @@ themes: [국가관, 대적관, 군인정신]
    ① 소드 ② 주노 ③ 오마하 ④ 골드
    - 정답: ③ / 해설: 사전 폭격 효과가 적었던 오마하 해변에서 큰 피해가 났다.
 
+## 참고 논문
+- 류한수, 「제2차 세계대전 시기 소련군과 영미군의 작전 수행방식의 비교: 유럽의 1944년 여름-가을 전역」, 『역사문화연구(한국외대 역사문화연구소)』 65권, 2018. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=6525407de4863762d18150b21a227875 (서지만 확인)
+- 이내주, 「노르망디 상륙작전 개시(1944. 6. 6.): 서부전선에서 나치독일의 숨통을 조이다!」, 『국방과 기술(한국방위산업진흥회)』 568호, 2026. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=ea6c2d210efb77c8c85d2949c297615a (서지만 확인 — 전문지 기고)
+- 김미진·손상영, 「노르망디 상륙작전의 숨은 공신, 파랑 예측 모델」, 『대한토목학회지』 73권 9호, 2025. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=b1b0e78f7e3ead5f6aae8a972f9116fb (서지만 확인 — 상륙일 결정에 쓰인 기상·파랑 예측 관련)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - 미국 국립2차대전박물관, "D-Day Fact Sheet": https://www.nationalww2museum.org/media/press-releases/d-day-fact-sheet-0
 - HISTORY.com, "D-Day casualties": https://www.history.com/news/d-day-casualties-deaths-allies

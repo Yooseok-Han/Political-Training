@@ -68,6 +68,13 @@ themes: [국가관, 대적관, 군인정신]
    ① 페르시아가 그리스를 정복했다 ② 크세르크세스가 본국으로 돌아가 원정이 동력을 잃었다 ③ 스파르타 함대가 전멸했다 ④ 아테네가 페르시아에 항복했다
    - 정답: ② / 해설: 해전 패배 후 크세르크세스는 귀환했고, 이듬해 플라타이아이 전투로 원정은 끝났다.
 
+## 참고 논문
+- 변정심, 「살라미스 해전의 명장, 테미스토클레스의 리더십」, 『계명사학』 24권, 2013. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=429b3c105ba02df7ffe0bdc3ef48d419 (서지만 확인)
+- 변정심, 「살라미스 해전에서 '나무 성벽' 신탁의 역할」, 『역사와 경계(부산경남사학회)』 59권, 2006. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=a310e21bb52321a1b36097776a77e665 (서지만 확인)
+- 석영달, 「'세계 4대 해전'의 근거에 대한 고찰」, 『군사(국방부 군사편찬연구소)』 101호, 2016. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=3ff98ff2f15d19027f7a54760bb41745 (서지만 확인 — 살라미스·트라팔가르·한산도 등 '세계 4대 해전' 담론의 형성을 검토)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - World History Encyclopedia, "Battle of Salamis": https://www.worldhistory.org/battle-of-salamis/
 - HistoryOfWar.org, "Battle of Salamis, 23 or 24 September 480 BC": https://www.historyofwar.org/articles/battles_salamis_480.html

@@ -131,13 +131,19 @@ function politeWord(w) {
   return w + '습니다';                                                           // 했다, 있다, 없다, 같다 …
 }
 function polite(s) {
-  return String(s).replace(/([가-힣]+)다(?=(?:\s*\([^()]*\))?\s*(?:[.!?]|$))/g, (m, w) => politeWord(w));
+  return String(s)
+    .replace(/([가-힣]+)다(?=(?:\s*\([^()]*\))?\s*(?:[.!]|$))/g, (m, w) => politeWord(w))
+    // 물음: ~인가? → ~입니까?, ~는가? → ~습니까?/ㅂ니까?, ~을까? → ~을까요?
+    .replace(/([가-힣]+)가\?/g, (m, w) => (/(인|는)$/.test(w) ? politeWord(/인$/.test(w) ? w.slice(0, -1) + '이' : w).replace(/니다$/, '니까') + '?' : m))
+    .replace(/([가-힣]*까)\?/g, (m, w) => (/(요|니)까$/.test(w) ? m : w + '요?'))
+    // 권유: ~보자. → ~봅시다.
+    .replace(/([가-힣]+)자(?=\.|$)/g, (m, w) => { const l = w.slice(-1); return jong(l) === 0 ? w.slice(0, -1) + setJong(l, 17) + '시다' : m; });
 }
 function ensurePeriod(s) { s = String(s).trim(); return !s ? s : /[.!?。…)"”]$/.test(s) ? s : s + '.'; }
 function sayItem(it, lead) {
   const parts = [];
   if (lead) parts.push(lead);
-  if (it.label) parts.push(ensurePeriod(it.label));
+  if (it.label) parts.push(/[.!?]$/.test(it.label) ? it.label : it.label + '.');
   if (it.text) parts.push(ensurePeriod(polite(it.text)));
   for (const c of it.children || []) parts.push(ensurePeriod(polite(c)));
   return parts.join(' ');
@@ -251,7 +257,7 @@ function buildDeck(file) {
   // 2. 도입 질문
   S('intro', 'text', '도입 질문', [{ label: '생각해 봅시다', text: q1 }],
     `도입 질문: ${q1}\n정답을 찾기보다 생각을 끌어내는 질문이다. 교육 마지막 '정리'에서 다시 묻는다.`,
-    `본격적으로 들어가기 전에 질문 하나 드리겠습니다. ${q1} 정답을 찾기보다 떠오르는 생각을 편하게 말해 보십시오.`,
+    `본격적으로 들어가기 전에 질문 하나 드리겠습니다. ${polite(q1)} 정답을 찾기보다 떠오르는 생각을 편하게 말해 보십시오.`,
     ['질문을 천천히 두 번 읽기', '2~3명에게 30초씩 답변 듣기', '답을 정리하지 말고 교육 끝에 다시 묻겠다고 예고']);
 
   if (kind === 'battle') {
@@ -308,7 +314,7 @@ function buildDeck(file) {
         ['오늘날 우리 부대 임무와 연결해 설명', '시대가 다르므로 그대로 옮길 수 없다는 점도 짚기']);
     }
     S('discussion', 'discussion', '토의 질문', discussion.map((x) => ({ text: x.label ? x.label + ' ' + x.text : x.text })), fullNotes(discussion),
-      '이제 함께 토의해 보겠습니다. ' + discussion.map((x, i) => `질문 ${i + 1}. ${x.text}`).join(' ') + ' 조별로 이야기를 나눈 뒤 발표해 주십시오.',
+      '이제 함께 토의해 보겠습니다. ' + discussion.map((x, i) => `질문 ${i + 1}. ${polite(x.text)}`).join(' ') + ' 조별로 이야기를 나눈 뒤 발표해 주십시오.',
       ['4~5명씩 조 편성', '질문별 3~4분 토의', '조별 1명 발표', '교관은 정답을 주기보다 발언을 연결해 정리']);
     S('quiz', 'quiz', '퀴즈', quiz, quiz.map((q, i) => `${i + 1}. ${q.text} → 정답 ${q.answer || '(자료에 없음)'}`).join('\n'),
       '배운 내용을 퀴즈로 확인해 보겠습니다. ' + quiz.map((q, i) => `${i + 1}번. ${q.text} ${(q.sub || []).join(' ')}`).join(' ') + ' 답을 아는 사람은 손을 들어 주십시오.',
@@ -345,7 +351,7 @@ function buildDeck(file) {
         ' 반면 각색되거나 창작된 부분은 이렇습니다. ' + adaptedItems.map((x) => sayItem(x)).join(' '),
       ['영화는 역사 그 자체가 아니라는 점 강조', '“영화의 어느 장면이 사실이라고 믿고 있었나?” 묻기']);
     S('discussion', 'discussion', '토의 질문', discussion.map((x) => ({ text: x.text })), fullNotes(discussion),
-      '이제 함께 토의해 보겠습니다. ' + discussion.map((x, i) => `질문 ${i + 1}. ${x.text}`).join(' ') + ' 조별로 이야기를 나눈 뒤 발표해 주십시오.',
+      '이제 함께 토의해 보겠습니다. ' + discussion.map((x, i) => `질문 ${i + 1}. ${polite(x.text)}`).join(' ') + ' 조별로 이야기를 나눈 뒤 발표해 주십시오.',
       ['4~5명씩 조 편성', '질문별 3~4분 토의', '조별 1명 발표', '교관은 발언을 연결해 정리']);
     if (tips.length) {
       S('tips', 'bullets', '교육 진행 팁', tips.map((x) => toItem(x, 120)), fullNotes(tips),
@@ -356,7 +362,7 @@ function buildDeck(file) {
   // 정리
   S('summary', 'text', '정리', [{ label: '오늘의 핵심', text: short(oneLine, 150) }, { label: '해시태그', text: tags.join(' ') }],
     `한 줄 요약: ${oneLine}\n해시태그: ${tags.join(' ')}`,
-    `오늘 교육을 정리하겠습니다. ${polite(oneLine)} 처음에 드린 질문을 다시 떠올려 보십시오. ${q1} 생각이 어떻게 바뀌었습니까?`,
+    `오늘 교육을 정리하겠습니다. ${polite(oneLine)} 처음에 드린 질문을 다시 떠올려 보십시오. ${polite(q1)} 생각이 어떻게 바뀌었습니까?`,
     ['도입 질문에 대한 생각이 바뀌었는지 1~2명에게 묻기', '교훈 한 가지를 함께 소리 내어 다짐하기']);
   // 출처
   S('sources', 'sources', '출처', sources, (sourceNote ? sourceNote + '\n' : '') + `원본 자료: ${rel}`,

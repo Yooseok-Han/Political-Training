@@ -70,6 +70,12 @@ themes: [국가관, 군인정신, 대적관]
    ① 독일이 영국에 상륙했다 ② 독일의 상륙 계획(바다사자 작전)이 무산되었다 ③ 영국 공군이 전멸했다 ④ 영국이 강화를 맺었다
    - 정답: ② / 해설: 제공권을 얻지 못한 독일은 상륙을 무기한 연기했다.
 
+## 참고 논문
+- 국내 학술지(『군사』, 『군사연구』, 국방대·사관학교 논문집 등)에서 영국 본토 항공전을 주제로 한 논문은 이번 RISS 검색('영국 본토 항공전', '배틀 오브 브리튼', '브리튼 전투')에서 찾지 못했다.
+- 참고(학술 논문 아님): 유호상, 「영국 본토 항공전」 연재(1)~(5), 『월간항공』 441~445호, 2026. 예: (5) "런던을 건드린 대가, '배틀 오브 브리튼 데이'" https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=74c3475b5959f6216aae8a972f9116fb (서지만 확인)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - Imperial War Museums(IWM), "Battle of Britain": https://www.iwm.org.uk/history/second-world-war/battle-of-britain
 - IWM, "'Dowding is the Architect of Victory'": https://www.iwm.org.uk/history/how-hugh-dowding-and-the-raf-won-the-battle-of-britain

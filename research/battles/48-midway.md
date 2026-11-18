@@ -70,6 +70,13 @@ themes: [대적관, 군인정신, 국가관]
    ① 전략폭격기 ② 급강하폭격기 ③ 수송기 ④ 정찰기
    - 정답: ② / 해설: 엔터프라이즈·요크타운의 SBD 급강하폭격기가 일본 항모 3척을 단시간에 대파했다.
 
+## 참고 논문
+- 문두식, 「미드웨이 해전 —통신첩보전의 승리—」, 『군사논단(한국군사학회)』 80호, 2014. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=afe8de3ae205157ce9810257f7042666 (초록 확인 — 미군이 일본 해군 주 암호를 해독해 공격 위치·날짜·규모를 파악했고, 열세였지만 사전 경보 덕에 승리했다고 정리)
+- 김동은, 「'선승이후구전'을 통한 미드웨이·알류샨 전역계획 재조명 —『손자병법』 군형편의 '전장의 선택'과 '병법의 다섯 단계'를 중심으로—」, 『군사(국방부 군사편찬연구소)』 125호, 2022. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=dd6dc328d119c8aad18150b21a227875 (초록 일부 확인 — 일본 해군의 작전계획 실패 원인 분석)
+- 김남균, 「2차 세계대전 연구동향과 전망」, 『군사(국방부 군사편찬연구소)』 100호, 2016. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=788eccd4b0b49fecd18150b21a227875 (서지만 확인)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - 미 해군역사유산사령부(NHHC), Midway 전투 서술 자료(PDF): https://www.history.navy.mil/content/dam/nhhc/browse-by-topic/War%20and%20Conflict/WWII/midway-170519.pdf
 - 미국 국립2차대전박물관, "Battle of Midway": https://www.nationalww2museum.org/war/topics/battle-of-midway

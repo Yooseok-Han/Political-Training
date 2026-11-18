@@ -69,6 +69,13 @@ themes: [대적관, 군인정신, 국가관]
    ① 독일군 사령부 건물 ② 소련군 소부대가 약 두 달간 지킨 아파트 거점 ③ 볼가강 다리 ④ 공장 지대
    - 정답: ② / 해설: 파블로프 하사 등이 약 58~60일간 지켜낸 시가전 거점이다.
 
+## 참고 논문
+- 김학이, 「담론, 경험, 감정: 스탈린그라드 독일군 병사들의 전선편지」, 『서양사론(한국서양사학회)』 123호, 2014. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=176df08b7cca60a4b36097776a77e665 (초록 일부 확인 — 1942/43년 스탈린그라드 독일군 병사의 편지 분석)
+- 황동하, 「다른 시선으로 역사읽기: 스탈린그라드 전투 이야기」, 『서양사연구(한국서양사연구회)』 36권, 2007. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=bfb06c0fd46ce3d9ffe0bdc3ef48d419 (서지만 확인)
+- 류한수, 「서평: 안토니 비버, 『피의 기록, 스탈린그라드 전투』」, 『러시아연구(서울대학교 러시아연구소)』 25권 1호, 2015. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=fa3c4972f940b044b7998d826d417196 (서지만 확인 — 서평)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - University of Southern California Scalar 프로젝트, "The Eastern Front of World War II and the Battle of Stalingrad": https://scalar.usc.edu/works/the-eastern-front-of-world-war-ii-and-the-battle-of-stalingrad/the-battle-of-stalingrad-continued
 - HISTORY.com, "Battle of Stalingrad: Turning Point": https://www.history.com/articles/battle-stalingrad-turning-point

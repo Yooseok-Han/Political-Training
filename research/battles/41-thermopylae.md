@@ -71,6 +71,11 @@ themes: [국가관, 군인정신]
    ① 아테네 ② 테스피아이 ③ 코린토스 ④ 마케도니아
    - 정답: ② / 해설: 테스피아이 병사 약 700명이 철수를 거부하고 함께 싸웠다.
 
+## 참고 논문
+- 김강녕, 「영화 '300'의 무대 '테르모필레 전투'의 배경·전개·함의」, 『한국과 세계(한국국회학회)』 5권 1호, 2023. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=e11687baefd4a9777ecd42904f0c5d65 (초록 확인 — 유·무형 전력 비교와 '지형지물을 활용한 지연작전', 정보전의 교훈을 다룸. 초록의 '1,000배나 더 강한 페르시아군' 표현은 고대 사료의 과장된 수치에 근거한 것으로 보여 본문에는 쓰지 않음)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - New World Encyclopedia, "Battle of Thermopylae": https://www.newworldencyclopedia.org/entry/Battle_of_Thermopylae
 - World History Encyclopedia, "Battle of Thermopylae": https://www.worldhistory.org/thermopylae/

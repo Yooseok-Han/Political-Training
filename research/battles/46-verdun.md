@@ -69,6 +69,11 @@ themes: [군인정신, 국가관]
    ① 며칠 만에 끝났다 ② 독일군이 베르됭을 점령했다 ③ 약 10개월간 이어진 소모전이었다 ④ 사상자가 수천 명에 그쳤다
    - 정답: ③ / 해설: 1916년 2월 21일부터 12월 18일까지 이어졌고 양측 사상자는 수십만 명에 이른다.
 
+## 참고 논문
+- 김무일, 「제1차 세계대전시 베르덩(Verdun)전투의 실상과 전투교훈」, 『군사(국방부 군사편찬연구소)』 49호, 2003. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=3d272e7915962e2a7ecd42904f0c5d65 (서지만 확인 — 사상자 수치 논쟁 대조에 우선 참고 권장)
+
+※ RISS 검색(2026-11-17)으로 서지 정보를 확인했다. '(초록 확인)'은 초록까지 읽은 논문, '(서지만 확인)'은 제목·서지 정보만 확인한 논문이다. 본문 수치의 근거로 쓰려면 원문 확인이 필요하다.
+
 ## 출처
 - Encyclopaedia Britannica, "Battle of Verdun": https://www.britannica.com/event/Battle-of-Verdun
 - EBSCO Research Starters, "Battle of Verdun": https://www.ebsco.com/research-starters/military-history-and-science/battle-verdun
