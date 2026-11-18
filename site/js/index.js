@@ -44,12 +44,17 @@ function passFilters(it, { ignore = [] } = {}) {
 }
 
 function sortResults(list, hasWords) {
-  const mode = state.sort === 'auto' ? (hasWords ? 'score' : 'chrono') : state.sort;
+  const mode = state.sort === 'auto' ? (hasWords ? 'score' : 'group') : state.sort;
+  // 기본 순서(검색어 없음): 국내 전투 → 국제 전투 → 영화, 묶음 안은 자료 번호(파일 이름 앞 숫자)순
+  const rank = (it) => (it.kind === 'film' ? 2 : it.scope === '국제' ? 1 : 0);
+  const num = (it) => parseInt(String(it.file || '').split('/').pop(), 10) || 999;
+  const group = (a, b) => rank(a.item) - rank(b.item) || num(a.item) - num(b.item);
   const chrono = (a, b) => a.item.sortYear - b.item.sortYear || (a.item.kind === b.item.kind ? 0 : a.item.kind === 'battle' ? -1 : 1);
   const likes = (x) => (likeState.get(x.item.id) || {}).count || 0;
   const cmp = {
     score: (a, b) => b.score - a.score || chrono(a, b),
     chrono,
+    group,
     likes: (a, b) => likes(b) - likes(a) || chrono(a, b),
     title: (a, b) => a.item.title.localeCompare(b.item.title, 'ko')
   }[mode] || chrono;

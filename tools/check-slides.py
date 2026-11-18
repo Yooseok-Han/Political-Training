@@ -2,8 +2,11 @@
 """site/slides/*.pptx 점검 (npm run check:slides)
 
 - python-pptx로 파일을 열어 장 수가 덱 JSON과 같은지, 모든 장에 발표자 노트(대본 포함)가 있는지 본다.
-- 글 상자마다 실제 글꼴 폭(PIL, 시스템 한글 글꼴)으로 줄바꿈을 계산해 상자 높이를 넘는지 본다.
-  (deck-render.js의 추정과 별개인 독립 점검. 맑은 고딕이 없으면 비슷한 폭의 한글 글꼴로 잰다.)
+- 글 상자마다 실제 글꼴 폭(PIL)으로 줄바꿈을 계산해 상자 높이를 넘는지 본다.
+  글꼴은 글자 조각(run)에 지정된 것(Pretendard·Black Han Sans, 저장소 fonts/ 폴더)으로 재고,
+  없으면 맑은 고딕 → 시스템 한글 글꼴 순으로 잰다. (deck-render.js의 추정과 별개인 독립 점검)
+- 글꼴 지정 점검: 본문 Pretendard·제목 Black Han Sans가 쓰였는지, 글꼴이 없을 때 맑은 고딕으로
+  대체되도록 한글 문자 집합(charset -127)과 맑은 고딕 PANOSE가 붙어 있는지 본다.
 사용: python3 tools/check-slides.py [id ...]
 """
 import json
@@ -17,6 +20,13 @@ from PIL import ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 SLIDES = ROOT / "site" / "slides"
 DECKS = ROOT / "site" / "data" / "decks"
+FONTS_DIR = ROOT / "fonts"
+FACE_FILES = {
+    ("Pretendard", False): FONTS_DIR / "Pretendard-Regular.otf",
+    ("Pretendard", True): FONTS_DIR / "Pretendard-Bold.otf",
+    ("Black Han Sans", False): FONTS_DIR / "BlackHanSans-Regular.ttf",
+    ("Black Han Sans", True): FONTS_DIR / "BlackHanSans-Regular.ttf",
+}
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/malgun/malgun.ttf",
     "C:/Windows/Fonts/malgun.ttf",
@@ -38,25 +48,31 @@ def font_path():
 FONT_PATH = font_path()
 
 
-def text_width_pt(text, size_pt):
-    if not FONT_PATH:
+def face_path(face=None, bold=False):
+    p = FACE_FILES.get((face, bool(bold)))
+    if p and p.exists():
+        return str(p)
+    return FONT_PATH
+
+
+def text_width_pt(text, size_pt, path=None):
+    path = path or FONT_PATH
+    if not path:
         return sum(size_pt if ord(c) > 0x2E80 else size_pt * 0.55 for c in text)
-    key = round(size_pt * 4)
-    if key not in _font_cache:
-        _font_cache[key] = ImageFont.truetype(FONT_PATH, 400)  # 400px 기준으로 재고 비례 환산
-    f = _font_cache[key]
-    return f.getlength(text) * size_pt / 400
+    if path not in _font_cache:
+        _font_cache[path] = ImageFont.truetype(path, 400)  # 400px 기준으로 재고 비례 환산
+    return _font_cache[path].getlength(text) * size_pt / 400
 
 
-def wrap_lines(text, size_pt, width_pt):
+def wrap_lines(text, size_pt, width_pt, path=None):
     lines = 0
     for hard in text.split("\n"):
         words = hard.split(" ")
         cur = 0.0
         n = 1
         for w in words:
-            ww = text_width_pt(w, size_pt)
-            sp = text_width_pt(" ", size_pt) if cur > 0 else 0
+            ww = text_width_pt(w, size_pt, path)
+            sp = text_width_pt(" ", size_pt, path) if cur > 0 else 0
             if cur + sp + ww <= width_pt:
                 cur += sp + ww
                 continue
@@ -82,11 +98,13 @@ def frame_overflow(shape):
         text = "".join(r.text for r in p.runs)
         sizes = [r.font.size.pt for r in p.runs if r.font.size] or [18]
         size = max(sizes)
+        first = p.runs[0] if p.runs else None
+        path = face_path(first.font.name, first.font.bold) if first is not None else None
         indent = 0
         pPr = p._p.pPr
         if pPr is not None and pPr.get("marL"):
             indent = int(pPr.get("marL")) / 12700
-        need += wrap_lines(text, size, width_pt - indent) * size * LINE_FACTOR
+        need += wrap_lines(text, size, width_pt - indent, path) * size * LINE_FACTOR
         if i > 0 and pPr is not None:
             sb = pPr.find("{http://schemas.openxmlformats.org/drawingml/2006/main}spcBef")
             if sb is not None:
@@ -102,6 +120,7 @@ def main():
     if ids:
         files = [f for f in files if any(x in f.stem for x in ids)]
     problems, total_slides = [], 0
+    faces = {}
     for f in files:
         deck_path = DECKS / f"{f.stem}.json"
         prs = Presentation(str(f))
@@ -120,16 +139,28 @@ def main():
             for sh in s.shapes:
                 if not sh.has_text_frame or not sh.text_frame.text.strip():
                     continue
+                for p in sh.text_frame.paragraphs:
+                    for r in p.runs:
+                        faces[r.font.name] = faces.get(r.font.name, 0) + 1
+                        rpr = r._r.find("{http://schemas.openxmlformats.org/drawingml/2006/main}rPr")
+                        ea = rpr.find("{http://schemas.openxmlformats.org/drawingml/2006/main}ea") if rpr is not None else None
+                        if ea is None or ea.get("charset") != "-127" or ea.get("panose") != "020B0503020000020004":
+                            problems.append(f"{f.stem} #{i}: 글꼴 대체(맑은 고딕) 지정 없음 «{r.text[:20]}»")
+                            break
                 need, have = frame_overflow(sh)
                 if need > have * 1.02 + 1:
                     problems.append(f"{f.stem} #{i}: 글 넘침 추정 {need:.0f}pt > {have:.0f}pt  «{sh.text_frame.text[:30]}»")
-    print(f"점검 파일 {len(files)}개, 총 {total_slides}장 (측정 글꼴: {FONT_PATH or '근사치'})")
+    print(f"점검 파일 {len(files)}개, 총 {total_slides}장 (측정 글꼴: fonts/ 의 Pretendard·Black Han Sans, 그 밖 {FONT_PATH or '근사치'})")
+    print("쓰인 글꼴(글자 조각 수): " + ", ".join(f"{k} {v}" for k, v in sorted(faces.items(), key=lambda x: -x[1])))
+    for need in ("Pretendard", "Black Han Sans"):
+        if files and need not in faces:
+            problems.append(f"글꼴 {need}이(가) 쓰이지 않음")
     if problems:
         print(f"문제 {len(problems)}건:")
         for p in problems:
             print("  -", p)
         sys.exit(1)
-    print("문제 없음: 장 수 일치, 모든 장에 노트·대본, 글 넘침 없음")
+    print("문제 없음: 장 수 일치, 모든 장에 노트·대본, 글 넘침 없음, 글꼴 지정·대체(맑은 고딕) 정상")
 
 
 if __name__ == "__main__":

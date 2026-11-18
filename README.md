@@ -17,14 +17,17 @@ tools/
   build-site-data.mjs     npm run data   research → site/data/*.json + site/research/ 사본
   build-decks.mjs         npm run decks  research → site/data/decks/<id>.json (슬라이드 덱 초안)
   build-slides.mjs        npm run slides 덱 JSON → site/slides/<id>.pptx
+  build-index.mjs         npm run index  research → research/INDEX.md (자료 목록 표)
+  check-slides.py         npm run check:slides  PPTX 장 수·노트·글 넘침·글꼴 점검
+fonts/                    교육장 PC 설치용 글꼴(Black Han Sans, Pretendard)과 OFL 라이선스 전문
 firestore.rules           좋아요·문의 Firestore 보안 규칙
 docs/
   DESIGN_REFERENCES.md    디자인 조사와 결정
   FIREBASE_SETUP.md       좋아요·1:1 문의 저장소(Firebase) 설정 안내
-  screenshots/            화면 캡처(대시보드 데스크톱·모바일, 상세, 검색 결과)
+  screenshots/            화면 캡처(대시보드 데스크톱·모바일, 상세, 검색 결과, 슬라이드 장 모음 slides-sample.jpg)
 site/                     ← 이 폴더만 배포
   index.html              대시보드: 통합 검색(해시태그·문장·연관 검색어·자동완성), 국내/국제·군별·주제·시대 필터,
-                          정렬(기본·시대순·좋아요 많은 순·가나다순), 인기 자료(군별·주제별), 자료 카드, 연표
+                          정렬(기본: 국내 전투→국제 전투→영화, 각 번호순·시대순·좋아요 많은 순·가나다순), 인기 자료(군별·주제별), 자료 카드, 연표
   battle.html?id=<id>     전투 상세: 요약 → 도입 질문 → 전투 이야기(배경·참전 세력·전개·결과·인물) → 교훈
                           (+우리 군이 배울 점) → 토의 → 퀴즈(눌러서 정답) → 관련 영화 → 출처 → 해시태그
   films.html              전쟁영화 목록(국내/국제·군별·형식 필터, 문장 검색)
@@ -73,10 +76,21 @@ npx serve site        # http://localhost:3000
    - `tags`는 `research/TAGS.md`의 표준 태그를 먼저 쓰고 자유 태그를 더합니다. 문장 검색용 낱말은 `keywords`에 넣습니다.
    - 절 제목(`## 한 줄 요약`, `## 전개`, `## 정신전력 교훈`, `## 토의 질문`, `## 퀴즈`, `## 출처` …, 영화는 `## 사실과 각색` 아래 `### 사실에 가까운 부분`/`### 각색·창작된 부분`)을 지킵니다.
    - 영화는 `related_battle: <전투 id>`로 전투와 서로 링크됩니다.
-2. `npm run data` — 사이트 데이터·연관어 사전 생성, `site/research/` 사본 갱신. 빠진 절·잘못된 연결은 경고로 알려 줍니다.
-3. `npm run decks` — 슬라이드 덱 초안(JSON) 생성. 교관이 편집기에서 고친 덱은 `--force` 없이는 덮어쓰지 않습니다.
-4. `npm run slides` — PPTX 생성, `data/decks/index.json` 갱신.
-5. 로컬에서 확인한 뒤 커밋·배포합니다.
+   - 학술 논문은 `## 참고 논문` 절에 적습니다(슬라이드 마지막 '출처와 참고 논문' 장에 서지가 들어갑니다).
+2. **`npm run build`** — 아래 네 단계를 차례로 실행합니다.
+   1. `npm run data` — 사이트 데이터·연관어 사전 생성, `site/research/` 사본 갱신. 빠진 절·잘못된 연결은 경고로 알려 줍니다.
+   2. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성. 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`.
+   3. `npm run slides` — PPTX 생성, `data/decks/index.json` 갱신.
+   4. `npm run index` — `research/INDEX.md`(번호·전투명·구분·군별·시대·날짜·주제 태그·[확인 필요] 수·참고 논문 수, 영화 표) 갱신.
+3. `npm run check:slides`와 `npm run test:editor`로 점검하고, 로컬에서 확인한 뒤 커밋·배포합니다.
+
+### 교육장 PC에 글꼴 설치
+
+슬라이드 제목·표지·핵심 문구는 **Black Han Sans**, 본문은 **Pretendard**로 만들어집니다. 교육장 PC에 이 글꼴이 없으면 PowerPoint가 맑은 고딕으로 대신 보여 주므로 내용은 그대로 읽히지만 제목의 인상이 달라집니다. 저장소의 `fonts/` 폴더에 있는 `BlackHanSans-Regular.ttf`와 `Pretendard-*.otf`(Regular·Medium·SemiBold·Bold·ExtraBold)를 모두 선택해 마우스 오른쪽 버튼 → **[모든 사용자용으로 설치]**(Windows) 또는 서체 관리자(macOS)로 설치한 뒤 PowerPoint를 다시 여세요. 두 글꼴 모두 SIL Open Font License 1.1이라 교육용 배포·설치가 자유롭습니다(라이선스 전문: `fonts/OFL-BlackHanSans.txt`, `fonts/OFL-Pretendard.txt`). 외부로 파일을 보낼 때는 `fonts/` 폴더를 함께 넘기면 됩니다.
+
+### Claude Code로 슬라이드 고치기
+
+저장소에서 Claude Code에 "명량 슬라이드 5번을 ○○로 바꿔줘"처럼 요청하면 해당 덱 JSON(`site/data/decks/<id>.json`)을 research 자료의 사실만으로 고치고(교관이 준 내용은 `origin: instructor`, 바꾸기 전 내용은 `history`에 기록), `npm run slides`로 PPTX를 다시 만듭니다.
 
 ## 좋아요·1:1 문의 (Firebase)
 
@@ -104,4 +118,5 @@ npx serve site        # http://localhost:3000
 ## 점검
 
 - `npm run test:editor` — 편집기·대본 페이지 점검(Playwright, 전역 설치).
+- `npm run check:slides` — PPTX 장 수·발표 대본 노트·글 넘침(fonts/의 실제 글꼴 폭으로 계산)·글꼴 지정과 맑은 고딕 대체 지정 점검.
 - 웹폰트는 jsDelivr(`pretendard-gov@1.3.9`, `@fontsource/black-han-sans@5.3.0`)에서 버전을 고정해 불러옵니다. 막힌 망에서는 시스템 글꼴(맑은 고딕 등)로 대체됩니다.

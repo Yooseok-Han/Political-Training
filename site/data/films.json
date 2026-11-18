@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-18T14:33:53.288Z",
+ "generatedAt": "2026-11-18T14:52:57.199Z",
  "films": [
   {
    "id": "myeongnyang",
@@ -418,7 +418,7 @@
    "branch": [
     "육군"
    ],
-   "relatedBattle": "",
+   "relatedBattle": "pohang-girls-middle-school",
    "era": "6·25전쟁",
    "eras": [
     "6·25전쟁"
@@ -498,7 +498,7 @@
     "해병대",
     "합동"
    ],
-   "relatedBattle": "",
+   "relatedBattle": "incheon-landing",
    "era": "6·25전쟁",
    "eras": [
     "6·25전쟁"
@@ -583,7 +583,7 @@
     "해군",
     "합동"
    ],
-   "relatedBattle": "",
+   "relatedBattle": "jangsa-landing",
    "era": "6·25전쟁",
    "eras": [
     "6·25전쟁"

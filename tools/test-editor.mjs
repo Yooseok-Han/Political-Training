@@ -66,6 +66,8 @@ let nextReply = null;           // 다음 가짜 응답 { text, stop }
 const apiRequests = [];
 await ctx.route('https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/**', (r) => r.fulfill({ path: pptxBundle, headers: { 'content-type': 'text/javascript', ...CORS } }));
 await ctx.route('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.4.0/+esm', (r) => r.fulfill({ path: sdkBundle, headers: { 'content-type': 'text/javascript', ...CORS } }));
+// 웹 글꼴 CSS(Pretendard GOV·Black Han Sans)는 오프라인 점검이라 빈 CSS로 대신한다(글꼴은 시스템에 있으면 그대로 쓰인다).
+await ctx.route(/https:\/\/cdn\.jsdelivr\.net\/npm\/(pretendard-gov|@fontsource\/black-han-sans)@.*\.css$/, (r) => r.fulfill({ body: '', headers: { 'content-type': 'text/css', ...CORS } }));
 await ctx.route('https://api.anthropic.com/**', async (r) => {
   const req = r.request();
   if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: CORS });

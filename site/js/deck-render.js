@@ -18,8 +18,20 @@
   // ---------------------------------------------------------------- 공통 디자인 규칙
   var W = 13.333, H = 7.5;               // 16:9 (LAYOUT_WIDE), 인치
   var PT_PER_IN = 72;
-  var FONT = 'Malgun Gothic';            // 맑은 고딕. 없는 PC에서는 PowerPoint/LibreOffice가 시스템 한글 글꼴로 대체
-  var CSS_FONT = "'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','WenQuanYi Zen Hei',sans-serif";
+  /*
+   * 글꼴(docs/DESIGN_REFERENCES.md '디자인 결정' > 글꼴)
+   *   - 본문: Pretendard 계열.  - 장 제목·표지 제목·핵심 문구(화면당 1~2곳, 24pt 이상): Black Han Sans.
+   *   - PPTX는 받는 PC에 글꼴이 없을 수 있다. 글꼴 이름 옆에 맑은 고딕의 PANOSE·한글 문자 집합을 적어 두어
+   *     (fixPptxFonts) PowerPoint가 없는 글꼴을 맑은 고딕으로 대체하게 하고, 테마 글꼴도 맑은 고딕으로 둔다.
+   *     교육장 PC에는 저장소 fonts/ 폴더의 글꼴을 설치하면 디자인 그대로 보인다.
+   */
+  var FONT = 'Pretendard';               // PPTX 본문
+  var FONT_DISPLAY = 'Black Han Sans';   // PPTX 제목·핵심 문구
+  var FONT_FALLBACK = 'Malgun Gothic';   // 글꼴이 없을 때 대체(테마 글꼴)
+  var DISPLAY_MIN = 24;
+  var DISPLAY_MAX_CHARS = 50;            // 핵심 문구로 Black Han Sans를 쓰는 최대 글자 수                  // 이보다 작게 줄여야 들어가는 글은 본문 글꼴 굵게로 쓴다(디자인 결정: 표어 28px 이상)
+  var CSS_FONT = "'Pretendard GOV','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR','Noto Sans CJK KR',sans-serif";
+  var CSS_DISPLAY = "'Black Han Sans','Pretendard GOV','Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif";
   var LINE = 1.1;                        // PPTX 줄 간격 배수
   var LH_EST = 1.42;                     // 넘침 계산용 줄 높이(글자 크기 대비, 여유 포함)
   var INSET = 0.08;                      // 글 상자 안쪽 여백(인치)
@@ -50,7 +62,8 @@
     ink: ['--color-text', '--text', '--ink', '--color-ink', '--fg'],
     muted: ['--color-text-secondary', '--color-text-muted', '--text-muted', '--muted', '--color-muted'],
     line: ['--color-border', '--border', '--line', '--color-line'],
-    font: ['--font-slide', '--font-sans', '--font-body', '--font-family', '--font-base']
+    font: ['--font-slide', '--font-sans', '--font-body', '--font-family', '--font-base'],
+    display: ['--font-display']
   };
   function toHex(v) {
     if (!v) return null;
@@ -69,6 +82,8 @@
     ['ink', 'muted', 'line'].forEach(function (k) { var hx = toHex(first(VAR_NAMES[k])); if (hx) { BASE[k] = hx; applied[k] = hx; } });
     var f = first(VAR_NAMES.font);
     if (f) { CSS_FONT = f + ', ' + CSS_FONT; applied.cssFont = f; }
+    var df = first(VAR_NAMES.display);
+    if (df && !/var\(/.test(df)) { CSS_DISPLAY = df + ', ' + CSS_DISPLAY; applied.cssDisplay = df; }
     // PPTX는 받는 PC에 글꼴이 없을 수 있어 맑은 고딕을 기본으로 두고, --font-pptx(또는 --font-slide)가 있을 때만 바꾼다.
     var pf = first(['--font-pptx', '--font-slide']);
     if (pf) { FONT = pf.split(',')[0].trim().replace(/^["']|["']$/g, ''); applied.font = FONT; }
@@ -173,6 +188,22 @@
     return { size: minSize, overflow: parasHeight(paras, minSize, iw) > ih };
   }
 
+  /**
+   * 제목·핵심 문구용 맞춤: Black Han Sans로 maxSize→DISPLAY_MIN 사이에서 맞으면 그 크기,
+   * 그보다 줄여야 하면 본문 글꼴 굵게(minSize까지)로 바꾼다. → {size, display, overflow}
+   */
+  function displayFit(text, w, h, maxSize, minSize) {
+    if (/[\u3400-\u9fff]/.test(text)) { var g = fitSize([para([run(text)])], w, h, Math.min(DISPLAY_MIN, maxSize), minSize); return { size: g.size, display: false, overflow: g.overflow }; }
+    var ps = [para([run(text)])];
+    // Black Han Sans는 라틴 글자 폭이 넓어 추정 폭보다 여유를 둔다
+    var f = fitSize(ps, w * 0.88, h, maxSize, Math.min(DISPLAY_MIN, maxSize));
+    if (!f.overflow) return { size: f.size, display: true, overflow: false };
+    f = fitSize(ps, w, h, Math.min(DISPLAY_MIN, maxSize), minSize);
+    return { size: f.size, display: false, overflow: f.overflow };
+  }
+  /** displayFit 결과에 맞는 글자 모양(run 옵션) */
+  function dispRun(fit, o) { return Object.assign(fit.display ? { display: true } : { bold: true }, o || {}); }
+
   // ---------------------------------------------------------------- 도형 만들기 도우미
   function rect(x, y, w, h, fill, opt) { return Object.assign({ kind: 'rect', x: x, y: y, w: w, h: h, fill: fill }, opt || {}); }
   function ellipse(x, y, w, h, fill) { return { kind: 'ellipse', x: x, y: y, w: w, h: h, fill: fill }; }
@@ -182,6 +213,18 @@
   }
   function run(text, o) { return Object.assign({ text: String(text == null ? '' : text) }, o || {}); }
   function para(runs, o) { return Object.assign({ runs: runs }, o || {}); }
+
+  /** 핵심 문구(lead 표시 run)가 DISPLAY_MIN 이상으로 맞으면 Black Han Sans로 바꾼다(화면당 1곳). */
+  function useDisplay(ps, size) {
+    ps.forEach(function (p) {
+      p.runs.forEach(function (r) {
+        if (!r.lead) return;
+        delete r.lead;
+        // 짧은 핵심 문구만(긴 문장은 굵은 본문 글꼴이 더 읽기 쉽다). Black Han Sans에 없는 한자가 들어 있으면 쓰지 않는다.
+        if (size * (p.rel || 1) >= DISPLAY_MIN && String(r.text).length <= DISPLAY_MAX_CHARS && !/[\u3400-\u9fff]/.test(r.text)) { r.display = true; r.bold = false; }
+      });
+    });
+  }
 
   function itemRuns(it, th, sep) {
     var runs = [];
@@ -196,8 +239,8 @@
     out.push(rect(0, 0, W, H, th.bg));
     out.push(rect(0, 0, W, 0.09, th.accent));
     out.push(rect(0.6, 0.42, 0.09, 0.62, th.accent));
-    var tf = fitSize([para([run(slide.title || '')])], W - 1.6, 0.86, 28, 18);
-    out.push(textBox(0.8, 0.3, W - 1.6, 0.86, [para([run(slide.title || '', { bold: true })])],
+    var tf = displayFit(slide.title || '', W - 1.6, 0.86, 30, 18);
+    out.push(textBox(0.8, 0.3, W - 1.6, 0.86, [para([run(slide.title || '', dispRun(tf))])],
       { size: tf.size, valign: 'middle', ref: 'title', overflow: tf.overflow, role: 'title' }));
     out.push(line(0.6, 1.2, W - 1.2, th.line, 0.75));
     out.push(line(0.6, 6.98, W - 1.2, th.line, 0.5));
@@ -266,8 +309,8 @@
       out.push(rect(W - 2.4, 0.55, 1.5, 0.46, mix(th.accent, 'FFFFFF', 0.18), { radius: 0.08 }));
       out.push(textBox(W - 2.4, 0.55, 1.5, 0.46, [para([run(th.key, { bold: true, color: 'FFFFFF' })])], { size: 14, align: 'center', valign: 'middle' }));
       var t = slide.title || deck.title || '';
-      var tf = fitSize([para([run(t)])], W - 1.8, 1.5, 48, 28);
-      out.push(textBox(0.9, 2.25, W - 1.8, 1.5, [para([run(t, { bold: true, color: 'FFFFFF' })])], { size: tf.size, valign: 'top', ref: 'title', overflow: tf.overflow, role: 'title' }));
+      var tf = displayFit(t, W - 1.8, 1.5, 54, 28);
+      out.push(textBox(0.9, 2.25, W - 1.8, 1.5, [para([run(t, dispRun(tf, { color: 'FFFFFF' }))])], { size: tf.size, valign: 'top', ref: 'title', overflow: tf.overflow, role: 'title' }));
       var sub = (slide.body && slide.body.length && slide.body[0].label === '부제') ? slide.body[0].text : (deck.subtitle || '');
       var sf = fitSize([para([run(sub)])], W - 1.8, 0.9, 22, 14);
       out.push(textBox(0.9, 3.85, W - 1.8, 0.9, [para([run(sub, { color: 'E8EBF0' })])], { size: sf.size, ref: 'subtitle', overflow: sf.overflow }));
@@ -293,10 +336,11 @@
       items.forEach(function (it, i) {
         var lead = i === 0;
         if (it.label) ps.push(para([run(it.label, { bold: true, color: th.accent })], { rel: lead ? 0.6 : 0.62, spaceBefore: i ? 18 : 0, item: i, align: lead ? 'center' : 'left' }));
-        ps.push(para([run(it.text || '', { bold: lead })], { rel: lead ? 1 : 0.62, spaceBefore: it.label ? 4 : (i ? 14 : 0), item: i, align: lead ? 'center' : 'left' }));
+        ps.push(para([run(it.text || '', { bold: lead, lead: lead })], { rel: lead ? 1 : 0.62, spaceBefore: it.label ? 4 : (i ? 14 : 0), item: i, align: lead ? 'center' : 'left' }));
         (it.sub || []).forEach(function (sb) { ps.push(para([run(sb)], { bullet: true, rel: 0.56, spaceBefore: 3, item: i })); });
       });
       var f = fitSize(ps, a.w, a.h, 34, 14);
+      useDisplay(ps, f.size);
       out.push(textBox(a.x, a.y, a.w, a.h, ps, { size: f.size, valign: 'middle', ref: 'body.0', overflow: f.overflow }));
     },
 
@@ -318,9 +362,13 @@
     timeline: function (deck, slide, idx, total, th, out) {
       master(deck, slide, idx, total, th, out);
       var items = slide.body || [];
+      // 바로 앞 장이 같은 제목의 전개 장(예: '전개 (1/2)' → '전개 (2/2)')이면 번호를 이어서 매긴다
+      var base = function (t) { return String(t || '').replace(/\s*\(\d+\/\d+\)\s*$/, ''); };
+      var offset = 0;
+      for (var j = idx - 1; j >= 0 && deck.slides && deck.slides[j] && deck.slides[j].layout === 'timeline' && base(deck.slides[j].title) === base(slide.title); j--) offset += (deck.slides[j].body || []).length;
       out.push(rect(CONTENT.x + 0.31, CONTENT.y + 0.2, 0.03, CONTENT.h - 0.4, th.accentMid));
       cards(items, th, out, {
-        max: 20, min: 11, marker: 'num', markerText: function (it, i) { return String(i + 1); },
+        max: 20, min: 11, marker: 'num', markerText: function (it, i) { return String(offset + i + 1); },
         parasFor: function (it) {
           var ps = [];
           if (it.label) ps.push(para([run(it.label, { bold: true, color: th.accent })]));
@@ -382,11 +430,12 @@
       var q = items[0] || { text: '' };
       out.push(rect(CONTENT.x, CONTENT.y, CONTENT.w, CONTENT.h, th.accentSoft, { radius: 0.08 }));
       out.push(textBox(CONTENT.x + 0.3, CONTENT.y + 0.05, 1.4, 1.4, [para([run('\u201C', { bold: true, color: th.accentMid })])], { size: 60, role: 'marker' }));
-      var ps = [para([run(q.text || '', { bold: true })], { align: 'center' })];
+      var ps = [para([run(q.text || '', { bold: true, lead: true })], { align: 'center' })];
       if (q.label) ps.push(para([run('— ' + q.label, { color: th.muted })], { rel: 0.55, spaceBefore: 16, align: 'center' }));
       items.slice(1).forEach(function (it, i) { ps.push(para(itemRuns(it, th), { rel: 0.5, spaceBefore: 10, item: i + 1 })); });
       var a = { x: CONTENT.x + 1.0, y: CONTENT.y + 0.5, w: CONTENT.w - 2.0, h: CONTENT.h - 1.0 };
       var f = fitSize(ps, a.w, a.h, 36, 14);
+      useDisplay(ps, f.size);
       out.push(textBox(a.x, a.y, a.w, a.h, ps, { size: f.size, valign: 'middle', ref: 'body.0', overflow: f.overflow }));
     },
 
@@ -513,7 +562,7 @@
     prim.paras.forEach(function (p, pi) {
       var size = Math.round(prim.size * (p.rel || 1) * 2) / 2;
       p.runs.forEach(function (r, ri) {
-        var o = { fontSize: size, color: r.color || prim.color, bold: !!r.bold, fontFace: FONT };
+        var o = { fontSize: size, color: r.color || prim.color, bold: !!r.bold, fontFace: r.display ? FONT_DISPLAY : FONT };
         if (ri === 0) {
           if (p.bullet) o.bullet = { indent: 16 };
           if (p.indent) o.indentLevel = p.indent;
@@ -553,7 +602,7 @@
     pptx.company = '정신전력교육';
     pptx.title = deck.title;
     pptx.subject = deck.subtitle;
-    pptx.theme = { headFontFace: FONT, bodyFontFace: FONT };
+    pptx.theme = { headFontFace: FONT_FALLBACK, bodyFontFace: FONT_FALLBACK };
     var total = deck.slides.length;
     deck.slides.forEach(function (slide, i) {
       var s = pptx.addSlide();
@@ -562,6 +611,51 @@
     });
     return pptx;
   }
+  /*
+   * 글꼴 대체 지정(PPTX 후처리). PptxGenJS는 글꼴 이름만 적고 동아시아 문자 집합을 중국어(-122)로 둔다.
+   * 맑은 고딕의 PANOSE와 한글 문자 집합(-127)으로 바꿔, 받는 PC에 Pretendard·Black Han Sans가 없으면
+   * PowerPoint가 비슷한 한글 고딕(맑은 고딕)을 고르게 한다. 테마의 동아시아 글꼴도 맑은 고딕으로 채운다.
+   */
+  var MALGUN_ATTRS = 'panose="020B0503020000020004" pitchFamily="50" charset="-127"';
+  function fixFontXml(name, xml) {
+    if (/^ppt\/(slides|notesSlides|slideLayouts|slideMasters)\/[^/]+\.xml$/.test(name)) {
+      return xml.replace(/<a:(latin|ea|cs) typeface="([^"]*)" pitchFamily="\d+" charset="-?\d+"\/>/g, function (m, tag, face) {
+        return '<a:' + tag + ' typeface="' + face + '" ' + MALGUN_ATTRS + '/>';
+      }).replace(/<a:p>([\s\S]*?)<\/a:p>/g, function (m, inner) {
+        // PptxGenJS는 한 문단에 글자 조각이 여럿이면 조각마다 <a:pPr>를 또 넣는다(스키마 위반: 두 번째 조각부터
+        // 글머리표가 꺼짐). 첫 조각 앞의 문단 속성만 남긴다.
+        var k = inner.indexOf('<a:r>');
+        if (k < 0) return m;
+        var rest = inner.slice(k).replace(/<a:pPr\b[^>]*\/>|<a:pPr\b[^>]*>[\s\S]*?<\/a:pPr>/g, '');
+        return '<a:p>' + inner.slice(0, k) + rest + '</a:p>';
+      });
+    }
+    if (/^ppt\/theme\/theme\d+\.xml$/.test(name)) {
+      return xml.replace(/<a:latin typeface="(?:Malgun Gothic|맑은 고딕)"\/>/g, '<a:latin typeface="맑은 고딕" ' + MALGUN_ATTRS + '/>')
+        .replace(/<a:ea typeface=""\/>/g, '<a:ea typeface="맑은 고딕"/>');
+    }
+    return xml;
+  }
+  /** JSZip 인스턴스(PPTX를 연 것)의 XML을 고친다. Promise<zip> */
+  function fixPptxFonts(zip) {
+    var names = Object.keys(zip.files).filter(function (n) { return /\.xml$/.test(n) && /^ppt\/(slides|notesSlides|slideLayouts|slideMasters|theme)\//.test(n); });
+    return Promise.all(names.map(function (n) {
+      return zip.file(n).async('string').then(function (x) { var y = fixFontXml(n, x); if (y !== x) zip.file(n, y); });
+    })).then(function () { return zip; });
+  }
+  /**
+   * 그린 PptxGenJS 인스턴스 → 글꼴 대체를 고친 PPTX. JSZip 생성자를 받는다(Node: require('jszip'), 브라우저: pptxgen.bundle.js의 window.JSZip).
+   * type: 'nodebuffer' | 'blob' | 'arraybuffer'
+   */
+  function writePptx(pptx, JSZip, type) {
+    return pptx.write({ outputType: 'arraybuffer' }).then(function (buf) {
+      if (!JSZip) return buf;
+      return JSZip.loadAsync(buf).then(fixPptxFonts).then(function (zip) {
+        return zip.generateAsync({ type: type || 'arraybuffer', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+      });
+    });
+  }
+
   /** 넘침 점검: 글 상자마다 추정 넘침 여부 목록 */
   function overflowReport(deck) {
     deck = normalizeDeck(deck);
@@ -588,6 +682,7 @@
     '.dr-text p.dr-b::before{content:"\\2022";position:absolute;left:.15em}',
     '.dr-text p.dr-i1{margin-left:1.3em}',
     '.dr-text[data-ref]{cursor:pointer}',
+    '.dr-disp{font-family:__DISPLAY__;font-weight:800;font-synthesis:none;letter-spacing:0}',
     '.dr-slide.dr-edit .dr-text[data-ref]:hover{outline:2px dashed rgba(0,0,0,.25);outline-offset:-2px}',
     '.dr-text.dr-over{outline:2px solid #d33;outline-offset:-2px}',
     '.dr-slide.dr-changed{box-shadow:0 0 0 4px #e8a317}'
@@ -598,7 +693,7 @@
     if (!doc || doc.getElementById('deck-render-css')) return;
     var st = doc.createElement('style');
     st.id = 'deck-render-css';
-    st.textContent = CSS.replace('__FONT__', CSS_FONT);
+    st.textContent = CSS.replace('__FONT__', CSS_FONT).replace('__DISPLAY__', CSS_DISPLAY);
     doc.head.appendChild(st);
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -619,7 +714,7 @@
         var cls = (pa.bullet ? 'dr-b ' : '') + (pa.indent ? 'dr-i' + pa.indent : '');
         var st = 'font-size:' + cq(p.size * (pa.rel || 1)) + ';text-align:' + (pa.align || p.align) + ';' + (i > 0 && pa.spaceBefore ? 'margin-top:' + cq(pa.spaceBefore) + ';' : '');
         var runs = pa.runs.map(function (r) {
-          return '<span style="color:#' + (r.color || p.color) + ';' + (r.bold ? 'font-weight:700;' : '') + '">' + esc(r.text) + '</span>';
+          return '<span' + (r.display ? ' class="dr-disp"' : '') + ' style="color:#' + (r.color || p.color) + ';' + (r.bold ? 'font-weight:700;' : '') + '">' + esc(r.text) + '</span>';
         }).join('');
         return '<p class="' + cls.trim() + '" style="' + st + '"' + (pa.item != null ? ' data-item="' + pa.item + '"' : '') + '>' + runs + '</p>';
       }).join('');
@@ -630,10 +725,10 @@
   }
 
   return {
-    W: W, H: H, FONT: FONT, LAYOUTS: LAYOUTS, BRANCH_COLORS: BRANCH_COLORS,
+    W: W, H: H, FONT: FONT, FONT_DISPLAY: FONT_DISPLAY, FONT_FALLBACK: FONT_FALLBACK, writePptx: writePptx, fixPptxFonts: fixPptxFonts, fixFontXml: fixFontXml, LAYOUTS: LAYOUTS, BRANCH_COLORS: BRANCH_COLORS,
     theme: theme, layoutSlide: layoutSlide, renderPptx: renderPptx, renderSlideHtml: renderSlideHtml,
     ensureStyles: ensureStyles, css: CSS, configureFromVars: configureFromVars, configureFromCss: configureFromCss, parseCssVars: parseCssVars,
-    design: function () { return { font: FONT, cssFont: CSS_FONT, branch: Object.assign({}, BRANCH_COLORS), base: Object.assign({}, BASE) }; }, notesText: notesText, scriptMarkdown: scriptMarkdown, scriptText: scriptText,
+    design: function () { return { font: FONT, fontDisplay: FONT_DISPLAY, fontFallback: FONT_FALLBACK, cssFont: CSS_FONT, cssDisplay: CSS_DISPLAY, branch: Object.assign({}, BRANCH_COLORS), base: Object.assign({}, BASE) }; }, notesText: notesText, scriptMarkdown: scriptMarkdown, scriptText: scriptText,
     totalMinutes: totalMinutes, normalizeDeck: normalizeDeck, overflowReport: overflowReport,
     countLines: countLines, fitSize: fitSize
   };

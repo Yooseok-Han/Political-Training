@@ -7,10 +7,13 @@
     "data": "node tools/build-site-data.mjs",
     "decks": "node tools/build-decks.mjs",
     "slides": "node tools/build-slides.mjs",
+    "index": "node tools/build-index.mjs",
     "check:slides": "python3 tools/check-slides.py",
-    "test:editor": "NODE_PATH=\"$(npm root -g)\" node tools/test-editor.mjs"
+    "test:editor": "NODE_PATH=\"$(npm root -g)\" node tools/test-editor.mjs",
+    "build": "npm run data && npm run decks && npm run slides && npm run index"
   },
   "dependencies": {
+    "jszip": "3.10.2",
     "pptxgenjs": "4.0.1"
   },
   "devDependencies": {

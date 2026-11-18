@@ -18,6 +18,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DeckRender = require(path.join(ROOT, 'site/js/deck-render.js'));
 const PptxGenJS = require('pptxgenjs');
+const JSZip = require('jszip');
 
 const DECKS = path.join(ROOT, 'site/data/decks');
 const OUT = path.join(ROOT, 'site/slides');
@@ -49,7 +50,7 @@ for (const f of files) {
   if (filters.length && !filters.some((x) => deck.id.includes(x))) continue;
   const pptx = new PptxGenJS();
   DeckRender.renderPptx(pptx, deck);
-  await pptx.writeFile({ fileName: path.join(OUT, `${deck.id}.pptx`) });
+  fs.writeFileSync(path.join(OUT, `${deck.id}.pptx`), await DeckRender.writePptx(pptx, JSZip, 'nodebuffer'));
   built++;
   for (const o of DeckRender.overflowReport(deck)) overflowAll.push(`${deck.id} #${o.slide} ${o.title} (${o.ref}, ${o.size}pt)`);
 }
