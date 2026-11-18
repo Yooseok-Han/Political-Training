@@ -408,3 +408,4 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .detail-title.display { font-size: 32pt; }
 }
 @media (min-width: 768px) { .quiz .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.search-box input:focus-visible { box-shadow: none; }
