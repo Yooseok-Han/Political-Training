@@ -7,7 +7,7 @@
     "decks": "node tools/build-decks.mjs",
     "slides": "node tools/build-slides.mjs",
     "check:slides": "python3 tools/check-slides.py",
-    "test:editor": "node tools/test-editor.mjs"
+    "test:editor": "NODE_PATH=\"$(npm root -g)\" node tools/test-editor.mjs"
   },
   "dependencies": {
     "pptxgenjs": "4.0.1"

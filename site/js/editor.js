@@ -91,10 +91,9 @@
     return fetch('data/deck.schema.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   function start() {
-    R.ensureStyles(document);
-    C.applyTokens();
     var id = C.qs('id');
-    Promise.all([C.fetchIndex(), loadPresets(), loadSchema()]).then(function (res) {
+    Promise.all([C.fetchIndex(), loadPresets(), loadSchema(), C.applyTokens()]).then(function (res) {
+      R.ensureStyles(document);
       var index = res[0]; state.presets = res[1]; state.schema = res[2];
       var sel = $('deckSelect');
       sel.innerHTML = '<option value="">자료 고르기…</option>' + (index.decks || []).map(function (d) {

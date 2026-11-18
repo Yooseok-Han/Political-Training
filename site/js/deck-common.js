@@ -53,8 +53,13 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /** tokens.css(있으면)의 색·글꼴을 슬라이드 렌더러에 반영 */
+  // 슬라이드는 늘 흰 바탕이므로 화면 다크 모드 값이 아니라 tokens.css의 기본(밝은) :root 값을 쓴다.
   function applyTokens() {
-    try { return DeckRender.configureFromCss(document.documentElement); } catch (e) { return {}; }
+    return fetch('css/tokens.css', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (css) {
+      if (!css) return {};
+      var vars = DeckRender.parseCssVars(css);
+      return DeckRender.configureFromVars(function (n) { return vars[n]; });
+    }).catch(function () { return {}; });
   }
 
   // ------------------------------------------------------------ 좋아요·1:1 문의 (feedback.js 연결)

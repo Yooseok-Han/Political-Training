@@ -84,9 +84,9 @@ for (const f of FONTS) {
   row.innerHTML = `
     <div class="meta"><b>${f.name}</b><small>${f.src}<br>${f.lic} · weight ${f.weight}</small>
       <span class="badge" data-state>확인 중</span></div>
-    <div class="sample" style="font-family:${f.family}, var(--font-fallback-display); font-weight:${f.weight}">${TEXT} —<small>${SUB}</small></div>
+    <div class="sample" style="font-family:${f.family}, var(--font-fallback-display); font-weight:${f.weight}">${TEXT}<small>— ${SUB}</small></div>
     <div class="slide"><div class="k">정신전력교육 · 전투사</div>
-      <div class="t" style="font-family:${f.family}, var(--font-fallback-display); font-weight:${f.weight}">${TEXT}<br>필생즉사</div>
+      <div class="t" style="font-family:${f.family}, var(--font-fallback-display); font-weight:${f.weight}">필사즉생<br>필생즉사</div>
       <div class="s">명량해전, 1597 · 13척으로 133척을 막다</div></div>`;
   list.appendChild(row);
 }

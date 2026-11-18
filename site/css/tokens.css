@@ -1,0 +1,235 @@
+/* =====================================================================
+   정신전력교육 자료 — 디자인 토큰
+   근거: docs/DESIGN_REFERENCES.md (국내 10개 사이트 목록 화면 분석)
+   - 바탕: 연회색 페이지 + 흰 카드(당근·디스콰이엇·KRDS 패턴), 순백/순흑 대신 살짝 누른 값
+   - 글자: KRDS 회색 단계(#1E2124 / #464C53)를 따르고 보조 글자도 AA(4.5:1) 이상
+   - 강조: 차분한 남청색 하나 + 군별 강조색 5개(채도 낮춤)
+   명도 대비(WCAG 2.x)는 아래 각 값 옆 주석에 계산값을 적었다.
+     [밝은 테마] 기준 배경 bg #F5F6F8 / surface #FFFFFF / sunken #EEF0F3
+     [어두운 테마] 기준 배경 bg #141619 / surface #1C1F23 / sunken #24282D
+
+   웹폰트 불러오기(페이지 <head>에 넣는다, 버전 고정):
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard-gov@1.3.9/dist/web/static/pretendard-gov-dynamic-subset.css">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.3.0/korean-400.css">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.3.0/latin-400.css">
+   ===================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 글꼴 ---------- */
+  --font-body: "Pretendard GOV", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", system-ui, sans-serif;
+  --font-heading: var(--font-body);            /* 페이지·목록 제목: 본문 글꼴 700~800 */
+  --font-fallback-display: "Pretendard GOV", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: "Black Han Sans", var(--font-fallback-display); /* 표어·핵심 문구·표지 제목 전용 */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 글자 크기 단계 (본문 17px — KRDS 기본값) */
+  --text-xs: 0.8125rem;   /* 13px 배지·캡션 */
+  --text-sm: 0.875rem;    /* 14px 메타(날짜·출처) */
+  --text-md: 1.0625rem;   /* 17px 본문 */
+  --text-lg: 1.1875rem;   /* 19px 목록 행 제목 */
+  --text-xl: 1.375rem;    /* 22px 소제목 */
+  --text-2xl: 1.75rem;    /* 28px 페이지 제목(모바일) */
+  --text-3xl: 2.25rem;    /* 36px 페이지 제목(데스크톱) */
+  --text-4xl: 3rem;       /* 48px 표어(디스플레이 글꼴) */
+  --text-5xl: 4rem;       /* 64px 표지 표어 */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  --leading-tight: 1.25;  /* 제목 */
+  --leading-snug: 1.45;   /* 목록 제목·요약 */
+  --leading-body: 1.65;   /* 본문 */
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --measure: 68ch;        /* 본문 한 줄 최대 폭 */
+
+  /* ---------- 간격 (4px 단위) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --gutter: 16px;               /* 모바일 좌우 여백 */
+  --container-max: 1120px;      /* 데스크톱 본문 폭 */
+  --container-narrow: 760px;    /* 글 목록·본문 단일 칼럼 폭 (요즘IT 744px, 긱뉴스 970px 사이) */
+  --list-row-gap: 8px;          /* 카드형 행 사이 (KRDS 8px) */
+  --list-row-pad-y: 20px;       /* 행 안쪽 위아래 */
+  --list-row-pad-x: 24px;       /* 행 안쪽 좌우 (모바일 16px) */
+  --card-grid-gap: 24px;        /* 카드 격자 간격 (당근 18px, 카카오 64px 사이) */
+  --thumb-size: 96px;           /* 목록 썸네일 (요즘IT 110/84px) */
+
+  /* ---------- 모서리 ---------- */
+  --radius-xs: 4px;     /* 표지 썸네일·작은 칩 */
+  --radius-sm: 6px;     /* 입력칸·버튼 */
+  --radius-md: 10px;    /* 목록 행·카드 (KRDS·디스콰이엇 10px) */
+  --radius-lg: 16px;    /* 영역 묶음 패널 (당근·요즘IT 16px) */
+  --radius-pill: 999px; /* 태그·군별 배지 */
+
+  /* ---------- 그림자 (아주 옅게, 경계는 주로 선으로) ---------- */
+  --shadow-xs: 0 1px 1px rgba(16, 24, 40, 0.05);                 /* 당근 패널 */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);                /* 마우스 올림 */
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);               /* 대화상자 */
+  --focus-ring: 0 0 0 3px rgba(42, 91, 168, 0.35);
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- 색: 밝은 테마 ---------- */
+  --color-bg: #F5F6F8;              /* 페이지 바탕 */
+  --color-surface: #FFFFFF;         /* 카드·목록 행 */
+  --color-surface-sunken: #EEF0F3;  /* 입력칸·코드·비활성 칩 */
+  --color-surface-hover: #F9FAFB;
+  --color-border: #DCE0E5;          /* 카드 테두리 */
+  --color-divider: #E8EBEF;         /* 행 구분선 */
+  --color-border-strong: #B9C0C9;   /* 입력칸 테두리 */
+
+  --color-text: #1E2124;            /* 16.2:1 surface, 15.0:1 bg */
+  --color-text-secondary: #464C53;  /*  8.7:1 surface,  8.0:1 bg */
+  --color-text-tertiary: #5F6670;   /*  5.8:1 surface,  5.4:1 bg, 5.1:1 sunken (메타·자리표시) */
+  --color-text-inverse: #FFFFFF;
+
+  --color-accent: #2A5BA8;          /* 6.6:1 surface, 흰 글자 얹어도 6.6:1 */
+  --color-accent-hover: #224C8E;    /* 8.4:1 */
+  --color-accent-soft: #E9F0FB;     /* accent 글자 5.8:1 */
+  --color-on-accent: #FFFFFF;
+  --color-link: var(--color-accent);
+
+  --color-danger: #B42318;          /* 6.6:1 */
+  --color-danger-soft: #FDECEA;
+  --color-success: #2E6B3F;         /* 6.4:1 */
+  --color-success-soft: #E8F3EB;
+  --color-warning: #8A5A00;         /* 5.9:1 surface */
+  --color-warning-soft: #FCF3E0;
+
+  /* 군별 강조색: -c 글자/선/채움(흰 글자 얹기 가능), -soft 배지 바탕 */
+  --branch-army: #4A6B35;           /* 육군   6.1:1 surface · soft 위 5.4:1 */
+  --branch-army-soft: #EEF3E9;
+  --branch-navy: #1F4E86;           /* 해군   8.4:1 · soft 위 7.3:1 */
+  --branch-navy-soft: #E8EFF8;
+  --branch-airforce: #1F6F8B;       /* 공군   5.7:1 · soft 위 5.0:1 */
+  --branch-airforce-soft: #E6F2F6;
+  --branch-marine: #A33B3B;         /* 해병대 6.5:1 · soft 위 5.6:1 */
+  --branch-marine-soft: #F9ECEB;
+  --branch-joint: #5B4F94;          /* 합동   7.0:1 · soft 위 6.1:1 */
+  --branch-joint-soft: #EFEDF8;
+}
+
+/* ---------- 색: 어두운 테마 ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #141619;
+    --color-surface: #1C1F23;
+    --color-surface-sunken: #24282D;
+    --color-surface-hover: #22262B;
+    --color-border: #33383F;
+    --color-divider: #2A2E34;
+    --color-border-strong: #4A515A;
+
+    --color-text: #E7E9EC;            /* 13.6:1 surface, 14.9:1 bg */
+    --color-text-secondary: #B8BEC6;  /*  8.8:1 surface */
+    --color-text-tertiary: #959DA8;   /*  6.0:1 surface, 5.4:1 sunken */
+    --color-text-inverse: #141619;
+
+    --color-accent: #7FA8EC;          /* 6.9:1 surface */
+    --color-accent-hover: #9BBCF2;
+    --color-accent-soft: #1B2840;     /* accent 글자 6.1:1 */
+    --color-on-accent: #0E1726;       /* accent 바탕 위 7.5:1 */
+
+    --color-danger: #F08A80;          /* 6.8:1 */
+    --color-danger-soft: #3A2220;
+    --color-success: #86C796;         /* 8.4:1 */
+    --color-success-soft: #1D3024;
+    --color-warning: #E3B65E;
+    --color-warning-soft: #352B17;
+
+    --branch-army: #9DBB84;           /* 7.8:1 · soft 위 6.7:1 */
+    --branch-army-soft: #232D1D;
+    --branch-navy: #86AEE6;           /* 7.3:1 · soft 위 6.6:1 */
+    --branch-navy-soft: #1A273A;
+    --branch-airforce: #7CC3DB;       /* 8.4:1 · soft 위 7.0:1 */
+    --branch-airforce-soft: #16303A;
+    --branch-marine: #EB9A92;         /* 7.5:1 · soft 위 6.6:1 */
+    --branch-marine-soft: #3A2323;
+    --branch-joint: #B4A9E8;          /* 7.7:1 · soft 위 6.9:1 */
+    --branch-joint-soft: #29253D;
+
+    --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.30);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
+    --focus-ring: 0 0 0 3px rgba(127, 168, 236, 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #141619;
+  --color-surface: #1C1F23;
+  --color-surface-sunken: #24282D;
+  --color-surface-hover: #22262B;
+  --color-border: #33383F;
+  --color-divider: #2A2E34;
+  --color-border-strong: #4A515A;
+
+  --color-text: #E7E9EC;
+  --color-text-secondary: #B8BEC6;
+  --color-text-tertiary: #959DA8;
+  --color-text-inverse: #141619;
+
+  --color-accent: #7FA8EC;
+  --color-accent-hover: #9BBCF2;
+  --color-accent-soft: #1B2840;
+  --color-on-accent: #0E1726;
+
+  --color-danger: #F08A80;
+  --color-danger-soft: #3A2220;
+  --color-success: #86C796;
+  --color-success-soft: #1D3024;
+  --color-warning: #E3B65E;
+  --color-warning-soft: #352B17;
+
+  --branch-army: #9DBB84;
+  --branch-army-soft: #232D1D;
+  --branch-navy: #86AEE6;
+  --branch-navy-soft: #1A273A;
+  --branch-airforce: #7CC3DB;
+  --branch-airforce-soft: #16303A;
+  --branch-marine: #EB9A92;
+  --branch-marine-soft: #3A2323;
+  --branch-joint: #B4A9E8;
+  --branch-joint-soft: #29253D;
+
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.30);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --focus-ring: 0 0 0 3px rgba(127, 168, 236, 0.45);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+
+/* 모바일 조정 */
+@media (max-width: 640px) {
+  :root {
+    --list-row-pad-x: 16px;
+    --list-row-pad-y: 16px;
+    --card-grid-gap: 16px;
+    --thumb-size: 80px;
+  }
+}

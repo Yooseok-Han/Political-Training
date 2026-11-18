@@ -1,0 +1,299 @@
+#!/usr/bin/env node
+/**
+ * 편집기·대본 페이지 점검 (npm run test:editor) — Playwright(Chromium)
+ *
+ * 실제 Claude API는 부르지 않는다. api.anthropic.com 요청을 가로채 가짜 스트리밍 응답(SSE)을 돌려주고,
+ * CDN(jsdelivr)의 PptxGenJS·Anthropic SDK는 로컬 node_modules 파일로 바꿔 끼운다(오프라인 점검).
+ * 점검: 렌더링, 직접 편집(글·대본), 추천 프롬프트 추가·수정·삭제·내 프롬프트, 되돌리기, 장 추가·이동·삭제,
+ *       Claude 수정안 적용/취소/거절, PPTX·JSON 내보내기, 대본 페이지(인쇄용·.md/.txt), 360px 폭 가로 스크롤.
+ */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { chromium } = require('playwright');
+const OUTDIR = fs.mkdtempSync(path.join(os.tmpdir(), 'deck-editor-test-'));
+const DECK_ID = process.argv[2] || 'myeongnyang-naval-battle';
+
+// ---------------------------------------------------------------- 로컬 SDK 묶음(브라우저용 ESM)
+const sdkBundle = path.join(OUTDIR, 'anthropic-sdk.mjs');
+execFileSync(path.join(ROOT, 'node_modules/.bin/esbuild'), [
+  path.join(ROOT, 'node_modules/@anthropic-ai/sdk/index.mjs'), '--bundle', '--format=esm', '--platform=browser', '--log-level=error', '--outfile=' + sdkBundle
+]);
+const pptxBundle = path.join(ROOT, 'node_modules/pptxgenjs/dist/pptxgen.bundle.js');
+
+// ---------------------------------------------------------------- 정적 서버(저장소 루트)
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation' };
+const server = http.createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(f));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}/site/`;
+
+// ---------------------------------------------------------------- 점검 도우미
+const results = [];
+async function check(name, fn) {
+  try { await fn(); results.push(['통과', name]); console.log('  ✓', name); }
+  catch (e) { results.push(['실패', name, e.message]); console.log('  ✗', name, '—', e.message); }
+}
+function assert(c, msg) { if (!c) throw new Error(msg); }
+
+function sse(text, stopReason = 'end_turn') {
+  const ev = (o) => `event: ${o.type}\ndata: ${JSON.stringify(o)}\n\n`;
+  let out = ev({ type: 'message_start', message: { id: 'msg_test', type: 'message', role: 'assistant', model: 'claude-opus-5-5', content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 100, output_tokens: 1 } } });
+  out += ev({ type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } });
+  for (let i = 0; i < text.length; i += 400) out += ev({ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: text.slice(i, i + 400) } });
+  out += ev({ type: 'content_block_stop', index: 0 });
+  out += ev({ type: 'message_delta', delta: { stop_reason: stopReason, stop_sequence: null }, usage: { output_tokens: 200 } });
+  out += ev({ type: 'message_stop' });
+  return out;
+}
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' };
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ acceptDownloads: true, viewport: { width: 1400, height: 900 } });
+let nextReply = null;           // 다음 가짜 응답 { text, stop }
+const apiRequests = [];
+await ctx.route('https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/**', (r) => r.fulfill({ path: pptxBundle, headers: { 'content-type': 'text/javascript', ...CORS } }));
+await ctx.route('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.4.0/+esm', (r) => r.fulfill({ path: sdkBundle, headers: { 'content-type': 'text/javascript', ...CORS } }));
+await ctx.route('https://api.anthropic.com/**', async (r) => {
+  const req = r.request();
+  if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: CORS });
+  apiRequests.push({ headers: req.headers(), body: JSON.parse(req.postData() || '{}') });
+  const rep = nextReply || { text: '{}', stop: 'end_turn' };
+  return r.fulfill({ status: 200, headers: { 'content-type': 'text/event-stream', ...CORS }, body: sse(rep.text, rep.stop) });
+});
+
+const page = await ctx.newPage();
+const pageErrors = [];
+page.on('pageerror', (e) => pageErrors.push(e.message));
+page.on('console', (m) => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) pageErrors.push(m.text()); });
+const deckState = () => page.evaluate(() => JSON.parse(JSON.stringify(window.DeckEditor.state.deck)));
+const histLen = async () => (await deckState()).history.length;
+
+console.log(`편집기 점검: ${BASE}editor.html?id=${DECK_ID}`);
+const original = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/decks', DECK_ID + '.json'), 'utf8'));
+
+await check('렌더링: 장 목록·미리보기·폼', async () => {
+  await page.goto(`${BASE}editor.html?id=${DECK_ID}`);
+  await page.waitForFunction((n) => document.querySelectorAll('#thumbs li').length === n, original.slides.length, { timeout: 10000 });
+  assert(await page.locator('#preview .dr-slide').count() === 1, '미리보기 없음');
+  assert((await page.locator('#deckTitle').textContent()).includes(original.title), '덱 제목 표시 안 됨');
+  assert(await page.locator('#preview .dr-text.dr-over').count() === 0, '미리보기에 넘침 표시');
+  await page.screenshot({ path: path.join(OUTDIR, '01-editor.png') });
+});
+
+await check('좋아요·1:1 문의 버튼 자리(feedback.js 없으면 비활성)', async () => {
+  const has = fs.existsSync(path.join(ROOT, 'site/js/feedback.js'));
+  await page.waitForTimeout(300);
+  const dis = await page.locator('#likeBtn').isDisabled();
+  assert(has ? true : dis, 'feedback.js가 없는데 버튼이 켜져 있음');
+  assert(await page.locator('#inquiryBtn').count() === 1, '1:1 문의 버튼 없음');
+});
+
+await check('직접 편집: 3번 장 제목·항목 고치고 저장 → 기록·origin', async () => {
+  await page.click('#thumbs li:nth-child(3) button');
+  await page.click('#preview [data-ref="title"]');
+  assert(await page.evaluate(() => document.activeElement.id) === 'fTitle', '미리보기 클릭 → 제목 칸 이동 안 됨');
+  await page.fill('#fTitle', '배경 (교관 수정)');
+  await page.locator('#items .item-box').first().locator('[data-f="text"]').fill('교관이 고친 첫 항목');
+  assert((await page.locator('#preview').textContent()).includes('배경 (교관 수정)'), '미리보기 실시간 반영 안 됨');
+  assert(await page.locator('#dirtyMark').isVisible(), '저장 안 된 표시 없음');
+  await page.locator('#panel-content .saveDraft').click();
+  const d = await deckState();
+  assert(d.history.length === 1 && d.history[0].kind === 'direct', '기록 안 쌓임');
+  assert(d.slides[2].title === '배경 (교관 수정)' && d.slides[2].origin === 'instructor', 'origin/제목 반영 안 됨');
+});
+
+await check('대본 편집: 시간·대본·진행 신호 저장', async () => {
+  await page.click('#tab-script');
+  await page.fill('#sText', '교관이 직접 고친 대본입니다.');
+  await page.fill('#sMinutes', '6');
+  await page.fill('#sCues', '질문 던지기\n잠시 멈추기');
+  await page.locator('#panel-script .saveDraft').click();
+  const d = await deckState();
+  const sc = d.slides[2].script;
+  assert(sc.text === '교관이 직접 고친 대본입니다.' && sc.minutes === 6 && sc.cues.length === 2, '대본 저장 안 됨');
+  assert(d.history.length === 2 && /발표 대본/.test(d.history[1].changeSummary), '대본 변경 기록 없음');
+});
+
+await check('추천 프롬프트: 추가·수정·삭제·내 프롬프트 저장/내보내기', async () => {
+  await page.click('#tab-prompts');
+  const before = (await deckState()).slides[2].prompts.length;
+  await page.fill('#pLabel', '우리 대대');
+  await page.fill('#pText', '배경을 우리 대대 상황과 연결해줘');
+  await page.click('#pAddSlide');
+  let d = await deckState();
+  assert(d.slides[2].prompts.length === before + 1, '프롬프트 추가 안 됨');
+  const row = page.locator('#slidePrompts li', { hasText: '우리 대대' });
+  await row.locator('[data-act="edit"]').click();
+  await page.locator('#slidePrompts li.editing [data-e="text"]').fill('배경을 우리 대대 훈련과 연결해줘');
+  await page.locator('#slidePrompts li.editing [data-act2="ok"]').click();
+  d = await deckState();
+  assert(d.slides[2].prompts.some((p) => p.text === '배경을 우리 대대 훈련과 연결해줘'), '프롬프트 수정 안 됨');
+  page.once('dialog', (dl) => dl.accept());
+  await page.locator('#slidePrompts li').first().locator('[data-act="del"]').click();
+  d = await deckState();
+  assert(d.slides[2].prompts.length === before, '프롬프트 삭제 안 됨');
+  await page.locator('#slidePrompts li', { hasText: '우리 대대' }).locator('[data-act="keep"]').click();
+  await page.fill('#pLabel', '내 것'); await page.fill('#pText', '내가 자주 쓰는 요청');
+  await page.click('#pAddMy');
+  const my = await page.evaluate(() => JSON.parse(localStorage.getItem('deck-editor:my-prompts') || '[]'));
+  assert(my.length === 2, '내 프롬프트 저장 안 됨: ' + my.length);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#exportMy')]);
+  const f = path.join(OUTDIR, 'my-prompts.json'); await dl.saveAs(f);
+  assert(JSON.parse(fs.readFileSync(f, 'utf8')).prompts.length === 2, '내 프롬프트 JSON 내보내기 내용 다름');
+  await page.setInputFiles('#importMy', { name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ prompts: [{ label: '공유', text: '다른 교관이 준 프롬프트' }] })) });
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('deck-editor:my-prompts')).length === 3);
+});
+
+await check('되돌리기: 마지막 변경(프롬프트 삭제) 복구', async () => {
+  const n = await histLen();
+  const before = (await deckState()).slides[2].prompts.length;
+  await page.click('#undoBtn');
+  const d = await deckState();
+  assert(d.history.length === n - 1 && d.slides[2].prompts.length === before + 1, '되돌리기 안 됨');
+});
+
+await check('장 추가·이동·삭제', async () => {
+  const n = (await deckState()).slides.length;
+  await page.selectOption('#newLayout', 'discussion');
+  await page.click('#addSlide');
+  let d = await deckState();
+  assert(d.slides.length === n + 1 && d.slides[3].layout === 'discussion', '장 추가 안 됨');
+  await page.click('#upSlide');
+  d = await deckState();
+  assert(d.slides[2].title === '새 장', '위로 이동 안 됨');
+  page.once('dialog', (dl) => dl.accept());
+  await page.click('#delSlide');
+  d = await deckState();
+  assert(d.slides.length === n, '삭제 안 됨');
+});
+
+function proposalFrom(d, edit) {
+  const out = { changeSummary: '', title: d.title, subtitle: d.subtitle, tags: d.tags, deckPrompts: d.deckPrompts, slides: JSON.parse(JSON.stringify(d.slides)) };
+  edit(out);
+  return JSON.stringify(out);
+}
+
+await check('Claude 요청(가짜 응답): 수정안 표시 → 취소', async () => {
+  await page.locator('#keyBox summary').click();
+  await page.fill('#apiKey', 'sk-ant-test-dummy');
+  await page.click('#thumbs li:nth-child(2) button');
+  const d = await deckState();
+  nextReply = { text: proposalFrom(d, (o) => { o.changeSummary = '2번 장 도입 질문을 쉽게 바꿈'; o.slides[1].body[0].text = '어려울 때 우리는 무엇을 먼저 봐야 할까?'; o.slides[1].origin = 'instructor'; }), stop: 'end_turn' };
+  await page.selectOption('#target', 'slide');
+  await page.fill('#promptText', '도입 질문을 더 쉽게 바꿔줘');
+  await page.click('#runPrompt');
+  await page.waitForSelector('#proposalBar:not([hidden])', { timeout: 15000 });
+  assert(await page.locator('#thumbs li.changed').count() === 1, '바뀐 장 강조 수가 1이 아님');
+  assert((await page.locator('#proposalSummary').textContent()).includes('2번 장'), '변경 요약 표시 안 됨');
+  const req = apiRequests.at(-1).body;
+  assert(req.model === 'claude-opus-5-5', '모델이 다름: ' + req.model);
+  assert(req.output_config && req.output_config.format && req.output_config.format.type === 'json_schema', 'output_config.format 없음');
+  assert(req.stream === true, '스트리밍 아님');
+  assert(/<current_deck>/.test(typeof req.system === 'string' ? req.system : JSON.stringify(req.system)), '시스템 프롬프트에 덱 없음');
+  assert(/명량/.test(typeof req.system === 'string' ? req.system : JSON.stringify(req.system)) && /research_source/.test(JSON.stringify(req.system)), '시스템 프롬프트에 원본 자료 없음');
+  await page.screenshot({ path: path.join(OUTDIR, '02-proposal.png') });
+  const n = await histLen();
+  await page.click('#cancelProposal');
+  assert(await page.locator('#proposalBar').isHidden(), '취소 후에도 수정안 표시');
+  assert(await histLen() === n && (await deckState()).slides[1].body[0].text === d.slides[1].body[0].text, '취소했는데 덱이 바뀜');
+});
+
+await check('추천 프롬프트 클릭 실행 → 적용 → 되돌리기', async () => {
+  const d = await deckState();
+  nextReply = { text: proposalFrom(d, (o) => { o.changeSummary = '2번 장 대본을 1분 분량으로 줄임'; o.slides[1].script.text = '짧아진 도입 대본입니다.'; o.slides[1].script.minutes = 1; o.slides[1].origin = 'instructor'; }), stop: 'end_turn' };
+  await page.click('#tab-prompts');
+  await page.locator('#slidePrompts li').first().locator('[data-act="run"]').click();
+  await page.waitForSelector('#proposalBar:not([hidden])', { timeout: 15000 });
+  const n = await histLen();
+  await page.click('#applyProposal');
+  let after = await deckState();
+  assert(after.history.length === n + 1 && after.history.at(-1).kind === 'prompt', '적용 기록 없음');
+  assert(after.slides[1].script.text === '짧아진 도입 대본입니다.', '적용 내용 반영 안 됨');
+  assert(after.history.at(-1).previous && after.history.at(-1).previous.slides[1].script.text === d.slides[1].script.text, '이전 버전 저장 안 됨');
+  await page.click('#undoBtn');
+  after = await deckState();
+  assert(after.slides[1].script.text === d.slides[1].script.text, '되돌리기 후 원래 대본 아님');
+});
+
+await check('거절(stop_reason=refusal) 안내', async () => {
+  nextReply = { text: '', stop: 'refusal' };
+  await page.fill('#promptText', '아무 요청');
+  await page.click('#runPrompt');
+  await page.waitForFunction(() => document.getElementById('aiStatus').classList.contains('err'), null, { timeout: 15000 });
+  assert(/거절/.test(await page.locator('#aiStatus').textContent()), '거절 안내 문구 없음');
+  assert(await page.locator('#proposalBar').isHidden(), '거절인데 수정안 표시');
+});
+
+await check('PPTX 내려받기(브라우저 PptxGenJS)', async () => {
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#exportPptx')]);
+  const f = path.join(OUTDIR, 'browser-export.pptx'); await dl.saveAs(f);
+  const out = execFileSync('python3', ['-c', `from pptx import Presentation;p=Presentation(${JSON.stringify(f)});print(len(p.slides));print('[발표 대본' in p.slides[2].notes_slide.notes_text_frame.text)`]).toString().trim().split('\n');
+  const d = await deckState();
+  assert(+out[0] === d.slides.length, `장 수 다름 ${out[0]} vs ${d.slides.length}`);
+  assert(out[1] === 'True', '노트에 대본 없음');
+});
+
+await check('덱 JSON 내려받기 → 다시 불러오기', async () => {
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#exportJson')]);
+  const f = path.join(OUTDIR, 'deck.json'); await dl.saveAs(f);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const d = await deckState();
+  assert(j.history.length === d.history.length && j.version === d.version, 'JSON 내용 다름');
+  j.title = j.title + ' (불러온 사본)';
+  await page.setInputFiles('#importJson', { name: 'deck.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(j)) });
+  await page.waitForFunction(() => document.getElementById('deckTitle').textContent.includes('불러온 사본'));
+});
+
+await check('발표 대본 페이지: 장 순서·시간·편집 내용·.md/.txt', async () => {
+  const sp = await ctx.newPage();
+  sp.on('pageerror', (e) => pageErrors.push('script.html: ' + e.message));
+  await sp.goto(`${BASE}script.html?id=${DECK_ID}`);
+  await sp.waitForSelector('.sc-slide');
+  const d = await deckState();
+  assert(await sp.locator('.sc-slide').count() === d.slides.length, '장 수 다름');
+  assert((await sp.locator('#list').textContent()).includes('교관이 직접 고친 대본입니다.'), '편집기에서 고친 대본이 안 보임');
+  assert(/약 \d+분/.test(await sp.locator('#meta').textContent()), '총 시간 표시 없음');
+  const [md] = await Promise.all([sp.waitForEvent('download'), sp.click('#mdBtn')]);
+  const mf = path.join(OUTDIR, 'script.md'); await md.saveAs(mf);
+  assert(fs.readFileSync(mf, 'utf8').includes('발표 대본') && fs.readFileSync(mf, 'utf8').includes('누적'), '.md 내용 이상');
+  const [tx] = await Promise.all([sp.waitForEvent('download'), sp.click('#txtBtn')]);
+  const tf = path.join(OUTDIR, 'script.txt'); await tx.saveAs(tf);
+  assert(fs.readFileSync(tf, 'utf8').includes('===='), '.txt 내용 이상');
+  await sp.emulateMedia({ media: 'print' });
+  await sp.pdf({ path: path.join(OUTDIR, 'script-print.pdf'), format: 'A4' });
+  await sp.screenshot({ path: path.join(OUTDIR, '03-script.png') });
+  await sp.close();
+});
+
+await check('360px 폭: 편집기·대본 페이지 가로 스크롤 없음', async () => {
+  const m = await browser.newPage({ viewport: { width: 360, height: 780 } });
+  for (const u of [`editor.html?id=${DECK_ID}`, `script.html?id=${DECK_ID}`]) {
+    await m.goto(BASE + u);
+    await m.waitForSelector('.dr-slide');
+    const over = await m.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert(over <= 0, `${u} 가로 넘침 ${over}px`);
+  }
+  await m.screenshot({ path: path.join(OUTDIR, '04-mobile.png') });
+  await m.close();
+});
+
+await check('페이지 오류 없음', async () => { assert(!pageErrors.length, pageErrors.join(' | ')); });
+
+await browser.close();
+server.close();
+const fail = results.filter((r) => r[0] === '실패');
+console.log(`\n결과: 통과 ${results.length - fail.length} / ${results.length}  (스크린샷·내려받은 파일: ${OUTDIR})`);
+process.exit(fail.length ? 1 : 0);

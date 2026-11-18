@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>발표 대본</title>
+  <meta name="description" content="정신전력교육 슬라이드의 장별 발표 대본(시간·진행 신호·연결 멘트) 인쇄용 페이지">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <style>
+    .sc-wrap { max-width: 980px; margin: 0 auto; padding: 1rem 16px 3rem; }
+    .sc-head h1 { font-size: 1.5rem; margin: .2rem 0; }
+    .sc-head p { margin: .2rem 0; color: var(--ed-muted); }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 1.2rem; }
+    .sc-slide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--ed-border); break-inside: avoid; }
+    .sc-slide h2 { font-size: 1.1rem; margin: 0 0 .3rem; }
+    .sc-time { color: var(--ed-muted); font-size: .88rem; font-weight: normal; }
+    .sc-notes { color: var(--ed-muted); font-size: .9rem; white-space: pre-wrap; margin: .3rem 0; }
+    .sc-text { font-size: 1.05rem; line-height: 1.75; white-space: pre-wrap; margin: .5rem 0; }
+    .sc-cues { margin: .4rem 0; padding-left: 1.2rem; }
+    .sc-cues li::marker { content: '▸ '; }
+    .sc-trans { font-style: italic; margin: .3rem 0 0; }
+    .sc-thumb { border: 1px solid var(--ed-border); border-radius: 6px; overflow: hidden; align-self: start; }
+    .sc-origin { font-size: .75rem; border: 1px solid var(--ed-border); border-radius: 4px; padding: 0 .3em; margin-left: .3em; color: var(--ed-muted); }
+    @media (max-width: 640px) { .sc-slide { grid-template-columns: minmax(0, 1fr); } .sc-thumb { max-width: 320px; } }
+    @media print {
+      :root { --ed-bg: #fff; --ed-text: #000; --ed-muted: #444; --ed-border: #bbb; }
+      .ed-top, .sc-actions, .no-print { display: none !important; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      .sc-wrap { max-width: none; padding: 0; }
+      .sc-slide { grid-template-columns: 2.2in 1fr; }
+      .sc-text { font-size: 11.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ed-top">
+    <div class="ed-brand">
+      <a href="index.html" class="ed-home">정신전력교육</a><span class="ed-sep">›</span><span>발표 대본</span>
+    </div>
+    <div class="ed-top-actions">
+      <button id="likeBtn" class="fb-btn" type="button" disabled aria-pressed="false">👍 교육에 도움됐어요 <span class="fb-count"></span></button>
+      <button id="inquiryBtn" class="fb-btn" type="button" disabled>1:1 문의</button>
+    </div>
+  </header>
+  <div class="sc-wrap">
+    <div id="notice" class="ed-notice" role="status" hidden></div>
+    <div class="sc-head">
+      <h1 id="title">발표 대본</h1>
+      <p id="sub"></p>
+      <p id="meta"></p>
+    </div>
+    <div class="sc-actions">
+      <button id="printBtn" type="button" class="primary">인쇄</button>
+      <button id="mdBtn" type="button">.md 내려받기</button>
+      <button id="txtBtn" type="button">.txt 내려받기</button>
+      <a id="editLink" class="btn" href="editor.html">슬라이드 편집기에서 고치기</a>
+      <label class="inline"><input id="showThumbs" type="checkbox" checked> 슬라이드 그림 함께 보기</label>
+    </div>
+    <div id="list"></div>
+  </div>
+  <script src="js/deck-render.js"></script>
+  <script src="js/deck-common.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var C = DeckCommon, R = DeckRender, deck = null;
+    var $ = function (id) { return document.getElementById(id); };
+    var id = C.qs('id');
+    function render() {
+      $('title').textContent = deck.title + ' — 발표 대본';
+      $('sub').textContent = deck.subtitle || '';
+      var total = R.totalMinutes(deck);
+      $('meta').textContent = deck.slides.length + '장 · 예상 약 ' + Math.round(total) + '분 · 버전 ' + deck.version + ' · 원본 자료: ' + deck.source;
+      $('editLink').href = 'editor.html?id=' + encodeURIComponent(deck.id);
+      document.title = deck.title + ' · 발표 대본';
+      var acc = 0, show = $('showThumbs').checked;
+      $('list').innerHTML = deck.slides.map(function (s, i) {
+        var sc = s.script || {};
+        acc += +sc.minutes || 0;
+        return '<article class="sc-slide" style="' + (show ? '' : 'grid-template-columns:minmax(0,1fr)') + '">' +
+          (show ? '<div class="sc-thumb">' + R.renderSlideHtml(deck, s, i, deck.slides.length) + '</div>' : '') +
+          '<div><h2>' + (i + 1) + '. ' + C.esc(s.title) + ' <span class="sc-time">' + (sc.minutes || 0) + '분 · 누적 ' + Math.round(acc * 10) / 10 + '분</span>' +
+          (s.origin === 'instructor' ? '<span class="sc-origin">교관 수정</span>' : '') + '</h2>' +
+          (s.notes ? '<p class="sc-notes">요점: ' + C.esc(s.notes) + '</p>' : '') +
+          '<p class="sc-text">' + C.esc(sc.text || '') + '</p>' +
+          (sc.cues && sc.cues.length ? '<ul class="sc-cues">' + sc.cues.map(function (c) { return '<li>' + C.esc(c) + '</li>'; }).join('') + '</ul>' : '') +
+          (sc.transition ? '<p class="sc-trans">→ ' + C.esc(sc.transition) + '</p>' : '') +
+          '</div></article>';
+      }).join('');
+    }
+    function load() {
+      if (!id) { $('notice').hidden = false; $('notice').textContent = '주소에 ?id=<자료 id>가 필요합니다.'; return; }
+      Promise.all([C.loadDeck(id), C.applyTokens()]).then(function (all) {
+        var r = all[0];
+        R.ensureStyles(document);
+        deck = r.deck;
+        if (r.fromLocal) { $('notice').hidden = false; $('notice').textContent = '이 브라우저의 편집기 수정본(버전 ' + deck.version + ')을 보여 줍니다.'; }
+        render();
+      }).catch(function (e) { $('notice').hidden = false; $('notice').classList.add('err'); $('notice').textContent = e.message; });
+    }
+    $('printBtn').addEventListener('click', function () { window.print(); });
+    $('mdBtn').addEventListener('click', function () { if (deck) C.download(deck.id + '-script.md', R.scriptMarkdown(deck), 'text/markdown;charset=utf-8'); });
+    $('txtBtn').addEventListener('click', function () { if (deck) C.download(deck.id + '-script.txt', R.scriptText(deck), 'text/plain;charset=utf-8'); });
+    $('showThumbs').addEventListener('change', function () { if (deck) render(); });
+    C.wireFeedback($('likeBtn'), $('inquiryBtn'), function () { return id || ''; });
+    load();
+  })();
+  </script>
+</body>
+</html>

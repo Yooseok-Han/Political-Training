@@ -4,15 +4,15 @@
   --ed-bg: var(--color-bg, #f4f5f7);
   --ed-surface: var(--color-surface, #ffffff);
   --ed-text: var(--color-text, #1f2328);
-  --ed-muted: var(--color-text-muted, #5b6470);
+  --ed-muted: var(--color-text-secondary, #5b6470);
   --ed-border: var(--color-border, #d5d9e0);
   --ed-accent: var(--color-accent, #1f3a68);
   --ed-accent-text: var(--color-on-accent, #ffffff);
   --ed-warn: var(--color-warning, #b7791f);
   --ed-danger: var(--color-danger, #a61b1b);
   --ed-changed: #e8a317;
-  --ed-font: var(--font-sans, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);
-  --ed-radius: var(--radius, 8px);
+  --ed-font: var(--font-body, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);
+  --ed-radius: var(--radius-md, 8px);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -20,13 +20,14 @@
     --ed-bg: var(--color-bg, #14171c);
     --ed-surface: var(--color-surface, #1d2128);
     --ed-text: var(--color-text, #e6e8eb);
-    --ed-muted: var(--color-text-muted, #a1a9b4);
+    --ed-muted: var(--color-text-secondary, #a1a9b4);
     --ed-border: var(--color-border, #343a44);
     --ed-accent: var(--color-accent, #8fb0e6);
     --ed-accent-text: var(--color-on-accent, #0f1420);
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; }
 body { background: var(--ed-bg); color: var(--ed-text); font-family: var(--ed-font); font-size: 15px; line-height: 1.5; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

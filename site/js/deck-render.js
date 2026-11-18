@@ -48,7 +48,7 @@
     '해병대': ['--branch-marines', '--branch-marine', '--color-marines', '--color-marine', '--marines', '--color-branch-marines'],
     '합동': ['--branch-joint', '--color-joint', '--joint', '--color-branch-joint'],
     ink: ['--color-text', '--text', '--ink', '--color-ink', '--fg'],
-    muted: ['--color-text-muted', '--text-muted', '--muted', '--color-muted'],
+    muted: ['--color-text-secondary', '--color-text-muted', '--text-muted', '--muted', '--color-muted'],
     line: ['--color-border', '--border', '--line', '--color-line'],
     font: ['--font-slide', '--font-sans', '--font-body', '--font-family', '--font-base']
   };
@@ -234,11 +234,11 @@
       if (opts.marker === 'none') {
         out.push(rect(area.x, y, 0.08, ch, th.accent));
       } else {
-        var d = 0.44;
+        var d = 0.46;
         out.push(ellipse(area.x + 0.1, y + Math.min(pad + 0.02, (ch - d) / 2), d, d, th.accent));
         out.push(textBox(area.x + 0.1, y + Math.min(pad + 0.02, (ch - d) / 2), d, d,
           [para([run(opts.markerText(it, i), { bold: true, color: 'FFFFFF' })])],
-          { size: 14, align: 'center', valign: 'middle', role: 'marker' }));
+          { size: String(opts.markerText(it, i)).length > 1 ? 10.5 : 14, align: 'center', valign: 'middle', role: 'marker' }));
       }
       out.push(textBox(area.x + markW, y + pad, textW, ch - 2 * pad, ps,
         { size: size, valign: 'middle', ref: 'body.' + i, overflow: overflow }));
