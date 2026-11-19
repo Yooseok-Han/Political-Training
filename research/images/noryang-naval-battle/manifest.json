@@ -30,7 +30,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Noryang.JPG",
-    "kind": "map"
+    "kind": "map",
+    "exclude": true,
+    "exclude_reason": "안내판 지도 자체의 저작권 미확인"
   },
   {
     "file": "04-artifact.jpg",
