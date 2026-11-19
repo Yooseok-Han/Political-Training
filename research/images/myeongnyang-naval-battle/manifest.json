@@ -1,0 +1,35 @@
+[
+  {
+    "file": "02-photo.jpg",
+    "title": "진도 울돌목 (1379)",
+    "description": "Jindo Uldolmok",
+    "date": "Taken on 28 April 2020",
+    "author": "Korea Aerospace Research Institute",
+    "license": "KOGL Type 1",
+    "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A7%84%EB%8F%84_%EC%9A%B8%EB%8F%8C%EB%AA%A9_(1379).jpeg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "회본태합기명량해전도",
+    "description": "에도시대 후기 도요토미 히데요시의 일생을 그린 문학 '회본태합기(絵本太閤記 에혼타이코키)'에 나오는 명량 해전도이며 섬은 임하도(林下島)이다.",
+    "date": "알 수 없음.",
+    "author": "알 수 없음.",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%9A%8C%EB%B3%B8%ED%83%9C%ED%95%A9%EA%B8%B0%EB%AA%85%EB%9F%89%ED%95%B4%EC%A0%84%EB%8F%84.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "05-artifact.jpg",
+    "title": "Panokseon",
+    "description": "板屋船",
+    "date": "",
+    "author": "Unknown",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panokseon.jpg",
+    "kind": "artifact"
+  }
+]

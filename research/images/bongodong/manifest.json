@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01.jpg",
+    "title": "Hong Beom-do 1921",
+    "description": "English: Hong Beom-do 한국어: 홍범도 (1921)",
+    "date": "1921",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02.jpg",
+    "title": "洪范图",
+    "description": "中文： ​洪范图将军",
+    "date": "1920s",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B4%AA%E8%8C%83%E5%9B%BE.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "04.jpg",
+    "title": "Eom In-seop and Hong Beom-do",
+    "description": "English: Eom In-seop and Hong Beom-do 한국어: 엄인섭과 홍범도",
+    "date": "1910s date QS:P,+1910-00-00T00:00:00Z/8",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Eom_In-seop_and_Hong_Beom-do.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05.jpg",
+    "title": "홍범도 권총집",
+    "description": "English: 홍범도 장군 권총집",
+    "date": "8 October 2016, 15:11:12",
+    "author": "Hyun616",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%99%8D%EB%B2%94%EB%8F%84_%EA%B6%8C%EC%B4%9D%EC%A7%91.jpg",
+    "kind": "artifact"
+  }
+]

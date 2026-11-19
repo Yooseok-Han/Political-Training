@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "Haeinsa Temple 01",
+    "description": "Haeinsa Temple, South Korea",
+    "date": "2022-10-07",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Haeinsa_Temple_01.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "Amlou2518 해인사 장경판전",
+    "description": "해인사 장경판전",
+    "date": "2016-08-10 11:13:06",
+    "author": "Amlou2518",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amlou2518_%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "Tripitaka Koreana 02",
+    "description": "Tripitaka Koreana at Haeinsa Temple, South Korea",
+    "date": "2022-10-07",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "05-portrait.jpg",
+    "title": "Briefing-South-Korean-Pilots",
+    "description": "U. S. officer briefs South Korean pilots.\nFront row (left to right): Lt. Col. Kim Yŏng-hwan (김영환 중령), 1st Lt. Kim Sŏng-nyong (김성룡 중위), Capt. Kang Ho-ryun (강호륜 대위), Capt. Pak Hŭi-dong (박희동 대위), Lt. Col. Chang Sŏng-hwan (장성환 중령)\n\nBack row (left to right): 1st Lt. Chŏng Yŏng-jin (정영진 중위), 1st Lt. I San",
+    "date": "촬영 날짜: 1950년 6월 27일",
+    "author": "미상Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Briefing-South-Korean-Pilots.jpg",
+    "kind": "portrait"
+  }
+]

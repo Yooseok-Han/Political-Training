@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01.jpg",
+    "title": "Documentary painting of the Battle of Salsu",
+    "description": "English: It is a documentary paint depicting the annihilation of Sui soldiers crossing the river in Salsu in 612. 한국어: 고구려 612년(영양왕 23년)에 살수(薩水 : 淸川江)에서 강을 건너는 수(隋)나라 군사들을 섬멸하는 장면을 상상하여 그린 것이다.",
+    "date": "10 December 2023",
+    "author": "War Memorial of Korea Open Archives",
+    "license": "KOGL Type 1",
+    "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Documentary_painting_of_the_Battle_of_Salsu.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02.jpg",
+    "title": "612 Sui-Goguryeo war",
+    "description": "English: 612 Sui-Goguryeo war",
+    "date": "13 August 2019",
+    "author": "Qiushufang",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:612_Sui-Goguryeo_war.png",
+    "kind": "map"
+  },
+  {
+    "file": "04.jpg",
+    "title": "초등대한역사 제2편 10",
+    "description": "한국어: 초등대한역사(1908)에 실린 을지문덕의 삽화.",
+    "date": "31 October 2014, 11:27:37",
+    "author": "Original: Jeong Inho Transcription: History Net, National Institute of Korean History",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%B4%88%EB%93%B1%EB%8C%80%ED%95%9C%EC%97%AD%EC%82%AC_%EC%A0%9C2%ED%8E%B8_10.jpg",
+    "kind": "portrait"
+  }
+]

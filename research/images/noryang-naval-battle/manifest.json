@@ -1,0 +1,35 @@
+[
+  {
+    "file": "02-memorial.jpg",
+    "title": "Northern view of Gwaneumpo at Yiraksa",
+    "description": "http://en.wikipedia.org/wiki/Battle_of_Noryang - take at N34/54/36, E127/51/9 near by Yiraksa, the shirine commemorating the death of Yi Sun-sin",
+    "date": "2008-05-09",
+    "author": "RYU Cheol (Ryuch)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "Battle of Noryang",
+    "description": "http://en.wikipedia.org/wiki/Battle_of_Noryang",
+    "date": "2008-05-09",
+    "author": "RYU Cheol (Ryuch)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Noryang.JPG",
+    "kind": "photo"
+  },
+  {
+    "file": "04-artifact.jpg",
+    "title": "Panokseon2",
+    "description": "Hand-made Panokseon Wooden-Model. The picture was taken by en:user:Nikola tesla's digital photo camera.",
+    "date": "uploaded on 27 March 2006",
+    "author": "Nikola tesla",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panokseon2.jpg",
+    "kind": "artifact"
+  }
+]
