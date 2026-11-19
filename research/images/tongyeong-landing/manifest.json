@@ -1,8 +1,19 @@
 [
   {
+    "file": "01-map.jpg",
+    "title": "통영 전투 8.17",
+    "description": "Battle of Tongyeong at Korean War, 1950.8.17~18",
+    "date": "2021-02-25",
+    "author": "OpenStreetMap contributors",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%86%B5%EC%98%81_%EC%A0%84%ED%88%AC_8.17.jpg",
+    "kind": "map"
+  },
+  {
     "file": "02-photo.jpg",
     "title": "Korea Jinhae circa 1950",
-    "description": "",
+    "description": "1950년 무렵 진해 일대 항공사진(통영상륙작전 당시 해군 기지 진해). 원 파일에 상세 설명 없음",
     "date": "",
     "author": "Unknown",
     "license": "Public domain",

@@ -30,7 +30,18 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:U.S._Army_In_Action_DA_Poster_21-47_Breakthrough_at_Chipyong-Ni.jpg",
-    "kind": "map"
+    "kind": "artifact"
+  },
+  {
+    "file": "04.jpg",
+    "title": "Monument de la bataille de Jipyeong(1)",
+    "description": "Français : Le monument de la bataille de Jipyeong-ri , à coté de la brasserie de Jipyeong, qui signifie que Raoul Magrin-Vernerey a utilisé cette brasserie comme poste de commandement pendant la bataille. 한국어: 지평양조장 옆에 세워져 있는 프랑스군 전투전적비. 지평리 전투 당시 프랑스군의 책임자인 라울 마그랭-베르느레, 일명 랄프 몽클라르가 양조장을 사령부로 사용했음을 알리고 있다. 日本語: 砥平醸造場のそばに建てられているフランス軍戦闘戦跡碑。砥平里戦闘の間、当時フランス軍の責任者であるラウル・マグラン・ヴェルヌレーがこの醸造場を司令部として使ってたことを知らせ",
+    "date": "1 February 2010",
+    "author": "Mer du Japon",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Monument_de_la_bataille_de_Jipyeong%281%29.JPG",
+    "kind": "memorial"
   },
   {
     "file": "05.jpg",
@@ -52,6 +63,6 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:2010.5.26_%EC%A7%80%ED%8F%89%EB%A6%AC%EC%A0%84%ED%88%AC_%EA%B8%B0%EB%85%90%ED%96%89%EC%82%AC_%287445443942%29.jpg",
-    "kind": "map"
+    "kind": "memorial"
   }
 ]

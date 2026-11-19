@@ -2,7 +2,7 @@
   {
     "file": "01-artifact.jpg",
     "title": "한산충무 (閑山忠武)",
-    "description": "Info about this comes from this paper: [1]. Apparently it's in the collection of Kansong Art Museum. An died in 1919, so this is PD.",
+    "description": "안중식, 「한산충무(閑山忠武)」(1918) — 한산도의 이순신을 그린 그림, 간송미술관 소장으로 알려짐.",
     "date": "1918",
     "author": "An Chungsik (안중식)",
     "license": "Public domain",
@@ -44,15 +44,15 @@
     "kind": "artifact"
   },
   {
-    "file": "05-artifact.jpg",
+    "file": "05-map.jpg",
     "title": "Битва при Хансандо",
-    "description": "Битва при Хансандо",
+    "description": "견내량과 한산도 앞바다 전투 해역을 표시한 현장 사진(러시아어 주석). 원설명: Битва при Хансандо",
     "date": "2014",
     "author": "https://ko.wikipedia.org/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90:WaffenSS",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D1%82%D0%B2%D0%B0_%D0%BF%D1%80%D0%B8_%D0%A5%D0%B0%D0%BD%D1%81%D0%B0%D0%BD%D0%B4%D0%BE.jpg",
-    "kind": "artifact"
+    "kind": "map"
   },
   {
     "file": "06-memorial.jpg",

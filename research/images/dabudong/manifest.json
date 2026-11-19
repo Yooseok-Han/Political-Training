@@ -11,6 +11,17 @@
     "kind": "portrait"
   },
   {
+    "file": "02.jpg",
+    "title": "다부동전투참가한전경대원들",
+    "description": "한국어: 다부동 전투에 참가한 전경대원들",
+    "date": "1950",
+    "author": "공보처 홍보국 사진담당관",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%8B%A4%EB%B6%80%EB%8F%99%EC%A0%84%ED%88%AC%EC%B0%B8%EA%B0%80%ED%95%9C%EC%A0%84%EA%B2%BD%EB%8C%80%EC%9B%90%EB%93%A4.jpg",
+    "kind": "photo"
+  },
+  {
     "file": "03.jpg",
     "title": "연대명령요도",
     "description": "한국어: 다부동 전투의 15연대 명령 요도가 기록되어 있다.",
@@ -31,6 +42,17 @@
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Tank_Action_in_the_Bowling_Alley.jpg",
     "kind": "photo"
+  },
+  {
+    "file": "05.jpg",
+    "title": "Battles of Taegu",
+    "description": "Map of North Korean attacks on Taegu, September 1950 during the Korean War.",
+    "date": "1950",
+    "author": "US Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battles_of_Taegu.jpg",
+    "kind": "map"
   },
   {
     "file": "06.jpg",

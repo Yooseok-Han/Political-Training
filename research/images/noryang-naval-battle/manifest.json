@@ -22,15 +22,15 @@
     "kind": "memorial"
   },
   {
-    "file": "03-photo.jpg",
+    "file": "03-map.jpg",
     "title": "Battle of Noryang",
-    "description": "http://en.wikipedia.org/wiki/Battle_of_Noryang",
+    "description": "남해 관음포 이락사 부근의 노량해전 안내판 사진(전투 경과 지도). 안내판 제작: 남해군. 원설명: Battle of Noryang",
     "date": "2008-05-09",
     "author": "RYU Cheol (Ryuch)",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Noryang.JPG",
-    "kind": "photo"
+    "kind": "map"
   },
   {
     "file": "04-artifact.jpg",

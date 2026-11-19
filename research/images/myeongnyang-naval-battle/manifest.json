@@ -1,5 +1,16 @@
 [
   {
+    "file": "01-map.jpg",
+    "title": "명량 해전의 전개도",
+    "description": "명량 해전의 전개도",
+    "date": "2017-11-04",
+    "author": "Seokjihyang",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%AA%85%EB%9F%89_%ED%95%B4%EC%A0%84%EC%9D%98_%EC%A0%84%EA%B0%9C%EB%8F%84.jpg",
+    "kind": "map"
+  },
+  {
     "file": "02-photo.jpg",
     "title": "진도 울돌목 (1379)",
     "description": "Jindo Uldolmok",
