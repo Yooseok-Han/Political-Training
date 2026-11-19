@@ -1,7 +1,23 @@
 {
   "id": "korea-strait-naval-battle",
   "source": "research/battles/20-korea-strait-naval-battle.md",
-  "generatedAt": "2026-11-19T00:48:16.770Z",
+  "generatedAt": "2026-11-19T16:44:45.794Z",
+  "map": {
+    "file": "img/generated/korea-strait-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 35.1794,
+        "lon": 129.0756,
+        "label": ""
+      }
+    ],
+    "place": "부산 앞바다 대한해협",
+    "caption": "위치도(개념) — 부산 앞바다 대한해협",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/korea-strait-naval-battle-timeline.png",
     "width": 1600,

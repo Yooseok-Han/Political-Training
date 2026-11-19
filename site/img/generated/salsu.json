@@ -1,7 +1,7 @@
 {
   "id": "salsu",
   "source": "research/battles/01-salsu.md",
-  "generatedAt": "2026-11-19T00:48:08.224Z",
+  "generatedAt": "2026-11-19T16:44:35.645Z",
   "map": {
     "file": "img/generated/salsu-map.png",
     "width": 1500,
@@ -15,7 +15,8 @@
     ],
     "place": "살수",
     "caption": "위치도(개념) — 살수",
-    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(청천강 하류 안주 일대 근사값. 살수=청천강 비정은 한국민족문화대백과사전 '살수대첩', 좌표는 지도상 근사값)"
   },
   "timeline": {
     "file": "img/generated/salsu-timeline.png",

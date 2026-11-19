@@ -1,7 +1,7 @@
 {
   "id": "baekmagoji",
   "source": "research/battles/12-baekmagoji.md",
-  "generatedAt": "2026-11-19T00:48:14.407Z",
+  "generatedAt": "2026-11-19T16:44:42.076Z",
   "map": {
     "file": "img/generated/baekmagoji-map.png",
     "width": 1500,
@@ -15,7 +15,8 @@
     ],
     "place": "강원도 철원군 철원읍 북방 395고지",
     "caption": "위치도(개념) — 강원도 철원군 철원읍 북방 395고지",
-    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(강원 철원읍 북방 395고지(백마고지) 일대 지도상 근사값)"
   },
   "timeline": {
     "file": "img/generated/baekmagoji-timeline.png",

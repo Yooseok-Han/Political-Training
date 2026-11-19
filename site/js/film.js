@@ -1,6 +1,6 @@
 /** 전쟁영화 상세: 소개 → 실제 역사 배경 → 사실과 각색 → 교육 활용 장면 → 교훈 → 토의 → 상영 팁 → 출처 */
 import { $, esc, params, loadAll, branchBadges, tagChip, likeButton, deckButtons, loadLikes, wireLikes, likeNote, openInquiry, itemHref, showError } from './app.js';
-import { tocHtml, sec, titleClass } from './detail.js';
+import { tocHtml, sec, titleClass, coverHtml } from './detail.js';
 
 (async function main() {
   const view = $('#view');
@@ -44,6 +44,7 @@ import { tocHtml, sec, titleClass } from './detail.js';
         ${f.runtime ? `<dt>상영시간</dt><dd>${esc(f.runtime).replace(/\[([^\]]*확인 필요[^\]]*)\]/g, '<span class="verify">[$1]</span>')}</dd>` : ''}
         ${rb ? `<dt>관련 전투</dt><dd><a href="${itemHref(rb)}">${esc(rb.title)}</a></dd>` : ''}
       </dl>
+      ${coverHtml(f.cover)}
       <div class="summary-box"><p class="label">한 줄 소개</p><p>${esc(f.summary)}</p></div>
       <div class="actions">
         ${likeButton(f.id)}

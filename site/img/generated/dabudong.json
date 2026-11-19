@@ -1,7 +1,7 @@
 {
   "id": "dabudong",
   "source": "research/battles/09-dabudong.md",
-  "generatedAt": "2026-11-19T00:48:12.812Z",
+  "generatedAt": "2026-11-19T16:44:40.435Z",
   "map": {
     "file": "img/generated/dabudong-map.png",
     "width": 1500,
@@ -15,7 +15,8 @@
     ],
     "place": "경상북도 칠곡군 가산면 다부리 일대",
     "caption": "위치도(개념) — 경상북도 칠곡군 가산면 다부리 일대",
-    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경북 칠곡군 가산면 다부리 일대 지도상 근사값)"
   },
   "timeline": {
     "file": "img/generated/dabudong-timeline.png",

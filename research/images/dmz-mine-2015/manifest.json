@@ -8,7 +8,8 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:2010.8.3_%EB%AA%A9%ED%95%A8%EC%A7%80%EB%A2%B0_%287445511794%29.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "related": true
   },
   {
     "file": "02.jpg",
@@ -19,6 +20,7 @@
     "license": "CC-PD-Mark",
     "license_url": "false",
     "source_url": "https://commons.wikimedia.org/wiki/File:PMD-6_1_%28ORDATA%29.jpg",
-    "kind": "artifact"
+    "kind": "artifact",
+    "related": true
   }
 ]

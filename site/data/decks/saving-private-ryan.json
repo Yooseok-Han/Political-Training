@@ -22,7 +22,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-19T00:49:13.684Z",
+  "generatedAt": "2026-11-19T16:51:23.883Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -134,7 +134,7 @@
       "origin": "research",
       "script": {
         "text": "본격적으로 들어가기 전에 질문 하나 드리겠습니다. \"한 명을 구하려고 여러 명이 위험을 감수하는 것\"은 옳은 명령일까요? 이 명령이 군 전체에 주는 메시지는 무엇일까요? 정답을 찾기보다 떠오르는 생각을 편하게 말해 보십시오.",
-        "minutes": 2.5,
+        "minutes": 2,
         "cues": [
           "질문을 천천히 두 번 읽기",
           "2~3명에게 30초씩 답변 듣기",
@@ -276,7 +276,7 @@
         "cues": [
           "영화를 보기 전 실제 역사를 먼저 짚기"
         ],
-        "transition": "이어서 '실제 역사 자료'로 넘어가겠습니다."
+        "transition": "이어서 '실제 전투 위치'로 넘어가겠습니다."
       },
       "prompts": [
         {
@@ -290,6 +290,50 @@
         {
           "label": "더 쉽게",
           "text": "이 장을 이등병도 이해할 수 있게 더 쉬운 말로 바꿔줘."
+        }
+      ]
+    },
+    {
+      "role": "terrain",
+      "layout": "map",
+      "title": "실제 전투 위치",
+      "body": [
+        {
+          "label": "장소",
+          "text": "프랑스 북서부 노르망디 해안과 내륙"
+        }
+      ],
+      "notes": "위치도(개념): 프랑스 북서부 노르망디 해안과 내륙 — 관련 전투 자료의 coords 기준",
+      "origin": "research",
+      "image": {
+        "src": "img/generated/normandy-map.png",
+        "width": 1500,
+        "height": 1100,
+        "alt": "위치도(개념) — 프랑스 북서부 노르망디 해안과 내륙",
+        "caption": "위치도(개념) — 프랑스 북서부 노르망디 해안과 내륙",
+        "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+        "kind": "generated-map"
+      },
+      "script": {
+        "text": "실제 사건이 일어난 곳을 지도로 보겠습니다. 프랑스 북서부 노르망디 해안과 내륙입니다.",
+        "minutes": 1,
+        "cues": [
+          "지도는 개념도임을 안내"
+        ],
+        "transition": "이어서 '실제 역사 자료'로 넘어가겠습니다."
+      },
+      "prompts": [
+        {
+          "label": "지형 교훈",
+          "text": "지형과 기상이 승패에 끼친 영향을 한 문장으로 강조해줘."
+        },
+        {
+          "label": "우리 지역 연결",
+          "text": "대본 끝에 우리 부대 작전 지역 지형과 연결하는 질문을 넣어줘."
+        },
+        {
+          "label": "대본 2분",
+          "text": "이 장의 대본을 2분 안에 말할 수 있게 줄여줘."
         }
       ]
     },
@@ -1129,7 +1173,7 @@
       "origin": "research",
       "script": {
         "text": "퀴즈를 이어 가겠습니다. 다섯 번째 문제입니다. 라이언 일병이 소속된 부대로 영화에 나오는 곳은 어디일까요? 보기는 다음과 같습니다. ① 제1해병사단, ② 제101공수사단, ③ 제7기병연대, ④ 제77보병사단. 여섯 번째 문제입니다. 영화 속 분대가 적진을 뚫고 라이언을 찾아가는 구출 작전에 대한 설명으로 옳은 것은 무엇일까요? 보기는 다음과 같습니다. ① 실제로 있었던 작전이다, ② 실제로는 행정 절차로 본국 송환되었고 구출 작전은 창작이다, ③ 영국군이 수행했다, ④ 해군이 수행했다. 일곱 번째 문제입니다. 연합군이 독일군을 속이려고 주공이 칼레로 올 것처럼 꾸민 기만작전은 무엇일까요? 보기는 다음과 같습니다. ① 포티튜드 작전, ② 마켓 가든 작전, ③ 알베리히 작전, ④ 다이나모 작전.",
-        "minutes": 2,
+        "minutes": 1.5,
         "cues": [
           "문항마다 손을 들어 답하게 하기",
           "정답 공개 5번: ②",
@@ -1188,7 +1232,7 @@
       "origin": "research",
       "script": {
         "text": "퀴즈를 이어 가겠습니다. 여덟 번째 문제입니다. History.com이 집계한 D-Day 당일 연합군 확인 전사자 수에 가까운 것은 무엇일까요? 보기는 다음과 같습니다. ① 약 440명, ② 약 4,400명, ③ 약 4만 4,000명, ④ 약 44만 명. 아홉 번째 문제입니다. 공수부대의 강하 지점이 크게 흩어졌을 때 승리를 가능하게 한 요인으로 알맞은 것은 무엇일까요? 보기는 다음과 같습니다. ① 지휘관 의도를 이해한 소부대의 주도적 행동, ② 상급 부대의 세밀한 무선 지시, ③ 독일군의 항복, ④ 날씨. 열 번째 문제입니다. 영화의 마지막 다리 방어전이 벌어진 마을 '라멜'에 대한 설명으로 옳은 것은 무엇일까요? 보기는 다음과 같습니다. ① 실제 격전지다, ② 영화 속 가상의 마을이다, ③ 오마하 해변의 다른 이름이다, ④ 벨기에의 도시다.",
-        "minutes": 2,
+        "minutes": 1.5,
         "cues": [
           "문항마다 손을 들어 답하게 하기",
           "정답 공개 8번: ②",
@@ -1241,7 +1285,7 @@
       "origin": "research",
       "script": {
         "text": "교관 참고용 진행 안내입니다. 먼저 상영 범위입니다. 169분으로 깁니다. 초반 오마하 해변 상륙(약 25분)과 마지막 교량 방어전 위주 발췌를 권합니다. 분대원 논쟁 장면을 더하면 리더십 토의에 좋습니다. 다음으로 관람 주의입니다. 국내 등급은 아직 확인이 필요합니다. [확인 필요] 해외에서 성인 등급(미국 R)을 받았고, 초반 상륙 장면에 신체 훼손·내장 노출 등 매우 잔혹한 묘사가 있습니다. 사전에 충분히 안내하고, 트라우마가 있는 인원은 시청하지 않을 수 있게 합니다. 다음으로 사실 구분입니다. 이야기 자체는 허구이고 배경만 사실임을 먼저 알립니다. 정식 구매·대여 또는 군 보유 자료로 상영합니다.",
-        "minutes": 1,
+        "minutes": 1.5,
         "cues": [
           "교관 참고용 장: 교육 중에는 건너뛰어도 됨"
         ],
@@ -1389,6 +1433,10 @@
       "title": "이미지 출처",
       "body": [
         {
+          "label": "위치도(개념) — 프랑스 북서부 노르망디 해안과 내륙",
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 칼바도스 도 오마하 해변(콜빌쉬르메르~비에르빌) 일대 — 지도상 근사값. 다섯 해변은 동서 약 80km에 걸쳐 있음)"
+        },
+        {
           "label": "'죽음의 아가리 속으로' — 1944년 6월 6일 오마하 해변에 상륙하는 미 제1보병사단 병력(미 해안경비대 촬영)",
           "text": "원본: Into the Jaws of Death 23-0455M edit.jpg · Chief Photographer's Mate (CPHoM) Robert F. Sarg… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg"
         },
@@ -1401,7 +1449,7 @@
           "text": "원본: Ddayweather.jpg · Fuelbottle · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Ddayweather.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- '죽음의 아가리 속으로' — 1944년 6월 6일 오마하 해변에 상륙하는 미 제1보병사단 병력(미 해안경비대 촬영): 원본: Into the Jaws of Death 23-0455M edit.jpg · Chief Photographer's Mate (CPHoM) Robert F. Sarg… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg\n- 사우스윅 하우스의 D-Day 작전 지도(연합군 사령부, 1944): 원본: D-Day map, Southwick House.jpg · Hchc2009 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:D-Day_map,_Southwick_House.jpg\n- 1944년 6월 5일 기상도(D-Day 전날) — 아이젠하워의 상륙 결정에 쓰인 기상 판단 배경: 원본: Ddayweather.jpg · Fuelbottle · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Ddayweather.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 위치도(개념) — 프랑스 북서부 노르망디 해안과 내륙: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 칼바도스 도 오마하 해변(콜빌쉬르메르~비에르빌) 일대 — 지도상 근사값. 다섯 해변은 동서 약 80km에 걸쳐 있음)\n- '죽음의 아가리 속으로' — 1944년 6월 6일 오마하 해변에 상륙하는 미 제1보병사단 병력(미 해안경비대 촬영): 원본: Into the Jaws of Death 23-0455M edit.jpg · Chief Photographer's Mate (CPHoM) Robert F. Sarg… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg\n- 사우스윅 하우스의 D-Day 작전 지도(연합군 사령부, 1944): 원본: D-Day map, Southwick House.jpg · Hchc2009 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:D-Day_map,_Southwick_House.jpg\n- 1944년 6월 5일 기상도(D-Day 전날) — 아이젠하워의 상륙 결정에 쓰인 기상 판단 배경: 원본: Ddayweather.jpg · Fuelbottle · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Ddayweather.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

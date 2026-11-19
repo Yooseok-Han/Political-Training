@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01.jpg",
+    "title": "Jinjuseong Fortress 02 - Gongbukmun Gate",
+    "description": "Français : Porte Gongbukmun à la forteresse Jinjuseong, Jinju, Corée du Sud English: Gongbukmun Gate at Jinjuseong Fortress, Jinju, South Korea",
+    "date": "2 October 2022",
+    "author": "Bernard Gagnon",
+    "license": "CC-Zero",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jinjuseong_Fortress_02_-_Gongbukmun_Gate.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "02.jpg",
+    "title": "Chongtongs-Jinju Castle",
+    "description": "English: Three kind of Chongtong at the Jinju Castle. The largest is Cheonjachongtong(天字). The middle size cannon is Hyunjachongton(玄字). The smallest is Jijachongtong(地字). 한국어: 진주성 위에 설치되어 있는 총통, 순서대로, 천자, 현자, 지자총통이다.",
+    "date": "14 December 2008",
+    "author": "Kang Byeong Kee",
+    "license": "CC BY 3.0",
+    "license_url": "http://www.gnu.org/copyleft/fdl.html",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chongtongs-Jinju_Castle.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "03.jpg",
+    "title": "Hwacha-Shinkigeon Style",
+    "description": "English: Shinkigeon-style Hwacha can fire 100 arrows at a time 한국어: 한번에 100발을 쏠 수 있는 신기전기(神機箭機) 화차(火車)",
+    "date": "14 December 2008",
+    "author": "Kang Byeong Kee",
+    "license": "CC BY 3.0",
+    "license_url": "http://www.gnu.org/copyleft/fdl.html",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hwacha-Shinkigeon_Style.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04.jpg",
+    "title": "Korea-Jinju Castle-Bukjangdae-01",
+    "description": "English: Jinju castle north headquarters 한국어: 북장대 Info",
+    "date": "14 December 2008",
+    "author": "Kang Byeong Kee",
+    "license": "CC BY 3.0",
+    "license_url": "http://www.gnu.org/copyleft/fdl.html",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Korea-Jinju_Castle-Bukjangdae-01.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "05.jpg",
+    "title": "Jinju Castle-KimSiMin-VictoryMonument",
+    "description": "English: Kim Si Min, Victory Monument in the Jinju Castle bulit in 1619. 한국어: 김시민 승전비, 광해군 11년, 1619년",
+    "date": "14 December 2008",
+    "author": "Kang Byeong Kee",
+    "license": "CC BY 3.0",
+    "license_url": "http://www.gnu.org/copyleft/fdl.html",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jinju_Castle-KimSiMin-VictoryMonument.jpg",
+    "kind": "memorial"
+  }
+]

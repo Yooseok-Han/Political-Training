@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseTable, imageSize, readManifest, manifestRefs, shortLicense } from './lib/research.mjs';
+import { parseTable, imageSize, readManifest, manifestRefs, shortLicense, isRelated, captionText } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --research=<폴더> --out=<폴더>: 시험용(기본: 저장소 research/ → site/data/decks/)
@@ -635,6 +635,22 @@ function entriesOf(sec) {
   if (!sec) return [];
   const subs = Object.keys(sec.subs);
   if (subs.length) return subs.map((n) => subItem(n, sec.subs[n]));
+  // "**과제 1 — 제목**" 줄 아래 "- 상황: …", "- 질문: …" 목록이 붙는 형식: 굵은 제목마다 한 항목(목록 줄은 fields)
+  const HEAD = /^\s*\*\*(.+?)\*\*\s*$/;
+  if (sec.lines.filter((l) => HEAD.test(l)).length >= 1 && sec.lines.some((l) => /^\s*[-*]\s+\S/.test(l))) {
+    const out = []; let cur = null;
+    for (const raw of sec.lines) {
+      const h = raw.match(HEAD);
+      if (h) { cur = { label: clean(h[1]), text: '', children: [], fields: [] }; out.push(cur); continue; }
+      if (!cur || !raw.trim() || /^\s*(?:>|※)/.test(raw)) continue;
+      const l = clean(raw.replace(/^\s*(?:[-*]|\d+[.)])\s+/, ''));
+      const m = l.match(/^([^:：]{1,14})[:：]\s*(.+)$/);
+      if (m) cur.fields.push({ label: m[1].trim(), text: m[2].trim() });
+      else if (/^\s{2,}/.test(raw) && cur.fields.length) cur.fields[cur.fields.length - 1].text += ' ' + l;
+      else cur.text = [cur.text, l].filter(Boolean).join(' ');
+    }
+    if (out.length) return out.filter((e) => (e.label || e.text || e.fields.length) && !NOTE_RE.test(e.label + ' ' + e.text));
+  }
   if (!listOf(sec).length) {
     // 목록이 없으면 빈 줄로 나뉜 묶음마다 한 항목: 첫 줄이 **굵은 제목**이면 label, "머리말: 글" 줄은 fields
     const blocks = []; let cur = [];
@@ -706,9 +722,11 @@ function loadImages(id, seen = new Set()) {
     const dim = fs.existsSync(f) ? imageSize(f) : null;
     if (!dim) return null;
     const author = clean(String(m.author || '').split('\n').filter((l) => !/derivative work/i.test(l))[0] || '').replace(/\s*\((?:talk|토론)\)\s*/gi, '').replace(/^[^:]{1,60}\.(?:svg|png|jpe?g):\s*/i, '');
-    const desc = clean(String(m.description || '').split(/\s+\/\s+원 설명|\n/)[0]);
+    const desc = clean(captionText(m));
     let cap = desc ? short(desc, 70).replace(/\s*[—–]\s*당시 사진이 없는.*$/, '') : clean(m.title || '').replace(/\.(jpe?g|png|svg|tiff?)$/i, '');
     if (cap.length > 80) cap = cap.slice(0, 78).replace(/\s+\S*$/, '') + '…';
+    // 사건 현장 사진이 아닌 '관련 사진'(같은 시기·지역·부대·장비): manifest 설명을 그대로 쓰되 앞에 표시한다
+    if (isRelated(m)) cap = '관련 사진: ' + cap;
     return {
       kind: String(m.kind || 'photo'), title: clean(m.title || m.file), desc, author: author.length > 50 ? author.slice(0, 48) + '…' : author,
       license: shortLicense(m.license), url: m.source_url || '', date: m.date || '',
@@ -735,7 +753,7 @@ function buildExpanded(ctx) {
     () => knobs.chart && !(knobs.chart = false), () => knobs.quote && !(knobs.quote = false), () => knobs.weapons2 && !(knobs.weapons2 = false),
     () => knobs.photos > 1 && !!knobs.photos--, () => knobs.era2 && !(knobs.era2 = false), () => knobs.lesson2 && !(knobs.lesson2 = false),
     () => knobs.persons > 2 && !!knobs.persons--, () => knobs.quiz > 2 && !!knobs.quiz--, () => knobs.scenes > 2 && !!knobs.scenes--,
-    () => knobs.history > 2 && !!knobs.history--, () => knobs.stages > 6 && !!knobs.stages--, () => knobs.sources2 && !(knobs.sources2 = false)
+    () => knobs.history > 2 && !!knobs.history--, () => knobs.stages > 5 && !!knobs.stages--, () => knobs.sources2 && !(knobs.sources2 = false)
   ];
   let slides;
   for (let guard = 0; guard < 40; guard++) {
@@ -776,7 +794,7 @@ function commonTail(ctx, S, knobs, extra) {
     const others = (c.fields || []).filter((f) => !/상황|배경|사례|질문|과제|물음|토의/.test(f.label));
     // 사례의 상황은 첫 문장만 자르면 토의 조건이 빠지므로 전체를 싣는다(길면 글자 크기가 줄어든다)
     const body = [{ label: '상황', text: clean(sit), ...(others.length ? { sub: others.map((f) => short((f.label ? f.label + ': ' : '') + f.text, 100)) } : {}) }, ...qs.map((q) => ({ text: clean(q) }))];
-    const name = /^(상황|사례|과제)$/.test(c.label) ? '' : stripStep(c.label.replace(/^사례\s*\d+\s*[—–:\-·.]?\s*/, '')) || '';
+    const name = /^(상황|사례|과제)$/.test(c.label) ? '' : stripStep(c.label.replace(/^(?:사례|과제)\s*\d+\s*[—–:\-·.]?\s*/, '')) || '';
     if (!sit && !qs.length) return;
     S('case', 'case', `사례 토의 ${i + 1}${name ? ' · ' + name : ''}`, body, noteOf(c),
       `분임 토의 과제${cases.length > 1 ? ' ' + (i + 1) : ''}입니다. 상황을 먼저 보겠습니다. ${speak(sit)} ` + qs.map((q, k) => `${ORD_N[k] || k + 1 + '번째'} 질문입니다. ${speak(q)}`).join(' ') + ' 조별로 5분 동안 이야기를 나누고 결론을 한 문장으로 정리해 주십시오.',
@@ -855,8 +873,44 @@ function imagePool(images) {
     byKind: (re) => take((x) => re.test(x.kind)),
     byName: (names) => take((x) => x.kind !== 'map' && names.some((n) => n.length >= 2 && (x.title + ' ' + x.desc).includes(n))),
     any: (re) => take((x) => !re || re.test(x.kind)),
-    useGenerated: (g, kind) => { const img = genImage(g, kind); used.push({ generated: true, image: img, credit: g.credit }); return img; }
+    giveBack: (x) => { const i = used.indexOf(x); if (i >= 0) used.splice(i, 1); left.push(x); },
+    useGenerated: (g, kind) => { const img = genImage(g, kind); used.push({ generated: true, image: img, credit: g.creditFull || g.credit }); return img; }
   };
+}
+
+const MON = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+/** 그림의 촬영 날짜(년·월·일이 다 있을 때만) → 비교용 수(년*400+월*31+일) */
+function imageDayKey(p) {
+  for (const t of [String(p.date || ''), String(p.desc || '')]) {
+    let m = t.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return +m[1] * 400 + +m[2] * 31 + +m[3];
+    m = t.match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(\d{4})/i);
+    if (m) return +m[3] * 400 + MON[m[2].toLowerCase()] * 31 + +m[1];
+    m = t.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+    if (m) return +m[1] * 400 + +m[2] * 31 + +m[3];
+  }
+  // 달까지만 있으면 그 달 15일로 본다(“1942년 12월”, “August 1942”, “1942-12”)
+  for (const t of [String(p.date || ''), String(p.desc || '')]) {
+    let m = t.match(/(\d{4})-(\d{2})(?!-?\d)/);
+    if (m && +m[2] <= 12) return +m[1] * 400 + +m[2] * 31 + 15;
+    m = t.match(/(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(\d{4})/i);
+    if (m) return +m[2] * 400 + MON[m[1].toLowerCase()] * 31 + 15;
+    m = t.match(/(\d{4})년\s*(\d{1,2})월(?!\s*\d)/);
+    if (m) return +m[1] * 400 + +m[2] * 31 + 15;
+  }
+  return null;
+}
+/** 단계 글의 첫 날짜("9월 15일", "1950년 9월 15일", "1950-09-15") → 같은 비교용 수(년이 없으면 전투 시작 해) */
+function stageDayKey(text, year) {
+  if (!Number.isFinite(year)) return null;
+  const t = String(text);
+  let m = t.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return +m[1] * 400 + +m[2] * 31 + +m[3];
+  m = t.match(/(?:(\d{4})년\s*)?(\d{1,2})월\s*(\d{1,2})(?:\s*[~～\-–]\s*\d{1,2})?일/);
+  if (m) return (m[1] ? +m[1] : year) * 400 + +m[2] * 31 + +m[3];
+  m = t.match(/(?:(\d{4})년\s*)?(\d{1,2})월(?!\s*\d)/);
+  if (m) return (m[1] ? +m[1] : year) * 400 + +m[2] * 31 + 1;
+  return null;
 }
 
 function expandedBattle(ctx, knobs) {
@@ -967,7 +1021,33 @@ function expandedBattle(ctx, knobs) {
     const stageImgs = groups.map(() => null);
     const pics = [];
     for (let x; (x = pool.any(/photo|map|painting|artifact/)) && pics.length < groups.length;) pics.push(x);
-    pics.forEach((p, i) => { stageImgs[Math.min(groups.length - 1, Math.round(i * groups.length / pics.length))] = p; });
+    // 촬영 날짜(manifest date/설명)가 단계 날짜와 맞으면 그 단계에, 날짜가 없는 그림은 남은 단계에 고르게 놓는다
+    const by = parseInt(String(fm.date || '').match(/-?\d{3,4}/)?.[0], 10);
+    // 단계마다 날짜(없으면 앞 단계 날짜를 이어 씀: "06:30 — 오마하"처럼 시각만 적힌 단계)
+    let carry = null;
+    const stepKeys = steps.map((e) => (carry = stageDayKey(e.label, by) ?? carry));
+    let off = 0;
+    const gDates = [], gEnds = [];
+    groups.forEach((g) => { const ks = stepKeys.slice(off, off + g.length).filter((k) => k != null); gDates.push(ks.length ? Math.min(...ks) : null); gEnds.push(ks.length ? Math.max(...ks) : null); off += g.length; });
+    const known = gDates.filter((d) => d != null);
+    const lo = Math.min(...known) - 31, hi = Math.max(...known) + 31;
+    const free = [];
+    const dated = [];
+    pics.forEach((p) => {
+      const k = imageDayKey(p);
+      if (k == null || !known.length) free.push(p);
+      else if (k < lo || k > hi) pool.giveBack(p); // 전투 기간과 동떨어진 날짜의 사진은 전개 장에 쓰지 않는다
+      else dated.push([k, p]);
+    });
+    // 날짜 순으로, 그 날짜가 들어가는 단계(시작일 ≤ 촬영일 중 가장 늦은 단계)부터 가까운 빈 단계에 놓는다
+    dated.sort((x, y) => x[0] - y[0]).forEach(([k, p]) => {
+      const cost = (i) => { const d = gDates[i], e = gEnds[i]; return d == null ? 1e9 : k < d ? (d - k) * 2 : k <= e ? 0 : k - e; };
+      const at = groups.map((_, i) => i).filter((i) => !stageImgs[i] && cost(i) <= 3).sort((x, y) => cost(x) - cost(y))[0];
+      if (at != null) stageImgs[at] = p;
+      else pool.giveBack(p); // 날짜가 맞는 단계가 없으면 전개 장에 억지로 넣지 않는다(다른 장·다음 기회에 쓰임)
+    });
+    const empty = stageImgs.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0);
+    free.forEach((p, i) => { if (empty.length) stageImgs[empty[Math.min(empty.length - 1, Math.round(i * empty.length / free.length))]] = p; });
     let n = 0;
     groups.forEach((g, gi) => {
       const a = n + 1; n += g.length;

@@ -52,7 +52,9 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Lone_Pine_(AWM_A02025).jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "exclude": true,
+    "exclude_reason": "전사자 시신이 찍혀 교육용으로 부적절"
   },
   {
     "file": "06-turkish-trenches-at-gallipoli.jpg",

@@ -1,7 +1,7 @@
 {
   "id": "jinju-1592",
   "source": "research/battles/04-jinju-1592.md",
-  "generatedAt": "2026-11-19T00:48:10.164Z",
+  "generatedAt": "2026-11-19T16:44:37.633Z",
   "map": {
     "file": "img/generated/jinju-1592-map.png",
     "width": 1500,
@@ -15,7 +15,8 @@
     ],
     "place": "경상도 진주성",
     "caption": "위치도(개념) — 경상도 진주성",
-    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(진주성(경남 진주시 남성동) 지도상 좌표)"
   },
   "timeline": {
     "file": "img/generated/jinju-1592-timeline.png",

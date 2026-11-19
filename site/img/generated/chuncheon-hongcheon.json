@@ -1,7 +1,7 @@
 {
   "id": "chuncheon-hongcheon",
   "source": "research/battles/08-chuncheon-hongcheon.md",
-  "generatedAt": "2026-11-19T00:48:12.348Z",
+  "generatedAt": "2026-11-19T16:44:39.899Z",
   "map": {
     "file": "img/generated/chuncheon-hongcheon-map.png",
     "width": 1500,
@@ -15,7 +15,8 @@
     ],
     "place": "강원도 춘천",
     "caption": "위치도(개념) — 강원도 춘천",
-    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(춘천 옥산포·소양강 일대 지도상 근사값(옥산포는 춘천 북쪽 4km, 백과사전 '심일'))"
   },
   "timeline": {
     "file": "img/generated/chuncheon-hongcheon-timeline.png",

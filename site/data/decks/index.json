@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T00:49:19.552Z",
+  "generatedAt": "2026-11-19T16:51:33.422Z",
   "decks": [
     {
       "id": "1917",
@@ -23,7 +23,7 @@
         "#참호전"
       ],
       "source": "research/films/16-1917.md",
-      "slides": 11,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/1917.json",
@@ -53,7 +53,7 @@
         "#포항여중전투"
       ],
       "source": "research/films/06-71-into-the-fire.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/71-into-the-fire.json",
@@ -84,7 +84,7 @@
         "#토산"
       ],
       "source": "research/battles/02-ansi.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/ansi.json",
@@ -114,7 +114,7 @@
         "#유해발굴"
       ],
       "source": "research/battles/13-arrowhead-hill.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/arrowhead-hill.json",
@@ -146,7 +146,7 @@
         "#백마부대"
       ],
       "source": "research/battles/12-baekmagoji.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/baekmagoji.json",
@@ -177,7 +177,7 @@
         "#바스토뉴"
       ],
       "source": "research/films/17-band-of-brothers.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/band-of-brothers.json",
@@ -207,7 +207,7 @@
         "#레이더"
       ],
       "source": "research/battles/47-battle-of-britain.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/battle-of-britain.json",
@@ -240,7 +240,7 @@
         "#문산호"
       ],
       "source": "research/films/08-battle-of-jangsari.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/battle-of-jangsari.json",
@@ -272,7 +272,7 @@
         "#특수작전"
       ],
       "source": "research/films/14-black-hawk-down.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/black-hawk-down.json",
@@ -302,7 +302,7 @@
         "#최진동"
       ],
       "source": "research/battles/06-bongodong.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/bongodong.json",
@@ -331,7 +331,7 @@
         "#포에니전쟁"
       ],
       "source": "research/battles/43-cannae.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/cannae.json",
@@ -362,7 +362,7 @@
         "#한주호"
       ],
       "source": "research/battles/23-cheonan-sinking.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/cheonan-sinking.json",
@@ -424,7 +424,7 @@
         "#춘천대첩"
       ],
       "source": "research/battles/08-chuncheon-hongcheon.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/chuncheon-hongcheon.json",
@@ -456,7 +456,7 @@
         "#낙동강방어선"
       ],
       "source": "research/battles/09-dabudong.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dabudong.json",
@@ -490,7 +490,7 @@
         "#사막의폭풍"
       ],
       "source": "research/battles/55-desert-storm.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/desert-storm.json",
@@ -520,7 +520,7 @@
         "#디엔비엔푸"
       ],
       "source": "research/battles/52-dien-bien-phu.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dien-bien-phu.json",
@@ -551,7 +551,7 @@
         "#목함지뢰"
       ],
       "source": "research/battles/15-dmz-mine-2015.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dmz-mine-2015.json",
@@ -581,7 +581,7 @@
         "#김대식"
       ],
       "source": "research/battles/29-dosolsan-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dosolsan-battle.json",
@@ -616,7 +616,7 @@
         "#덩케르크철수"
       ],
       "source": "research/films/11-dunkirk.md",
-      "slides": 11,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dunkirk.json",
@@ -651,7 +651,7 @@
         "#엑소세"
       ],
       "source": "research/battles/54-falklands.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/falklands.json",
@@ -682,7 +682,7 @@
         "#NLL"
       ],
       "source": "research/battles/21-first-yeonpyeong-naval-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/first-yeonpyeong-naval-battle.json",
@@ -715,7 +715,7 @@
         "#무스타파케말"
       ],
       "source": "research/battles/45-gallipoli.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/gallipoli.json",
@@ -745,7 +745,7 @@
         "#카할라니"
       ],
       "source": "research/battles/53-golan-heights-1973.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/golan-heights-1973.json",
@@ -775,7 +775,7 @@
         "#고려거란전쟁"
       ],
       "source": "research/battles/03-gwiju.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/gwiju.json",
@@ -806,7 +806,7 @@
         "#의무병"
       ],
       "source": "research/films/12-hacksaw-ridge.md",
-      "slides": 11,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/hacksaw-ridge.json",
@@ -837,7 +837,7 @@
         "#팔만대장경"
       ],
       "source": "research/battles/27-haeinsa-bombing-refusal.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/haeinsa-bombing-refusal.json",
@@ -868,7 +868,7 @@
         "#임진왜란"
       ],
       "source": "research/battles/05-haengju.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/haengju.json",
@@ -900,7 +900,7 @@
         "#거북선"
       ],
       "source": "research/films/02-hansan-rising-dragon.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/hansan-rising-dragon.json",
@@ -932,7 +932,7 @@
         "#임진왜란"
       ],
       "source": "research/battles/17-hansando-naval-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/hansando-naval-battle.json",
@@ -963,7 +963,7 @@
         "#F-51"
       ],
       "source": "research/battles/25-hill-351-air-support.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/hill-351-air-support.json",
@@ -997,7 +997,7 @@
         "#X레이작전"
       ],
       "source": "research/battles/32-incheon-landing.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/incheon-landing.json",
@@ -1028,7 +1028,7 @@
         "#수리바치산"
       ],
       "source": "research/battles/51-iwo-jima.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/iwo-jima.json",
@@ -1061,7 +1061,7 @@
         "#문산호"
       ],
       "source": "research/battles/33-jangsa-landing.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/jangsa-landing.json",
@@ -1093,7 +1093,7 @@
         "#1·21사태"
       ],
       "source": "research/battles/14-january-21-raid.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/january-21-raid.json",
@@ -1155,7 +1155,7 @@
         "#프랑스대대"
       ],
       "source": "research/battles/10-jipyeongri.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/jipyeongri.json",
@@ -1186,7 +1186,7 @@
         "#최용남"
       ],
       "source": "research/battles/20-korea-strait-naval-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/korea-strait-naval-battle.json",
@@ -1217,7 +1217,7 @@
         "#호스토멜"
       ],
       "source": "research/battles/56-kyiv-2022.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/kyiv-2022.json",
@@ -1248,7 +1248,7 @@
         "#제100폭격전대"
       ],
       "source": "research/films/19-masters-of-the-air.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/masters-of-the-air.json",
@@ -1281,7 +1281,7 @@
         "#암호해독"
       ],
       "source": "research/films/15-midway-2019.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/midway-2019.json",
@@ -1312,7 +1312,7 @@
         "#항공모함"
       ],
       "source": "research/battles/48-midway.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/midway.json",
@@ -1344,7 +1344,7 @@
         "#정유재란"
       ],
       "source": "research/battles/18-myeongnyang-naval-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/myeongnyang-naval-battle.json",
@@ -1376,7 +1376,7 @@
         "#명량해전"
       ],
       "source": "research/films/01-myeongnyang.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/myeongnyang.json",
@@ -1411,7 +1411,7 @@
         "#오마하해변"
       ],
       "source": "research/battles/50-normandy.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/normandy.json",
@@ -1442,7 +1442,7 @@
         "#윤영하"
       ],
       "source": "research/films/09-northern-limit-line.md",
-      "slides": 11,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/northern-limit-line.json",
@@ -1474,7 +1474,7 @@
         "#노량해전"
       ],
       "source": "research/films/03-noryang-deadly-sea.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/noryang-deadly-sea.json",
@@ -1505,7 +1505,7 @@
         "#정유재란"
       ],
       "source": "research/battles/19-noryang-naval-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/noryang-naval-battle.json",
@@ -1538,7 +1538,7 @@
         "#팔미도"
       ],
       "source": "research/films/07-operation-chromite.md",
-      "slides": 11,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/operation-chromite.json",
@@ -1570,7 +1570,7 @@
         "#이우근"
       ],
       "source": "research/battles/34-pohang-girls-middle-school.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/pohang-girls-middle-school.json",
@@ -1600,7 +1600,7 @@
         "#F-51"
       ],
       "source": "research/battles/26-rokaf-first-combat-sortie.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/rokaf-first-combat-sortie.json",
@@ -1630,7 +1630,7 @@
         "#삼단노선"
       ],
       "source": "research/battles/42-salamis.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/salamis.json",
@@ -1661,7 +1661,7 @@
         "#청천강"
       ],
       "source": "research/battles/01-salsu.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/salsu.json",
@@ -1692,7 +1692,7 @@
         "#오마하해변"
       ],
       "source": "research/films/10-saving-private-ryan.md",
-      "slides": 28,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/saving-private-ryan.json",
@@ -1724,7 +1724,7 @@
         "#윤영하"
       ],
       "source": "research/battles/22-second-yeonpyeong-naval-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/second-yeonpyeong-naval-battle.json",
@@ -1755,7 +1755,7 @@
         "#F-51"
       ],
       "source": "research/battles/24-seungho-ri-bridge-strike.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/seungho-ri-bridge-strike.json",
@@ -1784,7 +1784,7 @@
         "#파블로프의집"
       ],
       "source": "research/battles/49-stalingrad.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/stalingrad.json",
@@ -1814,7 +1814,7 @@
         "#낙동강방어선"
       ],
       "source": "research/films/05-taegukgi.md",
-      "slides": 11,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/taegukgi.json",
@@ -1844,7 +1844,7 @@
         "#봉오동전투"
       ],
       "source": "research/films/04-the-battle-roar-to-victory.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/the-battle-roar-to-victory.json",
@@ -1875,7 +1875,7 @@
         "#미해병1사단"
       ],
       "source": "research/films/18-the-pacific.md",
-      "slides": 11,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/the-pacific.json",
@@ -1906,7 +1906,7 @@
         "#스파르타"
       ],
       "source": "research/battles/41-thermopylae.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/thermopylae.json",
@@ -1937,7 +1937,7 @@
         "#김성은"
       ],
       "source": "research/battles/28-tongyeong-landing.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/tongyeong-landing.json",
@@ -1967,7 +1967,7 @@
         "#청룡부대"
       ],
       "source": "research/battles/30-tra-binh-dong-battle.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/tra-binh-dong-battle.json",
@@ -1997,7 +1997,7 @@
         "#나폴레옹전쟁"
       ],
       "source": "research/battles/44-trafalgar.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/trafalgar.json",
@@ -2026,7 +2026,7 @@
         "#부아사크레"
       ],
       "source": "research/battles/46-verdun.md",
-      "slides": 14,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/verdun.json",
@@ -2059,7 +2059,7 @@
         "#공중강습"
       ],
       "source": "research/films/13-we-were-soldiers.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/we-were-soldiers.json",
@@ -2090,7 +2090,7 @@
         "#서정우"
       ],
       "source": "research/battles/31-yeonpyeong-island-shelling.md",
-      "slides": 13,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/yeonpyeong-island-shelling.json",
@@ -2120,7 +2120,7 @@
         "#파로호"
       ],
       "source": "research/battles/11-yongmunsan.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/yongmunsan.json",

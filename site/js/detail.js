@@ -55,3 +55,14 @@ export function wireQuiz(root) {
     }
   });
 }
+
+/** 상세 상단 대표 그림(manifest 첫 비제외 그림) + 캡션·출처 표기(저작자 · 라이선스 · 원본) */
+export function coverHtml(c) {
+  if (!c || !c.src) return '';
+  const credit = [c.author, c.license].filter(Boolean).map(esc).join(' · ');
+  const wh = c.width && c.height ? ` width="${c.width}" height="${c.height}"` : '';
+  return `<figure class="detail-cover">
+    <img src="${esc(c.src)}" alt="${esc(c.alt || c.caption || '')}"${wh} loading="lazy" decoding="async">
+    <figcaption>${c.caption ? `<span class="cap">${esc(c.caption)}</span>` : ''}<span class="credit">출처: ${credit || '표기 없음'}${c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">원본</a>` : ''}</span></figcaption>
+  </figure>`;
+}

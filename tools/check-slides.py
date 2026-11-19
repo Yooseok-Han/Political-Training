@@ -5,7 +5,7 @@
 - 글 상자마다 실제 글꼴 폭(PIL)으로 줄바꿈을 계산해 상자 높이를 넘는지 본다.
   글꼴은 글자 조각(run)에 지정된 것(Pretendard·Black Han Sans, 저장소 fonts/ 폴더)으로 재고,
   없으면 맑은 고딕 → 시스템 한글 글꼴 순으로 잰다. (deck-render.js의 추정과 별개인 독립 점검)
-- 그림 점검: 덱 JSON에 그림이 있는 장은 PPTX에 그림이 실제로 들어갔는지, 파일 하나가 30MB를 넘지 않는지 본다.
+- 그림 점검: manifest의 "exclude": true 그림을 덱이 쓰지 않는지, 덱 JSON에 그림이 있는 장은 PPTX에 그림이 실제로 들어갔는지, 파일 하나가 30MB를 넘지 않는지 본다.
 - 글꼴 지정 점검: 본문 Pretendard·제목 Black Han Sans가 쓰였는지, 글꼴이 없을 때 맑은 고딕으로
   대체되도록 한글 문자 집합(charset -127)과 맑은 고딕 PANOSE가 붙어 있는지 본다.
 사용: python3 tools/check-slides.py [id ...]
@@ -35,6 +35,22 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
 ]
 MAX_MB = 30  # PPTX 1개 최대 크기
+IMAGES = ROOT / "research" / "images"
+
+
+def excluded_images():
+    """research/images/<id>/manifest.json 의 "exclude": true 그림 → {"img/research/<id>/<file>"}"""
+    out = set()
+    for man in IMAGES.glob("*/manifest.json"):
+        try:
+            arr = json.loads(man.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        arr = arr if isinstance(arr, list) else arr.get("images", [])
+        for m in arr:
+            if isinstance(m, dict) and m.get("file") and str(m.get("exclude")).lower() == "true":
+                out.add(f"img/research/{man.parent.name}/{m['file']}")
+    return out
 LINE_FACTOR = 1.2 * 1.1  # 글꼴 기본 줄 높이 × PPTX 줄 간격 배수(1.1)
 
 _font_cache = {}
@@ -123,6 +139,7 @@ def main():
         files = [f for f in files if any(x in f.stem for x in ids)]
     problems, total_slides = [], 0
     faces = {}
+    excluded = excluded_images()
     for f in files:
         deck_path = DECKS / f"{f.stem}.json"
         size_mb = f.stat().st_size / 1048576
@@ -140,6 +157,10 @@ def main():
             deck = None
         # 그림 장: 덱 JSON에 그림이 있는 장은 PPTX에도 그림(사진 도형)이 있어야 한다
         if deck:
+            raw = json.dumps(deck, ensure_ascii=False)
+            for x in excluded:
+                if x in raw:
+                    problems.append(f"{f.stem}: 제외 표시(exclude) 그림을 씀 — {x}")
             for i, (sd, s) in enumerate(zip(deck["slides"], prs.slides), 1):
                 if (sd.get("image") or {}).get("src"):
                     if not any(sh.shape_type == 13 for sh in s.shapes):

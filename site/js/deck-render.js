@@ -326,6 +326,17 @@
     o = o || {};
     var credH = o.credH == null ? 0.3 : o.credH;
     img = img || {};
+    // 캡션을 본문에 따로 보여 주는 레이아웃(image-full)은 아래 줄에 출처만 쓴다
+    var credit = (o.noCaption ? [img.credit] : [img.caption, img.credit]).filter(Boolean).join('  ·  ');
+    // 출처 줄이 한 줄(최소 7pt)에 안 들어가면 그림 높이를 조금 줄여 두 줄 자리를 만든다
+    if (credit && credH) {
+      var cwGuess = o.align === 'center' ? area.w : Math.min(area.w, 6);
+      if (fitSize([para([run(credit)])], cwGuess, credH, 9.5, 7).overflow) {
+        var extra = 0.2;
+        area = { x: area.x, y: area.y, w: area.w, h: area.h - extra };
+        credH += extra;
+      }
+    }
     var box = { x: area.x, y: area.y, w: area.w, h: Math.max(0.5, area.h) };
     if (img.src) {
       var f = fitImage(img, box.x, box.y, box.w, box.h, o.alignTop);
@@ -335,8 +346,6 @@
       out.push(rect(box.x, box.y, box.w, box.h, 'EEF0F3', { radius: 0.06 }));
       out.push(textBox(box.x, box.y, box.w, box.h, [para([run('그림 없음 — 편집기에서 그림 경로를 넣으세요', { color: th.muted })])], { size: 12, align: 'center', valign: 'middle', role: 'placeholder' }));
     }
-    // 캡션을 본문에 따로 보여 주는 레이아웃(image-full)은 아래 줄에 출처만 쓴다
-    var credit = (o.noCaption ? [img.credit] : [img.caption, img.credit]).filter(Boolean).join('  ·  ');
     if (credit && credH) {
       var cw = o.align === 'center' ? area.w : Math.max(box.w, Math.min(area.w, 6));
       var cx = o.align === 'center' ? area.x + (area.w - cw) / 2 : (o.align === 'right' ? area.x + area.w - cw : box.x);

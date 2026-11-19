@@ -1,7 +1,23 @@
 {
   "id": "tongyeong-landing",
   "source": "research/battles/28-tongyeong-landing.md",
-  "generatedAt": "2026-11-19T00:48:17.595Z",
+  "generatedAt": "2026-11-19T16:44:49.537Z",
+  "map": {
+    "file": "img/generated/tongyeong-landing-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 34.8333,
+        "lon": 128.4167,
+        "label": ""
+      }
+    ],
+    "place": "경상남도 통영 일대",
+    "caption": "위치도(개념) — 경상남도 통영 일대",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/tongyeong-landing-timeline.png",
     "width": 1600,

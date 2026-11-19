@@ -24,7 +24,7 @@
     "합동"
   ],
   "version": 1,
-  "generatedAt": "2026-11-19T00:49:13.692Z",
+  "generatedAt": "2026-11-19T16:51:23.903Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -314,7 +314,7 @@
         "cues": [
           "영화를 보기 전 실제 역사를 먼저 짚기"
         ],
-        "transition": "이어서 '실제 역사 자료'로 넘어가겠습니다."
+        "transition": "이어서 '실제 전투 위치'로 넘어가겠습니다."
       },
       "prompts": [
         {
@@ -328,6 +328,50 @@
         {
           "label": "더 쉽게",
           "text": "이 장을 이등병도 이해할 수 있게 더 쉬운 말로 바꿔줘."
+        }
+      ]
+    },
+    {
+      "role": "terrain",
+      "layout": "map",
+      "title": "실제 전투 위치",
+      "body": [
+        {
+          "label": "장소",
+          "text": "중부 태평양 미드웨이 환초 북서쪽 해역"
+        }
+      ],
+      "notes": "위치도(개념): 중부 태평양 미드웨이 환초 북서쪽 해역 — 관련 전투 자료의 coords 기준",
+      "origin": "research",
+      "image": {
+        "src": "img/generated/midway-map.png",
+        "width": 1500,
+        "height": 1100,
+        "alt": "위치도(개념) — 중부 태평양 미드웨이 환초 북서쪽 해역",
+        "caption": "위치도(개념) — 중부 태평양 미드웨이 환초 북서쪽 해역",
+        "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+        "kind": "generated-map"
+      },
+      "script": {
+        "text": "실제 사건이 일어난 곳을 지도로 보겠습니다. 중부 태평양 미드웨이 환초 북서쪽 해역입니다.",
+        "minutes": 1,
+        "cues": [
+          "지도는 개념도임을 안내"
+        ],
+        "transition": "이어서 '실제 역사 자료'로 넘어가겠습니다."
+      },
+      "prompts": [
+        {
+          "label": "지형 교훈",
+          "text": "지형과 기상이 승패에 끼친 영향을 한 문장으로 강조해줘."
+        },
+        {
+          "label": "우리 지역 연결",
+          "text": "대본 끝에 우리 부대 작전 지역 지형과 연결하는 질문을 넣어줘."
+        },
+        {
+          "label": "대본 2분",
+          "text": "이 장의 대본을 2분 안에 말할 수 있게 줄여줘."
         }
       ]
     },
@@ -1173,7 +1217,7 @@
       "origin": "research",
       "script": {
         "text": "배운 내용을 퀴즈로 확인해 보겠습니다. 문제마다 답을 아는 사람은 손을 들어 주십시오. 첫 번째 문제입니다. 미드웨이 해전이 벌어진 때는 언제일까요? 보기는 다음과 같습니다. ① 1941년 12월, ② 1942년 6월, ③ 1944년 6월, ④ 1945년 2월. 두 번째 문제입니다. 미군이 일본군 목표가 미드웨이임을 알아낸 방법은 무엇일까요? 보기는 다음과 같습니다. ① 포로 심문, ② 암호 해독, ③ 위성 사진, ④ 첩자 침투. 세 번째 문제입니다. 일본군 전문에서 미드웨이를 가리킨 암호 지명은 무엇일까요? 보기는 다음과 같습니다. ① AF, ② AH, ③ MI, ④ X-ray. 네 번째 문제입니다. 미드웨이 해전 당시 미 태평양함대 사령관은 누구일까요? 보기는 다음과 같습니다. ① 체스터 니미츠, ② 더글러스 맥아더, ③ 윌리엄 홀시, ④ 레이먼드 스프루언스.",
-        "minutes": 2,
+        "minutes": 1.5,
         "cues": [
           "문항마다 손을 들어 답하게 하기",
           "정답 공개 1번: ②",
@@ -1233,7 +1277,7 @@
       "origin": "research",
       "script": {
         "text": "퀴즈를 이어 가겠습니다. 다섯 번째 문제입니다. 미드웨이에서 일본이 잃은 정규 항공모함 수는 얼마일까요? 보기는 다음과 같습니다. ① 1척, ② 2척, ③ 4척, ④ 6척. 여섯 번째 문제입니다. 미국이 미드웨이 해전에서 잃은 항공모함은 무엇일까요? 보기는 다음과 같습니다. ① 엔터프라이즈, ② 호닛, ③ 요크타운, ④ 렉싱턴. 일곱 번째 문제입니다. 일본 항모 3척을 단시간에 대파한 미군 항공기 유형은 무엇일까요? 보기는 다음과 같습니다. ① 급강하폭격기, ② 전략폭격기, ③ 수송기, ④ 정찰 비행정.",
-        "minutes": 2,
+        "minutes": 1.5,
         "cues": [
           "문항마다 손을 들어 답하게 하기",
           "정답 공개 5번: ③",
@@ -1492,6 +1536,10 @@
       "title": "이미지 출처",
       "body": [
         {
+          "label": "위치도(개념) — 중부 태평양 미드웨이 환초 북서쪽 해역",
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(미드웨이 환초 북서쪽 해상(일본 기동부대가 격파된 대략 위치). 영어 위키백과 'Battle of Midway' 좌표. 미드웨이 환초 자체는 북위 약 28.2도·서경 약 177.4도)"
+        },
+        {
           "label": "미드웨이 환초 항공사진",
           "text": "원본: Midway Atoll.jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Aerial_view_of_Midway_Atoll_on_24_November_1941_(80-G-451086).jpg"
         },
@@ -1504,7 +1552,7 @@
           "text": "원본: Japanese aircraft carrier Hiryu maneuvers to avoid bombs on 4 June 1942 (USAF-3725).jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Japanese_aircraft_carrier_Hiryu_maneuvers_to_avoid_bombs_on_4_June_1942_(USAF-3725).jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 미드웨이 환초 항공사진: 원본: Midway Atoll.jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Aerial_view_of_Midway_Atoll_on_24_November_1941_(80-G-451086).jpg\n- 1942년 6월 4일 엔터프라이즈 갑판에서 출격 준비 중인 VT-6 TBD 데버스테이터 뇌격기: 원본: Douglas TBD-1 Devastators of VT-6 are spotted for launch aboard USS Enterprise (CV-6) on 4 June 1942 (80-G-41686).jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Douglas_TBD-1_Devastators_of_VT-6_are_spotted_for_launch_aboard_USS_Enterprise_(CV-6)_on_4_June_1942_(80-G-41686).jpg\n- 1942년 6월 4일 B-17 폭격을 회피 기동하는 일본 항모 히류: 원본: Japanese aircraft carrier Hiryu maneuvers to avoid bombs on 4 June 1942 (USAF-3725).jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Japanese_aircraft_carrier_Hiryu_maneuvers_to_avoid_bombs_on_4_June_1942_(USAF-3725).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 위치도(개념) — 중부 태평양 미드웨이 환초 북서쪽 해역: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(미드웨이 환초 북서쪽 해상(일본 기동부대가 격파된 대략 위치). 영어 위키백과 'Battle of Midway' 좌표. 미드웨이 환초 자체는 북위 약 28.2도·서경 약 177.4도)\n- 미드웨이 환초 항공사진: 원본: Midway Atoll.jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Aerial_view_of_Midway_Atoll_on_24_November_1941_(80-G-451086).jpg\n- 1942년 6월 4일 엔터프라이즈 갑판에서 출격 준비 중인 VT-6 TBD 데버스테이터 뇌격기: 원본: Douglas TBD-1 Devastators of VT-6 are spotted for launch aboard USS Enterprise (CV-6) on 4 June 1942 (80-G-41686).jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Douglas_TBD-1_Devastators_of_VT-6_are_spotted_for_launch_aboard_USS_Enterprise_(CV-6)_on_4_June_1942_(80-G-41686).jpg\n- 1942년 6월 4일 B-17 폭격을 회피 기동하는 일본 항모 히류: 원본: Japanese aircraft carrier Hiryu maneuvers to avoid bombs on 4 June 1942 (USAF-3725).jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Japanese_aircraft_carrier_Hiryu_maneuvers_to_avoid_bombs_on_4_June_1942_(USAF-3725).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

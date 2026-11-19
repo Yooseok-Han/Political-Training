@@ -1,7 +1,23 @@
 {
   "id": "yeonpyeong-island-shelling",
   "source": "research/battles/31-yeonpyeong-island-shelling.md",
-  "generatedAt": "2026-11-19T00:48:17.967Z",
+  "generatedAt": "2026-11-19T16:44:51.210Z",
+  "map": {
+    "file": "img/generated/yeonpyeong-island-shelling-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.6667,
+        "lon": 125.6964,
+        "label": ""
+      }
+    ],
+    "place": "인천광역시 옹진군 연평도",
+    "caption": "위치도(개념) — 인천광역시 옹진군 연평도",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/yeonpyeong-island-shelling-timeline.png",
     "width": 1600,

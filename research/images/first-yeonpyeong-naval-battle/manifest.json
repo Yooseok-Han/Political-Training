@@ -19,6 +19,7 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:PKM_357_at_the_War_Memorial_of_Korea,_23_March_2011.jpg",
-    "kind": "artifact"
+    "kind": "artifact",
+    "related": true
   }
 ]

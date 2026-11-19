@@ -54,7 +54,8 @@
     function man(mid, depth) {
       return get('img/research/' + encodeURIComponent(mid) + '/manifest.json').then(function (j) {
         var arr = (Array.isArray(j) ? j : (j && j.images) || []).filter(Boolean);
-        var own = arr.filter(function (m) { return m.file; }).map(function (m) { return Object.assign({ _dir: mid }, m); });
+        // "exclude": true 그림(저작권 불명·저해상도·부적절)은 고를 수 없게 뺀다
+        var own = arr.filter(function (m) { return m.file && !(m.exclude === true || String(m.exclude) === 'true'); }).map(function (m) { return Object.assign({ _dir: mid }, m); });
         var refs = depth > 0 ? arr.filter(function (m) { return m.ref; }).map(function (m) { return man(String(m.ref), depth - 1); }) : [];
         return Promise.all(refs).then(function (more) { return own.concat.apply(own, more); });
       });
@@ -64,7 +65,9 @@
       (res[0] || []).forEach(function (m) {
         if (!m || !m.file) return;
         var author = String(m.author || '').split('\n')[0].trim();
-        list.push({ label: '사진: ' + (String(m.description || m.title || m.file).split(/ \/ 원 설명|\n/)[0]).slice(0, 60), image: { src: 'img/research/' + m._dir + '/' + m.file, caption: String(m.description || m.title || '').split(/ \/ 원 설명|\n/)[0].slice(0, 70), credit: [author, m.license].filter(Boolean).join(' · '), alt: m.title || '', kind: m.kind || 'photo' } });
+        // "related": true = 사건 현장이 아닌 관련 사진(같은 시기·부대·장비) — 캡션에 그대로 밝힌다
+        var rel = m.related === true || String(m.related) === 'true' ? '관련 사진: ' : '';
+        list.push({ label: (rel ? '관련 사진: ' : '사진: ') + (String(m.description || m.title || m.file).split(/ \/ 원 설명|\n/)[0]).slice(0, 60), image: { src: 'img/research/' + m._dir + '/' + m.file, caption: rel + String(m.description || m.title || '').split(/ \/ 원 설명|\n/)[0].slice(0, 70), credit: [author, m.license].filter(Boolean).join(' · '), alt: m.title || '', kind: m.kind || 'photo' } });
       });
       var g = res[1] || {};
       [['map', '위치도'], ['timeline', '연표'], ['forces', '전력 막대 도표']].forEach(function (k) {

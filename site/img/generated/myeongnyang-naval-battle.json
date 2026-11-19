@@ -1,7 +1,23 @@
 {
   "id": "myeongnyang-naval-battle",
   "source": "research/battles/18-myeongnyang-naval-battle.md",
-  "generatedAt": "2026-11-19T00:48:16.546Z",
+  "generatedAt": "2026-11-19T16:44:44.777Z",
+  "map": {
+    "file": "img/generated/myeongnyang-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 34.5683,
+        "lon": 126.3078,
+        "label": ""
+      }
+    ],
+    "place": "전라도 해남과 진도 사이 명량 해협",
+    "caption": "위치도(개념) — 전라도 해남과 진도 사이 명량 해협",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/myeongnyang-naval-battle-timeline.png",
     "width": 1600,

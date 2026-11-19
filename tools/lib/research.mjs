@@ -196,15 +196,37 @@ export function imageSize(file) {
   return null;
 }
 
-/** research/images/<id>/manifest.json → 배열(없거나 깨지면 []) */
-export function readManifest(dir) {
+/** research/images/<id>/manifest.json → 배열(없거나 깨지면 []).
+ *  "exclude": true 항목(저작권 불명·저해상도·부적절)은 기본으로 뺀다 — 슬라이드·사이트·이미지 출처 어디에도 쓰지 않는다.
+ *  {all: true}면 제외 항목까지 돌려준다(복사 단계에서 제외 파일을 거르는 용도). */
+export function readManifest(dir, opts = {}) {
   const f = path.join(dir, 'manifest.json');
   if (!fs.existsSync(f)) return [];
   try {
     const j = JSON.parse(fs.readFileSync(f, 'utf8'));
     const arr = Array.isArray(j) ? j : Array.isArray(j.images) ? j.images : [];
-    return arr.filter((x) => x && x.file);
+    return arr.filter((x) => x && x.file && (opts.all || !isExcluded(x)));
   } catch { return []; }
+}
+/** manifest 항목이 제외 표시인지("exclude": true / "true") */
+export const isExcluded = (m) => !!m && (m.exclude === true || String(m.exclude).toLowerCase() === 'true');
+/** 사건 현장을 직접 찍은 것이 아니라 같은 시기·같은 부대·같은 장비 등을 보여 주는 '관련 사진'인지("related": true) */
+export const isRelated = (m) => !!m && (m.related === true || String(m.related).toLowerCase() === 'true');
+
+/** manifest 설명 → 캡션용 한 줄: 다국어 설명이면 한국어 부분을, 언어 표시("English:" 등)는 떼고,
+ *  소장처 관리 문구("General notes: …")처럼 내용이 아닌 설명이면 제목을 쓴다. 설명을 새로 쓰지 않는다. */
+export function captionText(m) {
+  const one = (v) => String(v || '').replace(/[\u200b\u200e\u200f\ufeff]/g, '').split(/\s+\/\s+원 설명|\n/)[0].replace(/\s+/g, ' ').trim();
+  const LANG = '(?:English|한국어|Polski|Français|Deutsch|Español|Italiano|日本語|中文(?:[（(][^）)]*[）)])?|Русский|Tiếng Việt)';
+  let d = one(m.description);
+  const ko = d.match(new RegExp('한국어\\s*[:：]\\s*(.+?)(?:\\s+' + LANG + '\\s*[:：]|$)'));
+  if (ko) d = ko[1].trim();
+  d = d.replace(new RegExp('^' + LANG + '\\s*[:：]\\s*'), '').trim();
+  // 국방화보 사진의 머리말(발행물 이름)만 떼고 사진 설명을 쓴다
+  d = d.replace(/^\d{4}\s*국방화보\s*Rep\.\s*of Korea,?\s*Defense Photo Magazine\s*/i, '').trim();
+  const title = one(m.title).replace(/\.(jpe?g|png|svg|tiff?)$/i, '').replace(/\s+-\s+NARA\s+-\s+\d+$/, '');
+  if (!d || /^General notes\s*:/i.test(d) || /^(NH|SC|IWM)\s*\d+/.test(d) && d.length < 20) d = title;
+  return d;
 }
 
 /** manifest.json 의 참조 항목 [{ref: '<다른 id>'}] → 참조 id 목록(영화가 관련 전투의 그림을 함께 쓸 때) */

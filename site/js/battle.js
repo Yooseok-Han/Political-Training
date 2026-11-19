@@ -1,6 +1,6 @@
 /** 전투사 상세: 요약 → 도입(질문) → 전투 이야기 → 교훈 → 토의 → 퀴즈 → 출처 */
 import { $, esc, params, loadAll, branchBadges, tagChip, likeButton, deckButtons, loadLikes, wireLikes, likeNote, openInquiry, itemHref, showError } from './app.js';
-import { quizHtml, wireQuiz, tocHtml, sec, titleClass } from './detail.js';
+import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detail.js';
 
 (async function main() {
   const view = $('#view');
@@ -35,6 +35,7 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass } from './detail.js';
         ${b.country ? `<dt>참전</dt><dd>${esc(b.country)}</dd>` : ''}
         ${b.themes.length ? `<dt>주제</dt><dd>${b.themes.map(esc).join(' · ')}</dd>` : ''}
       </dl>
+      ${coverHtml(b.cover)}
       <div class="summary-box"><p class="label">한 줄 요약</p><p>${esc(b.summary)}</p></div>
       ${b.notice ? `<div class="notice">${b.notice}</div>` : ''}
       <div class="actions">

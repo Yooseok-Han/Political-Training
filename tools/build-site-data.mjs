@@ -15,12 +15,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readManifest, manifestRefs, shortLicense, isRelated, imageSize, captionText } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RESEARCH = path.join(ROOT, 'research');
 const SITE = path.join(ROOT, 'site');
 const DATA = path.join(SITE, 'data');
 const warnings = [];
+
+/** 상세 페이지 대표 그림: research/images/<id>/manifest.json 의 첫 비제외 항목(경로는 build-graphics가 복사하는 site/img/research/<id>/) */
+function coverImage(id, depth = 1) {
+  const dir = path.join(RESEARCH, 'images', id);
+  const m = readManifest(dir).find((x) => fs.existsSync(path.join(dir, x.file)));
+  // 자기 그림이 없으면 manifest의 {ref: '<다른 id>'}(관련 전투) 첫 그림
+  if (!m) { for (const r of depth > 0 ? manifestRefs(dir) : []) { const c = coverImage(r, depth - 1); if (c) return c; } return null; }
+  const one = (v) => String(v || '').split(/\s+\/\s+원 설명|\n/)[0].replace(/\s+/g, ' ').trim();
+  let caption = captionText(m);
+  if (caption.length > 160) caption = caption.slice(0, 158).replace(/\s+\S*$/, '') + '…';
+  if (isRelated(m)) caption = '관련 사진: ' + caption;
+  const author = one(String(m.author || '').split('\n').filter((l) => !/derivative work/i.test(l))[0] || '').replace(/\s*\((?:talk|토론)\)\s*/gi, '');
+  const dim = imageSize(path.join(dir, m.file)) || {};
+  return {
+    src: `img/research/${id}/${m.file}`, width: dim.width || null, height: dim.height || null,
+    alt: one(m.title) || caption, caption, author: author.length > 60 ? author.slice(0, 58) + '…' : author,
+    license: shortLicense(m.license), url: m.source_url || '', kind: String(m.kind || 'photo')
+  };
+}
 
 // ------------------------------------------------------------------ 공통 파싱
 function parseFrontmatter(src) {
@@ -271,7 +291,8 @@ function buildBattle(file) {
     quiz: parseQuiz(sec['퀴즈']),
     sources: parseSources(sec['출처']),
     text: plain([sec['배경'], sec['전개'], sec['결과와 의의'], sec['인물 이야기'], sec['정신전력 교훈'], sec['우리 군이 배울 점']].flat().filter(Boolean).join(' ')),
-    relatedFilms: []
+    relatedFilms: [],
+    cover: coverImage(id)
   };
   return out;
 }
@@ -324,7 +345,8 @@ function buildFilm(file) {
     },
     discussion: topItems(sec['토의 질문'] || []).map((p) => inline(p.join(' '))),
     sources: parseSources(sec['출처']),
-    text: plain([sec['실제 역사 배경'], sec['사실과 각색'], sec['교육 활용 장면'], sec['정신전력 교훈']].flat().filter(Boolean).join(' '))
+    text: plain([sec['실제 역사 배경'], sec['사실과 각색'], sec['교육 활용 장면'], sec['정신전력 교훈']].flat().filter(Boolean).join(' ')),
+    cover: coverImage(id)
   };
 }
 

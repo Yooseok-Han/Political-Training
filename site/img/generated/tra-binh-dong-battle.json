@@ -1,7 +1,23 @@
 {
   "id": "tra-binh-dong-battle",
   "source": "research/battles/30-tra-binh-dong-battle.md",
-  "generatedAt": "2026-11-19T00:48:17.838Z",
+  "generatedAt": "2026-11-19T16:44:50.657Z",
+  "map": {
+    "file": "img/generated/tra-binh-dong-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 15.35,
+        "lon": 108.75,
+        "label": ""
+      }
+    ],
+    "place": "베트남 꽝응아이성 짜빈동 마을 일대 해병대 중대 전술기지",
+    "caption": "위치도(개념) — 베트남 꽝응아이성 짜빈동 마을 일대 해병대 중대 전술기지",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/tra-binh-dong-battle-timeline.png",
     "width": 1600,

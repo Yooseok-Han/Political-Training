@@ -19,7 +19,8 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Jinhae_circa_1950.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "related": true
   },
   {
     "file": "03-photo.jpg",
@@ -30,6 +31,7 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:NH_97145.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "related": true
   }
 ]

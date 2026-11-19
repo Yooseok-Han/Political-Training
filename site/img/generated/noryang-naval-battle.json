@@ -1,7 +1,23 @@
 {
   "id": "noryang-naval-battle",
   "source": "research/battles/19-noryang-naval-battle.md",
-  "generatedAt": "2026-11-19T00:48:16.638Z",
+  "generatedAt": "2026-11-19T16:44:45.314Z",
+  "map": {
+    "file": "img/generated/noryang-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 34.9453,
+        "lon": 127.8764,
+        "label": ""
+      }
+    ],
+    "place": "경상도 남해 노량 해협 ~ 관음포 일대",
+    "caption": "위치도(개념) — 경상도 남해 노량 해협 ~ 관음포 일대",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/noryang-naval-battle-timeline.png",
     "width": 1600,

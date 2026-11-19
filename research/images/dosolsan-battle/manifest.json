@@ -8,7 +8,8 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Marine_HRS_helo_near_Hill_812_during_Battle_of_the_Punchbowl_1951.JPEG",
-    "kind": "photo"
+    "kind": "photo",
+    "related": true
   },
   {
     "file": "02-photo.jpg",
@@ -19,7 +20,8 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Baik_Sun-yup_and_Collins,_Righway_ather_1951-October-05.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "related": true
   },
   {
     "file": "03-photo.jpg",
@@ -30,6 +32,7 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:NH_97145.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "related": true
   }
 ]

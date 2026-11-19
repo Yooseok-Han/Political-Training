@@ -1,7 +1,23 @@
 {
   "id": "hansando-naval-battle",
   "source": "research/battles/17-hansando-naval-battle.md",
-  "generatedAt": "2026-11-19T00:48:16.458Z",
+  "generatedAt": "2026-11-19T16:44:44.276Z",
+  "map": {
+    "file": "img/generated/hansando-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 34.7622,
+        "lon": 128.5025,
+        "label": ""
+      }
+    ],
+    "place": "경상도 거제 견내량 ~ 한산도 앞바다",
+    "caption": "위치도(개념) — 경상도 거제 견내량 ~ 한산도 앞바다",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/hansando-naval-battle-timeline.png",
     "width": 1600,

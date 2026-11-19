@@ -1,7 +1,7 @@
 {
   "id": "gwiju",
   "source": "research/battles/03-gwiju.md",
-  "generatedAt": "2026-11-19T00:48:09.559Z",
+  "generatedAt": "2026-11-19T16:44:37.097Z",
   "map": {
     "file": "img/generated/gwiju-map.png",
     "width": 1500,
@@ -15,7 +15,8 @@
     ],
     "place": "흥화진",
     "caption": "위치도(개념) — 흥화진",
-    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(귀주(구주)=평북 구성 일대 근사값(한국민족문화대백과사전 '구주대첩'의 비정을 지도에 옮긴 값))"
   },
   "timeline": {
     "file": "img/generated/gwiju-timeline.png",

@@ -1,7 +1,23 @@
 {
   "id": "hill-351-air-support",
   "source": "research/battles/25-hill-351-air-support.md",
-  "generatedAt": "2026-11-19T00:48:17.259Z",
+  "generatedAt": "2026-11-19T16:44:48.034Z",
+  "map": {
+    "file": "img/generated/hill-351-air-support-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 38.58,
+        "lon": 128.36,
+        "label": ""
+      }
+    ],
+    "place": "동부전선 강원도 고성 351고지 일대",
+    "caption": "위치도(개념) — 동부전선 강원도 고성 351고지 일대",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/hill-351-air-support-timeline.png",
     "width": 1600,

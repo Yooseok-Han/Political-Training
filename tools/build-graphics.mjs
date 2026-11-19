@@ -20,7 +20,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs } from './lib/research.mjs';
+import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs, isExcluded } from './lib/research.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -349,10 +349,12 @@ function copyImages(id) {
   if (!fs.existsSync(src)) return { copied: 0, shrunk: 0, bytes: 0 };
   fs.mkdirSync(dst, { recursive: true });
   const man = readManifest(src);
+  // "exclude": true 그림은 사이트에 복사하지 않는다(슬라이드·사이트·이미지 출처 어디에도 쓰지 않음)
+  const excluded = new Set(readManifest(src, { all: true }).filter(isExcluded).map((m) => m.file));
   let copied = 0, shrunk = 0, bytes = 0;
   for (const f of fs.readdirSync(src)) {
     const from = path.join(src, f);
-    if (fs.statSync(from).isDirectory() || f.startsWith('.')) continue;
+    if (fs.statSync(from).isDirectory() || f.startsWith('.') || excluded.has(f)) continue;
     const to = path.join(dst, f);
     const size = fs.statSync(from).size;
     const dim = /\.(png|jpe?g|gif|webp)$/i.test(f) ? imageSize(from) : null;
@@ -414,7 +416,9 @@ for (const file of files) {
     const f = path.join(GEN_OUT, `${outId}-map.png`);
     const r = toPng(mapSvg({ pts, label: place, accent, domestic }), f);
     meta.map = { file: `img/generated/${outId}-map.png`, width: r.width, height: r.height, coords: pts, place,
-      caption: `위치도(개념)${place ? ' — ' + place : ''}`, credit: '지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords' + (extra.coords_source ? `(${clean(extra.coords_source)})` : '') };
+      caption: `위치도(개념)${place ? ' — ' + place : ''}`, credit: '지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords',
+      // 좌표 근거 전문은 '이미지 출처' 장·노트용(그림 아래 출처 줄은 짧게)
+      creditFull: '지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords' + (extra.coords_source ? `(${clean(extra.coords_source)})` : '') };
     genFiles.push(f); done.push('위치도');
   }
   // 연표

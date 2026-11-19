@@ -1,7 +1,23 @@
 {
   "id": "first-yeonpyeong-naval-battle",
   "source": "research/battles/21-first-yeonpyeong-naval-battle.md",
-  "generatedAt": "2026-11-19T00:48:16.858Z",
+  "generatedAt": "2026-11-19T16:44:46.263Z",
+  "map": {
+    "file": "img/generated/first-yeonpyeong-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.6667,
+        "lon": 125.6964,
+        "label": ""
+      }
+    ],
+    "place": "서해 연평도 서방 북방한계선 인근 해상",
+    "caption": "위치도(개념) — 서해 연평도 서방 북방한계선 인근 해상",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
   "timeline": {
     "file": "img/generated/first-yeonpyeong-naval-battle-timeline.png",
     "width": 1600,

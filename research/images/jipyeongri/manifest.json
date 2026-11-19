@@ -19,7 +19,8 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Vickers_RAR_Chipyong-ni.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "related": true
   },
   {
     "file": "03.jpg",
