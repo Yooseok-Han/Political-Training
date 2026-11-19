@@ -22,6 +22,17 @@
     "kind": "artifact"
   },
   {
+    "file": "04-memorial.jpg",
+    "title": "해남명량대첩비2",
+    "description": "해남명량대첩비입니다.",
+    "date": "2019-08-10",
+    "author": "뭘로할까",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%95%B4%EB%82%A8%EB%AA%85%EB%9F%89%EB%8C%80%EC%B2%A9%EB%B9%842.jpg",
+    "kind": "memorial"
+  },
+  {
     "file": "05-artifact.jpg",
     "title": "Panokseon",
     "description": "板屋船",

@@ -11,6 +11,28 @@
     "kind": "map"
   },
   {
+    "file": "02.jpg",
+    "title": "Vickers RAR Chipyong-ni",
+    "description": "English: An Australian soldier manning a Vickers machine gun during the Korean War.",
+    "date": "February 1951",
+    "author": "Unknown",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vickers_RAR_Chipyong-ni.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03.jpg",
+    "title": "U.S. Army In Action DA Poster 21-47 Breakthrough at Chipyong-Ni",
+    "description": "English: Illustration cropped from a U.S. Army poster depicting the en:Battle of Chipyong-Ni , a part of the Korean War. ( [1] ). Original Description: \"In February of 1951, the 23d Infantry Combat Team of the 2d Infantry Division, with attached French and Dutch units, while moving forward to attack in advance of the Eighth Army, was cut off and surrounded by overwhelming forces of Chinese Reds in",
+    "date": "",
+    "author": "U.S. Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:U.S._Army_In_Action_DA_Poster_21-47_Breakthrough_at_Chipyong-Ni.jpg",
+    "kind": "map"
+  },
+  {
     "file": "05.jpg",
     "title": "Jipyeongri Battle Memorial 002",
     "description": "한국어: 지평의병 지평리 전투 기념관",
@@ -20,5 +42,16 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Jipyeongri_Battle_Memorial_002.jpg",
     "kind": "memorial"
+  },
+  {
+    "file": "06.jpg",
+    "title": "2010.5.26 지평리전투 기념행사 (7445443942)",
+    "description": "2010 국방화보 Rep. of Korea, Defense Photo Magazine 5월 26일 경기도 양평군 지평면 지평리 일원에서 열린 지평리 전투 기념행사에서 병사들이 프랑스 국기를 프랑스 참전용사에게 전달하고 있다. ROK soldiers are delivering a French national flag to a French veteran at the victory celebration event for the battle of Jipyeong-ri, May 26.",
+    "date": "26 June 2012, 10:45",
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2010.5.26_%EC%A7%80%ED%8F%89%EB%A6%AC%EC%A0%84%ED%88%AC_%EA%B8%B0%EB%85%90%ED%96%89%EC%82%AC_%287445443942%29.jpg",
+    "kind": "map"
   }
 ]
