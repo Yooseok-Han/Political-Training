@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T20:00:38.787Z",
+  "generatedAt": "2026-11-19T00:49:19.552Z",
   "decks": [
     {
       "id": "1917",
@@ -1281,7 +1281,7 @@
         "#암호해독"
       ],
       "source": "research/films/15-midway-2019.md",
-      "slides": 11,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/midway-2019.json",
@@ -1692,7 +1692,7 @@
         "#오마하해변"
       ],
       "source": "research/films/10-saving-private-ryan.md",
-      "slides": 11,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/saving-private-ryan.json",

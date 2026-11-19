@@ -50,12 +50,21 @@
     state.imageChoices = [];
     function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
     var rid = String(id || '').replace(/^film-/, '');
-    return Promise.all([get('img/research/' + encodeURIComponent(rid) + '/manifest.json'), get('img/generated/' + encodeURIComponent(id) + '.json')]).then(function (res) {
+    // manifest의 {ref: '<다른 id>'} 항목은 그 자료의 그림 목록을 함께 읽는다
+    function man(mid, depth) {
+      return get('img/research/' + encodeURIComponent(mid) + '/manifest.json').then(function (j) {
+        var arr = (Array.isArray(j) ? j : (j && j.images) || []).filter(Boolean);
+        var own = arr.filter(function (m) { return m.file; }).map(function (m) { return Object.assign({ _dir: mid }, m); });
+        var refs = depth > 0 ? arr.filter(function (m) { return m.ref; }).map(function (m) { return man(String(m.ref), depth - 1); }) : [];
+        return Promise.all(refs).then(function (more) { return own.concat.apply(own, more); });
+      });
+    }
+    return Promise.all([man(rid, 1), get('img/generated/' + encodeURIComponent(id) + '.json')]).then(function (res) {
       var list = [];
-      (Array.isArray(res[0]) ? res[0] : (res[0] && res[0].images) || []).forEach(function (m) {
+      (res[0] || []).forEach(function (m) {
         if (!m || !m.file) return;
         var author = String(m.author || '').split('\n')[0].trim();
-        list.push({ label: '사진: ' + (String(m.description || m.title || m.file).split(/ \/ 원 설명|\n/)[0]).slice(0, 60), image: { src: 'img/research/' + rid + '/' + m.file, caption: String(m.description || m.title || '').split(/ \/ 원 설명|\n/)[0].slice(0, 70), credit: [author, m.license].filter(Boolean).join(' · '), alt: m.title || '', kind: m.kind || 'photo' } });
+        list.push({ label: '사진: ' + (String(m.description || m.title || m.file).split(/ \/ 원 설명|\n/)[0]).slice(0, 60), image: { src: 'img/research/' + m._dir + '/' + m.file, caption: String(m.description || m.title || '').split(/ \/ 원 설명|\n/)[0].slice(0, 70), credit: [author, m.license].filter(Boolean).join(' · '), alt: m.title || '', kind: m.kind || 'photo' } });
       });
       var g = res[1] || {};
       [['map', '위치도'], ['timeline', '연표'], ['forces', '전력 막대 도표']].forEach(function (k) {

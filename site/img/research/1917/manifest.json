@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01-western-front-1917.jpg",
+    "title": "1917년 서부전선 지도",
+    "description": "1917년 서부전선 지도. 붉은 선은 1917년 4월 5일 전선이며, 독일군이 새로 물러난 지크프리트 진지(힌덴부르크선)가 표시되어 있다.",
+    "date": "1917",
+    "author": "United States Military Academy’s Department of History[1]",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Western_Front_1917.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "02-alberich-map.jpg",
+    "title": "알베리히 작전(1917년 3월) 지도",
+    "description": "1917년 3월 독일군의 힌덴부르크선 철수(알베리히 작전)와 지크프리트 진지를 보여 주는 지도.",
+    "date": "circa 1921date QS:P,+1921-00-00T00:00:00Z/9,P1480,Q5727902",
+    "author": "AnonymousUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Operation_Alberich,_March,_1917.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "03-athies-crater.jpg",
+    "title": "독일군이 철수하며 남긴 아티 마을의 폭파 구덩이",
+    "description": "1917년 4월 독일군이 힌덴부르크선으로 물러나며 폭파한 아티 마을의 구덩이(IWM Q 1941). 철수 지역의 파괴를 보여 준다.",
+    "date": "1917-04",
+    "author": "Ernest Brooks",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mine_crater_in_Athies_April_1917_IWM_Q_1941.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "04-royal-fusiliers-1917.jpg",
+    "title": "아라스 전투 직전의 영국군 병사들",
+    "description": "1917년 4월 8일 아라스 전투를 앞둔 영국 왕립 퓨질리어 연대 제10대대 병사들(IWM Q5111).",
+    "date": "8 April 1917 (First World War)",
+    "author": "John Warwick Brooke",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Battle_of_Arras,_April-may_1917_Q5111.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-arras-18pdr.jpg",
+    "title": "포화 속의 영국군 18파운드 야포 포대",
+    "description": "1917년 4월 24일 아라스 전투 중 독일군 포화를 받는 몽시르프뢰 부근의 영국군 18파운드 야포 포대.",
+    "date": "1917-04-24",
+    "author": "John Warwick Brooke",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:18pdrsUnderFireBattleofArras24April1917.jpg",
+    "kind": "photo"
+  }
+]

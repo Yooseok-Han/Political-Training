@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseTable, imageSize, readManifest, shortLicense } from './lib/research.mjs';
+import { parseTable, imageSize, readManifest, manifestRefs, shortLicense } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --research=<폴더> --out=<폴더>: 시험용(기본: 저장소 research/ → site/data/decks/)
@@ -635,6 +635,19 @@ function entriesOf(sec) {
   if (!sec) return [];
   const subs = Object.keys(sec.subs);
   if (subs.length) return subs.map((n) => subItem(n, sec.subs[n]));
+  if (!listOf(sec).length) {
+    // 목록이 없으면 빈 줄로 나뉜 묶음마다 한 항목: 첫 줄이 **굵은 제목**이면 label, "머리말: 글" 줄은 fields
+    const blocks = []; let cur = [];
+    for (const l of sec.lines) { if (!l.trim()) { if (cur.length) blocks.push(cur); cur = []; } else if (!/^\s*(?:>|※)/.test(l)) cur.push(l.trim()); }
+    if (cur.length) blocks.push(cur);
+    return blocks.map((b) => {
+      const head = b[0].match(/^\*\*(.+?)\*\*\s*$/);
+      const rest = head ? b.slice(1) : b;
+      const fields = [], prose = [];
+      for (const l of rest) { const m = clean(l).match(/^([^:：]{1,14})[:：]\s*(.+)$/); if (m) fields.push({ label: m[1].trim(), text: m[2].trim() }); else prose.push(clean(l)); }
+      return { label: head ? clean(head[1]) : '', text: prose.join(' '), children: [], fields };
+    }).filter((e) => (e.label || e.text || e.fields.length) && !NOTE_RE.test(e.label + ' ' + e.text));
+  }
   return listOf(sec).map((it) => {
     // "본문 → 의미" 표기는 의미 칸으로 나눈다
     const [main, ...means] = it.text.split(/\s+→\s+/);
@@ -681,22 +694,27 @@ const stripStep = (h) => clean(h).replace(/^(?:\d+\s*(?:단계|\.|\))|[①-⑳])
 const cleanCell = (c) => clean(String(c).replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '$1').replace(/<br\s*\/?>/gi, ' '));
 
 // ---------- 그림
-function loadImages(id) {
+function loadImages(id, seen = new Set()) {
+  if (seen.has(id)) return [];
+  seen.add(id);
   const dir = path.join(SITE, 'img/research', id);
   const man = readManifest(dir);
-  return man.map((m) => {
+  // {ref: '<id>'} 항목: 다른 자료(예: 관련 전투)의 그림을 함께 쓴다
+  const refd = manifestRefs(dir).flatMap((r) => loadImages(r, seen));
+  return [...man.map((m) => {
     const f = path.join(dir, m.file);
     const dim = fs.existsSync(f) ? imageSize(f) : null;
     if (!dim) return null;
     const author = clean(String(m.author || '').split('\n').filter((l) => !/derivative work/i.test(l))[0] || '').replace(/\s*\((?:talk|토론)\)\s*/gi, '').replace(/^[^:]{1,60}\.(?:svg|png|jpe?g):\s*/i, '');
     const desc = clean(String(m.description || '').split(/\s+\/\s+원 설명|\n/)[0]);
-    const cap = desc ? short(desc, 70).replace(/\s*[—–]\s*당시 사진이 없는.*$/, '') : clean(m.title || '').replace(/\.(jpe?g|png|svg|tiff?)$/i, '');
+    let cap = desc ? short(desc, 70).replace(/\s*[—–]\s*당시 사진이 없는.*$/, '') : clean(m.title || '').replace(/\.(jpe?g|png|svg|tiff?)$/i, '');
+    if (cap.length > 80) cap = cap.slice(0, 78).replace(/\s+\S*$/, '') + '…';
     return {
       kind: String(m.kind || 'photo'), title: clean(m.title || m.file), desc, author: author.length > 50 ? author.slice(0, 48) + '…' : author,
       license: shortLicense(m.license), url: m.source_url || '', date: m.date || '',
       image: { src: `img/research/${id}/${m.file}`, width: dim.width, height: dim.height, alt: desc || clean(m.title || ''), caption: cap, credit: [author && (author.length > 40 ? author.slice(0, 38) + '…' : author), shortLicense(m.license)].filter(Boolean).join(' · '), kind: String(m.kind || 'photo') }
     };
-  }).filter(Boolean);
+  }).filter(Boolean), ...refd];
 }
 function loadGenerated(id) {
   const f = path.join(SITE, 'img/generated', id + '.json');
@@ -753,11 +771,13 @@ function commonTail(ctx, S, knobs, extra) {
   const cases = entriesOf(secs['사례 토의']).filter((c) => !(/①/.test(allText(c)) && /정답/.test(allText(c)))).slice(0, 3);
   cases.forEach((c, i) => {
     const sit = field(c, /상황|배경|사례/) || c.text;
-    const qs = (c.fields || []).filter((f) => /질문|과제|물음|토의/.test(f.label)).map((f) => f.text);
+    // "토의: ① … ② …"처럼 한 줄에 여러 질문이면 나눈다
+    const qs = (c.fields || []).filter((f) => /질문|과제|물음|토의/.test(f.label)).flatMap((f) => f.text.split(/\s*[①-⑩]\s*/).map((x) => x.trim()).filter(Boolean));
     const others = (c.fields || []).filter((f) => !/상황|배경|사례|질문|과제|물음|토의/.test(f.label));
     // 사례의 상황은 첫 문장만 자르면 토의 조건이 빠지므로 전체를 싣는다(길면 글자 크기가 줄어든다)
     const body = [{ label: '상황', text: clean(sit), ...(others.length ? { sub: others.map((f) => short((f.label ? f.label + ': ' : '') + f.text, 100)) } : {}) }, ...qs.map((q) => ({ text: clean(q) }))];
     const name = /^(상황|사례|과제)$/.test(c.label) ? '' : stripStep(c.label.replace(/^사례\s*\d+\s*[—–:\-·.]?\s*/, '')) || '';
+    if (!sit && !qs.length) return;
     S('case', 'case', `사례 토의 ${i + 1}${name ? ' · ' + name : ''}`, body, noteOf(c),
       `분임 토의 과제${cases.length > 1 ? ' ' + (i + 1) : ''}입니다. 상황을 먼저 보겠습니다. ${speak(sit)} ` + qs.map((q, k) => `${ORD_N[k] || k + 1 + '번째'} 질문입니다. ${speak(q)}`).join(' ') + ' 조별로 5분 동안 이야기를 나누고 결론을 한 문장으로 정리해 주십시오.',
       ['4~5명씩 조 편성', '상황을 읽고 1분 개인 생각 → 4분 조 토의', '조별 1명이 결론 한 문장 발표', '정답을 정하기보다 판단 근거를 묻기']);
@@ -1072,7 +1092,7 @@ function expandedFilm(ctx, knobs) {
     const p = pool.any();
     if (!p) break;
     S('photo', 'image-full', '실제 역사 자료' + (i ? ` ${i + 1}` : ''), [{ text: p.image.caption }], `${p.desc || p.title}\n출처: ${p.author} · ${p.license} · ${p.url}`,
-      `실제 당시 자료를 보겠습니다. ${speak(p.image.caption)}`, ['영화 장면과 실제 자료를 비교해 보게 하기']);
+      `실제 당시 자료를 보겠습니다. ${speak(p.image.caption)}`, ['영화 장면과 실제 자료를 비교해 보게 하기'], { image: p.image });
   }
   // 실존 인물과 극중 인물
   const csec = secs['실존 인물과 극중 인물'];

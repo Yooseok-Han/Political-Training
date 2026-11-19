@@ -198,8 +198,8 @@ if (imgIdx >= 0 || tblIdx >= 0) {
       await page.waitForFunction(() => { const i = document.querySelector('#preview img.dr-img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 });
       assert(await page.locator('#imageFields').isVisible(), '그림 칸이 안 보임');
       assert((await page.inputValue('#fImageSrc')) === original.slides[imgIdx].image.src, '그림 경로 칸 값 다름');
-      await page.fill('#fImageCaption', '교관이 고친 캡션');
-      assert((await page.locator('#preview').textContent()).includes('교관이 고친 캡션'), '캡션 미리보기 반영 안 됨');
+      await page.fill('#fImageCredit', '교관이 고친 출처');
+      assert((await page.locator('#preview').textContent()).includes('교관이 고친 출처'), '그림 출처 미리보기 반영 안 됨');
       await page.locator('#panel-content .discardDraft').click();
     }
     if (tblIdx >= 0) {

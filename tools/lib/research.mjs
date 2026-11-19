@@ -207,6 +207,17 @@ export function readManifest(dir) {
   } catch { return []; }
 }
 
+/** manifest.json 의 참조 항목 [{ref: '<다른 id>'}] → 참조 id 목록(영화가 관련 전투의 그림을 함께 쓸 때) */
+export function manifestRefs(dir) {
+  const f = path.join(dir, 'manifest.json');
+  if (!fs.existsSync(f)) return [];
+  try {
+    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const arr = Array.isArray(j) ? j : Array.isArray(j.images) ? j.images : [];
+    return [...arr.filter((x) => x && x.ref).map((x) => String(x.ref)), ...(!Array.isArray(j) && j.ref ? [String(j.ref)] : [])];
+  } catch { return []; }
+}
+
 /** 라이선스 표기 줄이기: "CC BY-SA 4.0", "퍼블릭 도메인", "공공누리 제1유형" */
 export function shortLicense(l) {
   const s = String(l || '').trim();

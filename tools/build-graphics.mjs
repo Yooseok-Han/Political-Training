@@ -20,7 +20,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest } from './lib/research.mjs';
+import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs } from './lib/research.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -378,6 +378,16 @@ const files = ['battles', 'films'].flatMap((d) => {
 
 const report = [];
 const ids = new Set();
+// research/images 의 모든 폴더를 복사한다(영화 manifest가 {ref: 전투 id}로 다른 폴더를 가리킬 수 있으므로 자료 파일과 관계없이)
+const copied = new Map();
+if (fs.existsSync(IMG_SRC)) {
+  for (const d of fs.readdirSync(IMG_SRC)) {
+    if (d.startsWith('.') || !fs.statSync(path.join(IMG_SRC, d)).isDirectory()) continue;
+    if (FILTERS.length && !files.some((f) => { const fm = parseFrontmatter(fs.readFileSync(f, 'utf8')).fm; return fm && (fm.id === d || manifestRefs(path.join(IMG_SRC, fm.id)).includes(d)); })) continue;
+    copied.set(d, { ...copyImages(d), refs: manifestRefs(path.join(IMG_SRC, d)) });
+  }
+}
+for (const [d, c] of copied) for (const r of c.refs) if (!fs.existsSync(path.join(IMG_SRC, r))) warnings.push(`${d}: manifest의 ref '${r}' 그림 폴더 없음`);
 for (const file of files) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   const src = fs.readFileSync(file, 'utf8');
@@ -390,11 +400,9 @@ for (const file of files) {
   const accent = accentOf(fm);
   const meta = { id, source: rel, generatedAt: new Date().toISOString() };
   const done = [];
-  // 이미지 복사(같은 id가 영화·전투 양쪽에 있으면 한 번만)
-  if (!ids.has(id)) {
-    const c = copyImages(id);
-    if (c.copied) done.push(`사진 ${c.copied}개${c.shrunk ? `(줄임 ${c.shrunk})` : ''} ${(c.bytes / 1048576).toFixed(1)}MB`);
-  }
+  const c = copied.get(id);
+  if (c && c.copied) done.push(`사진 ${c.copied}개${c.shrunk ? `(줄임 ${c.shrunk})` : ''} ${(c.bytes / 1048576).toFixed(1)}MB`);
+  if (c && c.refs.length) done.push(`그림 참조 ${c.refs.join(', ')}`);
   ids.add(id);
   const outId = kind === 'film' && files.some((f) => f !== file && f.includes('/battles/') && parseFrontmatter(fs.readFileSync(f, 'utf8')).fm?.id === id) ? 'film-' + id : id;
   // 위치도

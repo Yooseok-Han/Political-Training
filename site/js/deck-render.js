@@ -335,9 +335,10 @@
       out.push(rect(box.x, box.y, box.w, box.h, 'EEF0F3', { radius: 0.06 }));
       out.push(textBox(box.x, box.y, box.w, box.h, [para([run('그림 없음 — 편집기에서 그림 경로를 넣으세요', { color: th.muted })])], { size: 12, align: 'center', valign: 'middle', role: 'placeholder' }));
     }
-    var credit = [img.caption, img.credit].filter(Boolean).join('  ·  ');
+    // 캡션을 본문에 따로 보여 주는 레이아웃(image-full)은 아래 줄에 출처만 쓴다
+    var credit = (o.noCaption ? [img.credit] : [img.caption, img.credit]).filter(Boolean).join('  ·  ');
     if (credit && credH) {
-      var cw = Math.max(box.w, Math.min(area.w, 6));
+      var cw = o.align === 'center' ? area.w : Math.max(box.w, Math.min(area.w, 6));
       var cx = o.align === 'center' ? area.x + (area.w - cw) / 2 : (o.align === 'right' ? area.x + area.w - cw : box.x);
       var ps = [para([run(credit, { color: th.muted })])];
       var cf = fitSize(ps, cw, credH, 9.5, 7);
@@ -545,7 +546,7 @@
       var capH = capPs.length ? Math.min(1.1, 0.42 + 0.3 * (capPs.length - 1)) : 0;
       var credH = 0.3;
       var area = { x: CONTENT.x, y: CONTENT.y, w: CONTENT.w, h: CONTENT.h - capH - credH - (capH ? 0.08 : 0) };
-      imageBlock(slide.image, area, th, out, { credH: credH, align: 'center' });
+      imageBlock(slide.image, area, th, out, { credH: credH, align: 'center', noCaption: capPs.length > 0 });
       if (capPs.length) {
         var f = fitSize(capPs, CONTENT.w, capH, 18, 10);
         out.push(textBox(CONTENT.x, CONTENT.y + CONTENT.h - capH, CONTENT.w, capH, capPs, { size: f.size, valign: 'middle', align: 'center', ref: 'body.0', overflow: f.overflow }));
