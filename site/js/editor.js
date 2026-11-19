@@ -20,8 +20,52 @@
 
   var LAYOUT_NAMES = {
     title: '표지', agenda: '순서', text: '강조 글', bullets: '글머리 목록', timeline: '전개(타임라인)',
-    'two-column': '두 칸 비교', quote: '인용', person: '인물', lesson: '교훈', discussion: '토의 질문', quiz: '퀴즈', sources: '출처'
+    'two-column': '두 칸 비교', quote: '인용', person: '인물', lesson: '교훈', discussion: '토의 질문', quiz: '퀴즈', sources: '출처',
+    objectives: '학습 목표', 'image-full': '사진+캡션', 'image-side': '사진+본문', map: '위치도+설명', chart: '도표+설명', table: '표', 'case': '사례 토의', credits: '이미지 출처'
   };
+  var IMAGE_LAYOUTS = R.IMAGE_LAYOUTS || ['image-full', 'image-side', 'map', 'chart'];
+  // 표 ↔ 글: "a | b | c" 줄
+  function tableToText(t) { return t ? [t.columns || []].concat(t.rows || []).map(function (r) { return r.join(' | '); }).join('\n') : ''; }
+  function textToTable(txt) {
+    var lines = String(txt || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return l.split('|').map(function (c) { return c.trim(); }); });
+    if (!lines.length) return { columns: [], rows: [] };
+    var n = Math.max.apply(null, lines.map(function (r) { return r.length; }));
+    lines = lines.map(function (r) { while (r.length < n) r.push(''); return r; });
+    return { columns: lines[0], rows: lines.slice(1) };
+  }
+  /** 그림 원본 크기(비율 유지 배치용)를 읽어 채운다 */
+  function probeImage(img) {
+    if (typeof Image === 'undefined' || img._probing) return;
+    Object.defineProperty(img, '_probing', { value: true, enumerable: false });
+    var el = new Image();
+    el.onload = function () {
+      if (!state.draft || !state.draft.image || state.draft.image.src !== img.src) return;
+      state.draft.image.width = el.naturalWidth; state.draft.image.height = el.naturalHeight;
+      renderPreview(); renderThumbsOne();
+    };
+    el.src = img.src;
+  }
+  /** 이 덱에서 고를 수 있는 그림: site/img/research/<id>/manifest.json + site/img/generated/<id>.json */
+  function loadImageChoices(id) {
+    state.imageChoices = [];
+    function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    var rid = String(id || '').replace(/^film-/, '');
+    return Promise.all([get('img/research/' + encodeURIComponent(rid) + '/manifest.json'), get('img/generated/' + encodeURIComponent(id) + '.json')]).then(function (res) {
+      var list = [];
+      (Array.isArray(res[0]) ? res[0] : (res[0] && res[0].images) || []).forEach(function (m) {
+        if (!m || !m.file) return;
+        var author = String(m.author || '').split('\n')[0].trim();
+        list.push({ label: '사진: ' + (String(m.description || m.title || m.file).split(/ \/ 원 설명|\n/)[0]).slice(0, 60), image: { src: 'img/research/' + rid + '/' + m.file, caption: String(m.description || m.title || '').split(/ \/ 원 설명|\n/)[0].slice(0, 70), credit: [author, m.license].filter(Boolean).join(' · '), alt: m.title || '', kind: m.kind || 'photo' } });
+      });
+      var g = res[1] || {};
+      [['map', '위치도'], ['timeline', '연표'], ['forces', '전력 막대 도표']].forEach(function (k) {
+        var x = g[k[0]]; if (!x) return;
+        list.push({ label: '생성 그림: ' + k[1], image: { src: x.file, width: x.width, height: x.height, caption: x.caption, credit: x.credit, alt: x.caption, kind: 'generated-' + k[0] } });
+      });
+      state.imageChoices = list;
+      return list;
+    });
+  }
 
   var state = { deck: null, original: null, sel: 0, draft: null, proposal: null, presets: null, schema: null, sourceText: null, busy: false };
   var $ = function (id) { return document.getElementById(id); };
@@ -118,6 +162,7 @@
     var url = new URL(location.href);
     if (url.searchParams.get('id') !== state.deck.id) { url.searchParams.set('id', state.deck.id); history.replaceState(null, '', url); }
     renderAll();
+    loadImageChoices(state.deck.id).then(function () { renderForm(); });
   }
 
   // ------------------------------------------------------------ 그리기
@@ -181,6 +226,15 @@
     $('deckFields').hidden = !showDeck;
     var dd = state.draftDeck || state.deck;
     $('fDeckTitle').value = dd.title; $('fDeckSubtitle').value = dd.subtitle;
+    var hasImg = IMAGE_LAYOUTS.indexOf(s.layout) >= 0 || !!(s.image && s.image.src);
+    $('imageFields').hidden = !hasImg;
+    var im = s.image || {};
+    $('fImageSrc').value = im.src || ''; $('fImageCaption').value = im.caption || ''; $('fImageCredit').value = im.credit || '';
+    $('fImagePick').innerHTML = '<option value="">— 고르기 —</option>' + (state.imageChoices || []).map(function (c, k) {
+      return '<option value="' + k + '"' + (c.image.src === im.src ? ' selected' : '') + '>' + C.esc(c.label) + '</option>';
+    }).join('');
+    $('tableFields').hidden = s.layout !== 'table';
+    $('fTable').value = tableToText(s.table);
     $('items').innerHTML = (s.body || []).map(function (it, i) { return itemHtml(it, i, s.layout); }).join('');
     $('items').querySelectorAll('input, textarea').forEach(function (el) { el.disabled = !!state.proposal; });
     $('fNotes').value = s.notes || '';
@@ -215,6 +269,18 @@
       if (get('answer').trim()) it.answer = get('answer');
       return it;
     });
+    if (!$('imageFields').hidden) {
+      var src = $('fImageSrc').value.trim();
+      if (src) {
+        var prev = s.image && s.image.src === src ? s.image : {};
+        var pick = (state.imageChoices || []).filter(function (c) { return c.image.src === src; })[0];
+        s.image = Object.assign({}, pick ? pick.image : {}, prev, { src: src, caption: $('fImageCaption').value, credit: $('fImageCredit').value });
+        if (!s.image.width) delete s.image.width;
+        if (!s.image.height) delete s.image.height;
+      } else delete s.image;
+    }
+    if (s.layout === 'table') s.table = textToTable($('fTable').value);
+    if (s.image && s.image.src && !s.image.width) probeImage(s.image);
     s.script = {
       text: $('sText').value,
       minutes: Math.max(0, parseFloat($('sMinutes').value) || 0),
@@ -246,7 +312,8 @@
   }
   function describeDraft(before, after) {
     var parts = [];
-    if (before.title !== after.title || stable(before.body) !== stable(after.body) || before.layout !== after.layout) parts.push('슬라이드 글');
+    if (before.title !== after.title || stable(before.body) !== stable(after.body) || before.layout !== after.layout || stable(before.table) !== stable(after.table)) parts.push('슬라이드 글');
+    if (stable(before.image) !== stable(after.image)) parts.push('그림');
     if (before.notes !== after.notes) parts.push('노트');
     if (stable(before.script) !== stable(after.script)) parts.push('발표 대본');
     return parts;
@@ -259,7 +326,7 @@
     var deckChanged = state.draftDeck && (state.draftDeck.title !== state.deck.title || state.draftDeck.subtitle !== state.deck.subtitle);
     if (!parts.length && !deckChanged) { state.draft = null; state.draftDeck = null; renderAll(); return; }
     var nd = C.clone(state.deck); delete nd.history;
-    if (parts.indexOf('슬라이드 글') >= 0 || parts.indexOf('발표 대본') >= 0) after.origin = 'instructor';
+    if (parts.indexOf('슬라이드 글') >= 0 || parts.indexOf('발표 대본') >= 0 || parts.indexOf('그림') >= 0) after.origin = 'instructor';
     nd.slides[state.sel] = after;
     if (deckChanged) { nd.title = state.draftDeck.title; nd.subtitle = state.draftDeck.subtitle; parts.push('덱 제목·부제'); }
     var n = state.sel + 1;
@@ -271,11 +338,14 @@
   // 장 구조 바꾸기
   function newSlide(layout) {
     var presets = state.presets || { byLayout: {} };
-    return {
+    var s = {
       layout: layout, title: '새 장', body: [{ text: '' }], notes: '',
       script: { text: '', minutes: 2, cues: [], transition: '' },
       prompts: C.clone((presets.byLayout || {})[layout] || []), origin: 'instructor'
     };
+    if (layout === 'table') s.table = { columns: ['구분', '', ''], rows: [['', '', '']] };
+    if (layout === 'case') s.body = [{ label: '상황', text: '' }, { text: '' }];
+    return s;
   }
   function structural(fn, summary) {
     flushDraft();
@@ -428,6 +498,7 @@
       '5. 장마다 script(구어체 발표 대본: text, minutes, cues, transition)를 유지합니다. 글을 바꾼 장은 대본도 맞게 고치고, 장을 줄이거나 늘리면 각 장 minutes와 연결 멘트(transition)를 맞춥니다. 시간 요청이 없으면 덱 합계는 약 50분입니다.',
       '6. 장마다 prompts(추천 수정 프롬프트 3~5개)와 deckPrompts는 요청이 없으면 그대로 둡니다. 새 장에는 성격에 맞는 prompts를 3개 넣습니다.',
       '7. 퀴즈 정답은 body 항목의 answer에 둡니다(슬라이드에는 숨겨지고 노트에 들어갑니다). 슬라이드 글은 짧게, 자세한 설명은 notes와 script에 둡니다.',
+      '8. 장의 image(그림 경로·캡션·출처)와 table(표)은 요청이 없으면 그대로 둡니다. 그림 경로를 새로 지어내지 않습니다(덱에 이미 있는 경로만 옮기거나 뺄 수 있음). 그림을 쓰는 장의 출처 표기(credit)와 마지막 \'이미지 출처\' 장은 지우지 않습니다. table의 칸 글은 원본 자료의 표에 있는 사실만 씁니다.',
       '',
       '<current_deck>', deckJson, '</current_deck>',
       '',
@@ -544,15 +615,30 @@
     flushDraft();
     var btn = $('exportPptx');
     btn.disabled = true;
-    loadPptxGen().then(function (PptxGenJS) {
+    Promise.all([loadPptxGen(), imagesAsData(state.deck)]).then(function (res) {
+      var PptxGenJS = res[0], data = res[1];
       var pptx = new PptxGenJS();
-      R.renderPptx(pptx, state.deck);
+      // 그림은 미리 읽어 data URL로 넣는다(파일이 없으면 자리표시로 그린다)
+      R.renderPptx(pptx, state.deck, { resolveImage: function (src) { return data[src] ? { data: data[src] } : null; } });
       // 글꼴이 없는 PC에서 맑은 고딕으로 대체되도록 글꼴 정보를 고쳐서 내려받는다(JSZip은 pptxgen.bundle.js에 들어 있음).
       if (!window.JSZip) return pptx.writeFile({ fileName: state.deck.id + '.pptx' });
       return R.writePptx(pptx, window.JSZip, 'blob').then(function (blob) { C.download(state.deck.id + '.pptx', blob, blob.type); });
     }).then(function () { notice('PPTX를 내려받았습니다(대본은 슬라이드 노트에 들어 있습니다).'); })
       .catch(function (e) { notice(e.message, true); })
       .finally(function () { btn.disabled = false; });
+  }
+  /** 덱에 쓰인 그림 → {src: dataURL} (못 읽은 그림은 빠짐) */
+  function imagesAsData(deck) {
+    var srcs = [];
+    (deck.slides || []).forEach(function (sl) { if (sl.image && sl.image.src && srcs.indexOf(sl.image.src) < 0) srcs.push(sl.image.src); });
+    var out = {};
+    return Promise.all(srcs.map(function (src) {
+      return fetch(src).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (b) {
+        // 서버가 그림 형식을 잘못 알려 줘도 확장자로 형식을 정한다(PPTX 안 파일 확장자가 여기서 정해짐)
+        var ext = (String(src).match(/\.(png|jpe?g|gif|webp|svg)(?:[?#]|$)/i) || [, 'png'])[1].toLowerCase().replace('jpg', 'jpeg');
+        return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { out[src] = String(fr.result).replace(/^data:[^;,]*/, 'data:image/' + (ext === 'svg' ? 'svg+xml' : ext)); ok(); }; fr.onerror = function () { ok(); }; fr.readAsDataURL(b); });
+      }).catch(function () { /* 없는 그림 */ });
+    })).then(function () { return out; });
   }
   function exportJson() {
     flushDraft();
@@ -601,6 +687,8 @@
       var ref = t.dataset.ref;
       if (ref === 'title') { $('fTitle').focus(); return; }
       if (ref === 'subtitle') { $('fDeckSubtitle').focus(); return; }
+      if (ref === 'image') { if (!$('imageFields').hidden) $('fImageSrc').focus(); return; }
+      if (/^table\./.test(ref)) { $('fTable').focus(); return; }
       var p = e.target.closest('[data-item]');
       var idx = p ? +p.dataset.item : +(ref.split('.')[1] || 0);
       var box = $('items').querySelector('.item-box[data-item="' + idx + '"]');
@@ -612,6 +700,14 @@
       }
     });
     ['content', 'script', 'prompts'].forEach(function (t) { $('tab-' + t).addEventListener('click', function () { showTab(t); }); });
+    $('fImagePick').addEventListener('change', function (e) {
+      e.stopPropagation();
+      var c = (state.imageChoices || [])[+this.value];
+      if (!c || this.value === '') return;
+      $('fImageSrc').value = c.image.src; $('fImageCaption').value = c.image.caption || ''; $('fImageCredit').value = c.image.credit || '';
+      var d = ensureDraft(); d.image = C.clone(c.image);
+      onFormInput();
+    });
     ['panel-content', 'panel-script'].forEach(function (id) {
       $(id).addEventListener('input', onFormInput);
       $(id).addEventListener('change', function (e) { if (e.target.id === 'fLayout') onFormInput(); });

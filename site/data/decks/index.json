@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T14:52:59.673Z",
+  "generatedAt": "2026-11-18T20:00:38.787Z",
   "decks": [
     {
       "id": "1917",
@@ -393,7 +393,7 @@
         "#청산리대첩"
       ],
       "source": "research/battles/07-cheongsanri.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/cheongsanri.json",
@@ -1124,7 +1124,7 @@
         "#진주대첩"
       ],
       "source": "research/battles/04-jinju-1592.md",
-      "slides": 12,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/jinju-1592.json",

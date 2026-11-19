@@ -1,0 +1,46 @@
+{
+  "id": "second-yeonpyeong-naval-battle",
+  "source": "research/battles/22-second-yeonpyeong-naval-battle.md",
+  "generatedAt": "2026-11-18T20:06:59.972Z",
+  "timeline": {
+    "file": "img/generated/second-yeonpyeong-naval-battle-timeline.png",
+    "width": 1600,
+    "height": 596,
+    "items": [
+      {
+        "when": "1999-06-15",
+        "what": "제1연평해전 — 북한 어뢰정 1척 격침"
+      },
+      {
+        "when": "2002-06-29 09:54",
+        "what": "북한 경비정, 연평도 인근 NLL 침범 시작"
+      },
+      {
+        "when": "2002-06-29 10:25",
+        "what": "북한 경비정(등산곶 684호), 근접 차단 중인 참수리 357호에 기습 집중사격"
+      },
+      {
+        "when": "2002-06-29 10:25 이후",
+        "what": "357·358호 대응사격, 제천함·진해함과 고속정 4척 투입해 격파사격"
+      },
+      {
+        "when": "2002-06-29 10:56",
+        "what": "31분 교전 종료, 684호 반파된 채 북으로 퇴각. 357호 예인 중 침몰"
+      },
+      {
+        "when": "2002-09-20",
+        "what": "의무병 박동혁 병장, 치료 중 숨짐(83~84일 만, 보도별 차이)"
+      },
+      {
+        "when": "2007-06-28",
+        "what": "유도탄고속함 1번함 '윤영하함' 진수"
+      },
+      {
+        "when": "2008-04",
+        "what": "'서해교전'을 '제2연평해전'으로 명명, 추모행사 정부기념행사로 승격"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

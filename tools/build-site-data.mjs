@@ -5,7 +5,7 @@
  *   research/battles/*.md → site/data/battles.json
  *   research/films/*.md   → site/data/films.json
  *   research/TAGS.md      → site/data/synonyms.json (표준 태그 분류 + 연관어 사전)
- *   research/**           → site/research/** (원본 사본: site/ 폴더만 배포해도 편집기가 원본을 읽도록)
+ *   research/**           → site/research/** (원본 글 사본: site/ 폴더만 배포해도 편집기가 원본을 읽도록. images/ 는 빼고 — 그림은 npm run graphics가 site/img/research/ 로 복사)
  *
  * 규칙
  *  - research/ 파일은 읽기만 한다. 내용은 원문 그대로 옮기고(사실·수치를 만들지 않는다),
@@ -355,7 +355,9 @@ function buildSynonyms() {
 function copyResearch() {
   const dest = path.join(SITE, 'research');
   fs.rmSync(dest, { recursive: true, force: true });
-  fs.cpSync(RESEARCH, dest, { recursive: true, filter: (p) => !path.basename(p).startsWith('.') });
+  // research/images 는 tools/build-graphics.mjs가 site/img/research/ 로 따로 복사한다(크기를 줄여서). 여기서는 글 자료만.
+  const images = path.join(RESEARCH, 'images');
+  fs.cpSync(RESEARCH, dest, { recursive: true, filter: (p) => !path.basename(p).startsWith('.') && p !== images && !p.startsWith(images + path.sep) });
   return dest;
 }
 

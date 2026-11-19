@@ -29,7 +29,7 @@ execFileSync(path.join(ROOT, 'node_modules/.bin/esbuild'), [
 const pptxBundle = path.join(ROOT, 'node_modules/pptxgenjs/dist/pptxgen.bundle.js');
 
 // ---------------------------------------------------------------- 정적 서버(저장소 루트)
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const f = path.join(ROOT, p);
@@ -188,6 +188,33 @@ function proposalFrom(d, edit) {
   return JSON.stringify(out);
 }
 
+const imgIdx = original.slides.findIndex((s) => s.image && s.image.src);
+const tblIdx = original.slides.findIndex((s) => s.layout === 'table');
+if (imgIdx >= 0 || tblIdx >= 0) {
+  await check('그림·표 장: 미리보기 그림 표시, 그림·표 칸 편집', async () => {
+    await page.click('#tab-content');
+    if (imgIdx >= 0) {
+      await page.click(`#thumbs li:nth-child(${imgIdx + 1}) button`);
+      await page.waitForFunction(() => { const i = document.querySelector('#preview img.dr-img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 });
+      assert(await page.locator('#imageFields').isVisible(), '그림 칸이 안 보임');
+      assert((await page.inputValue('#fImageSrc')) === original.slides[imgIdx].image.src, '그림 경로 칸 값 다름');
+      await page.fill('#fImageCaption', '교관이 고친 캡션');
+      assert((await page.locator('#preview').textContent()).includes('교관이 고친 캡션'), '캡션 미리보기 반영 안 됨');
+      await page.locator('#panel-content .discardDraft').click();
+    }
+    if (tblIdx >= 0) {
+      await page.click(`#thumbs li:nth-child(${tblIdx + 1}) button`);
+      assert(await page.locator('#tableFields').isVisible(), '표 칸이 안 보임');
+      const t = await page.inputValue('#fTable');
+      assert(t.split('\n').length === original.slides[tblIdx].table.rows.length + 1, '표 글 행 수 다름');
+      await page.fill('#fTable', t + '\n시험 행 | 가 | 나');
+      assert((await page.locator('#preview').textContent()).includes('시험 행'), '표 미리보기 반영 안 됨');
+      await page.locator('#panel-content .discardDraft').click();
+    }
+    assert(!(await page.locator('#dirtyMark').isVisible()), '변경 취소 후에도 저장 안 된 표시');
+  });
+}
+
 await check('Claude 요청(가짜 응답): 수정안 표시 → 취소', async () => {
   await page.locator('#keyBox summary').click();
   await page.fill('#apiKey', 'sk-ant-test-dummy');
@@ -205,7 +232,8 @@ await check('Claude 요청(가짜 응답): 수정안 표시 → 취소', async (
   assert(req.output_config && req.output_config.format && req.output_config.format.type === 'json_schema', 'output_config.format 없음');
   assert(req.stream === true, '스트리밍 아님');
   assert(/<current_deck>/.test(typeof req.system === 'string' ? req.system : JSON.stringify(req.system)), '시스템 프롬프트에 덱 없음');
-  assert(/명량/.test(typeof req.system === 'string' ? req.system : JSON.stringify(req.system)) && /research_source/.test(JSON.stringify(req.system)), '시스템 프롬프트에 원본 자료 없음');
+  const sys = typeof req.system === 'string' ? req.system : JSON.stringify(req.system);
+  assert(sys.includes(original.title.slice(0, 2)) && /research_source/.test(sys) && /title:/.test(sys.split('<research_source')[1] || ''), '시스템 프롬프트에 원본 자료 없음');
   await page.screenshot({ path: path.join(OUTDIR, '02-proposal.png') });
   const n = await histLen();
   await page.click('#cancelProposal');
@@ -242,10 +270,12 @@ await check('거절(stop_reason=refusal) 안내', async () => {
 await check('PPTX 내려받기(브라우저 PptxGenJS)', async () => {
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#exportPptx')]);
   const f = path.join(OUTDIR, 'browser-export.pptx'); await dl.saveAs(f);
-  const out = execFileSync('python3', ['-c', `from pptx import Presentation;p=Presentation(${JSON.stringify(f)});print(len(p.slides));print('[발표 대본' in p.slides[2].notes_slide.notes_text_frame.text)`]).toString().trim().split('\n');
+  const out = execFileSync('python3', ['-c', `from pptx import Presentation;p=Presentation(${JSON.stringify(f)});print(len(p.slides));print('[발표 대본' in p.slides[2].notes_slide.notes_text_frame.text);print(sum(1 for s in p.slides for sh in s.shapes if sh.shape_type==13))`]).toString().trim().split('\n');
   const d = await deckState();
   assert(+out[0] === d.slides.length, `장 수 다름 ${out[0]} vs ${d.slides.length}`);
   assert(out[1] === 'True', '노트에 대본 없음');
+  const want = d.slides.filter((s) => s.image && s.image.src).length;
+  assert(+out[2] === want, `PPTX 그림 수 ${out[2]} ≠ 그림 장 ${want}`);
 });
 
 await check('덱 JSON 내려받기 → 다시 불러오기', async () => {

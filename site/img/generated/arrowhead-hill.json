@@ -1,0 +1,65 @@
+{
+  "id": "arrowhead-hill",
+  "source": "research/battles/13-arrowhead-hill.md",
+  "generatedAt": "2026-11-18T20:06:58.227Z",
+  "map": {
+    "file": "img/generated/arrowhead-hill-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 38.28,
+        "lon": 127.2,
+        "label": ""
+      }
+    ],
+    "place": "강원도 철원군 비무장지대 내 화살머리고지",
+    "caption": "위치도(개념) — 강원도 철원군 비무장지대 내 화살머리고지",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/arrowhead-hill-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1951~1953",
+        "what": "화살머리고지 일대 네 차례 전투 (경남신문)"
+      },
+      {
+        "when": "1952-10-06~09(10)",
+        "what": "프랑스 대대, 매일 밤 중공군 대대·중대 공격 격퇴 — 백마고지 방어와 동시 (영문 위키, 국방부 1974 인용, 단서)"
+      },
+      {
+        "when": "1952-12",
+        "what": "국군 제2사단, 미 제3사단으로부터 방어 인수"
+      },
+      {
+        "when": "1953-06-29",
+        "what": "중공군 공격, 정전 직전 격전 시작"
+      },
+      {
+        "when": "1953-07-11",
+        "what": "두 번째 큰 교전"
+      },
+      {
+        "when": "1953-07-27",
+        "what": "정전협정 체결, 고지는 DMZ 안에 남음"
+      },
+      {
+        "when": "2018-09-19",
+        "what": "9·19 남북 군사합의, 화살머리고지 남북 공동유해발굴 대상지 지정"
+      },
+      {
+        "when": "2018-10~11",
+        "what": "지뢰 제거 중 유해 발견 (영문 위키 'Battle of White Horse', 단서)"
+      },
+      {
+        "when": "2019-04-01~2021-06-24",
+        "what": "국방부 단독 발굴, 국군 전사자 9명 신원 확인 (윤지원 2022)"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

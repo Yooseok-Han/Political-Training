@@ -1,0 +1,46 @@
+{
+  "id": "first-yeonpyeong-naval-battle",
+  "source": "research/battles/21-first-yeonpyeong-naval-battle.md",
+  "generatedAt": "2026-11-18T20:06:59.864Z",
+  "timeline": {
+    "file": "img/generated/first-yeonpyeong-naval-battle-timeline.png",
+    "width": 1600,
+    "height": 528,
+    "items": [
+      {
+        "when": "1953-08-30",
+        "what": "유엔군사령관, 서해 북방한계선(NLL) 설정(한국민족문화대백과사전 「연평·대청해전」)"
+      },
+      {
+        "when": "1999-06-07",
+        "what": "북한 경비정 3척, 연평도 서북쪽 10km 해상에서 NLL 3.5km 침범"
+      },
+      {
+        "when": "1999-06-08",
+        "what": "북한 경비정 4척·어선 10척, NLL 남쪽 9km까지 침범"
+      },
+      {
+        "when": "1999-06-09",
+        "what": "북한 고속정이 우리 고속정에 충돌"
+      },
+      {
+        "when": "1999-06-11",
+        "what": "해군, 북한 경비정 4척에 함미 충돌작전"
+      },
+      {
+        "when": "1999-06-15 08:45경",
+        "what": "북한 경비정 7척 충돌공격, 아군 맞충돌"
+      },
+      {
+        "when": "1999-06-15 09:28",
+        "what": "북한 함정 선제 사격, 아군 즉각 대응사격"
+      },
+      {
+        "when": "1999-06-15 09:42",
+        "what": "14분 교전 종료, 북한 함정 북으로 도주"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

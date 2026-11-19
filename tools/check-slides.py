@@ -5,6 +5,7 @@
 - 글 상자마다 실제 글꼴 폭(PIL)으로 줄바꿈을 계산해 상자 높이를 넘는지 본다.
   글꼴은 글자 조각(run)에 지정된 것(Pretendard·Black Han Sans, 저장소 fonts/ 폴더)으로 재고,
   없으면 맑은 고딕 → 시스템 한글 글꼴 순으로 잰다. (deck-render.js의 추정과 별개인 독립 점검)
+- 그림 점검: 덱 JSON에 그림이 있는 장은 PPTX에 그림이 실제로 들어갔는지, 파일 하나가 30MB를 넘지 않는지 본다.
 - 글꼴 지정 점검: 본문 Pretendard·제목 Black Han Sans가 쓰였는지, 글꼴이 없을 때 맑은 고딕으로
   대체되도록 한글 문자 집합(charset -127)과 맑은 고딕 PANOSE가 붙어 있는지 본다.
 사용: python3 tools/check-slides.py [id ...]
@@ -33,6 +34,7 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
 ]
+MAX_MB = 30  # PPTX 1개 최대 크기
 LINE_FACTOR = 1.2 * 1.1  # 글꼴 기본 줄 높이 × PPTX 줄 간격 배수(1.1)
 
 _font_cache = {}
@@ -123,6 +125,9 @@ def main():
     faces = {}
     for f in files:
         deck_path = DECKS / f"{f.stem}.json"
+        size_mb = f.stat().st_size / 1048576
+        if size_mb > MAX_MB:
+            problems.append(f"{f.stem}: 파일 크기 {size_mb:.1f}MB > {MAX_MB}MB (그림 크기를 줄이세요)")
         prs = Presentation(str(f))
         n = len(prs.slides)
         total_slides += n
@@ -132,6 +137,13 @@ def main():
                 problems.append(f"{f.stem}: 장 수 {n} ≠ 덱 {len(deck['slides'])}")
         else:
             problems.append(f"{f.stem}: 덱 JSON 없음")
+            deck = None
+        # 그림 장: 덱 JSON에 그림이 있는 장은 PPTX에도 그림(사진 도형)이 있어야 한다
+        if deck:
+            for i, (sd, s) in enumerate(zip(deck["slides"], prs.slides), 1):
+                if (sd.get("image") or {}).get("src"):
+                    if not any(sh.shape_type == 13 for sh in s.shapes):
+                        problems.append(f"{f.stem} #{i}: 덱에는 그림({sd['image']['src']})이 있는데 PPTX에 그림 없음(파일 없음?)")
         for i, s in enumerate(prs.slides, 1):
             notes = s.notes_slide.notes_text_frame.text if s.has_notes_slide else ""
             if "[발표 대본" not in notes:
@@ -160,7 +172,7 @@ def main():
         for p in problems:
             print("  -", p)
         sys.exit(1)
-    print("문제 없음: 장 수 일치, 모든 장에 노트·대본, 글 넘침 없음, 글꼴 지정·대체(맑은 고딕) 정상")
+    print("문제 없음: 장 수 일치, 모든 장에 노트·대본, 글 넘침 없음, 그림 포함·크기 정상, 글꼴 지정·대체(맑은 고딕) 정상")
 
 
 if __name__ == "__main__":

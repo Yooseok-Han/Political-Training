@@ -12,13 +12,17 @@
 research/                 원 자료(마크다운) — 사이트 데이터의 유일한 출처
   battles/*.md            전투사 (frontmatter: id, title, scope, era, branch, date, tags, keywords, themes …)
   films/*.md              전쟁사 영화·드라마 (related_battle로 전투와 연결)
+  images/<id>/            사진·지도·초상 등(퍼블릭 도메인·CC·공공누리 제1유형) + manifest.json(제목·저작자·라이선스·원본 주소·종류)
   TAGS.md                 해시태그 사전 + 연관어(문장 검색용)
 tools/
   build-site-data.mjs     npm run data   research → site/data/*.json + site/research/ 사본
-  build-decks.mjs         npm run decks  research → site/data/decks/<id>.json (슬라이드 덱 초안)
+  build-graphics.mjs      npm run graphics  research/images → site/img/research/<id>/ 복사(큰 그림은 줄임),
+                          frontmatter coords·timeline·전력 비교 표 → site/img/generated/<id>-map|timeline|forces.png (+ <id>.json 설명)
+  build-decks.mjs         npm run decks  research → site/data/decks/<id>.json (슬라이드 덱 초안: 기본 10~14장, 심화 절이 있으면 확장판 28~32장)
+  lib/research.mjs        research 공용 파서(coords·timeline·표·수치·그림 크기·manifest)
   build-slides.mjs        npm run slides 덱 JSON → site/slides/<id>.pptx
   build-index.mjs         npm run index  research → research/INDEX.md (자료 목록 표)
-  check-slides.py         npm run check:slides  PPTX 장 수·노트·글 넘침·글꼴 점검
+  check-slides.py         npm run check:slides  PPTX 장 수·노트·글 넘침·글꼴·그림 포함·파일 크기(30MB) 점검
 fonts/                    교육장 PC 설치용 글꼴(Black Han Sans, Pretendard)과 OFL 라이선스 전문
 firestore.rules           좋아요·문의 Firestore 보안 규칙
 docs/
@@ -43,7 +47,9 @@ site/                     ← 이 폴더만 배포
   data/battles.json films.json synonyms.json   ← npm run data 가 생성 (손으로 고치지 않음)
   data/feedback-config.json                    ← 좋아요·문의 저장소 설정(Firebase)
   data/decks/<id>.json, data/decks/index.json  ← npm run decks
-  slides/<id>.pptx                             ← npm run slides
+  slides/<id>.pptx                             ← npm run slides (그림 포함)
+  img/research/<id>/                           ← npm run graphics 가 research/images 에서 복사(덱 JSON이 이 경로를 참조)
+  img/generated/<id>-*.png, <id>.json          ← npm run graphics 가 만든 위치도·연표·막대 도표
   research/                                    ← npm run data 가 복사한 원 자료 사본(편집기가 읽음)
 ```
 
@@ -77,11 +83,14 @@ npx serve site        # http://localhost:3000
    - 절 제목(`## 한 줄 요약`, `## 전개`, `## 정신전력 교훈`, `## 토의 질문`, `## 퀴즈`, `## 출처` …, 영화는 `## 사실과 각색` 아래 `### 사실에 가까운 부분`/`### 각색·창작된 부분`)을 지킵니다.
    - 영화는 `related_battle: <전투 id>`로 전투와 서로 링크됩니다.
    - 학술 논문은 `## 참고 논문` 절에 적습니다(슬라이드 마지막 '출처와 참고 논문' 장에 서지가 들어갑니다).
-2. **`npm run build`** — 아래 네 단계를 차례로 실행합니다.
-   1. `npm run data` — 사이트 데이터·연관어 사전 생성, `site/research/` 사본 갱신. 빠진 절·잘못된 연결은 경고로 알려 줍니다.
-   2. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성. 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`.
-   3. `npm run slides` — PPTX 생성, `data/decks/index.json` 갱신.
-   4. `npm run index` — `research/INDEX.md`(번호·전투명·구분·군별·시대·날짜·주제 태그·[확인 필요] 수·참고 논문 수, 영화 표) 갱신.
+   - **확장판(28~32장)**: 심화 절(`## 시대 배경`, `## 전략적 상황`, `## 양측 전력 비교`(표), `## 지형과 기상`, `## 주요 무기와 장비`, `## 상세 전개`, `## 결정적 순간 분석`, `## 인물 열전`, `## 전후 영향`, `## 기억과 기념`, `## 오늘의 의미`, `## 사례 토의` / 영화: `## 제작 배경`, `## 실제 역사 상세`, `## 실존 인물과 극중 인물`(표), `## 장면별 교육 활용`, `## 사실과 각색 상세`, `## 군별 활용 포인트`) 가운데 3개 이상이 있으면 확장판으로 만듭니다. 없는 절은 장을 만들지 않고, 32장을 넘으면 막대 도표·인용 장·두 번째 장부터 빼고 상세 전개를 두 단계씩 묶습니다(최소 6장).
+   - frontmatter `coords: [위도, 경도]` → 위치도(개념), `timeline:`(목록, `"1597-09-16 06:00: 내용"` 또는 `{time, event}`) → 연표, `## 양측 전력 비교` 표의 병력·함선 수치 → 막대 도표(출처마다 다른 값은 범위 막대, `[확인 필요]` 칸·종류가 섞인 칸은 뺌). 사진은 `research/images/<id>/manifest.json`의 종류(kind)·이름으로 전개·인물·무기·기념 장에 배치하고, 장 아래 짧은 출처(저작자·라이선스)와 마지막 '이미지 출처' 장(제목·저작자·라이선스·원본 주소)을 붙입니다. AI가 상상으로 그린 그림은 쓰지 않습니다.
+2. **`npm run build`** — 아래 다섯 단계를 차례로 실행합니다(data → graphics → decks → slides → index).
+   1. `npm run data` — 사이트 데이터·연관어 사전 생성, `site/research/` 사본 갱신(그림 제외). 빠진 절·잘못된 연결은 경고로 알려 줍니다.
+   2. `npm run graphics` — 그림 복사·위치도·연표·막대 도표 생성(덱보다 먼저: 덱이 그림 크기·설명을 읽음).
+   3. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성. 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`.
+   4. `npm run slides` — PPTX 생성(그림 포함, 30MB 넘으면 실패 표시), `data/decks/index.json` 갱신.
+   5. `npm run index` — `research/INDEX.md`(번호·전투명·구분·군별·시대·날짜·주제 태그·[확인 필요] 수·참고 논문 수, 영화 표) 갱신.
 3. `npm run check:slides`와 `npm run test:editor`로 점검하고, 로컬에서 확인한 뒤 커밋·배포합니다.
 
 ### 교육장 PC에 글꼴 설치
@@ -104,6 +113,7 @@ npx serve site        # http://localhost:3000
 - `editor.html`의 'Claude에게 수정 요청'은 브라우저에서 Anthropic API를 직접 부릅니다. 각 교관이 자기 API 키를 편집기 화면에 넣습니다.
 - 키는 사이트·저장소에 넣지 않습니다. '이 브라우저에 저장'을 켜면 그 브라우저의 localStorage에만 남고, [키 지우기]로 지울 수 있습니다. 공용 PC에서는 저장을 끄세요.
 - 키가 없어도 직접 편집, PPTX·JSON 내보내기, 대본 보기는 모두 됩니다.
+- 그림이 있는 장(사진+캡션·사진+본문·위치도·도표)은 [슬라이드 글] 탭의 '그림' 칸에서 이 자료의 그림을 고르거나 캡션·짧은 출처를 고칠 수 있고, 표 장은 '표' 칸(한 줄에 한 행, `|`로 칸 구분)에서 고칩니다. 브라우저에서 PPTX를 내려받을 때 그림도 함께 들어갑니다.
 - 편집기는 원 자료를 `site/research/…`(배포본) → `../research/…`(저장소 루트로 연 경우) 순서로 읽습니다.
 
 ## GitHub Pages 배포

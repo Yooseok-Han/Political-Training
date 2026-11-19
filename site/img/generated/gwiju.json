@@ -1,0 +1,65 @@
+{
+  "id": "gwiju",
+  "source": "research/battles/03-gwiju.md",
+  "generatedAt": "2026-11-18T20:06:52.402Z",
+  "map": {
+    "file": "img/generated/gwiju-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 39.98,
+        "lon": 125.25,
+        "label": ""
+      }
+    ],
+    "place": "흥화진",
+    "caption": "위치도(개념) — 흥화진",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/gwiju-timeline.png",
+    "width": 1600,
+    "height": 497,
+    "items": [
+      {
+        "when": "993-10",
+        "what": "거란 1차 침입, 서희 담판으로 강동 6주 확보 (백과사전 '구주대첩')"
+      },
+      {
+        "when": "1010-11",
+        "what": "거란 2차 침입(강조 정변 구실), 현종 나주 피난, 양규 활약"
+      },
+      {
+        "when": "1018",
+        "what": "강감찬 서경유수 겸 평장사 임명"
+      },
+      {
+        "when": "1018-12",
+        "what": "소배압 10만 침입, 고려 20만 8천 대응"
+      },
+      {
+        "when": "1018-12",
+        "what": "흥화진 삼교천 수공·기병 1만 2천 매복"
+      },
+      {
+        "when": "1018-12~1019-01",
+        "what": "거란군 남하, 자주 남쪽 강민첨 추격, 마탄 도하 사고"
+      },
+      {
+        "when": "1019-01",
+        "what": "김종현 1만 명으로 개경 호위, 소배압 신은현에서 회군"
+      },
+      {
+        "when": "1019-02",
+        "what": "구주 동쪽 들 결전, 김종현 구원군 협공, 석천~반령 추격"
+      },
+      {
+        "when": "1019 이후",
+        "what": "거란, 친조·강동 6주 반환 요구 철회, 화의 / 개경 나성 축조"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

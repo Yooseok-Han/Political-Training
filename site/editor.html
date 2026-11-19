@@ -81,6 +81,18 @@
           <label class="grow">덱 제목<input id="fDeckTitle"></label>
           <label class="grow">부제<input id="fDeckSubtitle"></label>
         </div>
+        <fieldset id="imageFields" class="ed-fieldset" hidden>
+          <legend>그림</legend>
+          <label>이 자료의 그림에서 고르기<select id="fImagePick"><option value="">— 고르기 —</option></select></label>
+          <label>그림 경로(site/ 기준)<input id="fImageSrc" placeholder="img/research/<id>/01.jpg"></label>
+          <label>그림 설명(캡션)<input id="fImageCaption"></label>
+          <label>짧은 출처(저작자 · 라이선스)<input id="fImageCredit"></label>
+          <p class="hint">사진은 research/images의 라이선스 확인된 그림, 지도·도표는 npm run graphics가 만든 그림만 씁니다. 출처 표기를 지우지 마세요.</p>
+        </fieldset>
+        <fieldset id="tableFields" class="ed-fieldset" hidden>
+          <legend>표</legend>
+          <label>표 내용(한 줄에 한 행, 칸은 | 로 나눔. 첫 줄은 머리 행)<textarea id="fTable" rows="6"></textarea></label>
+        </fieldset>
         <div id="items"></div>
         <button id="addItem" type="button">+ 항목 추가</button>
         <label>발표자 노트(요점)<textarea id="fNotes" rows="3"></textarea></label>

@@ -105,7 +105,12 @@
     return map;
   }
 
-  var LAYOUTS = ['title', 'agenda', 'text', 'bullets', 'timeline', 'two-column', 'quote', 'person', 'lesson', 'discussion', 'quiz', 'sources'];
+  var LAYOUTS = ['title', 'agenda', 'text', 'bullets', 'timeline', 'two-column', 'quote', 'person', 'lesson', 'discussion', 'quiz', 'sources',
+    'objectives', 'image-full', 'image-side', 'map', 'chart', 'table', 'case', 'credits'];
+  /* 그림이 들어가는 레이아웃. slide.image = {src, width, height, caption, credit, alt}
+   *   src: site/ 기준 상대 경로(예: img/research/<id>/01.jpg, img/generated/<id>-map.png).
+   *   width·height: 원본 픽셀 크기(비율 유지 배치에 쓴다). 없으면 4:3으로 본다. */
+  var IMAGE_LAYOUTS = ['image-full', 'image-side', 'map', 'chart'];
 
   function branchKey(deck) {
     var b = (deck && deck.branch) || [];
@@ -211,6 +216,14 @@
   function textBox(x, y, w, h, paras, o) {
     return Object.assign({ kind: 'text', x: x, y: y, w: w, h: h, paras: paras, size: 18, color: BASE.ink, align: 'left', valign: 'top' }, o || {});
   }
+  function picture(x, y, w, h, img) { return { kind: 'image', x: x, y: y, w: w, h: h, src: img.src, alt: img.alt || img.caption || '' }; }
+  /** 상자(x,y,w,h) 안에 비율을 지켜 가운데 맞춤(잘라 내지 않음) */
+  function fitImage(img, x, y, w, h, alignTop) {
+    var iw = +img.width || 4, ih = +img.height || 3;
+    var r = Math.min(w / iw, h / ih);
+    var dw = iw * r, dh = ih * r;
+    return { x: x + (w - dw) / 2, y: alignTop ? y : y + (h - dh) / 2, w: dw, h: dh };
+  }
   function run(text, o) { return Object.assign({ text: String(text == null ? '' : text) }, o || {}); }
   function para(runs, o) { return Object.assign({ runs: runs }, o || {}); }
 
@@ -253,6 +266,14 @@
     out.push(textBox(W - 2.1, 7.0, 1.5, 0.38, [para([run((idx + 1) + ' / ' + total)])], { size: 10, color: th.muted, align: 'right', valign: 'middle', role: 'footer' }));
   }
 
+  /** 바로 앞 장들이 같은 제목의 같은 레이아웃(예: '퀴즈 (1/2)' → '퀴즈 (2/2)')이면 그 항목 수만큼 번호를 이어서 매긴다 */
+  function seriesOffset(deck, slide, idx) {
+    var base = function (t) { return String(t || '').replace(/\s*\(\d+\/\d+\)\s*$/, ''); };
+    var offset = 0;
+    for (var j = idx - 1; j >= 0 && deck && deck.slides && deck.slides[j] && deck.slides[j].layout === slide.layout && base(deck.slides[j].title) === base(slide.title); j--) offset += (deck.slides[j].body || []).length;
+    return offset;
+  }
+
   // 세로로 쌓는 카드(전개·교훈·인물·토의·퀴즈)
   function cards(items, th, out, opts) {
     var area = opts.area || CONTENT;
@@ -270,6 +291,8 @@
     var size = opts.min, overflow = true;
     for (var s = opts.max; s >= opts.min; s -= 0.5) { if (totalH(s) <= area.h) { size = s; overflow = false; break; } }
     var y = area.y;
+    // 카드가 영역의 85%도 안 차면 세로 가운데에 둔다(opts.center)
+    if (opts.center && !overflow && totalH(size) < area.h * 0.85) y = area.y + (area.h - totalH(size)) / 2;
     items.forEach(function (it, i) {
       var ps = parasList[i];
       var ch = Math.max(opts.marker === 'none' ? 0.3 : 0.56, parasHeight(ps, size, textW - 2 * INSET) + 2 * INSET + 2 * pad);
@@ -284,7 +307,7 @@
           { size: String(opts.markerText(it, i)).length > 1 ? 10.5 : 14, align: 'center', valign: 'middle', role: 'marker' }));
       }
       out.push(textBox(area.x + markW, y + pad, textW, ch - 2 * pad, ps,
-        { size: size, valign: 'middle', ref: 'body.' + i, overflow: overflow }));
+        { size: size, valign: 'middle', ref: 'body.' + (i + (opts.refBase || 0)), overflow: overflow }));
       y += ch + gap;
     });
   }
@@ -296,6 +319,50 @@
       (it.sub || []).forEach(function (sb) { ps.push(para([run(sb)], { bullet: true, indent: 1, rel: 0.88, spaceBefore: 3, item: i })); });
     });
     return ps;
+  }
+
+  /** 그림 + 아래 짧은 출처 줄. 그림이 없으면 회색 자리표시. */
+  function imageBlock(img, area, th, out, o) {
+    o = o || {};
+    var credH = o.credH == null ? 0.3 : o.credH;
+    img = img || {};
+    var box = { x: area.x, y: area.y, w: area.w, h: Math.max(0.5, area.h) };
+    if (img.src) {
+      var f = fitImage(img, box.x, box.y, box.w, box.h, o.alignTop);
+      out.push(picture(f.x, f.y, f.w, f.h, img));
+      box = f;
+    } else {
+      out.push(rect(box.x, box.y, box.w, box.h, 'EEF0F3', { radius: 0.06 }));
+      out.push(textBox(box.x, box.y, box.w, box.h, [para([run('그림 없음 — 편집기에서 그림 경로를 넣으세요', { color: th.muted })])], { size: 12, align: 'center', valign: 'middle', role: 'placeholder' }));
+    }
+    var credit = [img.caption, img.credit].filter(Boolean).join('  ·  ');
+    if (credit && credH) {
+      var cw = Math.max(box.w, Math.min(area.w, 6));
+      var cx = o.align === 'center' ? area.x + (area.w - cw) / 2 : (o.align === 'right' ? area.x + area.w - cw : box.x);
+      var ps = [para([run(credit, { color: th.muted })])];
+      var cf = fitSize(ps, cw, credH, 9.5, 7);
+      out.push(textBox(cx, box.y + box.h + 0.02, cw, credH, ps, { size: cf.size, valign: 'top', align: o.align === 'center' ? 'center' : 'left', role: 'credit', ref: 'image', overflow: cf.overflow }));
+    }
+    return box;
+  }
+  /** 그림 한쪽 + 글 한쪽(image-side, map) */
+  function sideLayout(slide, th, out, o) {
+    var gap = 0.35, credH = 0.32;
+    var iw = o.imageW, tw = CONTENT.w - iw - gap;
+    var ix = o.imageLeft ? CONTENT.x : CONTENT.x + tw + gap;
+    var tx = o.imageLeft ? CONTENT.x + iw + gap : CONTENT.x;
+    imageBlock(slide.image, { x: ix, y: CONTENT.y, w: iw, h: CONTENT.h - credH }, th, out, { credH: credH, alignTop: false, align: 'left' });
+    var items = slide.body || [];
+    var ps = [];
+    items.forEach(function (it, i) {
+      if (it.label) ps.push(para([run(it.label, { bold: true, color: th.accent })], { rel: 1.02, spaceBefore: i ? 12 : 0, item: i }));
+      if (it.text) ps.push(para([run(it.text)], { spaceBefore: it.label ? 3 : (i ? 12 : 0), item: i }));
+      (it.sub || []).forEach(function (sb) { ps.push(para([run(sb)], { bullet: true, rel: 0.92, spaceBefore: 4, item: i })); });
+    });
+    if (!ps.length) return;
+    var f = fitSize(ps, tw - 0.3, CONTENT.h - 0.24, 22, 11);
+    out.push(rect(tx, CONTENT.y, tw, CONTENT.h, th.accentSoft, { radius: 0.06 }));
+    out.push(textBox(tx + 0.15, CONTENT.y + 0.12, tw - 0.3, CONTENT.h - 0.24, ps, { size: f.size, valign: 'middle', ref: 'body.0', overflow: f.overflow }));
   }
 
   // ---------------------------------------------------------------- 레이아웃
@@ -363,9 +430,7 @@
       master(deck, slide, idx, total, th, out);
       var items = slide.body || [];
       // 바로 앞 장이 같은 제목의 전개 장(예: '전개 (1/2)' → '전개 (2/2)')이면 번호를 이어서 매긴다
-      var base = function (t) { return String(t || '').replace(/\s*\(\d+\/\d+\)\s*$/, ''); };
-      var offset = 0;
-      for (var j = idx - 1; j >= 0 && deck.slides && deck.slides[j] && deck.slides[j].layout === 'timeline' && base(deck.slides[j].title) === base(slide.title); j--) offset += (deck.slides[j].body || []).length;
+      var offset = seriesOffset(deck, slide, idx);
       out.push(rect(CONTENT.x + 0.31, CONTENT.y + 0.2, 0.03, CONTENT.h - 0.4, th.accentMid));
       cards(items, th, out, {
         max: 20, min: 11, marker: 'num', markerText: function (it, i) { return String(offset + i + 1); },
@@ -380,8 +445,9 @@
 
     person: function (deck, slide, idx, total, th, out) {
       master(deck, slide, idx, total, th, out);
+      var few = (slide.body || []).length <= 3;
       cards(slide.body || [], th, out, {
-        max: 20, min: 11, marker: 'none',
+        max: few ? 24 : 20, min: 11, marker: 'none', center: true,
         parasFor: function (it) {
           var ps = [];
           if (it.label) ps.push(para([run(it.label, { bold: true, color: th.accent })], { rel: 1.08 }));
@@ -414,8 +480,9 @@
 
     quiz: function (deck, slide, idx, total, th, out) {
       master(deck, slide, idx, total, th, out);
+      var qoff = seriesOffset(deck, slide, idx);
       cards(slide.body || [], th, out, {
-        max: 22, min: 11, marker: 'num', markerText: function (it, i) { return String(i + 1); },
+        max: 22, min: 11, marker: 'num', markerText: function (it, i) { return String(qoff + i + 1); },
         parasFor: function (it) {
           var ps = [para([run(it.text || '', { bold: true })])];
           if (it.sub && it.sub.length) ps.push(para([run(it.sub.join('    '), { color: th.muted })], { rel: 0.9, spaceBefore: 4 }));
@@ -463,6 +530,141 @@
       });
     },
 
+    objectives: function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      cards(slide.body || [], th, out, {
+        max: 24, min: 12, marker: 'num', markerText: function (it, i) { return String(i + 1); },
+        parasFor: function (it) { return [para(itemRuns(it, th, '  '))]; }
+      });
+    },
+
+    'image-full': function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      var items = slide.body || [];
+      var capPs = items.map(function (it, i) { return para(itemRuns(it, th, '  '), { spaceBefore: i ? 4 : 0, item: i }); });
+      var capH = capPs.length ? Math.min(1.1, 0.42 + 0.3 * (capPs.length - 1)) : 0;
+      var credH = 0.3;
+      var area = { x: CONTENT.x, y: CONTENT.y, w: CONTENT.w, h: CONTENT.h - capH - credH - (capH ? 0.08 : 0) };
+      imageBlock(slide.image, area, th, out, { credH: credH, align: 'center' });
+      if (capPs.length) {
+        var f = fitSize(capPs, CONTENT.w, capH, 18, 10);
+        out.push(textBox(CONTENT.x, CONTENT.y + CONTENT.h - capH, CONTENT.w, capH, capPs, { size: f.size, valign: 'middle', align: 'center', ref: 'body.0', overflow: f.overflow }));
+      }
+    },
+
+    'image-side': function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      sideLayout(slide, th, out, { imageLeft: false, imageW: 5.9 });
+    },
+
+    map: function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      sideLayout(slide, th, out, { imageLeft: true, imageW: 7.25 });
+    },
+
+    chart: function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      var img = slide.image || {};
+      var ps = bulletParas(slide.body || [], th);
+      var aspect = (+img.width || 16) / (+img.height || 9);
+      var credH = 0.3;
+      var textMin = ps.length ? 1.15 : 0;
+      var imgH = Math.min(CONTENT.h - textMin - credH - (ps.length ? 0.12 : 0), CONTENT.w / aspect);
+      var imgY = ps.length ? CONTENT.y : CONTENT.y + Math.max(0, (CONTENT.h - credH - imgH) / 2);
+      imageBlock(img, { x: CONTENT.x, y: imgY, w: CONTENT.w, h: imgH }, th, out, { credH: credH, align: 'center', alignTop: true });
+      if (ps.length) {
+        var ty = CONTENT.y + imgH + credH + 0.12, tH = CONTENT.y + CONTENT.h - ty;
+        var f = fitSize(ps, CONTENT.w, tH, 20, 10);
+        out.push(textBox(CONTENT.x, ty, CONTENT.w, tH, ps, { size: f.size, valign: 'top', ref: 'body.0', overflow: f.overflow }));
+      }
+    },
+
+    table: function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      var t = slide.table || { columns: [], rows: [] };
+      var cols = (t.columns && t.columns.length) ? t.columns : ((t.rows && t.rows[0]) || []).map(function () { return ''; });
+      var nc = Math.max(1, cols.length);
+      var rows = (t.rows || []).map(function (r) { var a = (r || []).slice(0, nc); while (a.length < nc) a.push(''); return a; });
+      var notePs = (slide.body || []).map(function (it, i) { return para(itemRuns(it, th), { bullet: true, spaceBefore: i ? 4 : 0, item: i }); });
+      var noteH = notePs.length ? Math.min(1.3, 0.4 + 0.32 * notePs.length) : 0;
+      var area = { x: CONTENT.x, y: CONTENT.y, w: CONTENT.w, h: CONTENT.h - noteH - (noteH ? 0.12 : 0) };
+      // 열 폭: 글 길이에 비례(첫 열은 좁게, 최소 폭 보장)
+      var lens = [];
+      for (var c = 0; c < nc; c++) {
+        var mx = textEm(cols[c] || '');
+        rows.forEach(function (r) { mx = Math.max(mx, Math.min(textEm(r[c]), 60)); });
+        lens.push(Math.max(c === 0 ? 4 : 7, Math.sqrt(mx) * 3));
+      }
+      var sum = lens.reduce(function (a, b) { return a + b; }, 0);
+      var widths = lens.map(function (l) { return area.w * l / sum; });
+      var padY = 0.06;
+      function rowH(cells, size, bold) {
+        var h = 0;
+        cells.forEach(function (txt, ci) { h = Math.max(h, countLines(txt || ' ', size, widths[ci] - 2 * INSET - 0.08) * size * LH_EST / PT_PER_IN); });
+        return h + 2 * INSET + 2 * padY;
+      }
+      function tableH(size) { var h = rowH(cols, size * 0.95, true); rows.forEach(function (r) { h += rowH(r, size); }); return h; }
+      var size = 9, overflow = true;
+      for (var sz = 18; sz >= 9; sz -= 0.5) { if (tableH(sz) <= area.h) { size = sz; overflow = false; break; } }
+      var y = area.y;
+      var hh = rowH(cols, size * 0.95, true);
+      var x = area.x;
+      out.push(rect(area.x, y, area.w, hh, th.accent, { radius: 0.04 }));
+      cols.forEach(function (cname, ci) {
+        out.push(textBox(x + 0.04, y + padY, widths[ci] - 0.08, hh - 2 * padY, [para([run(cname, { bold: true, color: 'FFFFFF' })])], { size: size * 0.95, valign: 'middle', ref: 'table.head.' + ci, overflow: overflow }));
+        x += widths[ci];
+      });
+      y += hh;
+      rows.forEach(function (r, ri) {
+        var h = rowH(r, size);
+        out.push(rect(area.x, y, area.w, h, ri % 2 ? 'FFFFFF' : th.accentSoft));
+        var cx = area.x;
+        r.forEach(function (txt, ci) {
+          out.push(textBox(cx + 0.04, y + padY, widths[ci] - 0.08, h - 2 * padY, [para([run(txt, ci === 0 ? { bold: true, color: th.accent } : {})])], { size: size, valign: 'middle', ref: 'table.' + ri + '.' + ci, overflow: overflow }));
+          cx += widths[ci];
+        });
+        y += h;
+        out.push(line(area.x, y, area.w, th.line, 0.5));
+      });
+      if (notePs.length) {
+        var nf = fitSize(notePs, CONTENT.w, noteH, 15, 9);
+        out.push(textBox(CONTENT.x, CONTENT.y + CONTENT.h - noteH, CONTENT.w, noteH, notePs, { size: nf.size, valign: 'bottom', color: th.muted, ref: 'body.0', overflow: nf.overflow }));
+      }
+    },
+
+    case: function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      var items = slide.body || [];
+      var sit = items[0] || { text: '' };
+      var qs = items.slice(1);
+      var sitPs = [para([run(sit.label || '상황', { bold: true, color: th.accent })], { rel: 0.8 }), para([run(sit.text || '')], { spaceBefore: 4 })];
+      (sit.sub || []).forEach(function (sb) { sitPs.push(para([run(sb)], { bullet: true, rel: 0.9, spaceBefore: 3 })); });
+      var sitH = qs.length ? Math.min(2.6, Math.max(1.3, CONTENT.h * 0.42)) : CONTENT.h;
+      var sf = fitSize(sitPs, CONTENT.w - 0.5, sitH - 0.3, 24, 12);
+      out.push(rect(CONTENT.x, CONTENT.y, CONTENT.w, sitH, th.accentSoft, { radius: 0.08 }));
+      out.push(rect(CONTENT.x, CONTENT.y, 0.09, sitH, th.accent));
+      out.push(textBox(CONTENT.x + 0.3, CONTENT.y + 0.15, CONTENT.w - 0.5, sitH - 0.3, sitPs, { size: sf.size, valign: 'middle', ref: 'body.0', overflow: sf.overflow }));
+      if (qs.length) {
+        var area = { x: CONTENT.x, y: CONTENT.y + sitH + 0.2, w: CONTENT.w, h: CONTENT.h - sitH - 0.2 };
+        cards(qs, th, out, {
+          area: area, max: 22, min: 11, marker: 'num', markerText: function (it, i) { return 'Q' + (i + 1); }, refBase: 1,
+          parasFor: function (it) { return [para(itemRuns(it, th, '  '))]; }
+        });
+      }
+    },
+
+    credits: function (deck, slide, idx, total, th, out) {
+      master(deck, slide, idx, total, th, out);
+      var ps = (slide.body || []).map(function (it, i) {
+        var runs = [];
+        if (it.label) runs.push(run(it.label + (it.text ? '  ' : ''), { bold: true }));
+        if (it.text) runs.push(run(it.text, { color: th.muted }));
+        return para(runs.length ? runs : [run('')], { bullet: true, spaceBefore: i ? 4 : 0, item: i });
+      });
+      var f = fitSize(ps, CONTENT.w, CONTENT.h, 14, 7.5);
+      out.push(textBox(CONTENT.x, CONTENT.y, CONTENT.w, CONTENT.h, ps, { size: f.size, valign: 'top', ref: 'body.0', overflow: f.overflow }));
+    },
+
     sources: function (deck, slide, idx, total, th, out) {
       master(deck, slide, idx, total, th, out);
       var ps = (slide.body || []).map(function (it, i) {
@@ -486,12 +688,13 @@
   }
 
   // ---------------------------------------------------------------- 발표자 노트·대본
-  function notesText(slide) {
+  function notesText(slide, numOffset) {
     var s = slide.script || {};
+    numOffset = numOffset || 0;
     var parts = [];
     if (slide.notes) parts.push('[요점]\n' + slide.notes);
     var answers = (slide.body || []).filter(function (it) { return it.answer; });
-    if (answers.length) parts.push('[정답]\n' + (slide.body || []).map(function (it, i) { return it.answer ? (i + 1) + '. ' + it.answer : null; }).filter(Boolean).join('\n'));
+    if (answers.length) parts.push('[정답]\n' + (slide.body || []).map(function (it, i) { return it.answer ? (numOffset + i + 1) + '. ' + it.answer : null; }).filter(Boolean).join('\n'));
     if (s.text) parts.push('[발표 대본' + (s.minutes ? ' · 약 ' + s.minutes + '분' : '') + ']\n' + s.text);
     if (s.cues && s.cues.length) parts.push('[진행 신호]\n' + s.cues.map(function (c) { return '- ' + c; }).join('\n'));
     if (s.transition) parts.push('[연결 멘트]\n' + s.transition);
@@ -575,9 +778,19 @@
     });
     return arr;
   }
-  function addPrims(pptx, s, prims) {
+  function addPrims(pptx, s, prims, opts) {
     prims.forEach(function (p) {
-      if (p.kind === 'rect') {
+      if (p.kind === 'image') {
+        var res = opts && opts.resolveImage ? opts.resolveImage(p.src) : { path: p.src };
+        if (res && (res.path || res.data)) {
+          var io = { x: p.x, y: p.y, w: p.w, h: p.h, altText: p.alt || '' };
+          if (res.data) io.data = res.data; else io.path = res.path;
+          s.addImage(io);
+        } else {
+          s.addShape(pptx.ShapeType.rect, { x: p.x, y: p.y, w: p.w, h: p.h, fill: { color: 'EEF0F3' }, line: { color: 'C9CED6', width: 0.75 } });
+          s.addText('그림 파일 없음: ' + p.src, { x: p.x, y: p.y, w: p.w, h: p.h, fontFace: FONT, fontSize: 10, color: '5B6470', align: 'center', valign: 'middle' });
+        }
+      } else if (p.kind === 'rect') {
         var o = { x: p.x, y: p.y, w: p.w, h: p.h, fill: { color: p.fill }, line: { color: p.fill, width: 0 } };
         if (p.radius) { o.rectRadius = p.radius; s.addShape(pptx.ShapeType.roundRect, o); }
         else s.addShape(pptx.ShapeType.rect, o);
@@ -594,8 +807,12 @@
       }
     });
   }
-  /** pptx: new PptxGenJS() 인스턴스. 덱 전체를 그린 뒤 같은 인스턴스를 돌려준다. */
-  function renderPptx(pptx, deck) {
+  /**
+   * pptx: new PptxGenJS() 인스턴스. 덱 전체를 그린 뒤 같은 인스턴스를 돌려준다.
+   * opts.resolveImage(src) → {path} | {data: 'data:image/png;base64,…'} | null(없음 → 자리표시)
+   *   Node: site/ 기준 경로를 파일 경로로 바꿔 준다(tools/build-slides.mjs). 브라우저: 기본값(상대 주소를 그대로 path로).
+   */
+  function renderPptx(pptx, deck, opts) {
     deck = normalizeDeck(deck);
     pptx.layout = 'LAYOUT_WIDE';
     pptx.author = '정신전력교육 자료';
@@ -606,8 +823,8 @@
     var total = deck.slides.length;
     deck.slides.forEach(function (slide, i) {
       var s = pptx.addSlide();
-      addPrims(pptx, s, layoutSlide(deck, slide, i, total));
-      s.addNotes(notesText(slide));
+      addPrims(pptx, s, layoutSlide(deck, slide, i, total), opts);
+      s.addNotes(notesText(slide, slide.layout === 'quiz' ? seriesOffset(deck, slide, i) : 0));
     });
     return pptx;
   }
@@ -676,6 +893,7 @@
     '.dr-rect{position:absolute}',
     '.dr-ell{position:absolute;border-radius:50%}',
     '.dr-line{position:absolute;height:0}',
+    '.dr-img{position:absolute;display:block;object-fit:contain;background:#EEF0F3}',
     '.dr-text{position:absolute;display:flex;flex-direction:column;overflow:hidden;padding:calc(100cqw * ' + (INSET / W) + ')}',
     '.dr-text p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}',
     '.dr-text p.dr-b{position:relative;padding-left:1.1em}',
@@ -700,7 +918,7 @@
   function pct(v, of) { return (v / of * 100).toFixed(4) + '%'; }
   function cq(pt) { return 'calc(100cqw * ' + (pt / (W * PT_PER_IN)).toFixed(6) + ')'; }
 
-  /** 장 하나 → HTML 문자열. opts: {edit:bool, changed:bool, showOverflow:bool} */
+  /** 장 하나 → HTML 문자열. opts: {edit:bool, changed:bool, showOverflow:bool, imageBase:'그림 경로 앞에 붙일 주소(기본 없음: site/ 기준)'} */
   function renderSlideHtml(deck, slide, idx, total, opts) {
     opts = opts || {};
     var prims = layoutSlide(deck, slide, idx, total);
@@ -709,6 +927,7 @@
       if (p.kind === 'rect') return '<div class="dr-rect" style="' + pos + 'background:#' + p.fill + ';' + (p.radius ? 'border-radius:' + cq(p.radius * 72) + ';' : '') + '"></div>';
       if (p.kind === 'ellipse') return '<div class="dr-ell" style="' + pos + 'background:#' + p.fill + '"></div>';
       if (p.kind === 'line') return '<div class="dr-line" style="' + pos + 'border-top:' + cq(p.width) + ' solid #' + p.color + '"></div>';
+      if (p.kind === 'image') return '<img class="dr-img" style="' + pos + '" src="' + esc((opts.imageBase || '') + p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" draggable="false"' + ' data-ref="image">';
       var jc = p.valign === 'middle' ? 'center' : p.valign === 'bottom' ? 'flex-end' : 'flex-start';
       var inner = p.paras.map(function (pa, i) {
         var cls = (pa.bullet ? 'dr-b ' : '') + (pa.indent ? 'dr-i' + pa.indent : '');
@@ -725,11 +944,11 @@
   }
 
   return {
-    W: W, H: H, FONT: FONT, FONT_DISPLAY: FONT_DISPLAY, FONT_FALLBACK: FONT_FALLBACK, writePptx: writePptx, fixPptxFonts: fixPptxFonts, fixFontXml: fixFontXml, LAYOUTS: LAYOUTS, BRANCH_COLORS: BRANCH_COLORS,
+    W: W, H: H, IMAGE_LAYOUTS: IMAGE_LAYOUTS, FONT: FONT, FONT_DISPLAY: FONT_DISPLAY, FONT_FALLBACK: FONT_FALLBACK, writePptx: writePptx, fixPptxFonts: fixPptxFonts, fixFontXml: fixFontXml, LAYOUTS: LAYOUTS, BRANCH_COLORS: BRANCH_COLORS,
     theme: theme, layoutSlide: layoutSlide, renderPptx: renderPptx, renderSlideHtml: renderSlideHtml,
     ensureStyles: ensureStyles, css: CSS, configureFromVars: configureFromVars, configureFromCss: configureFromCss, parseCssVars: parseCssVars,
     design: function () { return { font: FONT, fontDisplay: FONT_DISPLAY, fontFallback: FONT_FALLBACK, cssFont: CSS_FONT, cssDisplay: CSS_DISPLAY, branch: Object.assign({}, BRANCH_COLORS), base: Object.assign({}, BASE) }; }, notesText: notesText, scriptMarkdown: scriptMarkdown, scriptText: scriptText,
-    totalMinutes: totalMinutes, normalizeDeck: normalizeDeck, overflowReport: overflowReport,
+    seriesOffset: seriesOffset, totalMinutes: totalMinutes, normalizeDeck: normalizeDeck, overflowReport: overflowReport,
     countLines: countLines, fitSize: fitSize
   };
 });

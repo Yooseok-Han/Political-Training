@@ -1,0 +1,68 @@
+[
+  {
+    "file": "01-doss-maeda.jpg",
+    "title": "마에다 절벽 위의 데즈먼드 도스",
+    "description": "1945년 5월 4일 오키나와 마에다 절벽(영화의 '핵소 고지') 위에 선 위생병 데즈먼드 도스.",
+    "date": "1945-05-04",
+    "author": "US Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Doss_Maeda.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-doss-moh.jpg",
+    "title": "트루먼 대통령에게 명예훈장을 받는 도스",
+    "description": "1945년 10월 12일 해리 트루먼 대통령이 양심적 병역거부자 출신 위생병 데즈먼드 도스에게 명예훈장을 수여하는 모습.",
+    "date": "1945-10-12",
+    "author": "US Federal Government",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Desmond_Doss_CMH_award.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-doss-portrait.jpg",
+    "title": "데즈먼드 도스 초상",
+    "description": "미 육군 제77보병사단 위생병 데즈먼드 T. 도스(1919~2006)의 초상.",
+    "date": "",
+    "author": "[확인 필요]",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DossDesmondT_USArmy.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "04-77th-ve-day.jpg",
+    "title": "유럽 전승 소식을 듣는 제77보병사단 장병",
+    "description": "1945년 5월 8일 오키나와 전선 바로 뒤에서 유럽 전승 소식을 듣는 미 육군 제77보병사단 장병들. 도스의 소속 사단이다.",
+    "date": "Taken on 8 May 1945",
+    "author": "Post-Work: User:W.wolny",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Americans_on_Okinawa_hear_of_victory_in_Europe.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-wounded-aid-station.jpg",
+    "title": "오키나와에서 응급처치소로 향하는 부상병",
+    "description": "1945년 4월 20일 오키나와에서 서로 부축하며 응급처치소로 향하는 부상병 두 명.",
+    "date": "1945-04-20",
+    "author": "U.S. Army Signal Corps",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SC_207308_-_Two_wounded_men_make_their_way_to_a_medical_aid_station_on_Okinawa.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "06-okinawa-map.jpg",
+    "title": "오키나와 남부 진격 지도",
+    "description": "1945년 4월 이후 오키나와 남부로의 미군 진격 경과를 보여 주는 지도.",
+    "date": "2015-11-09",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Invasionof_okinawa_2.jpg",
+    "kind": "map"
+  }
+]

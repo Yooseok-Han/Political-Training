@@ -135,3 +135,10 @@ small { color: var(--ed-muted); font-weight: normal; }
   .ed-toolbar, .ed-top { padding-left: 16px; padding-right: 16px; }
   .ed-select select { min-width: 0; }
 }
+
+/* 그림·표 입력 묶음 */
+.ed-fieldset { border: 1px solid var(--ed-border); border-radius: var(--ed-radius); padding: .4rem .7rem .6rem; margin: .5rem 0; }
+.ed-fieldset legend { font-weight: 700; padding: 0 .3rem; }
+.ed-fieldset label { display: block; margin: .3rem 0; }
+.ed-fieldset input, .ed-fieldset select, .ed-fieldset textarea { width: 100%; }
+.ed-fieldset .hint { margin: .3rem 0 0; font-size: .85em; color: var(--ed-muted); }
