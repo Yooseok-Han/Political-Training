@@ -8,7 +8,9 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:3_AD_Iraq.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "exclude": true,
+    "exclude_reason": "해상도 낮음(500x110 파노라마)"
   },
   {
     "file": "02-usaf-f-16a-f-15c-f-15e-desert-storm-edit2.jpg",
@@ -63,7 +65,9 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Bradley_on_fire.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "exclude": true,
+    "exclude_reason": "해상도 낮음(250px)"
   },
   {
     "file": "07-kuwaitioilfires-sts037-152-91-2.jpg",

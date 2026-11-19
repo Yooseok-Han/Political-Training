@@ -30,7 +30,9 @@
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Syrian_soldiers_invade_Israeli_positions_on_the_Golan_Heights,_1973.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "exclude": true,
+    "exclude_reason": "해상도 낮음(330px)"
   },
   {
     "file": "04-avigdor-kahalani-during-the-yom-kippur-war-1973.jpg",
@@ -63,7 +65,9 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Destroyed_Syrian_T-62_with_Fallen_Crew_Member_Somewhere_in_the_Golan_Sector,_Yom_Kippur_War,_8_October_1973.jpg",
-    "kind": "photo"
+    "kind": "photo",
+    "exclude": true,
+    "exclude_reason": "전사자 시신이 찍혀 교육용으로 부적절"
   },
   {
     "file": "07-israeli-centurion-tank-with-turret-traversed-durin.jpg",
