@@ -1,0 +1,54 @@
+{
+  "id": "hill-351-air-support",
+  "source": "research/battles/25-hill-351-air-support.md",
+  "generatedAt": "2026-11-19T16:44:48.034Z",
+  "map": {
+    "file": "img/generated/hill-351-air-support-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 38.58,
+        "lon": 128.36,
+        "label": ""
+      }
+    ],
+    "place": "동부전선 강원도 고성 351고지 일대",
+    "caption": "위치도(개념) — 동부전선 강원도 고성 351고지 일대",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/hill-351-air-support-timeline.png",
+    "width": 1600,
+    "height": 551,
+    "items": [
+      {
+        "when": "1951-07-10",
+        "what": "휴전회담 시작, 이후 전선 교착과 고지전"
+      },
+      {
+        "when": "1951-10-11",
+        "what": "한국 공군, 강릉기지에서 단독출격 개시(「공군」)"
+      },
+      {
+        "when": "1952-10-28",
+        "what": "351고지 전투 항공지원작전 시작(공군 기념식 보도 기준)"
+      },
+      {
+        "when": "1953-02-15",
+        "what": "제10전투비행전대, 제10전투비행단으로 확대(「공군」)"
+      },
+      {
+        "when": "1953-03-26",
+        "what": "한국 공군 F-51 16기, 351고지 공격 중인 공산군 타격(미 국립공군박물관)"
+      },
+      {
+        "when": "1953-07-27",
+        "what": "정전협정 — 351고지 항공지원작전 종료(총 1,538회 출격, 기념식 보도)"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

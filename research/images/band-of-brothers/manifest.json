@@ -1,0 +1,71 @@
+[
+  {
+    "ref": "normandy"
+  },
+  {
+    "file": "01-winters-toccoa.jpg",
+    "title": "토코아 훈련소의 리처드 윈터스",
+    "description": "1942년 조지아주 토코아 훈련소에서의 리처드 D. 윈터스(이지 중대 장교, 드라마의 중심 인물).",
+    "date": "circa 1942date QS:P,+1942-00-00T00:00:00Z/9,P1480,Q5727902",
+    "author": "United States Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Richard_Winters.jpeg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-brecourt-manor.jpg",
+    "title": "노르망디 브레쿠르 장원",
+    "description": "1944년 6월 6일 이지 중대가 독일군 포대를 공격한 노르망디 브레쿠르 장원의 현재 모습.",
+    "date": "",
+    "author": "ReiAbreu",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brecourt_Manor.JPG",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-bastogne-map.jpg",
+    "title": "바스토뉴 포위 상황도(1944년 12월 19~23일)",
+    "description": "벌지 전투 중 포위된 바스토뉴 일대 상황도(1944년 12월 19~23일).",
+    "date": "2013-04-07",
+    "author": "CORNELIUSSEON (talk · contribs)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bastogne_Map_December_19-23_1944.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "04-bastogne-resupply.jpg",
+    "title": "바스토뉴 공중 보급",
+    "description": "1944년 12월 26일 바스토뉴에서 공중 투하 보급품을 회수하는 미군 장병들(미 육군 통신대 촬영).",
+    "date": "Taken on 26 December 1944",
+    "author": "U.S. Army Signal Corps photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bastogne_resupply1944_sm.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-mcauliffe-letter.jpg",
+    "title": "매콜리프 준장의 크리스마스 메시지",
+    "description": "1944년 12월 24일 바스토뉴에서 제101공수사단 장병들에게 전달된 매콜리프 준장의 크리스마스 메시지('Nuts!' 답신 내용 포함).",
+    "date": "1944-12-24",
+    "author": "Anthony McAuliffe",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:McAuliffeBastogneChristmasLetter101Airborne.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "06-cobra-king.jpg",
+    "title": "바스토뉴에 처음 도착한 전차 '코브라 킹' 승무원",
+    "description": "1944년 12월 26일 포위된 바스토뉴에 처음 도달한 미 제4기갑사단 전차 '코브라 킹'의 승무원.",
+    "date": "1944-12",
+    "author": "U.S. ARMY PHOTO",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1944_Cobra_King_first_in_Bastogne.jpg",
+    "kind": "photo"
+  }
+]

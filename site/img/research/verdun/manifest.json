@@ -1,0 +1,90 @@
+[
+  {
+    "file": "01-bataille-de-verdun-1916.jpg",
+    "title": "Bataille de Verdun 1916.jpg",
+    "description": "참호에서 공격에 나서는 프랑스군 병사들(1916, 베르됭) / 원 설명: French soldiers moving into attack from their trench during the Battle of Verdun, 1916.",
+    "date": "1916",
+    "author": "Collection DocAnciens/docpix.fr",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bataille_de_Verdun_1916.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-battle-of-verdun-map.jpg",
+    "title": "Battle of Verdun map.png",
+    "description": "베르됭 전투 지도(1916) / 원 설명: Map of the Battle of Verdun, 1916",
+    "date": "",
+    "author": "Drawn by  Gdr",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Verdun_map.png",
+    "kind": "map"
+  },
+  {
+    "file": "03-verdun-east-bank-21-26-february-1916.jpg",
+    "title": "Verdun, east bank, 21-26 February 1916.png",
+    "description": "1916년 2월 21~26일 뫼즈강 동안 상황도(영국 공간사, 1921) / 원 설명: Diagram showing the east bank of the Meuse at Verdun, 21–26 February 1916",
+    "date": "1921",
+    "author": "Staff writers",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Verdun,_east_bank,_21-26_February_1916.png",
+    "kind": "map"
+  },
+  {
+    "file": "04-fort-douaumont-anfang-1916.jpg",
+    "title": "Fort Douaumont Anfang 1916.jpg",
+    "description": "1916년 초의 두오몽 요새 / 원 설명: Fort Doaumont 1916",
+    "date": "1916",
+    "author": "\"Photographisches Bild- und Film-Amt\"",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Douaumont_Anfang_1916.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-fort-douaumont-ende-1916.jpg",
+    "title": "Fort Douaumont Ende 1916.jpg",
+    "description": "1916년 말 포격으로 파괴된 두오몽 요새 / 원 설명: Fort Douaumont Ende 1916",
+    "date": "late 1916date QS:P,+1916-00-00T00:00:00Z/9,P4241,Q40719766",
+    "author": "\"Photographisches Bild- und Film-Amt\"",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Douaumont_Ende_1916.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "06-la-reprise-de-douaumont-le-24-octobre-1916.jpg",
+    "title": "La reprise de Douaumont, le 24 octobre 1916.PNG",
+    "description": "앙리조르주 샤르티에 「프랑스 보병의 두오몽 요새 탈환(1916년 10월 24일)」(파리 군사박물관) / 원 설명: Henri-Georges Chartier, Reprise du Fort de Douaumont par l'infanterie française, 1916, Paris, musée de l'Armée.",
+    "date": "",
+    "author": "Henri-Georges Chartier",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:La_reprise_de_Douaumont,_le_24_octobre_1916.PNG",
+    "kind": "artifact"
+  },
+  {
+    "file": "07-battelfield-verdun.jpg",
+    "title": "Battelfield Verdun.JPG",
+    "description": "오늘날까지 포탄 구덩이가 남은 베르됭 전장(2005) / 원 설명: Un champ de bataille de Verdun pendant la guerre 1914-1918 qui conserve les impacts d'obus",
+    "date": "2005",
+    "author": "Oeuvre personnelle",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battelfield_Verdun.JPG",
+    "kind": "memorial"
+  },
+  {
+    "file": "08-18-9-27-inauguration-de-l-ossuaire-de-douaumont-ce.jpg",
+    "title": "18-9-27, inauguration de l'ossuaire de Douaumont, cercueils des soldats anonymes.jpg",
+    "description": "1927년 9월 18일 두오몽 납골당 봉헌식, 무명용사 관 / 원 설명: 18/9/27, inauguration de l'ossuaire de Douaumont [cercueils des soldats anonymes] : [photographie de presse]",
+    "date": "Taken on 18 September 1927",
+    "author": "Agence Rol",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:18-9-27,_inauguration_de_l%27ossuaire_de_Douaumont,_cercueils_des_soldats_anonymes.jpg",
+    "kind": "memorial"
+  }
+]

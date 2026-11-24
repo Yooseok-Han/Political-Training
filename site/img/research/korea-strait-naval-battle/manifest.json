@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "Backduesan Aug1950",
+    "description": "1950년 3월, 하와이에서 재무장하는 PC 701함.",
+    "date": "1950-03-17",
+    "author": "Official U.S. Navy Photograph, from the collections of the Naval History and Heritage Command.",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Backduesan_Aug1950.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "해군 백두산함 (7445948938)",
+    "description": "2010 국방화보 Rep. of Korea, Defense Photo Magazine\n대한해협 해전에서 맹활약한 해군 백두산함.\n\nROK Navy ship, Baekdusan, which took a very active part in the battle of Strait of Korea.",
+    "date": "2012-06-26 10:52",
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%95%B4%EA%B5%B0_%EB%B0%B1%EB%91%90%EC%82%B0%ED%95%A8_(7445948938).jpg",
+    "kind": "photo"
+  }
+]

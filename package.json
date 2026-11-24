@@ -1,0 +1,29 @@
+{
+  "name": "political-training",
+  "version": "1.0.0",
+  "private": true,
+  "description": "정신전력교육 자료: 전투사·전쟁영화 덱 JSON → PPTX, 웹 편집기",
+  "scripts": {
+    "data": "node tools/build-site-data.mjs",
+    "graphics": "node tools/build-graphics.mjs",
+    "decks": "node tools/build-decks.mjs",
+    "slides": "node tools/build-slides.mjs",
+    "index": "node tools/build-index.mjs",
+    "check:slides": "python3 tools/check-slides.py",
+    "test:editor": "NODE_PATH=\"$(npm root -g)\" node tools/test-editor.mjs",
+    "build": "npm run data && npm run graphics && npm run decks && npm run slides && npm run index"
+  },
+  "dependencies": {
+    "jszip": "3.10.2",
+    "pptxgenjs": "4.0.1"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.4.0",
+    "@resvg/resvg-js": "2.6.2",
+    "d3-geo": "3.1.1",
+    "esbuild": "0.25.5",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2",
+    "yaml": "2.8.1"
+  }
+}

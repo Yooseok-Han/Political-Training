@@ -1,0 +1,70 @@
+{
+  "id": "salamis",
+  "source": "research/battles/42-salamis.md",
+  "generatedAt": "2026-11-19T16:44:54.013Z",
+  "map": {
+    "file": "img/generated/salamis-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.9514,
+        "lon": 23.5667,
+        "label": ""
+      }
+    ],
+    "place": "그리스 아티카 앞바다",
+    "caption": "위치도(개념) — 그리스 아티카 앞바다",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(살라미스 섬과 아티카 본토 사이 해협. 영어 위키백과 'Battle of Salamis' 좌표)"
+  },
+  "timeline": {
+    "file": "img/generated/salamis-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "기원전 483~482년",
+        "what": "테미스토클레스 주도로 아테네가 라우리온 은광 수입을 써서 삼단노선 함대(약 200척) 건조 결정"
+      },
+      {
+        "when": "기원전 481년 가을",
+        "what": "코린토스 지협 회의, 그리스 동맹 결성"
+      },
+      {
+        "when": "기원전 480년 8~9월",
+        "what": "테르모필레·아르테미시온 전투. 그리스 함대 살라미스로 철수, 아테네 주민 소개"
+      },
+      {
+        "when": "기원전 480년 9월(추정)",
+        "what": "페르시아군 아테네 점령·방화"
+      },
+      {
+        "when": "결전 전날 밤",
+        "what": "테미스토클레스의 사자 시킨노스가 크세르크세스에게 거짓 정보 전달. 페르시아 함대 해협 출구 봉쇄"
+      },
+      {
+        "when": "결전 전날 밤",
+        "what": "아리스테이데스가 도착해 그리스 함대가 포위되었음을 알림 → 결전 불가피"
+      },
+      {
+        "when": "결전 당일 아침",
+        "what": "페르시아 함대 해협 진입, 대형 혼란. 그리스 함대 충각 공격·승선 전투"
+      },
+      {
+        "when": "당일 오후",
+        "what": "페르시아 함대 팔레론으로 퇴각, 프시탈레이아섬의 페르시아군 섬멸"
+      },
+      {
+        "when": "직후",
+        "what": "크세르크세스 본국 귀환, 마르도니오스 잔류"
+      },
+      {
+        "when": "기원전 479년",
+        "what": "플라타이아이·미칼레 전투로 원정 종결"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

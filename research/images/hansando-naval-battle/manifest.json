@@ -1,0 +1,68 @@
+[
+  {
+    "file": "01-artifact.jpg",
+    "title": "한산충무 (閑山忠武)",
+    "description": "안중식, 「한산충무(閑山忠武)」(1918) — 한산도의 이순신을 그린 그림, 간송미술관 소장으로 알려짐.",
+    "date": "1918",
+    "author": "An Chungsik (안중식)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%95%9C%EC%82%B0%EC%B6%A9%EB%AC%B4_(%E9%96%91%E5%B1%B1%E5%BF%A0%E6%AD%A6).jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "02-portrait.jpg",
+    "title": "Yi Sun-sin, Chungminsa, The Chosun Ilbo 1929",
+    "description": "[1] This portrait of Yi Sun-sin was once held in the temple Chungminsa 충민사, and is now lost. That temple was created to honor Yi in 1601 and associated with people close to Yi. It's unknown when this portrait was produced, but its association with people close to Yi have led to rumors that this is o",
+    "date": "Unknown",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_Chungminsa,_The_Chosun_Ilbo_1929.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "繪本朝鮮征伐記 李舜臣 加藤清正",
+    "description": "Yi Sun-sin (on the left) and Kato Kiyomasa (on right) in these drawings from the 1853 book 絵本朝鮮征伐記.",
+    "date": "1853",
+    "author": "萬笈閣",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%E7%B9%AA%E6%9C%AC%E6%9C%9D%E9%AE%AE%E5%BE%81%E4%BC%90%E8%A8%98_%E6%9D%8E%E8%88%9C%E8%87%A3_%E5%8A%A0%E8%97%A4%E6%B8%85%E6%AD%A3.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04-artifact.jpg",
+    "title": "Panokseon2",
+    "description": "Hand-made Panokseon Wooden-Model. The picture was taken by en:user:Nikola tesla's digital photo camera.",
+    "date": "uploaded on 27 March 2006",
+    "author": "Nikola tesla",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panokseon2.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "05-map.jpg",
+    "title": "Битва при Хансандо",
+    "description": "견내량과 한산도 앞바다 전투 해역을 표시한 현장 사진(러시아어 주석). 원설명: Битва при Хансандо",
+    "date": "2014",
+    "author": "https://ko.wikipedia.org/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90:WaffenSS",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D1%82%D0%B2%D0%B0_%D0%BF%D1%80%D0%B8_%D0%A5%D0%B0%D0%BD%D1%81%D0%B0%D0%BD%D0%B4%D0%BE.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "06-memorial.jpg",
+    "title": "Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215)",
+    "description": "250428-N-JM360-1002 CHINHAE, South Korea (Apr. 28, 2025) – Detail Chinhae, assigned to Naval Mobile Construction Battalion (NMCB) 3, attended the 480th birthday commemoration of Admiral Yi Sun-sin, Korea’s most renowned military leader, celebrated for his undefeated naval command during the Imjin Wa",
+    "date": "Taken on 28 April 2025, 04:11:00",
+    "author": "U.S. Navy photo by Petty Officer 3rd Class Esmeralda Becerra",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg",
+    "kind": "memorial"
+  }
+]

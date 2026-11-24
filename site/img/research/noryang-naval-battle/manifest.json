@@ -1,0 +1,48 @@
+[
+  {
+    "file": "01-artifact.jpg",
+    "title": "『征倭紀功図巻』に描かれた露梁海戦",
+    "description": "『征倭紀功図巻』に描かれた露梁海戦。",
+    "date": "Unknown date",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%E3%80%8E%E5%BE%81%E5%80%AD%E7%B4%80%E5%8A%9F%E5%9B%B3%E5%B7%BB%E3%80%8F%E3%81%AB%E6%8F%8F%E3%81%8B%E3%82%8C%E3%81%9F%E9%9C%B2%E6%A2%81%E6%B5%B7%E6%88%A6.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "Northern view of Gwaneumpo at Yiraksa",
+    "description": "http://en.wikipedia.org/wiki/Battle_of_Noryang - take at N34/54/36, E127/51/9 near by Yiraksa, the shirine commemorating the death of Yi Sun-sin",
+    "date": "2008-05-09",
+    "author": "RYU Cheol (Ryuch)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-map.jpg",
+    "title": "Battle of Noryang",
+    "description": "남해 관음포 이락사 부근의 노량해전 안내판 사진(전투 경과 지도). 안내판 제작: 남해군. 원설명: Battle of Noryang",
+    "date": "2008-05-09",
+    "author": "RYU Cheol (Ryuch)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Noryang.JPG",
+    "kind": "map",
+    "exclude": true,
+    "exclude_reason": "안내판 지도 자체의 저작권 미확인"
+  },
+  {
+    "file": "04-artifact.jpg",
+    "title": "Panokseon2",
+    "description": "Hand-made Panokseon Wooden-Model. The picture was taken by en:user:Nikola tesla's digital photo camera.",
+    "date": "uploaded on 27 March 2006",
+    "author": "Nikola tesla",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panokseon2.jpg",
+    "kind": "artifact"
+  }
+]

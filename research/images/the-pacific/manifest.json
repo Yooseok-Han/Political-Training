@@ -1,0 +1,71 @@
+[
+  {
+    "ref": "iwo-jima"
+  },
+  {
+    "file": "01-guadalcanal-landing.jpg",
+    "title": "과달카날에 상륙하는 미 제1해병사단",
+    "description": "1942년 8월 7일 과달카날 해안에 상륙하는 미 제1해병사단(드라마 1~3화 배경).",
+    "date": "1942-08-07",
+    "author": "U.S. Marine Corps",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:U.S._Marines_storm_ashore_on_Guadalcanal,_7_August_1942_(80-CF-112-5-3).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-tenaru.jpg",
+    "title": "테나루(앨리게이터 크리크) 전투 직후",
+    "description": "1942년 8월 21일 과달카날 앨리게이터 크리크 하구 모래톱의 일본군 전사자. 드라마 초반의 테나루 전투 배경이다.",
+    "date": "Taken on 21 August 1942",
+    "author": "USMC",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Deceased_Japanese_soldiers_after_Battle_of_the_Tenaru,_Guadalcanal,_1942.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-pack-howitzer.jpg",
+    "title": "과달카날의 75mm 곡사포 반",
+    "description": "1942년 9~10월 과달카날의 미 제11해병연대 75mm 산포 반. 보급 부족으로 마른 장병들의 모습이 보인다.",
+    "date": "1942-10",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PackHowitzer.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "04-peleliu-lvt.jpg",
+    "title": "펠렐리우 상륙 1파 LVT",
+    "description": "1944년 9월 15일 펠렐리우 상륙 해안으로 향하는 1파 상륙장갑차(LVT).",
+    "date": "September 15, 1944.",
+    "author": "USGov-Military, Post-Work: User:W.wolny",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:First_wave_of_LVTs_moves_toward_the_invasion_beaches_-_Peleliu.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-peleliu-map.jpg",
+    "title": "펠렐리우 전투 지도",
+    "description": "펠렐리우 전투 경과 지도.",
+    "date": "",
+    "author": "[확인 필요]",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Peleliu_map.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "06-okinawa-wana-ridge.jpg",
+    "title": "오키나와 와나 능선의 해병",
+    "description": "1945년 5월경 오키나와 와나 능선 전투 중인 미 제1해병연대 2대대 해병들(드라마 후반 배경).",
+    "date": "circa May 1945date QS:P,+1945-05-00T00:00:00Z/10,P1480,Q5727",
+    "author": "Staff Sergent Walter F. Kleine",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ww2_158.jpg",
+    "kind": "photo"
+  }
+]

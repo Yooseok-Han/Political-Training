@@ -1,0 +1,62 @@
+{
+  "id": "korea-strait-naval-battle",
+  "source": "research/battles/20-korea-strait-naval-battle.md",
+  "generatedAt": "2026-11-19T16:44:45.794Z",
+  "map": {
+    "file": "img/generated/korea-strait-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 35.1794,
+        "lon": 129.0756,
+        "label": ""
+      }
+    ],
+    "place": "부산 앞바다 대한해협",
+    "caption": "위치도(개념) — 부산 앞바다 대한해협",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/korea-strait-naval-battle-timeline.png",
+    "width": 1600,
+    "height": 562,
+    "items": [
+      {
+        "when": "1945-11-11",
+        "what": "해군의 모체 해방병단 창설(한국민족문화대백과사전 「국군」)"
+      },
+      {
+        "when": "1948-09-05",
+        "what": "대한민국 해군 정식 발족(「국군」)"
+      },
+      {
+        "when": "1949",
+        "what": "함정건조 갹출 운동으로 미국에서 구잠함 구입, 백두산함(PC-701)으로 명명(입항일 등 세부 `[확인 필요]`)"
+      },
+      {
+        "when": "1950-06-25 오전",
+        "what": "백두산함, 진해통제부사령관으로부터 동해 긴급 출동 명령"
+      },
+      {
+        "when": "1950-06-25 20:00경",
+        "what": "미식별 선박(북한 무장수송선) 발견, 해군본부에 보고"
+      },
+      {
+        "when": "1950-06-26 00:10~00:30경",
+        "what": "격침(사격) 명령 — 자료별 시각 차이"
+      },
+      {
+        "when": "1950-06-26",
+        "what": "01:00경(「대한해협해전」) 또는 01:38(「김창학」): 적선 격침"
+      },
+      {
+        "when": "1950-06-28",
+        "what": "조타수 김창학, 교전 중 입은 부상으로 사망"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

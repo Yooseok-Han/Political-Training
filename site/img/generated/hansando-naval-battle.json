@@ -1,0 +1,58 @@
+{
+  "id": "hansando-naval-battle",
+  "source": "research/battles/17-hansando-naval-battle.md",
+  "generatedAt": "2026-11-19T16:44:44.276Z",
+  "map": {
+    "file": "img/generated/hansando-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 34.7622,
+        "lon": 128.5025,
+        "label": ""
+      }
+    ],
+    "place": "경상도 거제 견내량 ~ 한산도 앞바다",
+    "caption": "위치도(개념) — 경상도 거제 견내량 ~ 한산도 앞바다",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/hansando-naval-battle-timeline.png",
+    "width": 1600,
+    "height": 528,
+    "items": [
+      {
+        "when": "1592-04-13 (음력)",
+        "what": "일본군 부산 앞바다 출현, 임진왜란 시작"
+      },
+      {
+        "when": "1592-05-29 (음력)",
+        "what": "사천해전 — 거북선 첫 실전 참가(한국민족문화대백과사전 「사천해전」)"
+      },
+      {
+        "when": "1592-07-05 (음력)",
+        "what": "이순신·이억기, 전라좌우도 전선 48척을 여수 본영 앞바다에 모아 합동훈련"
+      },
+      {
+        "when": "1592-07-06 (음력)",
+        "what": "노량에서 원균의 7척과 합세, 3도 전선 55척"
+      },
+      {
+        "when": "1592-07-07 (음력) 저녁",
+        "what": "당포 앞바다에서 목동 김천손이 견내량의 일본 전선 70여 척을 제보"
+      },
+      {
+        "when": "1592-07-08 (음력, 양력 8월 14일)",
+        "what": "견내량 유인 → 한산도 앞바다 학익진 포위·격멸"
+      },
+      {
+        "when": "1592-07-10 (음력)",
+        "what": "안골포 해전 — 구키 요시타카·가토 요시아키의 42척 공격"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

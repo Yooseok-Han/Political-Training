@@ -1,0 +1,87 @@
+{
+  "id": "tra-binh-dong-battle",
+  "source": "research/battles/30-tra-binh-dong-battle.md",
+  "generatedAt": "2026-11-19T16:44:50.657Z",
+  "map": {
+    "file": "img/generated/tra-binh-dong-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 15.35,
+        "lon": 108.75,
+        "label": ""
+      }
+    ],
+    "place": "베트남 꽝응아이성 짜빈동 마을 일대 해병대 중대 전술기지",
+    "caption": "위치도(개념) — 베트남 꽝응아이성 짜빈동 마을 일대 해병대 중대 전술기지",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/tra-binh-dong-battle-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1964-08",
+        "what": "통킹만 사건"
+      },
+      {
+        "when": "1965-03-08",
+        "what": "미 해병 2개 대대 다낭 상륙"
+      },
+      {
+        "when": "1965-03-20",
+        "what": "미 합참, 한국군 1개 사단 파병 필요성 공식 건의"
+      },
+      {
+        "when": "1965-09-20",
+        "what": "해병 제2여단(청룡부대) 창설"
+      },
+      {
+        "when": "1965-10-09",
+        "what": "청룡부대 캄란만 상륙"
+      },
+      {
+        "when": "1966-08",
+        "what": "청룡부대 추라이 지구로 이동"
+      },
+      {
+        "when": "1967-02-14 밤~02-15 새벽",
+        "what": "제11중대 전술기지 피습, 약 4시간 근접전 끝에 격퇴(개시 시각 `[확인 필요]`)"
+      },
+      {
+        "when": "1967-07",
+        "what": "용머리 2호 작전(북베트남 수송선 격침, 무기 1,196정 노획)"
+      },
+      {
+        "when": "1972",
+        "what": "청룡부대 귀국"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  },
+  "forces": {
+    "file": "img/generated/tra-binh-dong-battle-forces.png",
+    "width": 1600,
+    "height": 356,
+    "sides": [
+      "한국 해병대",
+      "북베트남군·베트콩"
+    ],
+    "metrics": [
+      {
+        "name": "피해",
+        "unit": "명",
+        "values": [
+          "전사 15명(널리 쓰이는 수치, 17명 자료도 있음), 부상 30~33명",
+          "사살 240~250여 명"
+        ]
+      }
+    ],
+    "caption": "양측 전력 비교(막대 도표)",
+    "credit": "연구 자료 '양측 전력 비교' 표 기준(생성 도표)"
+  }
+}

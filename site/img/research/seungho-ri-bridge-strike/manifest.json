@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "ROKAF F-51D",
+    "description": "The build-up of aircraft in the Republic of Korea Air Force has been gradual, the North American F-51D being the only operational aircraft used. As part of their training, ROKAF cadets get 80 hours in F-51s.",
+    "date": "Taken on 1 March 1954",
+    "author": "U.S. Air Force photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ROKAF_F-51D.JPEG",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "Briefing-South-Korean-Pilots",
+    "description": "U. S. officer briefs South Korean pilots.\nFront row (left to right): Lt. Col. Kim Yŏng-hwan (김영환 중령), 1st Lt. Kim Sŏng-nyong (김성룡 중위), Capt. Kang Ho-ryun (강호륜 대위), Capt. Pak Hŭi-dong (박희동 대위), Lt. Col. Chang Sŏng-hwan (장성환 중령)\n\nBack row (left to right): 1st Lt. Chŏng Yŏng-jin (정영진 중위), 1st Lt. I San",
+    "date": "촬영 날짜: 1950년 6월 27일",
+    "author": "미상Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Briefing-South-Korean-Pilots.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "F-51 in Puddle, Korean War",
+    "description": "F-51 Mustang taxis through a puddle. (U.S. Air Force photo)",
+    "date": "1951-09",
+    "author": "United States Air Force",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:F-51_in_Puddle,_Korean_War.jpg",
+    "kind": "photo"
+  }
+]

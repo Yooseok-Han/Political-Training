@@ -1,0 +1,58 @@
+{
+  "id": "myeongnyang-naval-battle",
+  "source": "research/battles/18-myeongnyang-naval-battle.md",
+  "generatedAt": "2026-11-19T16:44:44.777Z",
+  "map": {
+    "file": "img/generated/myeongnyang-naval-battle-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 34.5683,
+        "lon": 126.3078,
+        "label": ""
+      }
+    ],
+    "place": "전라도 해남과 진도 사이 명량 해협",
+    "caption": "위치도(개념) — 전라도 해남과 진도 사이 명량 해협",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/myeongnyang-naval-battle-timeline.png",
+    "width": 1600,
+    "height": 528,
+    "items": [
+      {
+        "when": "1597-01 (음력)",
+        "what": "명과의 화의 결렬, 일본 재침(정유재란)"
+      },
+      {
+        "when": "1597-07-15 (음력) 밤",
+        "what": "칠천량해전 — 원균의 삼도 수군 궤멸, 배설이 12척을 이끌고 후퇴"
+      },
+      {
+        "when": "1597-07-22 (음력)",
+        "what": "이순신, 삼도수군통제사 재임명(「명량대첩」 기준. 「칠천량해전」은 7월 21일 패전 보고 후 임명으로 서술)"
+      },
+      {
+        "when": "1597-08-29 (음력)",
+        "what": "조선 수군 벽파진으로 이동, 이후 일본 수군의 야간 기습을 경계망으로 막아냄"
+      },
+      {
+        "when": "1597-09-15 (음력)",
+        "what": "수군을 우수영으로 옮김. 장수들에게 '필사즉생 필생즉사' 당부(『난중일기』)"
+      },
+      {
+        "when": "1597-09-16 (음력) 이른 아침",
+        "what": "일본 전선 133척 명량 진입, 정조(停潮) 무렵 교전 시작"
+      },
+      {
+        "when": "1597-09-16 (음력) 교전 중",
+        "what": "조류가 남동류로 바뀜, 마다시 효수, 적선 31척 분파 후 일본 수군 퇴각"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "file": "01-100bg-b17s.jpg",
+    "title": "제100폭격전대 351폭격대대의 B-17",
+    "description": "1944년 비행 중인 미 제100폭격전대 제351폭격대대 소속 B-17 폭격기들.",
+    "date": "1944",
+    "author": "United States Army Air Force",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:100thbombgroup-b17s-1.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-our-gal-sal.jpg",
+    "title": "제100폭격전대 B-17 '아워 갤 샐'",
+    "description": "영국 기지의 제100폭격전대 B-17 폭격기 '아워 갤 샐'(IWM FRE 5902).",
+    "date": "between 1942 and 1945date QS:P,+1942-00-00T00:00:00Z/8,P1319",
+    "author": "Astrella, Robert",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:United_States_Eighth_Air_Force_in_Britain,_1942-1945_(IWM_FRE_5902).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-regensburg-track.jpg",
+    "title": "슈바인푸르트·레겐스부르크 작전 항로도",
+    "description": "1943년 8월 17일 슈바인푸르트·레겐스부르크 작전의 항로도. 제100폭격전대는 레겐스부르크 공격 부대에 속했다.",
+    "date": "Before 17 August 1943",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Track_chart_of_the_Schweinfurt%E2%80%93Regensburg_mission,_17_August_1943.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "04-over-alps.jpg",
+    "title": "알프스를 넘는 레겐스부르크 공격대 B-17",
+    "description": "1943년 8월 17일 레겐스부르크 폭격 뒤 북아프리카로 향하며 알프스 상공을 나는 B-17들.",
+    "date": "1943-08-17",
+    "author": "USAAF photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:B-17s_flying_over_the_Alps_after_the_Schweinfurt%E2%80%93Regensburg_mission.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-100bg-zurich.jpg",
+    "title": "스위스에 불시착한 제100폭격전대 B-17",
+    "description": "슈바인푸르트·레겐스부르크 작전에서 돌아오지 못한 제100폭격전대 B-17 9대 가운데 하나. 손상된 채 스위스 취리히 부근에 불시착해 기체와 승무원이 억류되었다.",
+    "date": "1943",
+    "author": "Unknown",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:One_of_nine_B-17s_of_the_100th_Bomb_Group_missing_by_the_end_of_the_Schweinfurt-Regensburg_mission._Damaged,_it_crash_landed_near_Zurich,_Switzerland,_where_both_plane_and_crew_were_interned.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "06-schweinfurt-oct43.jpg",
+    "title": "1943년 10월 슈바인푸르트 2차 공습",
+    "description": "1943년 10월 14일 미 육군항공대의 슈바인푸르트 볼베어링 공장 폭격 장면.",
+    "date": "Taken on 14 October 1943",
+    "author": "US Air Force",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:WWII_Schweinfurt_Raid.jpg",
+    "kind": "photo"
+  }
+]

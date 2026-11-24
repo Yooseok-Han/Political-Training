@@ -1,2 +1,132 @@
-# Political-Training
-정훈교육
+# Political-Training — 장병 정신전력교육 자료실
+
+간부가 교육장에서 띄워 진행하고, 장병이 휴대폰으로도 보는 정신전력교육 자료(전투사 + 전쟁사 영화) 정적 웹사이트입니다.
+빌드 도구 없이 `site/` 폴더만 웹 서버에 올리면 동작하고, 모든 경로는 상대 경로라 GitHub Pages에 바로 배포할 수 있습니다.
+
+- 내용은 `research/`의 검증 자료에서만 가져옵니다. 원 자료의 `[확인 필요]` 표시는 화면에 노란 표시로 그대로 보입니다.
+- 디자인 기준: `docs/DESIGN_REFERENCES.md`의 '디자인 결정'과 `site/css/tokens.css`(본문 Pretendard GOV, 표어·짧은 제목 Black Han Sans).
+
+## 사이트 구조
+
+```
+research/                 원 자료(마크다운) — 사이트 데이터의 유일한 출처
+  battles/*.md            전투사 (frontmatter: id, title, scope, era, branch, date, tags, keywords, themes …)
+  films/*.md              전쟁사 영화·드라마 (related_battle로 전투와 연결)
+  images/<id>/            사진·지도·초상 등(퍼블릭 도메인·CC·공공누리 제1유형) + manifest.json(제목·저작자·라이선스·원본 주소·종류)
+  TAGS.md                 해시태그 사전 + 연관어(문장 검색용)
+tools/
+  build-site-data.mjs     npm run data   research → site/data/*.json + site/research/ 사본
+  build-graphics.mjs      npm run graphics  research/images → site/img/research/<id>/ 복사(큰 그림은 줄임),
+                          frontmatter coords·timeline·전력 비교 표 → site/img/generated/<id>-map|timeline|forces.png (+ <id>.json 설명)
+  build-decks.mjs         npm run decks  research → site/data/decks/<id>.json (슬라이드 덱 초안: 기본 10~14장, 심화 절이 있으면 확장판 28~32장)
+  lib/research.mjs        research 공용 파서(coords·timeline·표·수치·그림 크기·manifest)
+  build-slides.mjs        npm run slides 덱 JSON → site/slides/<id>.pptx
+  build-index.mjs         npm run index  research → research/INDEX.md (자료 목록 표)
+  check-slides.py         npm run check:slides  PPTX 장 수·노트·글 넘침·글꼴·그림 포함·파일 크기(30MB) 점검
+fonts/                    교육장 PC 설치용 글꼴(Black Han Sans, Pretendard)과 OFL 라이선스 전문
+firestore.rules           좋아요·문의 Firestore 보안 규칙
+docs/
+  DESIGN_REFERENCES.md    디자인 조사와 결정
+  FIREBASE_SETUP.md       좋아요·1:1 문의 저장소(Firebase) 설정 안내
+  screenshots/            화면 캡처(대시보드 데스크톱·모바일, 상세, 검색 결과, 슬라이드 장 모음 slides-sample.jpg)
+site/                     ← 이 폴더만 배포
+  index.html              대시보드: 통합 검색(해시태그·문장·연관 검색어·자동완성), 국내/국제·군별·주제·시대 필터,
+                          정렬(기본: 국내 전투→국제 전투→영화, 각 번호순·시대순·좋아요 많은 순·가나다순), 인기 자료(군별·주제별), 자료 카드, 연표
+  battle.html?id=<id>     전투 상세: 요약 → 도입 질문 → 전투 이야기(배경·참전 세력·전개·결과·인물) → 교훈
+                          (+우리 군이 배울 점) → 토의 → 퀴즈(눌러서 정답) → 관련 영화 → 출처 → 해시태그
+  films.html              전쟁영화 목록(국내/국제·군별·형식 필터, 문장 검색)
+  film.html?id=<id>       영화 상세: 실제 역사 배경, 사실과 각색 비교, 교육 활용 장면, 교훈, 토의, 상영 팁, 관련 전투
+  tags.html               해시태그 목록(분류별, 태그별 자료 수, 연관어 사전)
+  guide.html              교관 진행 가이드(50분 진행 예시, 영화 활용 진행 예시, 군별 추천 구성, 전투 선택 요령)
+  editor.html?id=<id>     슬라이드 편집기(직접 편집 + Claude 수정 요청, PPTX 내보내기)
+  script.html?id=<id>     발표 대본(인쇄용)
+  css/tokens.css          디자인 토큰      css/site.css  사이트 화면(다크모드·360px·인쇄 포함)  css/editor.css  편집기
+  js/app.js               공통(데이터·카드·좋아요 버튼·문의 창)   js/search.js  검색 엔진
+  js/feedback.js          좋아요·문의 어댑터 getLikes(ids) / toggleLike(id) / submitInquiry(payload)
+  js/index.js battle.js film.js films.js tags.js guide.js detail.js   페이지별 스크립트
+  data/battles.json films.json synonyms.json   ← npm run data 가 생성 (손으로 고치지 않음)
+  data/feedback-config.json                    ← 좋아요·문의 저장소 설정(Firebase)
+  data/decks/<id>.json, data/decks/index.json  ← npm run decks
+  slides/<id>.pptx                             ← npm run slides (그림 포함)
+  img/research/<id>/                           ← npm run graphics 가 research/images 에서 복사(덱 JSON이 이 경로를 참조)
+  img/generated/<id>-*.png, <id>.json          ← npm run graphics 가 만든 위치도·연표·막대 도표
+  research/                                    ← npm run data 가 복사한 원 자료 사본(편집기가 읽음)
+```
+
+자료 카드·상세 페이지의 버튼은 경로 규칙 `slides/<id>.pptx`, `editor.html?id=<id>`, `script.html?id=<id>`를 따르고,
+`data/decks/index.json`에 덱이 있을 때만 켜집니다.
+
+### 검색
+
+- 해시태그: 검색창에 `#리`처럼 치면 태그 자동완성. 여러 태그를 고르면 모두 붙은 자료만 남습니다(AND). 카드·상세의 태그 칩을 누르면 그 태그로 검색됩니다.
+- 문장 검색: "수적으로 불리한데 이긴 해전"처럼 입력하면 낱말로 나누고 조사를 뗀 뒤, `TAGS.md` 연관어 사전(`synonyms.json`)·자료별 `keywords`·제목·요약·본문과 맞춰 점수순으로 보여 줍니다. 찾은 표준 태그는 **연관 검색어** 칩으로 뜨고, 누르면 그 태그로 좁혀집니다. 입력하는 동안에도 연관 검색어를 제안합니다.
+- 검색 상태는 주소에 남습니다: `index.html?tag=리더십&tag=해전`, `index.html?q=후임+챙기는+선임&branch=육군`.
+
+## 로컬에서 열기
+
+`fetch`로 JSON을 읽으므로 파일을 더블클릭(file://)하지 말고 웹 서버로 엽니다.
+
+```bash
+npm install           # 처음 한 번 (PPTX 생성·편집기 점검용 패키지)
+npm run data          # research → site/data (자료가 바뀔 때마다)
+npx serve site        # http://localhost:3000
+# 또는: python3 -m http.server -d site 8000
+```
+
+저장소 루트를 서버로 열어도(`npx serve .` → `/site/`) 동작합니다.
+
+## 자료 추가·수정 절차
+
+1. `research/battles/NN-<slug>.md` 또는 `research/films/NN-<slug>.md`를 기존 파일과 같은 형식으로 추가·수정합니다.
+   - frontmatter의 `id`가 페이지 주소가 됩니다(영문 소문자·숫자·하이픈).
+   - `tags`는 `research/TAGS.md`의 표준 태그를 먼저 쓰고 자유 태그를 더합니다. 문장 검색용 낱말은 `keywords`에 넣습니다.
+   - 절 제목(`## 한 줄 요약`, `## 전개`, `## 정신전력 교훈`, `## 토의 질문`, `## 퀴즈`, `## 출처` …, 영화는 `## 사실과 각색` 아래 `### 사실에 가까운 부분`/`### 각색·창작된 부분`)을 지킵니다.
+   - 영화는 `related_battle: <전투 id>`로 전투와 서로 링크됩니다.
+   - 학술 논문은 `## 참고 논문` 절에 적습니다(슬라이드 마지막 '출처와 참고 논문' 장에 서지가 들어갑니다).
+   - **확장판(28~32장)**: 심화 절(`## 시대 배경`, `## 전략적 상황`, `## 양측 전력 비교`(표), `## 지형과 기상`, `## 주요 무기와 장비`, `## 상세 전개`, `## 결정적 순간 분석`, `## 인물 열전`, `## 전후 영향`, `## 기억과 기념`, `## 오늘의 의미`, `## 사례 토의` / 영화: `## 제작 배경`, `## 실제 역사 상세`, `## 실존 인물과 극중 인물`(표), `## 장면별 교육 활용`, `## 사실과 각색 상세`, `## 군별 활용 포인트`) 가운데 3개 이상이 있으면 확장판으로 만듭니다. 없는 절은 장을 만들지 않고, 32장을 넘으면 막대 도표·인용 장·두 번째 장부터 빼고 상세 전개를 두 단계씩 묶습니다(최소 6장).
+   - frontmatter `coords: [위도, 경도]` → 위치도(개념), `timeline:`(목록, `"1597-09-16 06:00: 내용"` 또는 `{time, event}`) → 연표, `## 양측 전력 비교` 표의 병력·함선 수치 → 막대 도표(출처마다 다른 값은 범위 막대, `[확인 필요]` 칸·종류가 섞인 칸은 뺌). 사진은 `research/images/<id>/manifest.json`의 종류(kind)·이름으로 전개·인물·무기·기념 장에 배치하고, 장 아래 짧은 출처(저작자·라이선스)와 마지막 '이미지 출처' 장(제목·저작자·라이선스·원본 주소)을 붙입니다. AI가 상상으로 그린 그림은 쓰지 않습니다. manifest 항목에 `"exclude": true`(저작권 불명·저해상도·부적절)를 달면 사이트 복사·슬라이드·이미지 출처·편집기 그림 목록 어디에도 쓰지 않고(`check-slides.py`가 확인), `"related": true`(사건 현장이 아닌 같은 시기·부대·장비 사진)를 달면 캡션 앞에 '관련 사진:'을 붙여 manifest 설명을 그대로 씁니다. 전개 장 사진은 촬영 날짜(manifest `date`·설명)가 맞는 단계에 놓고, 날짜가 동떨어진 사진은 전개 장에 넣지 않습니다. 전투·영화 상세 페이지 상단에는 manifest 첫 비제외 그림을 출처와 함께 보여 줍니다.
+2. **`npm run build`** — 아래 다섯 단계를 차례로 실행합니다(data → graphics → decks → slides → index).
+   1. `npm run data` — 사이트 데이터·연관어 사전 생성, `site/research/` 사본 갱신(그림 제외). 빠진 절·잘못된 연결은 경고로 알려 줍니다.
+   2. `npm run graphics` — 그림 복사·위치도·연표·막대 도표 생성(덱보다 먼저: 덱이 그림 크기·설명을 읽음).
+   3. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성. 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`.
+   4. `npm run slides` — PPTX 생성(그림 포함, 30MB 넘으면 실패 표시), `data/decks/index.json` 갱신.
+   5. `npm run index` — `research/INDEX.md`(번호·전투명·구분·군별·시대·날짜·주제 태그·[확인 필요] 수·참고 논문 수, 영화 표) 갱신.
+3. `npm run check:slides`와 `npm run test:editor`로 점검하고, 로컬에서 확인한 뒤 커밋·배포합니다.
+
+### 교육장 PC에 글꼴 설치
+
+슬라이드 제목·표지·핵심 문구는 **Black Han Sans**, 본문은 **Pretendard**로 만들어집니다. 교육장 PC에 이 글꼴이 없으면 PowerPoint가 맑은 고딕으로 대신 보여 주므로 내용은 그대로 읽히지만 제목의 인상이 달라집니다. 저장소의 `fonts/` 폴더에 있는 `BlackHanSans-Regular.ttf`와 `Pretendard-*.otf`(Regular·Medium·SemiBold·Bold·ExtraBold)를 모두 선택해 마우스 오른쪽 버튼 → **[모든 사용자용으로 설치]**(Windows) 또는 서체 관리자(macOS)로 설치한 뒤 PowerPoint를 다시 여세요. 두 글꼴 모두 SIL Open Font License 1.1이라 교육용 배포·설치가 자유롭습니다(라이선스 전문: `fonts/OFL-BlackHanSans.txt`, `fonts/OFL-Pretendard.txt`). 외부로 파일을 보낼 때는 `fonts/` 폴더를 함께 넘기면 됩니다.
+
+### Claude Code로 슬라이드 고치기
+
+저장소에서 Claude Code에 "명량 슬라이드 5번을 ○○로 바꿔줘"처럼 요청하면 해당 덱 JSON(`site/data/decks/<id>.json`)을 research 자료의 사실만으로 고치고(교관이 준 내용은 `origin: instructor`, 바꾸기 전 내용은 `history`에 기록), `npm run slides`로 PPTX를 다시 만듭니다.
+
+## 좋아요·1:1 문의 (Firebase)
+
+- 좋아요는 공개 집계(1인 1회, 다시 누르면 취소), 부정적 의견·개선 요청은 비공개 1:1 문의로만 받습니다. 댓글·싫어요는 없습니다.
+- 저장 코드는 `site/js/feedback.js` 한 곳(어댑터)이고, 설정은 `site/data/feedback-config.json`입니다. 기본 저장소는 Firebase 무료 요금제(Cloud Firestore + 익명 인증)입니다.
+- 설정 방법·보안 규칙 배포·문의 확인·무료 한도: **`docs/FIREBASE_SETUP.md`**.
+- 설정이 비어 있으면 좋아요는 그 브라우저 안에서만 동작하고 '공유 집계 미설정'으로 표시합니다. 문의는 `inquiryFallback.email`(있으면 메일 앱) 또는 `inquiryFallback.note` 안내로 대신합니다.
+
+## 슬라이드 편집기와 API 키
+
+- `editor.html`의 'Claude에게 수정 요청'은 브라우저에서 Anthropic API를 직접 부릅니다. 각 교관이 자기 API 키를 편집기 화면에 넣습니다.
+- 키는 사이트·저장소에 넣지 않습니다. '이 브라우저에 저장'을 켜면 그 브라우저의 localStorage에만 남고, [키 지우기]로 지울 수 있습니다. 공용 PC에서는 저장을 끄세요.
+- 키가 없어도 직접 편집, PPTX·JSON 내보내기, 대본 보기는 모두 됩니다.
+- 그림이 있는 장(사진+캡션·사진+본문·위치도·도표)은 [슬라이드 글] 탭의 '그림' 칸에서 이 자료의 그림을 고르거나 캡션·짧은 출처를 고칠 수 있고, 표 장은 '표' 칸(한 줄에 한 행, `|`로 칸 구분)에서 고칩니다. 브라우저에서 PPTX를 내려받을 때 그림도 함께 들어갑니다.
+- 편집기는 원 자료를 `site/research/…`(배포본) → `../research/…`(저장소 루트로 연 경우) 순서로 읽습니다.
+
+## GitHub Pages 배포
+
+`site/` 폴더만 배포합니다. 생성물(`site/data/*.json`, `site/research/`, `site/slides/`)도 커밋해야 합니다.
+
+- **Actions로 배포(권장, 설정 포함)**: `.github/workflows/pages.yml`이 main에 push될 때마다 `site/`를 배포합니다. 처음 한 번만 저장소 Settings → Pages → Source를 **GitHub Actions**로 바꾸면 됩니다. 수동 실행은 Actions 탭 → 'Deploy site to GitHub Pages' → Run workflow. 자료를 고친 뒤에는 `npm run build`로 생성물을 만들어 함께 커밋해야 배포본에 반영됩니다.
+- **브랜치로 배포**: `site/` 내용을 `gh-pages` 브랜치 루트에 올립니다. 예: `git subtree push --prefix site origin gh-pages`.
+- 모든 경로가 상대 경로라 `https://<계정>.github.io/<저장소>/`처럼 하위 경로에서도 동작합니다.
+- Firebase를 쓰면 Authentication의 승인된 도메인에 `<계정>.github.io`를 넣습니다.
+
+## 점검
+
+- `npm run test:editor` — 편집기·대본 페이지 점검(Playwright, 전역 설치).
+- `npm run check:slides` — PPTX 장 수·발표 대본 노트·글 넘침(fonts/의 실제 글꼴 폭으로 계산)·글꼴 지정과 맑은 고딕 대체 지정 점검.
+- 웹폰트는 jsDelivr(`pretendard-gov@1.3.9`, `@fontsource/black-han-sans@5.3.0`)에서 버전을 고정해 불러옵니다. 막힌 망에서는 시스템 글꼴(맑은 고딕 등)로 대체됩니다.

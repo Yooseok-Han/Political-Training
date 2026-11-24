@@ -1,0 +1,83 @@
+{
+  "id": "thermopylae",
+  "source": "research/battles/41-thermopylae.md",
+  "generatedAt": "2026-11-19T16:44:53.396Z",
+  "map": {
+    "file": "img/generated/thermopylae-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 38.7958,
+        "lon": 22.5369,
+        "label": ""
+      }
+    ],
+    "place": "그리스 중부 테르모필레 협로",
+    "caption": "위치도(개념) — 그리스 중부 테르모필레 협로",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(테르모필레 협로 중앙 관문 부근. 영어 위키백과 'Battle of Thermopylae' 좌표(고대 해안선은 지금보다 안쪽이었음))"
+  },
+  "timeline": {
+    "file": "img/generated/thermopylae-timeline.png",
+    "width": 1600,
+    "height": 596,
+    "items": [
+      {
+        "when": "기원전 480년 봄",
+        "what": "크세르크세스 1세의 원정군, 헬레스폰토스를 건너 그리스로 진군"
+      },
+      {
+        "when": "기원전 480년 8월(추정)",
+        "what": "레오니다스의 연합군, 테르모필레 '중앙 관문'에 포진. 같은 시기 그리스 함대는 아르테미시온에 포진"
+      },
+      {
+        "when": "도착 후 약 4일",
+        "what": "페르시아군, 공격을 미루고 그리스군의 철수를 기다림(헤로도토스)"
+      },
+      {
+        "when": "1일차",
+        "what": "메디아·키시아군, 이어 불사부대의 정면 공격 격퇴"
+      },
+      {
+        "when": "2일차",
+        "what": "페르시아군 재공격 실패. 저녁, 에피알테스의 안내로 히다르네스 부대가 아노파이아 산길로 출발"
+      },
+      {
+        "when": "3일차 새벽",
+        "what": "산길 경계 포키스군이 우회 부대를 저지하지 못함. 레오니다스, 주력 철수와 후위 잔류 결정"
+      },
+      {
+        "when": "3일차 오전",
+        "what": "스파르타·테스피아이·테베 병력이 성벽 앞으로 나가 싸우다 콜로노스 언덕에서 최후 항전, 전멸(테베군 일부는 항복)"
+      },
+      {
+        "when": "직후",
+        "what": "아르테미시온의 그리스 함대 철수, 페르시아군 아테네로 진군"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  },
+  "forces": {
+    "file": "img/generated/thermopylae-forces.png",
+    "width": 1600,
+    "height": 356,
+    "sides": [
+      "그리스 연합군",
+      "페르시아군"
+    ],
+    "metrics": [
+      {
+        "name": "병력",
+        "unit": "명",
+        "values": [
+          "약 7,000명이 표준적 추정(헤로도토스 수치 + 라케다이몬 1,000·헤일로타이 900 가산), 다른 조합도 가능",
+          "원정군 전체 12만~30만 명이 일반적 범위, 4만·6만 5천 명 같은 낮은 추정도 있음. 테르모필레에 실제 온 병력은 불확실"
+        ]
+      }
+    ],
+    "caption": "양측 전력 비교(막대 도표)",
+    "credit": "연구 자료 '양측 전력 비교' 표 기준(생성 도표)"
+  }
+}

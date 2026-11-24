@@ -1,0 +1,90 @@
+[
+  {
+    "file": "01-beach-queue.jpg",
+    "title": "덩케르크 해변에서 철수를 기다리는 영국군",
+    "description": "1940년 5월 말 덩케르크 해변에 줄지어 서서 철수를 기다리는 영국 원정군 병사들.",
+    "date": "between circa 26 May 1940 and circa 29 May 1940date QS:P571,",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dunkirk_26-29_May_1940_NYP68075.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-embarking.jpg",
+    "title": "배에 오르는 영국군",
+    "description": "1940년 6월 덩케르크 철수 중 배에 오르는 영국군 병사들(IWM HU104600).",
+    "date": "June 1940",
+    "author": "Press Agency photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dunkirk_and_the_Retreat_From_France_1940_HU104600.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-aa-fire.jpg",
+    "title": "저공 독일기에 사격하는 영국군",
+    "description": "덩케르크 철수 중 저공비행하는 독일 항공기를 향해 소총을 쏘는 영국 원정군 병사들(1940년 5월 말경).",
+    "date": "circa late May 1940date QS:P,+1940-05-00T00:00:00Z/10,P4241,",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Soldados_brit%C3%A1nicos_en_Dunkerque_en_1940.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "04-bourrasque-sinking.jpg",
+    "title": "병력을 싣고 침몰하는 프랑스 구축함 부라스크",
+    "description": "1940년 5월 30일 병력을 싣고 덩케르크 앞바다에서 침몰하는 프랑스 구축함 부라스크.",
+    "date": "Taken on 30 May 1940",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dunkirk_1940_HU2280.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-dover-destroyer.jpg",
+    "title": "도버항에 입항하는 철수 병력 구축함",
+    "description": "1940년 5월 31일 덩케르크에서 철수한 병력을 가득 싣고 도버항에 접안하려는 구축함.",
+    "date": "Taken on 31 May 1940",
+    "author": "Puttnam (Mr) and Malindine (Mr), War Office official photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Troops_evacuated_from_Dunkirk_on_a_destroyer_about_to_berth_at_Dover,_31_May_1940._H1637.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "06-situation-map.jpg",
+    "title": "1940년 5월 21일~6월 4일 북서 프랑스 상황도",
+    "description": "덩케르크 포위와 철수 기간(5월 21일~6월 4일)의 북서 프랑스 작전 상황도.",
+    "date": "",
+    "author": "History Department of United States Military Academy at West Point",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:21May-4June1940-Fall_Gelb.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "07-shipping-routes.jpg",
+    "title": "덩케르크 철수 해상 항로도",
+    "description": "덩케르크 철수 때 쓰인 세 갈래 해상 항로(Z·X·Y 항로)를 보여 주는 지도.",
+    "date": "2013-09-21 15:06",
+    "author": "Strait_of_Dover_map.png: User:NormanEinstein derivative work: Diannaa",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dunkirk_Evacuation_shipping_routes.png",
+    "kind": "map"
+  },
+  {
+    "file": "08-east-mole.jpg",
+    "title": "덩케르크 동쪽 방파제 유적",
+    "description": "많은 병력이 배에 오른 덩케르크 동쪽 방파제(East Mole)의 오늘날 잔해(2009년 촬영).",
+    "date": "2009-08-10 15:41",
+    "author": "Paul Reed - ww2battlefields.com",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:East_Mole_Dunkirk.jpg",
+    "kind": "memorial"
+  }
+]

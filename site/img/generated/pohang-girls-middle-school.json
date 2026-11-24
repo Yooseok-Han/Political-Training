@@ -1,0 +1,70 @@
+{
+  "id": "pohang-girls-middle-school",
+  "source": "research/battles/34-pohang-girls-middle-school.md",
+  "generatedAt": "2026-11-19T16:44:52.873Z",
+  "map": {
+    "file": "img/generated/pohang-girls-middle-school-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 36.035,
+        "lon": 129.365,
+        "label": ""
+      }
+    ],
+    "place": "경상북도 포항시 포항여자중학교 일대",
+    "caption": "위치도(개념) — 경상북도 포항시 포항여자중학교 일대",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경북 포항시 포항여자고등학교(당시 포항여중) 일대 지도상 근사값)"
+  },
+  "timeline": {
+    "file": "img/generated/pohang-girls-middle-school-timeline.png",
+    "width": 1600,
+    "height": 527,
+    "items": [
+      {
+        "when": "1950-06-29",
+        "what": "수원 '비상학도대' 일부, 한강 방어선 국군부대에 들어가 참전 (백과사전 '학도의용군')"
+      },
+      {
+        "when": "1950-07-14",
+        "what": "대구에서 학생들만으로 편성된 제3사단 학도의용군 71명 (같은 항목)"
+      },
+      {
+        "when": "1950-08-10",
+        "what": "북한군 제12사단, 포항 북쪽 흥해 점령 → 제3사단 퇴로 차단 (백과사전 '포항지구 전투')"
+      },
+      {
+        "when": "1950-08-11 04:00",
+        "what": "북한군 연대 규모 소티재 넘어 포항 진입, 학도의용군 2개 소대 방어 시작"
+      },
+      {
+        "when": "1950-08-11 약 15:00",
+        "what": "11시간 방어 종료, 사단 요원·행정기관 철수 완료, 포항 피탈"
+      },
+      {
+        "when": "1950-08-15",
+        "what": "육군본부, 민부대(민기식 부대)를 영천에서 포항 방면으로 이동"
+      },
+      {
+        "when": "1950-08-17",
+        "what": "고립된 제3사단, 독석동에서 해상으로 구룡포 철수"
+      },
+      {
+        "when": "1950-08-18",
+        "what": "민부대, 함포 지원 속 포항 탈환"
+      },
+      {
+        "when": "1950-08-19",
+        "what": "제3사단, 민부대와 임무 교대"
+      },
+      {
+        "when": "1950-08-31",
+        "what": "포항지구 전투 종료(흥해 일대 공방)"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

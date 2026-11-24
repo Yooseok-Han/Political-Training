@@ -1,0 +1,70 @@
+{
+  "id": "yeonpyeong-island-shelling",
+  "source": "research/battles/31-yeonpyeong-island-shelling.md",
+  "generatedAt": "2026-11-19T16:44:51.210Z",
+  "map": {
+    "file": "img/generated/yeonpyeong-island-shelling-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.6667,
+        "lon": 125.6964,
+        "label": ""
+      }
+    ],
+    "place": "인천광역시 옹진군 연평도",
+    "caption": "위치도(개념) — 인천광역시 옹진군 연평도",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords"
+  },
+  "timeline": {
+    "file": "img/generated/yeonpyeong-island-shelling-timeline.png",
+    "width": 1600,
+    "height": 527,
+    "items": [
+      {
+        "when": "2010-03-26",
+        "what": "천안함 피격"
+      },
+      {
+        "when": "2010-11-23 오전",
+        "what": "북한, 사격 중지 요구 전통문(영문 위키 단서). 연평부대 정례 해상 사격훈련(10:15~14:24 보도)"
+      },
+      {
+        "when": "2010-11-23 14:34",
+        "what": "북한 1차 포격 시작(무도 해안포, 개머리 일대 122mm 방사포 등)"
+      },
+      {
+        "when": "2010-11-23 14:38",
+        "what": "공군 KF-16 2대 긴급 출격"
+      },
+      {
+        "when": "2010-11-23 14:47",
+        "what": "포7중대 K-9 1차 대응사격(무도 진지 50발 보도)"
+      },
+      {
+        "when": "2010-11-23 14:55",
+        "what": "1차 포격 종료"
+      },
+      {
+        "when": "2010-11-23 15:10경~15:41",
+        "what": "북한 2차 포격"
+      },
+      {
+        "when": "2010-11-23 15:12(국내 보도) 또는 15:25(영문 위키)",
+        "what": "K-9 2차 대응사격(개머리·무도 30발)"
+      },
+      {
+        "when": "2010-11-24",
+        "what": "민간인 근로자 2명 시신 발견"
+      },
+      {
+        "when": "2011-06-15",
+        "what": "서북도서방위사령부 창설(아주경제 보도, 8월 보도도 있음)"
+      }
+    ],
+    "caption": "연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}
