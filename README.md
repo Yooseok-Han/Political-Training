@@ -120,7 +120,7 @@ npx serve site        # http://localhost:3000
 
 `site/` 폴더만 배포합니다. 생성물(`site/data/*.json`, `site/research/`, `site/slides/`)도 커밋해야 합니다.
 
-- **Actions로 배포(권장)**: 저장소 Settings → Pages → Source를 'GitHub Actions'로 두고, `actions/upload-pages-artifact`의 `path: site`로 올리는 워크플로를 씁니다(필요하면 그 전에 `npm ci && npm run data` 단계를 넣습니다).
+- **Actions로 배포(권장, 설정 포함)**: `.github/workflows/pages.yml`이 main에 push될 때마다 `site/`를 배포합니다. 처음 한 번만 저장소 Settings → Pages → Source를 **GitHub Actions**로 바꾸면 됩니다. 수동 실행은 Actions 탭 → 'Deploy site to GitHub Pages' → Run workflow. 자료를 고친 뒤에는 `npm run build`로 생성물을 만들어 함께 커밋해야 배포본에 반영됩니다.
 - **브랜치로 배포**: `site/` 내용을 `gh-pages` 브랜치 루트에 올립니다. 예: `git subtree push --prefix site origin gh-pages`.
 - 모든 경로가 상대 경로라 `https://<계정>.github.io/<저장소>/`처럼 하위 경로에서도 동작합니다.
 - Firebase를 쓰면 Authentication의 승인된 도메인에 `<계정>.github.io`를 넣습니다.
