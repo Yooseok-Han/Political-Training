@@ -399,7 +399,7 @@ function buildDeck(file) {
     slides.push({ role, layout, title: t, body: bodyItems, notes, origin: 'research', _say: say, _cues: cues, ...extra });
 
   const subtitle = kind === 'film'
-    ? [fm.year && fm.year + '년', fm.director && '감독 ' + fm.director, fm.rating, fm.runtime && fm.runtime + '분'].filter(Boolean).join(' · ')
+    ? [fm.year && fm.year + '년', fm.director && '감독 ' + fm.director, fm.rating, fm.runtime && (typeof fm.runtime === 'number' || /^\d+$/.test(String(fm.runtime)) ? fm.runtime + '분' : String(fm.runtime))].filter(Boolean).join(' · ')
     : [humanDate(fm.date), shortPlace(fm.place)].filter(Boolean).join(' · ');
 
   if (isExpanded(secs, kind)) {
