@@ -5,8 +5,8 @@ type: 영화
 scope: 국제
 year: 2016
 director: 멜 깁슨
-rating: "[확인 필요] 국내 등급 미확인 (미국 R)"
-runtime: 139
+rating: "15세 이상 관람가 (해외: 미국 R)"
+runtime: 138
 branch: [육군]
 related_battle:
 tags: ["#전쟁영화", "#국제전투사", "#육군", "#2차세계대전", "#고지전", "#전우애", "#용기", "#희생정신", "#데스먼드도스", "#오키나와전투", "#의무병"]
@@ -63,8 +63,8 @@ themes: [군인정신, 전우애, 용기, 국가관]
 4. '용기'란 무엇일까? 영화를 보기 전과 후에 생각이 달라졌는가?
 
 ## 교육 진행 팁
-- **상영 범위:** 139분. 전반부 훈련소 장면 일부와 후반부 오키나와 전투·구조 장면 50분 내외 발췌를 권한다.
-- **관람 주의:** 국내 등급은 [확인 필요]. 해외 성인 등급(미국 R)이며, 신체 절단·화염방사·시신 훼손 등 매우 잔혹한 장면이 많다. 반드시 사전 안내하고 장면을 골라 상영한다.
+- **상영 범위:** 138분(공식 138분 54초). 전반부 훈련소 장면 일부와 후반부 오키나와 전투·구조 장면 50분 내외 발췌를 권한다.
+- **관람 주의:** 국내 등급은 15세 이상 관람가다(영상물등급위원회). 해외에서는 성인 등급(미국 R)이며, 신체 절단·화염방사·시신 훼손 등 매우 잔혹한 장면이 많다. 반드시 사전 안내하고 장면을 골라 상영한다.
 - **사실 구분:** 일부 동료 인물과 장면은 각색임을 알린다.
 - 종교적 신념 부분은 특정 종교 홍보가 아니라 '개인의 신념과 군복무'라는 주제로 다룬다.
 - 정식 구매·대여 또는 군 보유 자료로 상영한다.
@@ -174,7 +174,9 @@ themes: [군인정신, 전우애, 용기, 국가관]
 - All That's Interesting, Inside The Real Story Behind 'Hacksaw Ridge': https://allthatsinteresting.com/hacksaw-ridge-true-story
 - War History Online, Desmond Doss – Hacksaw Ridge: https://www.warhistoryonline.com/whotube-2/desmond-doss-inexplicable-medal-honor-story-hollywood-simply-must-get-right.html
 - Bustle, Hacksaw Ridge is a true story: https://www.bustle.com/articles/191955-hacksaw-ridge-is-a-true-story-of-an-unique-unbelievably-brave-soldier
-- 참고: 국내 등급·상영시간은 KOBIS·영상물등급위원회에 접속하지 못해 확인하지 못했다. 139분은 해외 공개판 기준이며 Time Out 한국판은 131분으로 적어 [확인 필요].
+- KOBIS 영화정보, 「핵소 고지」(15세이상관람가, 138분 54초, 개봉 2017-02-22, 재개봉 2026-09-02, 등급분류번호 2017-MF00064), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20167922
+- 영상물등급위원회 등급분류 상세, 「핵소 고지」(15세이상관람가, 138분 54초, 등급분류일 2017-01-09), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=MV&rcvNo=1195500&mi=1090
+- 참고: 국내 관람등급·상영시간은 위 두 공식 원문으로 확인했다(2026-11-24). 국내 극장판은 138분 54초로, 해외 표기 139분과 같고 Time Out 한국판의 131분 표기는 공식 기록과 다르다. frontmatter의 runtime은 공식 표기의 '분' 값이다. 2026년 재개봉용 별도 영화 등급분류 기록은 검색되지 않았다.
 - (심화 보강 출처)
 - Wikipedia, Desmond Doss(단서용): https://en.wikipedia.org/wiki/Desmond_Doss
 - Wikipedia, Battle of Okinawa(단서용): https://en.wikipedia.org/wiki/Battle_of_Okinawa

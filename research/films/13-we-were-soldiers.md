@@ -5,7 +5,7 @@ type: 영화
 scope: 국제
 year: 2002
 director: 랜들 월리스
-rating: "15세 이상 관람가 [확인 필요]"
+rating: "15세 관람가 (2002년 등급분류 당시 명칭)"
 runtime: 138
 branch: [육군, 합동]
 related_battle:
@@ -68,7 +68,7 @@ themes: [리더십, 군인정신, 전우애, 대적관]
 
 ## 교육 진행 팁
 - **상영 범위:** 138분. 출정 전 약속 장면, 착륙·방어선 구축, 브로큰 애로 장면을 중심으로 50~60분 발췌를 권한다.
-- **관람 주의:** 국내 등급은 15세로 표기한 자료가 있으나 공식 확인은 [확인 필요]. 화상·총상 등 잔혹한 장면이 많다.
+- **관람 주의:** 국내 등급은 15세 관람가(2002년 등급분류 당시 명칭)다(영상물등급위원회). 화상·총상 등 잔혹한 장면이 많다.
 - **사실 구분:** 마지막 돌격 장면은 각색이 크고, Albany 전투가 빠져 있다는 점을 알린다.
 - 정식 구매·대여 또는 군 보유 자료로 상영한다.
 
@@ -180,7 +180,9 @@ themes: [리더십, 군인정신, 전우애, 대적관]
 - Vietnam War Commemoration, Battle of the Ia Drang Valley Begins at Landing Zone X-Ray: https://www.vietnamwar50th.com/1965_stemming_the_tide/Battle-of-the-Ia-Drang-Valley-Begins-at-Landing-Zone-X-Ray
 - VHPA, Battle of Ia Drang Valley information(78 KIA 표기): https://www.vhpa.org/KIA/panel/battle/65111600.HTM
 - Texas Tech University Vietnam Archive: https://vva.vietnam.ttu.edu/repositories/2/operations/1153
-- 참고: 국내 개봉일·공식 등급은 KOBIS·영상물등급위원회에 접속하지 못해 확인하지 못했다.
+- KOBIS 영화정보, 「위 워 솔저스」(15세관람가, 138분 0초, 개봉 2002-05-02, 등급분류번호 2002-F108), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20020138
+- 영상물등급위원회 등급분류검색(영화), 검색어 '위 워 솔저스' — 「위 워 솔저스」 15세관람가, 138분, 등급분류일 2002-04-23, 등급분류번호 2002-F108(상세 페이지 없음), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeList.do?category=MV&mi=1090
+- 참고: 국내 개봉일(2002년 5월 2일)·관람등급·상영시간은 위 두 공식 원문으로 확인했다(2026-11-24). KOBIS는 감독 이름을 '랜달 웰러스'로 적는다.
 - (심화 보강 출처)
 - Wikipedia, Battle of Ia Drang(단서용): https://en.wikipedia.org/wiki/Battle_of_Ia_Drang
 - Wikipedia, Bruce P. Crandall(단서용): https://en.wikipedia.org/wiki/Bruce_P._Crandall

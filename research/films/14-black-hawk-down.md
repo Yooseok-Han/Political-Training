@@ -5,8 +5,8 @@ type: 영화
 scope: 국제
 year: 2001
 director: 리들리 스콧
-rating: "[확인 필요] 극장 개봉 당시 국내 등급 미확인 (2023년 국내 4K 블루레이 15세, 미국 R)"
-runtime: 144
+rating: "15세 관람가 (2002년 극장 개봉 당시 명칭. 2002·2003년 DVD 15세 관람가, 2023년 국내 4K 블루레이 15세. 해외: 미국 R)"
+runtime: 143
 branch: [육군, 합동]
 related_battle:
 tags: ["#전쟁영화", "#국제전투사", "#육군", "#합동작전", "#현대전", "#전우애", "#임무완수", "#지휘통제", "#유엔군", "#모가디슈전투", "#특수작전"]
@@ -64,8 +64,8 @@ themes: [군인정신, 전우애, 리더십, 대적관]
 4. 상공의 헬기가 길을 알려 주는데도 지상 차량이 길을 잃은 이유는 무엇일까?
 
 ## 교육 진행 팁
-- **상영 범위:** 144분. 출동 준비부터 첫 헬기 격추, 차량 행렬 혼란, 저격수 투입 장면까지 50~60분 발췌를 권한다.
-- **관람 주의:** 극장 개봉 당시 국내 등급은 [확인 필요]. 2023년 국내 블루레이는 15세로 표기되었다. 신체 절단·출혈 장면이 많고 매우 사실적이다.
+- **상영 범위:** 143분(국내 극장판 공식 기록. 해외 블루레이 표기는 144분). 출동 준비부터 첫 헬기 격추, 차량 행렬 혼란, 저격수 투입 장면까지 50~60분 발췌를 권한다.
+- **관람 주의:** 극장 개봉 당시 국내 등급은 15세 관람가(당시 명칭)다(영상물등급위원회). 2023년 국내 블루레이도 15세로 표기되었다. 신체 절단·출혈 장면이 많고 매우 사실적이다.
 - **사실 구분:** 전투 묘사는 정확도가 높지만, 소말리아 측 시각과 정치적 맥락은 거의 빠져 있음을 미리 알린다.
 - 소말리아 상록수부대 등 우리 군 파병사와 연계하면 좋다.
 - 정식 구매·대여 또는 군 보유 자료로 상영한다.
@@ -180,7 +180,10 @@ themes: [군인정신, 전우애, 리더십, 대적관]
 - Lehigh University, Reel American History — Black Hawk Down: https://history-on-trial.lib.lehigh.edu/trial/reels/films/list/1_41_9_45
 - Prospect Magazine, Not just a film: https://prospectmagazine.co.uk/culture/54889/not-just-a-film
 - Blavity, Black Hawk Down true story: https://blavity.com/black-hawk-down-true-story
-- 참고: KOBIS·영상물등급위원회 원문에 접속하지 못해 극장판 국내 등급은 확인하지 못했다.
+- KOBIS 영화정보, 「블랙 호크 다운」(15세관람가, 143분 0초, 개봉일 2002-01-31 표기, 등급분류번호 2002-F005), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20020066
+- 영상물등급위원회 등급분류검색(영화), 검색어 '블랙 호크 다운' — 「블랙 호크 다운」 15세관람가, 143분, 등급분류일 2002-01-07, 등급분류번호 2002-F005(상세 페이지 없음), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeList.do?category=MV&mi=1090
+- 영상물등급위원회 등급분류검색(비디오물), 검색어 'Black Hawk Down' — 2002-07-03 DVD 15세관람가(172분), 2003-06-25 DVD 15세관람가(614분), 2023-05-03 「블랙 호크 다운 - 부가영상」 15세이상관람가(166분 37초), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeList.do?category=AV&mi=1091
+- 참고: 극장판 국내 관람등급·상영시간은 위 공식 원문으로 확인했다(2026-11-24). 개봉일은 KOBIS에 2002년 1월 31일로, 위 서울신문 보도(2월 1일)와 하루 다르다.
 - (심화 보강 출처)
 - Wikipedia, Battle of Mogadishu (1993)(단서용): https://en.wikipedia.org/wiki/Battle_of_Mogadishu_(1993)
 - Wikipedia, Black Hawk Down (book)(단서용): https://en.wikipedia.org/wiki/Black_Hawk_Down_(book)

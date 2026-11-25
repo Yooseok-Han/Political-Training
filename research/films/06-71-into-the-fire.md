@@ -175,7 +175,9 @@ themes: [국가관, 군인정신, 전우애, 역사관]
 - 세계일보, 혁혁한 전공 불구 훈포장 서훈자 전무: https://www.segye.com/newsView/20100622003406
 - Korea JoongAng Daily, Student warriors to finally get recognition: https://www.koreajoongangdaily.com/korea/student-warriors-to-finally-get-recognition/11438753
 - 브런치, '학도병의 편지' 번역(참고용, 2차 자료): https://brunch.co.kr/@yonu/184
-- 참고: KOBIS 원문은 이번 조사 환경에서 접속이 막혀 직접 확인하지 못했다.
+- KOBIS 영화정보, 「포화속으로」(12세이상관람가, 120분 0초, 개봉 2010-06-16, 등급분류번호 2010-F215), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20100296
+- 영상물등급위원회 등급분류 상세, 「포화속으로」(12세이상관람가, 120분, 등급분류일 2010-05-27), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=MV&rcvNo=17393&mi=1090
+- 참고: 관람등급·상영시간은 위 두 공식 원문으로 확인했다(2026-11-24).
 - (심화 보강 출처)
 - 한국민족문화대백과사전, 「포항지구 전투」: https://encykorea.aks.ac.kr/Article/E0060218
 - 한국민족문화대백과사전, 「학도의용군」: https://encykorea.aks.ac.kr/Article/E0060801

@@ -174,7 +174,9 @@ themes: [대적관, 군인정신, 국가관, 전우애]
 - 아주경제, 제2연평해전 21주년 승전 기념식: https://www.ajunews.com/view/20230629131413921
 - 뉴시스, 故 윤영하 소령 20주기 추모식: https://www.newsis.com/view/NISX20220629_0001925249
 - 세계일보, 제2연평해전 계기로 군인연금법 개정: https://www.segye.com/newsView/20100428004356
-- 참고: KOBIS 원문은 이번 조사 환경에서 접속이 막혀 직접 확인하지 못했다. 개봉일은 2015년 6월 24일로 보도한 기사와 다른 날짜를 적은 기사가 있다 [확인 필요].
+- KOBIS 영화정보, 「연평해전」(12세이상관람가, 130분 0초, 개봉 2015-06-24, 등급분류번호 2015-MF00541·2015-MF00591), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20134798
+- 영상물등급위원회 등급분류 상세, 「연평해전」(12세이상관람가, 130분 0초, 등급분류일 2015-05-15), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=MV&rcvNo=1086018&mi=1090
+- 참고: 관람등급·상영시간·개봉일은 위 두 공식 원문으로 확인했다(2026-11-24). KOBIS 기준 개봉일은 2015년 6월 24일이다. 3D 상영본(2015-MF00591)도 12세·130분으로 등급분류되었다.
 - (심화 보강 출처)
 - 한국민족문화대백과사전, 「연평해전」: https://encykorea.aks.ac.kr/Article/E0066633
 - 한국민족문화대백과사전, 「연평·대청해전」: https://encykorea.aks.ac.kr/Article/E0068177

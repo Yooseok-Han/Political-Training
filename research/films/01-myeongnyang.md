@@ -177,7 +177,9 @@ themes: [국가관, 대적관, 군인정신, 리더십, 역사관]
 - 텐아시아, 명량 배설 관련 보도: https://www.tenasia.co.kr/article/2014092901444
 - 한국경제 생글생글, '성웅' 이순신과 대해전(하): https://sgsg.hankyung.com/article/2022072222561
 - 스포츠경향, 김한민 감독 인터뷰: https://sports.khan.co.kr/article/201408191950443
-- 참고: 공식 등급(KOBIS·영상물등급위원회) 원문은 이번 조사 환경에서 접속이 막혀 직접 확인하지 못했다. 언론 보도로 교차 확인했다.
+- KOBIS 영화정보, 「명량」(15세이상관람가, 128분 20초, 개봉 2014-07-30, 등급분류번호 2014-MF00753), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20129370
+- 영상물등급위원회 등급분류 상세, 「명량」(15세이상관람가, 128분 20초, 등급분류일 2014-07-10), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=MV&rcvNo=1052138&mi=1090
+- 참고: 관람등급·상영시간은 위 두 공식 원문으로 확인했다(2026-11-24). frontmatter의 runtime은 공식 표기(128분 20초)의 '분' 값이다.
 - (심화 보강 출처)
 - 한국민족문화대백과사전, 「명량대첩」: https://encykorea.aks.ac.kr/Article/E0018250
 - 교보문고 스콜라(정진술, 명량해전 관련 논문 초록): https://scholar.kyobobook.co.kr/article/detail/4010026201727

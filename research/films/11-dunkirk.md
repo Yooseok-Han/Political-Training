@@ -71,7 +71,7 @@ themes: [군인정신, 국가관, 전우애, 리더십]
 - 정식 구매·대여 또는 군 보유 자료로 상영한다.
 
 ## 제작 배경
-- 크리스토퍼 놀런 감독 작품으로 2017년 개봉했다. 국내 12세 이상 관람가, 상영시간 106분으로 보도되었다.
+- 크리스토퍼 놀런 감독 작품으로 2017년 개봉했다. 국내 12세 이상 관람가, 상영시간 106분 27초다(KOBIS·영상물등급위원회). 국내 개봉일은 2017년 7월 20일이다(KOBIS).
 - 이야기를 세 갈래 시간으로 나눈 것이 특징이다. 해변(잔교)에서의 일주일, 바다(작은 배)에서의 하루, 하늘(스핏파이어)에서의 한 시간이 교차하다 마지막에 한 지점에서 만난다.
 - 대사를 최소로 줄이고 컴퓨터그래픽보다 실제 선박·항공기·현지 촬영을 많이 썼다고 알려졌다. 촬영은 실제 덩케르크 해변에서도 이루어졌다 [확인 필요: 촬영지 범위].
 - 감독은 전쟁 영화보다 '생존 영화'로 만들고자 했다고 밝혔다고 보도되었다 [확인 필요]. 그래서 적군(독일군)의 모습은 거의 화면에 나오지 않는다.
@@ -178,7 +178,9 @@ themes: [군인정신, 국가관, 전우애, 리더십]
 - South China Morning Post, Dunkirk: how historically accurate is it?: https://www.scmp.com/culture/film-tv/article/2103599/dunkirk-how-historically-accurate-christopher-nolans-second-world
 - Jalopnik, The Real History Behind The Story Of Dunkirk: https://jalopnik.com/the-real-history-behind-the-story-of-dunkirk-1797174357/
 - Daily History, Is the movie Dunkirk historically accurate: https://cdn.dailyhistory.org/Is_the_movie_Dunkirk_historically_accurate
-- 참고: KOBIS 원문은 이번 조사 환경에서 접속이 막혀 직접 확인하지 못했다. 12세·106분은 배급사 발표 보도 기준이다. 철수 인원(약 33만 8천 명)은 통설 수치로, 이번 조사에서 1차 사료로 재확인하지는 못했다.
+- KOBIS 영화정보, 「덩케르크」(12세이상관람가, 106분 27초, 개봉 2017-07-20, 등급분류번호 2017-MF01094), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20164621
+- 영상물등급위원회 등급분류 상세, 「덩케르크」(12세이상관람가, 106분 27초, 등급분류일 2017-06-26), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=MV&rcvNo=2030539&mi=1090
+- 참고: 관람등급·상영시간은 위 두 공식 원문으로 확인했다(2026-11-24). 철수 인원(약 33만 8천 명)은 통설 수치로, 이번 조사에서 1차 사료로 재확인하지는 못했다.
 - (심화 보강 출처)
 - Wikipedia, Dunkirk evacuation(단서용): https://en.wikipedia.org/wiki/Dunkirk_evacuation
 - International Churchill Society, We Shall Fight on the Beaches(1940년 6월 4일 연설): https://winstonchurchill.org/resources/speeches/1940-the-finest-hour/we-shall-fight-on-the-beaches/

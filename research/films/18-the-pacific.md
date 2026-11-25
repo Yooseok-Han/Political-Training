@@ -5,8 +5,8 @@ type: 드라마
 scope: 국제
 year: 2010
 director: 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스, HBO)
-rating: "[확인 필요] 국내 등급 미확인 (미국 TV-MA)"
-runtime: "10부작, 편당 약 50~60분 [확인 필요]"
+rating: "청소년 관람불가 (2010년 국내 DVD 비디오물 등급분류, 10부 전편. 해외: 미국 TV-MA)"
+runtime: "10부작, 합계 616분 (국내 DVD 등급분류 기록, 편당 평균 약 62분)"
 branch: [해병대]
 related_battle: iwo-jima
 tags: ["#전쟁영화", "#국제전투사", "#해병대", "#2차세계대전", "#상륙작전", "#전우애", "#인내", "#호국영웅", "#과달카날", "#펠렐리우", "#미해병1사단"]
@@ -65,7 +65,7 @@ themes: [군인정신, 전우애, 대적관, 국가관]
 
 ## 교육 진행 팁
 - **상영 범위:** 10부작. 과달카날 방어(초반 회차), 바실론의 귀환과 이오지마(중후반), 펠렐리우(중반) 가운데 1~2개 회차를 고른다. 회차 번호와 구성은 정식 판매·서비스 목록으로 확인한다.
-- **관람 주의:** 국내 등급은 [확인 필요](미국 TV-MA). 「밴드 오브 브라더스」보다 잔혹 묘사(시신 훼손, 화염방사, 민간인 피해)와 성적 장면이 더 많다. 반드시 사전 검토 후 장면을 고른다.
+- **관람 주의:** 국내 등급은 2010년 국내 DVD 기준 청소년 관람불가다(영상물등급위원회 비디오물 등급분류. 미국은 TV-MA). 만 19세 미만 인원이 포함될 수 있으므로 상영 대상을 먼저 확인한다. 방송·스트리밍용 국내 등급분류 기록은 검색되지 않았다. 「밴드 오브 브라더스」보다 잔혹 묘사(시신 훼손, 화염방사, 민간인 피해)와 성적 장면이 더 많다. 반드시 사전 검토 후 장면을 고른다.
 - **사실 구분:** 회고록 기반이지만 극적 재구성이 있음을 알린다.
 - 정식 구매·대여 또는 군 보유 자료로 상영한다.
 
@@ -177,7 +177,8 @@ themes: [군인정신, 전우애, 대적관, 국가관]
 - TCM, The Pacific(작품 정보): https://tcm.com/tcmdb/title/684131/wd
 - TV Tropes, The Pacific(2차 자료, 각색 지적 참고용): https://www.tvtropes.org/pmwiki/pmwiki.php/Series/ThePacific
 - Military.com, 'Band of Brothers,' 'The Pacific' and 'Masters of the Air,' Ranked: https://mst.military.com/off-duty/television/2024/04/08/band-of-brothers-pacific-or-masters-of-air-ranked.html
-- 참고: 국내 등급·편당 상영시간은 영상물등급위원회 원문에 접속하지 못해 확인하지 못했다. 바실론의 명예훈장·전사 시점은 이번 조사에서 1차 사료로 재확인하지 못했다 [확인 필요].
+- 영상물등급위원회 비디오물 등급분류 상세, 「퍼시픽」(THE PACIFIC, HBO Home Entertainment, 신청사 (주)프리지엠, 청소년관람불가, 616분, 등급분류일 2010-10-26, 등급분류번호 2010-FMV0186, 내용정보: 디스크 5장에 10개 회차 수록, 주제 4단계-높음), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=AV&rcvNo=213434&mi=1091
+- 참고: 국내 등급·상영시간은 위 공식 원문으로 확인했다(2026-11-24). 616분은 10개 회차를 담은 DVD 전체의 등급분류 시간이며, 회차별 시간은 국내 공식 기록에 없어 확인하지 못했다 [확인 필요: 회차별 상영시간]. 영상물등급위원회 자체등급분류(OTT) 검색에서는 이 작품의 기록이 나오지 않았다. 바실론의 명예훈장·전사 시점은 이번 조사에서 1차 사료로 재확인하지 못했다 [확인 필요].
 - (심화 보강 출처)
 - Wikipedia, Guadalcanal campaign(단서용): https://en.wikipedia.org/wiki/Guadalcanal_campaign
 - Wikipedia, Battle of Peleliu(단서용): https://en.wikipedia.org/wiki/Battle_of_Peleliu

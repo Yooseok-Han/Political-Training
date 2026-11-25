@@ -5,8 +5,8 @@ type: 드라마
 scope: 국제
 year: 2001
 director: 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스, HBO)
-rating: "[확인 필요] 국내 등급 미확인 (미국 TV-MA)"
-runtime: "10부작, 편당 약 50~70분 [확인 필요]"
+rating: "15세 관람가 (2002년 국내 DVD 비디오물 등급분류, 10부 전편. 해외: 미국 TV-MA)"
+runtime: "10부작, 합계 625분 (편당 평균 62.5분)"
 branch: [육군]
 related_battle:
 tags: ["#전쟁영화", "#국제전투사", "#육군", "#2차세계대전", "#전우애", "#리더십", "#단결", "#공수작전", "#이지중대", "#딕윈터스", "#바스토뉴"]
@@ -63,7 +63,7 @@ themes: [전우애, 리더십, 군인정신, 국가관]
 
 ## 교육 진행 팁
 - **상영 범위:** 10부작이라 전편 상영은 어렵다. 훈련(1회차 무렵), 노르망디(2회차 무렵), 바스토뉴(6~7회차 무렵) 중 주제에 맞는 회차 1~2개를 골라 상영한다. 정확한 회차 구성은 정식 판매·서비스 목록에서 확인한다.
-- **관람 주의:** 국내 등급은 [확인 필요](미국 TV-MA). 총상·폭발·시신 장면, 강제수용소 장면이 있다.
+- **관람 주의:** 국내 등급은 2002년 국내 DVD 기준 15세 관람가(당시 명칭)다(영상물등급위원회 비디오물 등급분류. 미국은 TV-MA). 방송·스트리밍용 국내 등급분류 기록은 검색되지 않았다. 총상·폭발·시신 장면, 강제수용소 장면이 있다.
 - **사실 구분:** 블라이스 자막 오류처럼 원작·드라마에도 오류가 있음을 알린다.
 - 국내에서는 현재 스트리밍 제공처가 바뀌고 있어(2026년 기준 JustWatch 한국에서 스트리밍 미확인) DVD·블루레이 등 정식 구매본 또는 군 보유 자료로 상영한다.
 
@@ -175,7 +175,9 @@ themes: [전우애, 리더십, 군인정신, 국가관]
 - Task & Purpose, Real-life soldiers of Band of Brothers: https://taskandpurpose.com/culture/real-life-soldiers-band-of-brothers-ww2-easy-company/
 - JustWatch 한국, 밴드 오브 브라더스: https://www.justwatch.com/kr/TV-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/baendeu-obeu-beuradeoseu
 - Military.com, 'Band of Brothers,' 'The Pacific' and 'Masters of the Air,' Ranked: https://mst.military.com/off-duty/television/2024/04/08/band-of-brothers-pacific-or-masters-of-air-ranked.html
-- 참고: 국내 등급·편당 상영시간은 영상물등급위원회 원문에 접속하지 못해 확인하지 못했다.
+- 영상물등급위원회 등급분류검색(비디오물), 검색어 'Band of Brothers' — 워너브러더스코리아 DVD 「밴드오브브러더스」 PART 1-2(125분)·3-4(125분)·5-6(123분)·7-8(132분)·9-10(120분)·SPECIAL FEATURES(179분), 모두 15세관람가, 등급분류일 2002-10-16, 등급분류번호 2002-FDVD1415~1420(상세 페이지 없음), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeList.do?category=AV&mi=1091
+- KOBIS 영화정보, 「밴드 오브 브라더스」(625분 0초, 등급분류·개봉일 해당정보없음), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20018330
+- 참고: 국내 등급·상영시간은 위 공식 원문으로 확인했다(2026-11-24). 본편 10부의 국내 DVD 등급분류 시간 합계(625분)는 KOBIS 표기와 같다. 회차별 정확한 시간은 국내 공식 기록이 2편씩 묶어 적었기 때문에 확인하지 못했다 [확인 필요: 회차별 상영시간]. 영상물등급위원회 자체등급분류(OTT) 검색에서는 이 작품의 기록이 나오지 않았다.
 - (심화 보강 출처)
 - Wikipedia, E Company, 506th Infantry Regiment (United States)(단서용): https://en.wikipedia.org/wiki/E_Company,_506th_Infantry_Regiment_(United_States)
 - Wikipedia, Siege of Bastogne(단서용): https://en.wikipedia.org/wiki/Siege_of_Bastogne

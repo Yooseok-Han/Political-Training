@@ -6,7 +6,7 @@ scope: 국내
 year: 2019
 director: 곽경택, 김태훈
 rating: 12세 이상 관람가
-runtime: 104
+runtime: 103
 branch: [육군, 해군, 합동]
 related_battle: jangsa-landing
 tags: ["#전쟁영화", "#국내전투사", "#육군", "#6·25전쟁", "#상륙작전", "#기만작전", "#희생정신", "#전우애", "#학도병", "#장사상륙작전", "#문산호"]
@@ -62,8 +62,8 @@ themes: [국가관, 군인정신, 전우애, 역사관]
 4. 우리 주변에 '잊혀진 영웅'은 누가 있을까? 기억하기 위해 무엇을 할 수 있을까?
 
 ## 교육 진행 팁
-- **상영 범위:** 104분으로 비교적 짧아 전편 상영이 가능하다. 시간이 부족하면 출항·상륙·고지 전투·철수 장면 40분 발췌.
-- **관람 주의:** 12세 이상 관람가(15세로 적은 기사도 하나 있어 상영 전 매체 표기를 확인).
+- **상영 범위:** 103분(공식 103분 37초)으로 비교적 짧아 전편 상영이 가능하다. 시간이 부족하면 출항·상륙·고지 전투·철수 장면 40분 발췌.
+- **관람 주의:** 12세 이상 관람가(영상물등급위원회 등급분류로 확인. 15세로 적은 기사가 하나 있으나 공식 등급과 다르다).
 - 「인천상륙작전」과 짝지어 상영·토의하면 효과가 크다.
 - 정식 구매·대여 또는 군 보유 자료로 상영한다.
 
@@ -163,8 +163,8 @@ themes: [국가관, 군인정신, 전우애, 역사관]
 
 ## 출처
 - 텐아시아, 장사리 리뷰(12세 관람가·104분): https://www.tenasia.co.kr/article/2019092492084
-- KMDb(영문, 검색 결과 요약 기준 12세·104분): https://www.kmdb.or.kr/eng/db/kor/detail/movie/K/18372
-- 데일리안, [볼 만해?] '장사리'(103분·15세로 표기 — 다른 자료와 불일치): https://www.dailian.co.kr/news/view/826809/
+- KMDb 국문 상세(12세관람가, 104분, 개봉 2019-09-25, 심의번호 2019-MF01737), 2026-11-24 확인: https://www.kmdb.or.kr/db/kor/detail/movie/K/18372 (영문판: https://www.kmdb.or.kr/eng/db/kor/detail/movie/K/18372)
+- 데일리안, [볼 만해?] '장사리'(103분·15세로 표기 — 15세는 공식 등급분류와 불일치): https://www.dailian.co.kr/news/view/826809/
 - 스포츠경향, 김명민 "'장사리' 학도병 위한 작은 헌사": https://sports.khan.co.kr/article/201909260828003
 - 뉴스토마토, (무비게이션) '장사리', 772명을 기억해야 될 이유: https://www.newstomato.com/readNews.aspx?no=921203
 - HanCinema, The Battle of Jangsari: https://c.hancinema.net/korean_movie_The_Battle_of_Jangsari.php
@@ -172,7 +172,9 @@ themes: [국가관, 군인정신, 전우애, 역사관]
 - 경북매일, 장사상륙작전 관련 보도: https://www.kbmaeil.com/article/20260913500739
 - 다음(원문 언론사 기사), "평균 나이 17세였다"…47년간 지워진 772명: https://v.daum.net/v/15eGpfgRE8
 - 정책브리핑, 장사상륙작전 관련: https://www.korea.kr/briefing/policyBriefingView.do?newsId=148902404
-- 참고: KOBIS 원문은 이번 조사 환경에서 접속이 막혀 직접 확인하지 못했다.
+- KOBIS 영화정보, 「장사리 : 잊혀진 영웅들」(12세이상관람가, 103분 37초, 개봉 2019-09-25, 등급분류번호 2019-MF01737), 2026-11-24 확인: https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20193601
+- 영상물등급위원회 등급분류 상세, 「장사리 : 잊혀진 영웅들」(12세이상관람가, 103분 37초, 등급분류일 2019-08-19), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=MV&rcvNo=2168623&mi=1090
+- 참고: 관람등급·상영시간은 위 공식 원문으로 확인했다(2026-11-24). frontmatter의 runtime은 공식 표기(103분 37초)의 '분' 값이다. KMDb는 반올림한 104분으로 적는다.
 - (심화 보강 출처)
 - 정책브리핑, 장사상륙작전 관련(작전명령 제174호): https://www.korea.kr/briefing/policyBriefingView.do?newsId=148902404
 - 위키백과, 장사 상륙 작전(단서용): https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%82%AC_%EC%83%81%EB%A5%99_%EC%9E%91%EC%A0%84
