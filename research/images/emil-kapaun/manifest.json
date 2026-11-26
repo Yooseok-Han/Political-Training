@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-kapaun-portrait.jpg",
+    "title": "군종신부 에밀 카폰",
+    "description": "미 육군 군종 대위 에밀 J. 카폰 신부(1944~1951년 사이 촬영).",
+    "date": "between 1944 and 1951date QS:P,+1950-00-00T00:00:00Z/7,P1319,+1944-00-00T00:00:00Z/9,P1326,+1951-00-00T00:00:00Z/9",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Emil_Kapaun.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-kapaun-jeep-mass.jpg",
+    "title": "지프 보닛을 제단 삼아 미사를 드리는 카폰",
+    "description": "1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부. 레이먼드 스키한 대령 촬영.",
+    "date": "1950-10-07",
+    "author": "Col. Raymond Skeehan",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Emil_Kapaun_Mass.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-1st-cav-pohang-1950.jpg",
+    "title": "포항에 상륙하는 미 제1기병사단(1950)",
+    "description": "1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병. 카폰은 이 사단 제8기병연대의 군종신부였다. 미 육군 사진(NARA 111-SC-343656).",
+    "date": "1950",
+    "author": "US Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1st_Cavalry_Division_arrives_in_Korea.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-punchbowl-cemetery.jpg",
+    "title": "하와이 국립태평양기념묘지",
+    "description": "하와이 호놀룰루의 국립태평양기념묘지(펀치볼). 신원 미상으로 이곳에 묻혀 있던 카폰 신부의 유해가 2021년 DNA 분석으로 확인되었다. 사진 Gage Skidmore.",
+    "date": "2022-01-30 16:49",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:National_Memorial_Cemetery_of_the_Pacific_(51871630202).jpg",
+    "kind": "memorial"
+  }
+]
