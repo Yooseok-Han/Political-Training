@@ -22,7 +22,7 @@
     "kind": "portrait"
   },
   {
-    "file": "04-mig15-kimpo-1953.jpg",
+    "file": "03-mig15-kimpo-1953.jpg",
     "title": "김포 기지의 미그-15(1953)",
     "description": "1953년 9월 북한 조종사가 몰고 귀순해 김포 기지에 내린 미그-15. 데이비스가 미그 회랑에서 맞선 기종이다.",
     "date": "1953-09-21",
@@ -31,5 +31,16 @@
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:MiG-15_at_Kimpo_AB_Sept_1953.jpg",
     "kind": "artifact"
+  },
+  {
+    "file": "04-p47-thunderbolt.jpg",
+    "title": "P-47 썬더볼트",
+    "description": "데이비스가 2차대전 뉴기니·필리핀 전선에서 몰았던 P-47 썬더볼트 계열 전투기(미 공군 사진).",
+    "date": "29 November 2006 (original upload date)",
+    "author": "US Air Force",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Republic_P-47N_Thunderbolt_in_flight.jpg",
+    "kind": "photo"
   }
 ]
