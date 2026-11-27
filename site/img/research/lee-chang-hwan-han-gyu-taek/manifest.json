@@ -1,0 +1,36 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "NH 97145",
+    "description": "1952년 미 해병대 헬리콥터에서 내리는 한국 해병대원(미 해군 역사유산사령부 사진). 6·25전쟁기 한국 해병대 병사들의 모습을 보여 주는 자료 사진이다.",
+    "date": "1952-04-20",
+    "author": "Naval History and Heritage Command NH 97145",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NH_97145.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "한강으로 이동하는 한미 해병대(1950-09-20)",
+    "description": "1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대(미 육군 통신대 사진 SC 348702). 이창환·한규택이 속한 해병 제1연대가 북진하기 전 서울 탈환 작전 때의 모습이다(자료 사진).",
+    "date": "1950-09-20",
+    "author": "Signal Corps Archive from United States",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SC_348702_-_Amtracs_of_the_1st_Marine_Div.,_carrying_U.S._and_ROK_Marines,_move_to_the_Han_River_in_offensive_launched_against_the_North_Korean_troops_in_that_area._20_September,_1950._(52531816567).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "북한군 포로를 수색하는 한국 해병대(1950-09-20)",
+    "description": "1950년 9월 20일 한강 일대 공세 중 숨어 있던 북한군을 붙잡아 수색하는 한국 해병대(미 육군 통신대 사진 SC 349049, 자료 사진).",
+    "date": "1950-09-20",
+    "author": "Signal Corps Archive from United States",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SC_349049_-_ROK_Marines_instruct_search_of_North_Korean_prisoners,_flushed_from_hiding_place,_during_offensive_in_the_Han_River_area._20_September,_1950._(52522638405).jpg",
+    "kind": "photo"
+  }
+]

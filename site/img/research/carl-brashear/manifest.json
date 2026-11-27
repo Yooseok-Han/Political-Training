@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01-brashear-portrait.jpg",
+    "title": "칼 브래셔 해군 마스터 다이버",
+    "description": "미 해군 잠수사 칼 M. 브래셔(1931~2006) 공식 사진(미 해군, 퍼블릭 도메인).",
+    "date": "2012-07-05",
+    "author": "US Navy",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Carl_Brashear_-_navy_photo_-_01.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-uss-hoist.jpg",
+    "title": "구난함 USS Hoist(ARS-40)",
+    "description": "브래셔가 1966년 스페인 팔로마레스 수소폭탄 인양 작전 중 다리를 다친 미 해군 구난함 호이스트호(1970년대, 미 해군 사진).",
+    "date": "1970sdate QS:P,+1970-00-00T00:00:00Z/8",
+    "author": "Piergiuliano Chesi",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:USS_Hoist_(ARS-40)_in_port,_in_the_1970s.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-master-diver-insignia.jpg",
+    "title": "미 해군 마스터 다이버 휘장",
+    "description": "미 해군 잠수사 최고 자격인 마스터 다이버 휘장. 브래셔는 다리를 잃은 뒤인 1970년 이 자격을 땄다(미 해군 사진).",
+    "date": "2001-01",
+    "author": "US Navy",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MDV_Pin.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04-brashear-2000-award.jpg",
+    "title": "국방부 공로상을 받은 브래셔(2000-10)",
+    "description": "2000년 10월 국방장관 공공봉사 공로상을 받은 예비역 상사 칼 브래셔(가운데)(미 공군 사진).",
+    "date": "2000-10",
+    "author": "U.S. Air Force photo/Staff Sgt. Scott Ash",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brashear_Gooding.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-usns-carl-brashear.jpg",
+    "title": "보급함 USNS Carl Brashear(T-AKE-7)",
+    "description": "브래셔의 이름을 딴 미 해군 화물 보급함 USNS Carl Brashear(T-AKE-7)가 해상 보급을 하고 있다(미 해군 사진).",
+    "date": "2020-06-16 20:00:00",
+    "author": "U.S. Navy photo by Ordinary Seaman DJ Hinahon",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:USNS_Carl_Brashear_(T-AKE_7)_Conducts_an_Underway_Replenishment_with_RSS_Supreme_(73).jpg",
+    "kind": "memorial"
+  }
+]

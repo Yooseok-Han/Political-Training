@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "1996년 강릉 해안에 좌초한 북한 잠수함",
+    "description": "1996년 9월 강릉 안인진리 해안 가까이에 좌초한 북한 상어급 잠수함(미 정부 자료, 퍼블릭 도메인). 49일간의 소탕작전이 여기서 시작되었다.",
+    "date": "1996",
+    "author": "Public Affairs, U.S. Forces Korea",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1996_NK_sub.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "강릉 통일공원에 전시된 상어급 잠수함(2012)",
+    "description": "1996년 강릉에 침투했다 좌초한 북한 상어급 잠수함. 현재 강릉 안인진리 통일공원에 전시되어 있다.",
+    "date": "2012-09-30 09:50:21",
+    "author": "Idobi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gangneung_sub_8990.jpg",
+    "kind": "memorial"
+  }
+]

@@ -43,7 +43,7 @@ timeline:
 - **일본**: 야마모토 이소로쿠, 기동부대 사령관 나구모 주이치. 항모 아카기·가가·소류·히류(모두 진주만 공격 참가함) 등.
 
 ## 전개
-1. **암호 해독과 매복(5월)**: 진주만의 무전정보반(Station HYPO, 조지프 로슈포르 중령)은 일본군 전문의 공격 목표 'AF'가 미드웨이라고 판단했다. 이를 확인하려 미드웨이 기지가 "담수 장치 고장"이라는 평문을 보내게 했고, 이후 일본군이 "AF에 물이 부족하다"고 보고하는 전문을 가로채 확신을 얻었다(NSA 자료는 이 감청을 1942년 5월 12일로 기록하는 것으로 요약됨 [날짜 확인 필요]). 니미츠는 수리된 요크타운까지 투입해 매복했다.
+1. **암호 해독과 매복(5월)**: 진주만의 무전정보반(Station HYPO, 조지프 로슈포르 중령)은 일본군 전문의 공격 목표 'AF'가 미드웨이라고 판단했다. 이를 확인하려 미드웨이 기지가 "담수 장치 고장"이라는 평문을 보내게 했고, 이후 일본군이 "AF에 물이 부족하다"고 보고하는 전문을 가로채 확신을 얻었다(NSA 'Water Shortage' 기사는 이 일본군 전문의 번역을 멜버른 무전반(FRUMEL)이 1942년 5월 22일 발행했다고 적고, NSA 역사서 『A Priceless Advantage』(Parker)는 일본군 전문 발신을 5월 20일로 적는다. 감청 시점은 5월 20~22일 무렵이다). 니미츠는 수리된 요크타운까지 투입해 매복했다.
 2. **미드웨이 공습과 일본의 혼선(6월 4일 오전)**: 일본 함재기가 미드웨이 기지를 공습했다. 나구모는 미드웨이 재공격을 위해 함재기 무장을 바꾸던 중 미 항모 발견 보고를 받고 다시 무장을 바꾸는 혼란에 빠졌다.
 3. **뇌격기의 희생**: 미 뇌격기 부대가 차례로 공격했으나 대부분 격추되었다(호닛의 제8뇌격비행대는 1명만 생존). 그러나 이 공격으로 일본 함대 상공의 엄호 전투기가 저고도로 끌려 내려왔다.
 4. **결정적 5분(6월 4일 오전 10시 20분대)**: 엔터프라이즈·요크타운의 급강하폭격기가 상공에 도착해 아카기·가가·소류를 단시간에 대파했다. 남은 히류의 반격으로 요크타운이 손상되었으나, 같은 날 오후 미군이 히류도 격파했다.
@@ -56,7 +56,7 @@ timeline:
 
 ## 인물 이야기
 - **조지프 로슈포르와 암호 해독반**: 지하 사무실에서 밤낮으로 일본 해군 암호를 분석한 무전정보반의 노력은 함포 한 발 쏘지 않고 전투의 판을 바꾼 사례다. '물 부족' 기만 전문의 발상은 해독반의 재스퍼(W. J.) 홈스에게 돌리는 기록이 많다(출처마다 표현 차이).
-- **제8뇌격비행대(호닛)와 조지 게이 소위**: 엄호 없이 공격에 나선 15대 가운데 생존자는 게이 소위 1명뿐이었다 [확인 필요: 기체 수]. 이들의 희생은 결과적으로 급강하폭격기의 성공을 도운 것으로 평가된다.
+- **제8뇌격비행대(호닛)와 조지 게이 소위**: 엄호 없이 공격에 나선 TBD 데버스테이터 뇌격기 15대가 모두 격추되었고, 탑승원 30명 가운데 생존자는 게이 소위 1명뿐이었다(미 해군역사유산사령부 『Battle of Midway: 3-6 June 1942 Combat Narrative』, H-Gram 072 'VT-8 at Midway'). 이들의 희생은 결과적으로 급강하폭격기의 성공을 도운 것으로 평가된다.
 
 ## 시대 배경
 - 1941년 12월 7일(현지 시각) 일본은 진주만을 기습하고, 이후 필리핀·말레이·싱가포르·네덜란드령 동인도를 빠르게 점령했다. 그러나 미국 항공모함들은 진주만에 없어서 살아남았다.
@@ -74,7 +74,7 @@ timeline:
 |---|---|---|
 | 지휘관 | 니미츠(태평양함대), 플레처(제17기동부대, 전술 총지휘), 스프루언스(제16기동부대, 홀시 대신) | 야마모토(연합함대, 전함 야마토 승함), 나구모(제1항공함대), 야마구치(제2항공전대), 곤도(공략부대) |
 | 항공모함 | 3척: 엔터프라이즈, 호닛, 요크타운(산호해 손상 후 응급 수리) | 정규 4척: 아카기, 가가, 소류, 히류 + 경항모 등(주력과 분산) |
-| 항공기 | 함재기 약 230여 대 + 미드웨이 기지 122대(PBY 31, 해병 SBD 19·F4F 7·SB2U 17·F2A 21, B-17 17, B-26 4, TBF 6) | 함재기 약 248대(기동부대) + 수상기 등 [확인 필요] |
+| 항공기 | 함재기 약 230여 대 + 미드웨이 기지 122대(PBY 31, 해병 SBD 19·F4F 7·SB2U 17·F2A 21, B-17 17, B-26 4, TBF 6) | 함재기 248대(기동부대 항모 4척) + 수상정찰기 16대(기동부대), 미드웨이 지원부대 수상기 12대(Parshall·Tully 2005; 미 해군역사유산사령부 H-Gram 006은 일본 248대 대 미국 360대로 비교) |
 | 기타 함정 | 순양함·구축함, 잠수함 다수 | 전함 다수(야마토 포함, 결전에는 참가 못 함), 순양함·구축함, 상륙부대 |
 | 손실 | 항모 1(요크타운), 구축함 1(해먼), 항공기 약 145대, 전사 307명 | 정규 항모 4, 중순양함 1(미쿠마), 항공기 약 292대, 전사 약 2,500~3,057명 |
 ※ 출처: 영어 위키백과 'Battle of Midway'(미드웨이 기지 항공기 구성), 기존 본문의 History.com·미국 국립2차대전박물관·NHHC 수치. 함재기 수는 자료마다 차이가 있어 원문 대조가 필요하다.
@@ -115,7 +115,7 @@ timeline:
 ## 인물 열전
 - **체스터 니미츠(1885~1966)**: 미 태평양함대 사령관. 정보를 믿고 열세 전력으로 매복을 결심했다. 지휘관들에게 '계산된 위험'의 원칙을 주어 무모한 소모를 막았다.
 - **레이먼드 스프루언스(1886~1969)**: 순양함 지휘관 출신으로, 병에 걸린 홀시를 대신해 항모 기동부대를 맡았다. 사거리 한계에서 즉시 공격을 명했고, 밤에는 무리한 추격을 피해 동쪽으로 물러나는 신중함도 보였다.
-- **조지프 로슈포르(1900~1976)**: 진주만 무전정보반(HYPO) 책임자. 'AF=미드웨이'를 밝혀낸 해독반을 이끌었다. 생전에는 공을 인정받지 못했고, 사후인 1986년 해군 수훈장을 받았다 [확인 필요].
+- **조지프 로슈포르(1900~1976)**: 진주만 무전정보반(HYPO) 책임자. 'AF=미드웨이'를 밝혀낸 해독반을 이끌었다. 생전에는 니미츠의 수훈장 추천이 킹 제독에게 거부되는 등 공을 제대로 인정받지 못했고, 사후인 1986년 해군 수훈장(Navy Distinguished Service Medal)이 추서되었다(1986년 5월 30일 레이건 대통령이 유족에게 전달 — 미 해군연구소 『Naval History』 "Justice for Joe Rochefort", 영어 위키백과 'Joseph Rochefort'). 2000년 NSA 명예의 전당에 올랐다.
 - **웨이드 맥클러스키(1902~1976)**: 엔터프라이즈 비행단장. 연료가 부족한 가운데 일본 구축함의 항적을 따라가 적 항모를 찾아냈다.
 - **존 왈드런과 VT-8**: 왈드런 소령은 출격 전 부하들에게 끝까지 공격하겠다는 각오를 밝혔고, 엄호 없이 돌입해 전사했다. VT-8 승무원 30명 중 조지 게이 소위만 살아남았다.
 - **야마구치 다몬(1892~1942)**: 일본 제2항공전대 사령관. 즉시 공격을 건의했고, 히류로 반격을 지휘했다. 히류가 침몰할 때 배에 남았다.
@@ -124,12 +124,12 @@ timeline:
 ## 전후 영향
 - **단기**: 일본은 진주만을 공격한 정규 항모 6척 가운데 4척과 숙련 정비·항공 인력을 잃었다. 미드웨이 점령과 하와이 위협은 사라졌다. 두 달 뒤 미국은 과달카날에 상륙해 첫 반격을 시작했다.
 - **장기**: 미국은 거대한 산업력으로 1943년부터 에식스급 항모를 대량으로 내놓았고, 일본은 잃은 항모와 숙련 승무원을 따라잡지 못했다. 태평양 전쟁의 주도권은 미국으로 넘어갔다.
-- **정보전**: 미드웨이는 신호정보(시긴트)가 해전의 결과를 바꾼 대표 사례가 되었다. 동시에 시카고 트리뷴이 일본 암호 해독을 암시하는 기사를 내 보안 문제가 불거지기도 했다 [확인 필요].
+- **정보전**: 미드웨이는 신호정보(시긴트)가 해전의 결과를 바꾼 대표 사례가 되었다. 동시에 시카고 트리뷴이 1942년 6월 7일 종군기자 스탠리 존스턴의 기사("Navy Had Word of Jap Plan to Strike at Sea")로 미 해군이 일본 함대 편성을 사전에 알았음을 드러내, 암호 해독 노출 문제로 대배심 조사까지 열렸다(기소는 없었다 — 미 해군연구소 『Proceedings』 1977년 9월호 "Freedom of the Press or Treason?", 영어 위키백과 'Chicago Tribune').
 
 ## 기억과 기념
 - **미드웨이 해전 기념일**: 미 해군은 해마다 6월 4일 전후로 미드웨이 해전 기념식을 열어 해군의 전통으로 기린다.
 - **미드웨이 해전 국가기념물**: 2000년 9월 13일 미 내무장관이 미드웨이 환초 국립야생보호구역을 '미드웨이 해전 국가기념물'로 지정했다.
-- **침몰선 탐사**: 1998년 로버트 밸러드 팀이 요크타운 잔해를 찾았고 [확인 필요], 2019년 10월 탐사선 페트렐이 수심 약 5,400m에서 가가와 아카기의 잔해를 찾았다(영어 위키백과).
+- **침몰선 탐사**: 1998년 5월 19일 로버트 밸러드가 이끈 미 해군·내셔널지오그래픽 공동 탐사팀이 수심 약 5,000m(16,650피트)에서 요크타운 잔해를 찾았고(미 해군 『Naval Aviation News』 1998년 9~10월호, NOAA Ocean Exploration), 2019년 10월 탐사선 페트렐이 수심 약 5,400m에서 가가와 아카기의 잔해를 찾았다(영어 위키백과).
 - **기록영화**: 존 포드 감독이 현장에서 촬영한 기록영화 「미드웨이 해전」(1942)은 아카데미 다큐멘터리상을 받았다.
 
 ## 오늘의 의미
@@ -213,11 +213,21 @@ timeline:
 - 미국 국립문서보관소(NARA) FDR 도서관 블로그, "Midway – The Battle That Changed the War in the Pacific": https://fdr.blogs.archives.gov/2019/11/05/midway/
 - 미 국가안보국(NSA) 국립암호박물관 자료(보관본): https://webarchive.library.unt.edu/eot2008/20080916081154/http:/www.nsa.gov/museum/museu00031.cfm
 - DVIDS(미 국방부), "The Battle of Midway – Strategic Turning Point": https://www.dvidshub.net/news/printable/472889
+- 미 해군역사유산사령부, *Battle of Midway: 3-6 June 1942 Combat Narrative*: https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/b/battle-of-midway-3-6-june-1942-combat-narrative.html
+- 미 해군역사유산사령부, H-Gram 006 "Battle of Midway": https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-006.html / H-Gram 072 "VT-8 at Midway": https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-072/h-072-1.html
+- 미 해군 『Naval Aviation News』 1998년 9~10월호(요크타운 발견): https://www.history.navy.mil/content/dam/nhhc/research/histories/naval-aviation/Naval%20Aviation%20News/1990/1998/september-october/yorktown.pdf
+- NOAA Ocean Exploration, "USS Yorktown (CV-5)": https://oceanexplorer.noaa.gov/photogrammetry/yorktown/
+- NSA, "Water Shortage": https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2644092/water-shortage/ / Frederick D. Parker, *A Priceless Advantage*: https://www.nsa.gov/portals/75/documents/about/cryptologic-heritage/historical-figures-publications/publications/wwii/priceless_advantage.pdf
+- 미 해군연구소(USNI), "Justice for Joe Rochefort", *Naval History* 2026년 6월호: https://www.usni.org/magazines/naval-history/2026/june/justice-joe-rochefort
+- USNI, "Freedom of the Press or Treason?", *Proceedings* 1977년 9월호: https://www.usni.org/magazines/proceedings/1977/september/freedom-press-or-treason
+- Jonathan Parshall·Anthony Tully, *Shattered Sword* (2005), pp. 90–91(일본 기동부대 항공기 수 — 영어 위키백과 인용으로 확인)
 - 영어 위키백과, "Battle of Midway"(시각별 전개, 미드웨이 기지 항공기 구성, 나구모의 딜레마, 침몰선 탐사·기념물 정리 — 단서로 활용, 2026-11-19 API로 원문 열람): https://en.wikipedia.org/wiki/Battle_of_Midway
 - Naval History and Heritage Command, Battle of Midway 사진 설명(이미지 manifest의 80-G·NH 사진 캡션)
 - 이미지: research/images/midway/manifest.json (Wikimedia Commons, 미 해군·미 국립문서기록관리청 퍼블릭 도메인 사진)
 
 ※ 작성 기준일 2026-11-17. 원문 페이지 직접 열람이 차단되어 웹 검색 결과 요약으로 교차 확인했다. 교재 확정 전 원문 대조를 권장한다.
+
+> 검증 메모(2026-11-24 갱신): 미확인 표시 6건을 처리했다(확정 5, 정정 1, 범위 0, 확인 불가 0, 삭제 0). 'AF 물 부족' 감청 날짜(5월 12일 → 5월 20~22일 정정), 제8뇌격비행대 15대·생존자 1명, 일본 기동부대 함재기 248대, 로슈포르 1986년 수훈장 추서, 시카고 트리뷴 기사, 요크타운 발견(1998-05-19)을 대조했다. 미 해군역사유산사령부(www.history.navy.mil)는 TLS 인증서 오류로 직접 열리지 않아 검색 결과 요약으로 확인했다. 기록: research/verification/48-midway.md
 
 ## 해시태그
 #국제전투사 #해군 #공군 #2차세계대전 #해전 #공중전 #정보전 #수적열세극복 #니미츠 #항공모함

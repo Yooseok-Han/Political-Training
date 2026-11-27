@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-memorial.jpg",
+    "title": "전쟁기념관의 참수리 357호 재현 고속정(2011)",
+    "description": "제2연평해전 당시 피격 상태를 재현해 전쟁기념관에 전시한 참수리급 고속정. 6용사가 싸운 357호의 모습을 보여 준다.",
+    "date": "2011-03-23",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PKM_357_at_the_War_Memorial_of_Korea,_23_March_2011.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "참수리 357호 재현정 함수부",
+    "description": "전쟁기념관에 전시된 357호 재현 고속정의 함수 부분. 발칸포·기관총 사수들이 싸운 갑판이다(2011.3.23 촬영).",
+    "date": "2011-03-23",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PKM_357_bow_section.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-memorial.jpg",
+    "title": "참수리 357호 재현정 함미부",
+    "description": "전쟁기념관에 전시된 357호 재현 고속정의 함미 부분(2011.3.23 촬영).",
+    "date": "2011-03-23",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PKM_357_stern_section.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "04-map.jpg",
+    "title": "서해 북방한계선(NLL)과 북한 주장 해상경계 비교도",
+    "description": "미국 정부 지도. 유엔군사령부가 설정한 NLL과 북한이 주장하는 12해리 영해선을 비교한다. 제2연평해전은 연평도 인근 NLL 해역에서 일어났다.",
+    "date": "Unknown date",
+    "author": "US Government",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:12nm_hypothetical_Territorial_Sea_compared_with_Northern_Limit_Line,_North_Korea.jpg",
+    "kind": "map"
+  }
+]

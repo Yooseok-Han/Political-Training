@@ -1,0 +1,25 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "Marine HRS helo near Hill 812 during Battle of the Punchbowl 1951",
+    "description": "1951년 가을 펀치볼 일대 812고지 부근(미군 공식 사진). 고태문이 1951년 8월 소대장으로 884고지를 탈환한 펀치볼 일대의 산악 지형이다.",
+    "date": "1951-09-29",
+    "author": "USMC",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Marine_HRS_helo_near_Hill_812_during_Battle_of_the_Punchbowl_1951.JPEG",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "ROKAF F-51D",
+    "description": "대한민국 공군 F-51D(미 공군 사진). 공군은 1952년 10월부터 고성 351고지를 지키는 지상군을 근접항공지원했다(자료 사진).",
+    "date": "Taken on 1 March 1954",
+    "author": "U.S. Air Force photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ROKAF_F-51D.JPEG",
+    "kind": "photo"
+  }
+]

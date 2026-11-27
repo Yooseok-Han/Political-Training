@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "공군 제20전투비행단 KF-16 최대 출격 훈련(2012)",
+    "description": "박인철 소령이 소속되었던 제20전투비행단의 KF-16 전투기(국방화보 사진 편집본, 2012년 3월).",
+    "date": "2012-03-21",
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2012%EB%85%84_3%EC%9B%94_%EA%B3%B5%EA%B5%B0_20%EB%B9%84_%EC%B5%9C%EB%8C%80_%EC%B6%9C%EA%B2%A9_%ED%9B%88%EB%A0%A8(4)_(remix).jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "국립서울현충원 묘역",
+    "description": "'호국부자의 묘'가 있는 국립서울현충원의 묘역 전경(2010년 촬영). 부자의 묘 자체를 찍은 사진은 아니다.",
+    "date": "2010-10-31",
+    "author": "Kys951",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_National_Cemetery_26th_Sanctuary.JPG",
+    "kind": "memorial",
+    "related": true
+  }
+]

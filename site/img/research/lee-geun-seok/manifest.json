@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "Briefing-South-Korean-Pilots",
+    "description": "6·25전쟁 초기 출격 전 브리핑을 받는 한국 공군 조종사들(미 공군 공식 사진). 이근석 등 F-51 인수 조종사 세대의 모습을 보여 주는 자료 사진이며, 사진 속 인물이 이근석인지는 확인되지 않았다.",
+    "date": "촬영 날짜: 1950년 6월 27일",
+    "author": "미상Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Briefing-South-Korean-Pilots.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "ROKAF F-51D",
+    "description": "대한민국 공군 F-51D 무스탕. 이근석이 1950년 7월 일본에서 인수해 몰았던 기종이다(자료 사진).",
+    "date": "Taken on 1 March 1954",
+    "author": "U.S. Air Force photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ROKAF_F-51D.JPEG",
+    "kind": "photo"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "USS Boxer (CV-21) loading F-51 Mustangs at NAS Alameda in July 1950 (80-G-417096)",
+    "description": "1950년 7월 미국 앨러미다 해군항공기지에서 USS 복서(CV-21)에 실리는 F-51 무스탕. 6·25 초기 한국 전선으로 보내진 F-51 전력을 보여 준다.",
+    "date": "1950-07",
+    "author": "U.S. Navy photo 80-G-418776;",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:USS_Boxer_(CV-21)_loading_F-51_Mustangs_at_NAS_Alameda_in_July_1950_(80-G-418776).jpg",
+    "kind": "photo"
+  }
+]

@@ -5,8 +5,8 @@ type: 드라마
 scope: 국제
 year: 2024
 director: 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스 등, Apple TV+)
-rating: "15세 이상 관람가 [확인 필요]"
-runtime: "9부작 [확인 필요: 편당 상영시간]"
+rating: "15세 이상 관람가 (5화만 청소년 관람불가. 애플코리아 자체등급분류, 2024년. 해외: 미국 TV-MA)"
+runtime: "9부작, 편당 49~78분 (합계 514분)"
 branch: [공군]
 related_battle:
 tags: ["#전쟁영화", "#국제전투사", "#공군", "#2차세계대전", "#공중폭격", "#공중전", "#전우애", "#희생정신", "#인내", "#B17폭격기", "#제100폭격전대"]
@@ -64,7 +64,7 @@ themes: [군인정신, 전우애, 용기, 리더십]
 
 ## 교육 진행 팁
 - **상영 범위:** 9부작. 첫 출격과 대규모 손실이 그려지는 초반 회차 가운데 1~2개를 골라 상영한다. 회차 구성은 정식 서비스 목록으로 확인한다.
-- **관람 주의:** 국내 등급은 15세로 표기한 자료가 있으나 공식 확인은 [확인 필요](미국 TV-MA). 공중에서 승무원이 피격되는 장면 등 충격적인 묘사가 있다.
+- **관람 주의:** 국내 등급은 회차별로 다르다. 1~4화·6~9화는 15세 이상 관람가, 5화는 청소년 관람불가(핵심 유해정보: 폭력성)다(애플코리아 자체등급분류, 영상물등급위원회 공개 기록. 미국은 TV-MA). 5화를 상영할 때는 만 19세 미만 인원이 없는지 먼저 확인한다. 공중에서 승무원이 피격되는 장면 등 충격적인 묘사가 있다.
 - **사실 구분:** 연대기는 사실에 충실하지만 대화·연출은 재구성임을 알린다.
 - **공군 소재 실화 영상물이 드물다**는 점에서 공군 정신전력교육의 핵심 자료로 활용할 수 있다. 국내 공군 실화 영화(6·25 공군 작전)는 이번 조사에서 적합한 최신 작품을 찾지 못했다.
 - Apple TV+ 등 정식 서비스 또는 군 보유 자료로 상영한다(부대 단체 상영 시 이용 약관 확인).
@@ -175,8 +175,10 @@ themes: [군인정신, 전우애, 용기, 리더십]
 - History Revealed, Masters of the Air real history: the 'Bloody Hundredth': https://historyrevealed.com/period/second-world-war/masters-of-the-air-real-history-bloody-hundredth-true-story
 - Mighty Eighth Air Force Museum, Masters of the Air: https://www.8af.org/masters-of-the-air.cfm
 - Apple TV, Masters of the Air: https://tv.apple.com/show/masters-of-the-air/umc.cmc.7bxcni0vwgll9kmicq738k5q2
-- Pickle(국내 OTT 정보, 15세 표기): https://pickle.plus/kr/ott/%EB%A7%88%EC%8A%A4%ED%84%B0%EC%8A%A4-%EC%98%A4%EB%B8%8C-%EB%94%94-%EC%97%90%EC%96%B4-%EB%8B%A4%EC%8B%9C%EB%B3%B4%EA%B8%B0-%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4
-- 참고: 영상물등급위원회 원문에 접속하지 못해 국내 등급을 공식 확인하지 못했다.
+- Pickle(국내 OTT 정보, 15세 표기 — 공식 기록상 5화는 청소년관람불가): https://pickle.plus/kr/ott/%EB%A7%88%EC%8A%A4%ED%84%B0%EC%8A%A4-%EC%98%A4%EB%B8%8C-%EB%94%94-%EC%97%90%EC%96%B4-%EB%8B%A4%EC%8B%9C%EB%B3%B4%EA%B8%B0-%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4
+- 영상물등급위원회 자체등급분류 검색, 검색어 '마스터스 오브 디 에어' — 애플코리아 유한회사 시즌 1 에피소드 1~9 기록(자체등급분류번호 2024-APPL-00012·00013·00014·00022·00023·00036·00053·00061·00090), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeList.do?category=ORS&mi=1094
+- 영상물등급위원회 자체등급분류 상세(회차별 관람등급·시청제공시간, 2026-11-24 확인): 1화 15세이상관람가·63분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3081&mi=1094 / 2화 15세·56분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3082&mi=1094 / 3화 15세·49분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3150&mi=1094 / 4화 15세·52분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3262&mi=1094 / 5화 청소년관람불가·54분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3263&mi=1094 / 6화 15세·61분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3489&mi=1094 / 7화 15세·49분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3851&mi=1094 / 8화 15세·52분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3858&mi=1094 / 9화 15세·78분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=4148&mi=1094
+- 참고: 국내 등급·편당 상영시간은 위 공식 기록으로 확인했다(2026-11-24). 상영시간은 각 회차의 '시청제공시간'이며 합계는 514분이다. 국내 서비스 제공일은 2024년 1월 26일(1·2화)부터 3월 15일(9화)까지다. KOBIS 영화정보에는 이 작품이 등록되어 있지 않다.
 - (심화 보강 출처)
 - Wikipedia, 100th Bombardment Group(단서용): https://en.wikipedia.org/wiki/100th_Air_Refueling_Wing
 - Wikipedia, Schweinfurt–Regensburg mission(단서용): https://en.wikipedia.org/wiki/Schweinfurt%E2%80%93Regensburg_mission

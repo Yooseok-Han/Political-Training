@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-memorial.jpg",
+    "title": "Jinju Castle-KimSiMin-VictoryMonument",
+    "description": "진주성 안의 김시민 장군 전공비.",
+    "date": "14 December 2008",
+    "author": "Kang Byeong Kee",
+    "license": "CC BY 3.0",
+    "license_url": "http://www.gnu.org/copyleft/fdl.html",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jinju_Castle-KimSiMin-VictoryMonument.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "Jinjuseong Fortress 02 - Gongbukmun Gate",
+    "description": "진주성 공북문.",
+    "date": "2 October 2022",
+    "author": "Bernard Gagnon",
+    "license": "CC-Zero",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jinjuseong_Fortress_02_-_Gongbukmun_Gate.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "Chongtongs-Jinju Castle",
+    "description": "진주성에 전시된 총통. 김시민은 진주목사가 된 뒤 총통 70여 자루를 만들었다.",
+    "date": "14 December 2008",
+    "author": "Kang Byeong Kee",
+    "license": "CC BY 3.0",
+    "license_url": "http://www.gnu.org/copyleft/fdl.html",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chongtongs-Jinju_Castle.jpg",
+    "kind": "artifact"
+  }
+]

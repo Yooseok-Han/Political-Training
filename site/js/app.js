@@ -21,16 +21,18 @@ async function getJSON(url) {
   return cache[url];
 }
 export async function loadAll() {
-  const [b, f, s, d] = await Promise.all([
+  const [b, f, s, d, h] = await Promise.all([
     getJSON('data/battles.json'),
     getJSON('data/films.json'),
     getJSON('data/synonyms.json'),
-    getJSON('data/decks/index.json').catch(() => ({ decks: [] }))
+    getJSON('data/decks/index.json').catch(() => ({ decks: [] })),
+    getJSON('data/heroes.json').catch(() => ({ heroes: [], groups: [], eraOrder: [] }))
   ]);
   const decks = new Map((d.decks || []).map((x) => [x.id, x]));
   const battles = b.battles;
   const films = f.films;
-  const byId = new Map([...battles, ...films].map((x) => [x.id, x]));
+  const heroes = h.heroes || [];
+  const byId = new Map([...battles, ...films, ...heroes].map((x) => [x.id, x]));
   // 영화 정렬용 연도: 관련 전투 연도 → 같은 시대 전투의 첫 연도 → 개봉 연도
   const eraFirst = {};
   for (const x of battles) if (x.year != null && eraFirst[x.era] == null) eraFirst[x.era] = x.sortKey ?? x.year;
@@ -39,7 +41,12 @@ export async function loadAll() {
     x.sortYear = rb && rb.year != null ? (rb.sortKey ?? rb.year) + 0.00001 : eraFirst[x.era] != null ? eraFirst[x.era] + 0.00001 : x.year || 9999;
   }
   for (const x of battles) x.sortYear = x.sortKey ?? x.year ?? 9999;
-  return { battles, films, items: [...battles, ...films], byId, synonyms: s, decks, eraOrder: b.eraOrder || [] };
+  // 영웅: 결정적 순간의 연도(없으면 관련 전투·별세 연도) — build-site-data가 sortKey로 넣어 둔다
+  for (const x of heroes) x.sortYear = x.sortKey ?? x.year ?? 9999;
+  return {
+    battles, films, heroes, items: [...battles, ...films, ...heroes], byId, synonyms: s, decks,
+    eraOrder: b.eraOrder || [], heroGroups: h.groups || [], heroEraOrder: h.eraOrder || []
+  };
 }
 
 // ------------------------------------------------------------ 테마
@@ -73,15 +80,21 @@ export function branchBadges(list) {
 }
 export function kindBadge(item) {
   if (item.kind === 'film') return `<span class="badge kind-film">${esc(item.mediaType || '영화')}</span>`;
+  if (item.kind === 'hero') return `<span class="badge kind-hero">전쟁영웅</span>`;
   return `<span class="badge">${esc(item.scope ? item.scope + ' 전투' : '전투')}</span>`;
+}
+/** 자료 종류 이름(목록 부제·인기 자료용) */
+export function kindLabel(item) {
+  return item.kind === 'film' ? item.mediaType || '영화' : item.kind === 'hero' ? '전쟁영웅' : '전투사';
 }
 export function tagHref(tag) { return `index.html?tag=${encodeURIComponent(tag.replace(/^#/, ''))}`; }
 export function tagChip(tag, { count, cls = '' } = {}) {
   return `<a class="tag ${cls}" href="${tagHref(tag)}" data-tag="${esc(tag)}">${esc(tag)}${count != null ? ` <span class="n">${count}</span>` : ''}</a>`;
 }
-export function itemHref(item) { return `${item.kind === 'film' ? 'film' : 'battle'}.html?id=${encodeURIComponent(item.id)}`; }
+export function itemHref(item) { return `${item.kind === 'film' ? 'film' : item.kind === 'hero' ? 'hero' : 'battle'}.html?id=${encodeURIComponent(item.id)}`; }
 export function itemMeta(item) {
   if (item.kind === 'film') return [item.year, item.director && `감독 ${item.director}`, item.rating].filter(Boolean).join(' · ');
+  if (item.kind === 'hero') return item.rank || '';
   return [item.dateLabel, item.place && item.place.split(/[,(]/)[0].trim()].filter(Boolean).join(' · ');
 }
 
@@ -103,6 +116,7 @@ export function deckButtons(id, decks, { small = true } = {}) {
 }
 
 export function card(item, decks, { why = [], tagLimit = 5 } = {}) {
+  if (item.kind === 'hero') return heroCard(item, decks, { why, tagLimit });
   const tags = item.tags.filter((t) => !['#국내전투사', '#국제전투사', '#전쟁영화'].includes(t));
   const shown = tags.slice(0, tagLimit);
   const more = tags.length - shown.length;
@@ -115,6 +129,54 @@ export function card(item, decks, { why = [], tagLimit = 5 } = {}) {
     <ul class="tags" aria-label="해시태그">${shown.map((t) => `<li>${tagChip(t)}</li>`).join('')}${more > 0 ? `<li><a class="tag more" href="${itemHref(item)}#tags">+${more}</a></li>` : ''}</ul>
     <div class="card-actions">${deckButtons(item.id, decks)}</div>
   </li>`;
+}
+
+// ------------------------------------------------------------ 전쟁영웅 조각
+const STAR = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
+/** 초상 썸네일: manifest의 초상(kind: portrait)만 얼굴 사진으로 쓰고, 초상이 없으면 별 표지(관련 사진을 초상처럼 보이지 않게) */
+export function heroThumb(h, { cls = '' } = {}) {
+  const c = h.cover;
+  if (c && c.portrait) {
+    return `<span class="portrait-thumb ${cls}"><img src="${esc(c.src)}" alt="${esc(h.name)} 초상" loading="lazy" decoding="async"${c.width && c.height ? ` width="${c.width}" height="${c.height}"` : ''}></span>`;
+  }
+  return `<span class="portrait-thumb mono ${cls}" aria-hidden="true">${STAR}</span>`;
+}
+/** 구분 배지: 국내 / 국제 · 나라 */
+export function scopeBadge(h) {
+  const country = h.scope === '국제' && h.country ? ` · ${h.country}` : '';
+  return `<span class="badge">${esc(h.scope)}${esc(country)}</span>`;
+}
+/** 훈장 한 줄(카드용): 앞의 두 개 + 외 N */
+export function honorsLine(h, max = 2) {
+  const list = h.honors || [];
+  if (!list.length) return '';
+  const shown = list.slice(0, max).join(' · ');
+  return `${shown}${list.length > max ? ` 외 ${list.length - max}` : ''}`;
+}
+export function heroCard(h, decks, { why = [], tagLimit = 4 } = {}) {
+  const tags = h.tags.filter((t) => t !== '#전쟁영웅');
+  const shown = tags.slice(0, tagLimit);
+  const more = tags.length - shown.length;
+  const hon = honorsLine(h);
+  return `<li class="card hero-card" data-id="${esc(h.id)}">
+    <div class="card-top"><div class="badges">${kindBadge(h)}${scopeBadge(h)}${branchBadges(h.branch)}</div>${likeButton(h.id, { compact: true })}</div>
+    <div class="person">
+      <div class="person-text">
+        <h3 class="card-title"><a href="${itemHref(h)}">${esc(h.name)}</a></h3>
+        ${h.rank ? `<p class="card-rank">${esc(h.rank)}</p>` : ''}
+      </div>
+      ${heroThumb(h)}
+    </div>
+    <p class="card-summary">${esc(h.summary)}</p>
+    ${hon ? `<p class="card-honors" title="${esc((h.honors || []).join(' · '))}"><span class="lbl">훈장</span>${esc(hon)}</p>` : ''}
+    ${why.length ? `<p class="match">연관: ${why.map(esc).join(' ')}</p>` : ''}
+    <ul class="tags" aria-label="해시태그">${shown.map((t) => `<li>${tagChip(t)}</li>`).join('')}${more > 0 ? `<li><a class="tag more" href="${itemHref(h)}#tags">+${more}</a></li>` : ''}</ul>
+    <div class="card-actions">${deckButtons(h.id, decks)}</div>
+  </li>`;
+}
+/** 관련 목록용 작은 영웅 행(전투 상세 '이 전투의 영웅') */
+export function heroMini(h) {
+  return `<li><a class="hero-mini" href="${itemHref(h)}">${heroThumb(h, { cls: 'sm' })}<span class="hm-text"><b>${esc(h.name)}</b>${h.rank ? `<span class="hm-rank">${esc(h.rank)}</span>` : ''}<span class="hm-sum">${esc(h.summary)}</span></span></a></li>`;
 }
 
 // ------------------------------------------------------------ 좋아요
