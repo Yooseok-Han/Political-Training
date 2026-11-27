@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "한강 노들섬(2014)",
+    "description": "이원등 상사 동상이 있는 한강 노들섬(옛 중지도) 전경. 1966년 그가 순직한 한강 백사장 강하 훈련장 일대다. 동상 자체의 사진은 아니다.",
+    "date": "2014-04-26 15:31",
+    "author": "travel oriented from Seoul, South Korea",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nodeulseom_(14005438206).jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "한강인도교와 중지도(1936년 사진엽서)",
+    "description": "노량진 쪽에서 본 한강인도교 전경. 다리 가운데의 섬이 훗날 이원등 상사 동상이 세워진 중지도(노들섬)다(공공누리 제1유형).",
+    "date": "1936",
+    "author": "미상Unknown author",
+    "license": "KOGL Type 1",
+    "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%85%B8%EB%9F%89%EC%A7%84_%EC%AA%BD%EC%97%90%EC%84%9C_%EB%B0%94%EB%9D%BC%EB%B3%B8_%ED%95%9C%EA%B0%95%EC%9D%B8%EB%8F%84%EA%B5%90%EC%9D%98_%EC%A0%84%EA%B2%BD.jpg",
+    "kind": "photo",
+    "related": true
+  }
+]

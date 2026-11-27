@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "퀴논 부근 맹호부대 기지(1968.8)",
+    "description": "베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진). 임동춘 중위가 속한 맹호부대의 주둔 환경을 보여 주는 자료 사진이다.",
+    "date": "1968-08-24",
+    "author": "NARA photo 111-CCV-534-CC50873 by SP5 Dennis D. Connell",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tiger_Division_base_camp_2,_Qui_Nhon,_August_1968.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "맹호부대 사단장의 연대 방문(1968.8)",
+    "description": "맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습(미 육군 사진, 퍼블릭 도메인).",
+    "date": "1968-08-24",
+    "author": "NARA photo 111-CCV-534-CC50886 by SP5 Dennis D. Connell",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tiger_Division_CO,_August_1968.jpg",
+    "kind": "photo",
+    "related": true
+  }
+]
