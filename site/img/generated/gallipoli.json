@@ -1,7 +1,8 @@
 {
   "id": "gallipoli",
   "source": "research/battles/45-gallipoli.md",
-  "generatedAt": "2026-11-19T16:44:55.648Z",
+  "sourceHash": "ec1938c5b19c3e7f",
+  "generatedAt": "2026-11-27T17:57:52.476Z",
   "map": {
     "file": "img/generated/gallipoli-map.png",
     "width": 1500,
@@ -78,5 +79,26 @@
     ],
     "caption": "연표",
     "credit": "연구 자료 timeline 기준(생성 도표)"
+  },
+  "forces": {
+    "file": "img/generated/gallipoli-forces.png",
+    "width": 1600,
+    "height": 356,
+    "sides": [
+      "연합국",
+      "오스만 제국(및 독일 고문단)"
+    ],
+    "metrics": [
+      {
+        "name": "상륙 당시 병력",
+        "unit": "명",
+        "values": [
+          "영국 제29사단·왕립해군사단, 호주·뉴질랜드군단, 프랑스 원정군 등 약 7만 5천~7만 8천 명(지중해원정군 편성 총원 75,056명: 남아공 군사사학회지 Monick 글 / 해밀턴 지휘 병력 78,000명: 영어 위키백과가 Baldwin 1962 인용)",
+          "4월 초 전선 병력 약 60,000~62,077명(영어 위키백과)"
+        ]
+      }
+    ],
+    "caption": "양측 전력 비교(막대 도표)",
+    "credit": "연구 자료 '양측 전력 비교' 표 기준(생성 도표)"
   }
 }

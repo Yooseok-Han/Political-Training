@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-27T13:07:48.019Z",
+ "generatedAt": "2026-11-27T18:00:04.214Z",
  "films": [
   {
    "id": "myeongnyang",
@@ -363,7 +363,7 @@
     "height": 518,
     "alt": "Hong Beom-do 1921",
     "caption": "홍범도 (1921)",
-    "author": "Unknown author Unknown author",
+    "author": "저작자 불명 (Unknown author)",
     "license": "퍼블릭 도메인",
     "url": "https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg",
     "kind": "portrait"

@@ -1,7 +1,8 @@
 {
   "id": "chuncheon-hongcheon",
   "source": "research/battles/08-chuncheon-hongcheon.md",
-  "generatedAt": "2026-11-19T16:44:39.899Z",
+  "sourceHash": "94420732f8f2cc2f",
+  "generatedAt": "2026-11-27T17:57:38.394Z",
   "map": {
     "file": "img/generated/chuncheon-hongcheon-map.png",
     "width": 1500,

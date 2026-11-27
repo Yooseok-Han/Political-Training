@@ -1,7 +1,8 @@
 {
   "id": "kyiv-2022",
   "source": "research/battles/56-kyiv-2022.md",
-  "generatedAt": "2026-11-19T16:45:03.208Z",
+  "sourceHash": "832198fc7317bc26",
+  "generatedAt": "2026-11-27T17:57:59.934Z",
   "map": {
     "file": "img/generated/kyiv-2022-map.png",
     "width": 1500,

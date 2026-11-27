@@ -1,7 +1,8 @@
 {
   "id": "verdun",
   "source": "research/battles/46-verdun.md",
-  "generatedAt": "2026-11-19T16:44:56.194Z",
+  "sourceHash": "624994e8e3055f09",
+  "generatedAt": "2026-11-27T17:57:52.990Z",
   "map": {
     "file": "img/generated/verdun-map.png",
     "width": 1500,

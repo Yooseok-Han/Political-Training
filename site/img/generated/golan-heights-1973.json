@@ -1,7 +1,8 @@
 {
   "id": "golan-heights-1973",
   "source": "research/battles/53-golan-heights-1973.md",
-  "generatedAt": "2026-11-19T16:45:01.523Z",
+  "sourceHash": "48c1d9f5498691c3",
+  "generatedAt": "2026-11-27T17:57:57.970Z",
   "map": {
     "file": "img/generated/golan-heights-1973-map.png",
     "width": 1500,

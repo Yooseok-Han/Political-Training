@@ -1,7 +1,8 @@
 {
   "id": "hill-351-air-support",
   "source": "research/battles/25-hill-351-air-support.md",
-  "generatedAt": "2026-11-19T16:44:48.034Z",
+  "sourceHash": "45a8ffe1932fe785",
+  "generatedAt": "2026-11-27T17:57:46.017Z",
   "map": {
     "file": "img/generated/hill-351-air-support-map.png",
     "width": 1500,

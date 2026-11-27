@@ -1,7 +1,8 @@
 {
   "id": "stalingrad",
   "source": "research/battles/49-stalingrad.md",
-  "generatedAt": "2026-11-19T16:44:59.277Z",
+  "sourceHash": "13dedfa98f3897d1",
+  "generatedAt": "2026-11-27T17:57:55.924Z",
   "map": {
     "file": "img/generated/stalingrad-map.png",
     "width": 1500,

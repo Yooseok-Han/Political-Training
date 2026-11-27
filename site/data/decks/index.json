@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T17:51:04.261Z",
+  "generatedAt": "2026-11-27T17:58:54.903Z",
   "decks": [
     {
       "id": "1917",
@@ -23,7 +23,7 @@
         "#참호전"
       ],
       "source": "research/films/16-1917.md",
-      "slides": 29,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/1917.json",
@@ -53,7 +53,7 @@
         "#포항여중전투"
       ],
       "source": "research/films/06-71-into-the-fire.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/71-into-the-fire.json",
@@ -251,7 +251,7 @@
     {
       "id": "band-of-brothers",
       "title": "밴드 오브 브라더스 (Band of Brothers)",
-      "subtitle": "2001년 · 감독 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스, HBO) · [확인 필요] 국내 등급 미확인 (미국 TV-MA) · 10부작, 편당 약 50~70분 [확인 필요]분",
+      "subtitle": "2001년 · 감독 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스, HBO) · 15세 관람가 (2002년 국내 DVD 비디오물 등급분류, 10부 전편. 해외: 미국 TV-MA) · 10부작, 합계 625분 (편당 평균 62.5분)",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -271,7 +271,7 @@
         "#바스토뉴"
       ],
       "source": "research/films/17-band-of-brothers.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/band-of-brothers.json",
@@ -312,7 +312,7 @@
     {
       "id": "battle-of-jangsari",
       "title": "장사리: 잊혀진 영웅들 (The Battle of Jangsari)",
-      "subtitle": "2019년 · 감독 곽경택, 김태훈 · 12세 이상 관람가 · 104분",
+      "subtitle": "2019년 · 감독 곽경택, 김태훈 · 12세 이상 관람가 · 103분",
       "kind": "film",
       "scope": "국내",
       "branch": [
@@ -334,7 +334,7 @@
         "#문산호"
       ],
       "source": "research/films/08-battle-of-jangsari.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/battle-of-jangsari.json",
@@ -345,7 +345,7 @@
     {
       "id": "black-hawk-down",
       "title": "블랙 호크 다운 (Black Hawk Down)",
-      "subtitle": "2001년 · 감독 리들리 스콧 · [확인 필요] 극장 개봉 당시 국내 등급 미확인 (2023년 국내 4K 블루레이 15세, 미국 R) · 144분",
+      "subtitle": "2001년 · 감독 리들리 스콧 · 15세 관람가 (2002년 극장 개봉 당시 명칭. 2002·2003년 DVD 15세 관람가, 2023년 국내 4K 블루레이 15세. 해외: 미국 R) · 143분",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -366,7 +366,7 @@
         "#특수작전"
       ],
       "source": "research/films/14-black-hawk-down.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/black-hawk-down.json",
@@ -407,7 +407,7 @@
     {
       "id": "cannae",
       "title": "칸나이 전투",
-      "subtitle": "기원전 216-08-02 [확인 필요] · 이탈리아 남동부 아풀리아 지방 칸나이(아우피두스강 부근)",
+      "subtitle": "기원전 216-08-02 · 이탈리아 남동부 아풀리아 지방 칸나이(아우피두스강 부근)",
       "kind": "battle",
       "scope": "국제",
       "branch": [
@@ -899,7 +899,7 @@
         "#덩케르크철수"
       ],
       "source": "research/films/11-dunkirk.md",
-      "slides": 29,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dunkirk.json",
@@ -1038,7 +1038,7 @@
     {
       "id": "gallipoli",
       "title": "갈리폴리 전역(다르다넬스 상륙작전)",
-      "subtitle": "1915년 2월 19일 ~ 1916년 1월 9일 [시작일 확인 필요] · 튀르키예 갈리폴리 반도, 다르다넬스 해협 일대",
+      "subtitle": "1915년 2월 19일 ~ 1916년 1월 9일 · 튀르키예 갈리폴리 반도, 다르다넬스 해협 일대",
       "kind": "battle",
       "scope": "국제",
       "branch": [
@@ -1197,7 +1197,7 @@
     {
       "id": "golan-heights-1973",
       "title": "욤키푸르 전쟁 골란고원 방어전",
-      "subtitle": "1973년 10월 6일 ~ 1973년 10월 10일 [종료일 확인 필요] · 골란고원, '눈물의 계곡' 일대",
+      "subtitle": "1973년 10월 6일 ~ 1973년 10월 10일 · 골란고원, '눈물의 계곡' 일대",
       "kind": "battle",
       "scope": "국제",
       "branch": [
@@ -1257,7 +1257,7 @@
     {
       "id": "hacksaw-ridge",
       "title": "핵소 고지 (Hacksaw Ridge)",
-      "subtitle": "2016년 · 감독 멜 깁슨 · [확인 필요] 국내 등급 미확인 (미국 R) · 139분",
+      "subtitle": "2016년 · 감독 멜 깁슨 · 15세 이상 관람가 (해외: 미국 R) · 138분",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -1277,7 +1277,7 @@
         "#의무병"
       ],
       "source": "research/films/12-hacksaw-ridge.md",
-      "slides": 29,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/hacksaw-ridge.json",
@@ -1288,7 +1288,7 @@
     {
       "id": "haeinsa-bombing-refusal",
       "title": "해인사 폭격 명령 거부와 팔만대장경 수호 (김영환)",
-      "subtitle": "1951 · 경상남도 합천 가야산 해인사 일대 (출격 기지: 사천)",
+      "subtitle": "1951년 8월~09 · 경상남도 합천 가야산 해인사 일대 (출격 기지 사천)",
       "kind": "battle",
       "scope": "국내",
       "branch": [
@@ -1464,7 +1464,7 @@
         "#거북선"
       ],
       "source": "research/films/02-hansan-rising-dragon.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/hansan-rising-dragon.json",
@@ -2512,7 +2512,7 @@
     {
       "id": "masters-of-the-air",
       "title": "마스터스 오브 디 에어 (Masters of the Air)",
-      "subtitle": "2024년 · 감독 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스 등, Apple TV+) · 15세 이상 관람가 [확인 필요] · 9부작 [확인 필요: 편당 상영시간]분",
+      "subtitle": "2024년 · 감독 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스 등, Apple TV+) · 15세 이상 관람가 (5화만 청소년 관람불가. 애플코리아 자체등급분류, 2024년. 해외: 미국 TV-MA) · 9부작, 편당 49~78분 (합계 514분)",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -2532,7 +2532,7 @@
         "#제100폭격전대"
       ],
       "source": "research/films/19-masters-of-the-air.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/masters-of-the-air.json",
@@ -2543,7 +2543,7 @@
     {
       "id": "midway-2019",
       "title": "미드웨이 (Midway)",
-      "subtitle": "2019년 · 감독 롤랜드 에머리히 · [확인 필요] 국내 등급 미확인 (미국 PG-13, 영국 12A) · 138분",
+      "subtitle": "2019년 · 감독 롤랜드 에머리히 · 15세 이상 관람가 (해외: 미국 PG-13, 영국 12A) · 138분",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -2565,7 +2565,7 @@
         "#암호해독"
       ],
       "source": "research/films/15-midway-2019.md",
-      "slides": 31,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/midway-2019.json",
@@ -2660,7 +2660,7 @@
         "#명량해전"
       ],
       "source": "research/films/01-myeongnyang.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/myeongnyang.json",
@@ -2757,7 +2757,7 @@
         "#윤영하"
       ],
       "source": "research/films/09-northern-limit-line.md",
-      "slides": 28,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/northern-limit-line.json",
@@ -2789,7 +2789,7 @@
         "#노량해전"
       ],
       "source": "research/films/03-noryang-deadly-sea.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/noryang-deadly-sea.json",
@@ -2831,7 +2831,7 @@
     {
       "id": "operation-chromite",
       "title": "인천상륙작전 (Operation Chromite)",
-      "subtitle": "2016년 · 감독 이재한 · 12세 이상 관람가 · 111분",
+      "subtitle": "2016년 · 감독 이재한 · 12세 이상 관람가 (2016년 9월 극장 상영 확장판 「익스텐디드 에디션」은 15세 이상 관람가·140분 44초, 확장판 비디오물은 12세 이상 관람가) · 110분",
       "kind": "film",
       "scope": "국내",
       "branch": [
@@ -3086,7 +3086,7 @@
     {
       "id": "rokaf-first-combat-sortie",
       "title": "공군 F-51 첫 출격과 이근석 대령의 전사",
-      "subtitle": "1950년 6월 26일 ~ 1950년 7월 4일 · 일본 이타즈케 기지 → 대구 기지, 출격 지역 경기 시흥·안양 일대 및 동해안 삼척 지구",
+      "subtitle": "1950년 6월 26일 ~ 1950년 7월 4일 · 일본 이타즈케 기지 → 대구 기지, 출격 지역 영등포·안양·시흥 일대(경부국도 축선)",
       "kind": "battle",
       "scope": "국내",
       "branch": [
@@ -3116,7 +3116,7 @@
     {
       "id": "salamis",
       "title": "살라미스 해전",
-      "subtitle": "기원전 480년 9월 [확인 필요] · 그리스 아티카 앞바다, 살라미스 섬과 본토 사이의 좁은 해협",
+      "subtitle": "기원전 480년 9월 [확인 필요: 영어 위키 정보상자 9월 26일 또는 27일, 브리태니커는 연도만 표기] · 그리스 아티카 앞바다, 살라미스 섬과 본토 사이의 좁은 해협",
       "kind": "battle",
       "scope": "국제",
       "branch": [
@@ -3177,7 +3177,7 @@
     {
       "id": "saving-private-ryan",
       "title": "라이언 일병 구하기 (Saving Private Ryan)",
-      "subtitle": "1998년 · 감독 스티븐 스필버그 · [확인 필요] 국내 등급 미확인 (미국 R, 호주 MA15+) · 169분",
+      "subtitle": "1998년 · 감독 스티븐 스필버그 · 15세 미만인 자는 관람할 수 없는 등급 (1998년 극장 개봉 당시 명칭. 1999년 비디오 고등학생이상관람가, 2001년 DVD 15세이용가. 해외: 미국 R, 호주 MA15+) · 169분",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -3197,7 +3197,7 @@
         "#오마하해변"
       ],
       "source": "research/films/10-saving-private-ryan.md",
-      "slides": 29,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/saving-private-ryan.json",
@@ -3335,7 +3335,7 @@
     {
       "id": "seungho-ri-bridge-strike",
       "title": "승호리 철교 폭파 작전",
-      "subtitle": "1952년 1월 12일 ~ 1952년 1월 15일 · 평양 동쪽 승호리 대동강 철교 (출격 기지: 강릉 기지)",
+      "subtitle": "1952년 1월 12일 ~ 1952년 1월 15일 · 평양 동쪽 승호리 대동강 철교 (출격 기지 강릉 기지)",
       "kind": "battle",
       "scope": "국내",
       "branch": [
@@ -3457,7 +3457,7 @@
     {
       "id": "taegukgi",
       "title": "태극기 휘날리며 (Taegukgi: The Brotherhood of War)",
-      "subtitle": "2004년 · 감독 강제규 · 15세 이상 관람가 · 148분",
+      "subtitle": "2004년 · 감독 강제규 · 15세 관람가 (2004년 등급분류 당시 명칭) · 148분",
       "kind": "film",
       "scope": "국내",
       "branch": [
@@ -3476,7 +3476,7 @@
         "#낙동강방어선"
       ],
       "source": "research/films/05-taegukgi.md",
-      "slides": 28,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/taegukgi.json",
@@ -3487,7 +3487,7 @@
     {
       "id": "the-battle-roar-to-victory",
       "title": "봉오동 전투 (The Battle: Roar to Victory)",
-      "subtitle": "2019년 · 감독 원신연 · 15세 이상 관람가 · 135분",
+      "subtitle": "2019년 · 감독 원신연 · 15세 이상 관람가 · 134분",
       "kind": "film",
       "scope": "국내",
       "branch": [
@@ -3506,7 +3506,7 @@
         "#봉오동전투"
       ],
       "source": "research/films/04-the-battle-roar-to-victory.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/the-battle-roar-to-victory.json",
@@ -3517,7 +3517,7 @@
     {
       "id": "the-pacific",
       "title": "퍼시픽 (The Pacific)",
-      "subtitle": "2010년 · 감독 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스, HBO) · [확인 필요] 국내 등급 미확인 (미국 TV-MA) · 10부작, 편당 약 50~60분 [확인 필요]분",
+      "subtitle": "2010년 · 감독 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스, HBO) · 청소년 관람불가 (2010년 국내 DVD 비디오물 등급분류, 10부 전편. 해외: 미국 TV-MA) · 10부작, 합계 616분 (국내 DVD 등급분류 기록, 편당 평균 약 62분)",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -3537,7 +3537,7 @@
         "#미해병1사단"
       ],
       "source": "research/films/18-the-pacific.md",
-      "slides": 31,
+      "slides": 32,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/the-pacific.json",
@@ -3548,7 +3548,7 @@
     {
       "id": "thermopylae",
       "title": "테르모필레 전투",
-      "subtitle": "기원전 480년 8월 ~ 기원전 480년 9월 [확인 필요] · 그리스 중부 테르모필레 협로",
+      "subtitle": "기원전 480년 8월 ~ 기원전 480년 9월 · 그리스 중부 테르모필레 협로",
       "kind": "battle",
       "scope": "국제",
       "branch": [
@@ -3730,7 +3730,7 @@
     {
       "id": "we-were-soldiers",
       "title": "위 워 솔저스 (We Were Soldiers)",
-      "subtitle": "2002년 · 감독 랜들 월리스 · 15세 이상 관람가 [확인 필요] · 138분",
+      "subtitle": "2002년 · 감독 랜들 월리스 · 15세 관람가 (2002년 등급분류 당시 명칭) · 138분",
       "kind": "film",
       "scope": "국제",
       "branch": [
@@ -3752,7 +3752,7 @@
         "#공중강습"
       ],
       "source": "research/films/13-we-were-soldiers.md",
-      "slides": 30,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/we-were-soldiers.json",

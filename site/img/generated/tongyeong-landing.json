@@ -1,7 +1,8 @@
 {
   "id": "tongyeong-landing",
   "source": "research/battles/28-tongyeong-landing.md",
-  "generatedAt": "2026-11-19T16:44:49.537Z",
+  "sourceHash": "98a8d20c27fc77f2",
+  "generatedAt": "2026-11-27T17:57:47.379Z",
   "map": {
     "file": "img/generated/tongyeong-landing-map.png",
     "width": 1500,
