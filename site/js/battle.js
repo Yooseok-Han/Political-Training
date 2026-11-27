@@ -1,5 +1,5 @@
 /** 전투사 상세: 요약 → 도입(질문) → 전투 이야기 → 교훈 → 토의 → 퀴즈 → 출처 */
-import { $, esc, params, loadAll, branchBadges, tagChip, likeButton, deckButtons, loadLikes, wireLikes, likeNote, openInquiry, itemHref, showError } from './app.js';
+import { $, esc, params, loadAll, branchBadges, tagChip, likeButton, deckButtons, loadLikes, wireLikes, likeNote, openInquiry, itemHref, showError, heroMini } from './app.js';
 import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detail.js';
 
 (async function main() {
@@ -14,6 +14,8 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
   }
   document.title = `${b.title} — 정신전력교육 자료실`;
   const films = b.relatedFilms.map((fid) => D.byId.get(fid)).filter(Boolean);
+  // 이 전투의 영웅: 영웅 파일 related_battles의 역참조(build-site-data가 battles.json heroes에 넣는다)
+  const heroes = (b.heroes || []).map((hid) => D.byId.get(hid)).filter(Boolean);
   const s = b.sections;
   const steps = [
     ['intro', '도입', '오늘의 질문'],
@@ -22,7 +24,7 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
     ['discuss', '토의', '토의 질문'],
     ['quiz', '퀴즈', '확인 퀴즈']
   ];
-  const extra = [...(films.length ? [['films', '관련 영화']] : []), ['sources', '출처'], ['tags', '해시태그']];
+  const extra = [...(heroes.length ? [['heroes', '이 전투의 영웅']] : []), ...(films.length ? [['films', '관련 영화']] : []), ['sources', '출처'], ['tags', '해시태그']];
 
   view.innerHTML = `
     <nav class="crumbs" aria-label="현재 위치"><a href="index.html">전투사</a><span aria-hidden="true">›</span><a href="index.html?scope=${encodeURIComponent(b.scope)}">${esc(b.scope)}</a><span aria-hidden="true">›</span><a href="index.html?era=${encodeURIComponent(b.era)}">${esc(b.era)}</a></nav>
@@ -68,6 +70,9 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
         ${sec('discuss', 4, '토의 질문', `<ol class="discuss">${b.discussion.map((q) => `<li><span>${q}</span></li>`).join('')}</ol>`)}
 
         ${sec('quiz', 5, '확인 퀴즈', quizHtml(b.quiz))}
+
+        ${heroes.length ? sec('heroes', '', '이 전투의 영웅', `<ul class="related-box hero-minis">${heroes.map(heroMini).join('')}</ul>
+          <p class="muted" style="font-size:14px;margin-top:8px">인물 페이지에서 생애 연표·결정적 순간·남긴 말·교훈을 볼 수 있습니다. <a href="heroes.html">전쟁영웅 전체 보기</a></p>`) : ''}
 
         ${films.length ? sec('films', '', '관련 영화', `<ul class="related-box">${films.map((f) => `<li><a href="${itemHref(f)}"><b>${esc(f.title)}</b><span>${esc(f.mediaType)} · ${esc(f.year)} · ${esc(f.director)} — 사실과 각색 비교, 교육 활용 장면</span></a></li>`).join('')}</ul>`) : ''}
 

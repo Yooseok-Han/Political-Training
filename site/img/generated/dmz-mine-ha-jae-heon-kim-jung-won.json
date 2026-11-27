@@ -1,0 +1,81 @@
+{
+  "id": "dmz-mine-ha-jae-heon-kim-jung-won",
+  "source": "research/heroes/k36-dmz-mine-ha-jae-heon-kim-jung-won.md",
+  "sourceHash": "ffe1b4b7a969e737",
+  "generatedAt": "2026-11-27T12:56:21.920Z",
+  "map": {
+    "file": "img/generated/dmz-mine-ha-jae-heon-kim-jung-won-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.9,
+        "lon": 126.75,
+        "label": ""
+      }
+    ],
+    "place": "경기 파주시 DMZ",
+    "label": "경기 파주시 DMZ",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 경기 파주시 DMZ",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주시 DMZ 일대 근사값 — research/battles/15-dmz-mine-2015.md와 같음. 정확한 통문 위치는 공개 자료로 확인하지 못함 [확인 필요])"
+  },
+  "timeline": {
+    "file": "img/generated/dmz-mine-ha-jae-heon-kim-jung-won-timeline.png",
+    "width": 1600,
+    "height": 587,
+    "items": [
+      {
+        "when": "2015-08-04 07:28경",
+        "what": "육군 수색조 8명, 파주 DMZ 남측 추진철책 통문 도착(전투사 자료)"
+      },
+      {
+        "when": "2015-08-04 07:35경",
+        "what": "1차 폭발 — 통문을 지나던 하재헌 하사 중상(두 다리)"
+      },
+      {
+        "when": "2015-08-04 07:40경",
+        "what": "2차 폭발 — 쓰러진 동료를 옮기던 김정원 하사 중상(오른쪽 다리)"
+      },
+      {
+        "when": "2015-08-04",
+        "what": "수색조, 전술 대형을 유지하며 부상자 구출·후송"
+      },
+      {
+        "when": "2015-08-10",
+        "what": "합동조사단, 북한군이 MDL 남쪽에 목함지뢰를 매설했다고 발표. 대북 확성기 방송 재개"
+      },
+      {
+        "when": "2015-08-25",
+        "what": "남북 고위급 접촉 '8·25 합의' — 북한, 지뢰 폭발로 남측 군인이 다친 데 유감 표명"
+      },
+      {
+        "when": "2015-09-06",
+        "what": "대통령, 두 하사 입원 병원 방문 — '국가가 끝까지 책임'"
+      },
+      {
+        "when": "2015-12",
+        "what": "두 하사 퇴원. 김정원 하사 '군에서 계속 쓰임 받고 싶다'며 복귀 의지"
+      },
+      {
+        "when": "2019-01-31",
+        "what": "하재헌 중사 전역"
+      },
+      {
+        "when": "2019-10-02",
+        "what": "국가보훈처 재심의, 하재헌 중사 '공상'을 '전상'으로 변경"
+      },
+      {
+        "when": "2020-06-02",
+        "what": "'적이 설치한 위험물' 피해를 전상 기준에 넣는 국가유공자법 시행령 개정"
+      },
+      {
+        "when": "2022~2024",
+        "what": "하재헌 예비역 중사, 장애인 조정 선수로 활동. 2024 건군 76주년 국군의 날 호국영웅 카퍼레이드 참여"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

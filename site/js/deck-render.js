@@ -127,8 +127,11 @@
   function theme(deck) {
     var key = branchKey(deck);
     var accent = BRANCH_COLORS[key];
+    var b = (deck && deck.branch) || [];
     return {
       key: key, accent: accent,
+      // 표지 군 표시: 군이 하나면 그 이름(경찰 등 군별 색이 없는 소속도 이름은 그대로, 색은 합동), 여럿이면 '합동'
+      label: b.length === 1 && b[0] ? String(b[0]) : key,
       accentSoft: mix(accent, 'FFFFFF', 0.9),
       accentMid: mix(accent, 'FFFFFF', 0.55),
       ink: BASE.ink, muted: BASE.muted, line: BASE.line, bg: BASE.bg,
@@ -263,6 +266,12 @@
       out.push(rect(9.35, 7.07, 1.35, 0.26, th.accentSoft, { radius: 0.06 }));
       out.push(textBox(9.35, 7.04, 1.35, 0.32, [para([run('교관 수정', { bold: true, color: th.accent })])], { size: 9, align: 'center', valign: 'middle', role: 'footer' }));
     }
+    // 교관 참고 장(발표용 아님): 아래쪽에 표시하고, PPTX에서는 슬라이드 쇼에서 숨긴다(renderPptx)
+    if (slide.role === 'briefing') {
+      var bx = slide.origin === 'instructor' ? 7.45 : 9.35;
+      out.push(rect(bx, 7.07, 1.8, 0.26, 'FDECC8', { radius: 0.06 }));
+      out.push(textBox(bx, 7.04, 1.8, 0.32, [para([run('교관 참고 · 발표용 아님', { bold: true, color: '7A4B00' })])], { size: 9, align: 'center', valign: 'middle', role: 'footer' }));
+    }
     out.push(textBox(W - 2.1, 7.0, 1.5, 0.38, [para([run((idx + 1) + ' / ' + total)])], { size: 10, color: th.muted, align: 'right', valign: 'middle', role: 'footer' }));
   }
 
@@ -381,26 +390,40 @@
       out.push(rect(0, 0, W, H, th.accent));
       out.push(rect(0, H - 0.5, W, 0.5, mix(th.accent, '000000', 0.25)));
       out.push(rect(0.9, 2.05, 1.2, 0.07, 'FFFFFF'));
-      var kicker = '정신전력교육  ·  ' + (deck.kind === 'film' ? '전쟁영화로 배우는 역사' : ((deck.scope || '') + ' 전투사').trim());
-      out.push(textBox(0.9, 1.25, 9, 0.6, [para([run(kicker, { bold: true, color: mix(th.accent, 'FFFFFF', 0.75) })])], { size: 16, valign: 'bottom' }));
+      var kicker = '정신전력교육  ·  ' + (deck.kind === 'film' ? '전쟁영화로 배우는 역사' : deck.kind === 'hero' ? ((deck.scope === '국제' ? '해외' : (deck.scope || '')) + ' 전쟁영웅').trim() : ((deck.scope || '') + ' 전투사').trim());
+      // 표지 그림(전쟁영웅 초상 등): 오른쪽에 비율을 지켜 넣고, 글은 왼쪽 폭으로 줄인다
+      var img = slide.image && slide.image.src ? slide.image : null;
+      var tw = img ? W - 1.8 - 3.7 - 0.4 : W - 1.8;
+      if (img) {
+        var pb = { x: W - 0.9 - 3.7, y: 1.25, w: 3.7, h: 4.72 };
+        var f = fitImage(img, pb.x, pb.y, pb.w, pb.h);
+        out.push(rect(f.x - 0.06, f.y - 0.06, f.w + 0.12, f.h + 0.12, 'FFFFFF', { radius: 0.04 }));
+        out.push(picture(f.x, f.y, f.w, f.h, img));
+        if (img.credit) {
+          var cps = [para([run(img.credit, { color: 'E8EBF0' })], { align: 'center' })];
+          var cfit = fitSize(cps, pb.w + 0.3, 0.42, 9, 7);
+          out.push(textBox(pb.x - 0.15, f.y + f.h + 0.1, pb.w + 0.3, 0.42, cps, { size: cfit.size, valign: 'top', align: 'center', role: 'credit', ref: 'image', overflow: cfit.overflow }));
+        }
+      }
+      out.push(textBox(0.9, 1.25, Math.min(9, tw), 0.6, [para([run(kicker, { bold: true, color: mix(th.accent, 'FFFFFF', 0.75) })])], { size: 16, valign: 'bottom' }));
       out.push(rect(W - 2.4, 0.55, 1.5, 0.46, mix(th.accent, 'FFFFFF', 0.18), { radius: 0.08 }));
-      out.push(textBox(W - 2.4, 0.55, 1.5, 0.46, [para([run(th.key, { bold: true, color: 'FFFFFF' })])], { size: 14, align: 'center', valign: 'middle' }));
+      out.push(textBox(W - 2.4, 0.55, 1.5, 0.46, [para([run(th.label || th.key, { bold: true, color: 'FFFFFF' })])], { size: 14, align: 'center', valign: 'middle' }));
       var t = slide.title || deck.title || '';
-      var tf = displayFit(t, W - 1.8, 1.5, 54, 28);
-      out.push(textBox(0.9, 2.25, W - 1.8, 1.5, [para([run(t, dispRun(tf, { color: 'FFFFFF' }))])], { size: tf.size, valign: 'top', ref: 'title', overflow: tf.overflow, role: 'title' }));
+      var tf = displayFit(t, tw, 1.5, 54, 28);
+      out.push(textBox(0.9, 2.25, tw, 1.5, [para([run(t, dispRun(tf, { color: 'FFFFFF' }))])], { size: tf.size, valign: 'top', ref: 'title', overflow: tf.overflow, role: 'title' }));
       var sub = (slide.body && slide.body.length && slide.body[0].label === '부제') ? slide.body[0].text : (deck.subtitle || '');
-      var sf = fitSize([para([run(sub)])], W - 1.8, 0.9, 22, 14);
-      out.push(textBox(0.9, 3.85, W - 1.8, 0.9, [para([run(sub, { color: 'E8EBF0' })])], { size: sf.size, ref: 'subtitle', overflow: sf.overflow }));
+      var sf = fitSize([para([run(sub)])], tw, 0.9, 22, 14);
+      out.push(textBox(0.9, 3.85, tw, 0.9, [para([run(sub, { color: 'E8EBF0' })])], { size: sf.size, ref: 'subtitle', overflow: sf.overflow }));
       var rest = (slide.body || []).filter(function (it) { return it.label !== '부제'; });
       if (rest.length) {
         var ps = rest.map(function (it) { return para(itemRuns(it, { accent: 'FFFFFF' })); });
         ps.forEach(function (p) { p.runs.forEach(function (r) { r.color = r.color || 'E8EBF0'; }); });
-        var bf = fitSize(ps, W - 1.8, 1.2, 16, 11);
-        out.push(textBox(0.9, 4.8, W - 1.8, 1.2, ps, { size: bf.size, ref: 'body.0', overflow: bf.overflow }));
+        var bf = fitSize(ps, tw, 1.2, 16, 11);
+        out.push(textBox(0.9, 4.8, tw, 1.2, ps, { size: bf.size, ref: 'body.0', overflow: bf.overflow }));
       }
       var tags = (deck.tags || []).join('   ');
-      var tg = fitSize([para([run(tags)])], W - 1.8, 0.7, 14, 9);
-      out.push(textBox(0.9, 6.15, W - 1.8, 0.7, [para([run(tags, { color: 'F0F2F5' })])], { size: tg.size, valign: 'bottom', role: 'tags', overflow: tg.overflow }));
+      var tg = fitSize([para([run(tags)])], tw, 0.7, 14, 9);
+      out.push(textBox(0.9, 6.15, tw, 0.7, [para([run(tags, { color: 'F0F2F5' })])], { size: tg.size, valign: 'bottom', role: 'tags', overflow: tg.overflow }));
       out.push(textBox(0.9, H - 0.5, W - 1.8, 0.5, [para([run('출처는 마지막 장에 있습니다', { color: 'D5DAE1' })])], { size: 10, valign: 'middle', role: 'footer' }));
     },
 
@@ -721,7 +744,7 @@
     var t = 0;
     deck.slides.forEach(function (s, i) {
       var sc = s.script || {};
-      lines.push('## ' + (i + 1) + '. ' + s.title + '  (' + (sc.minutes || 0) + '분 · 누적 ' + (t += (+sc.minutes || 0)) + '분)', '');
+      lines.push('## ' + (i + 1) + '. ' + s.title + (s.role === 'briefing' ? ' [교관 참고 · 발표용 아님]' : '') + '  (' + (sc.minutes || 0) + '분 · 누적 ' + (t += (+sc.minutes || 0)) + '분)', '');
       if (s.notes) lines.push('> 요점: ' + s.notes.replace(/\n/g, ' '), '');
       if (sc.text) lines.push(sc.text, '');
       if (sc.cues && sc.cues.length) { lines.push('**진행 신호**'); sc.cues.forEach(function (c) { lines.push('- ' + c); }); lines.push(''); }
@@ -734,7 +757,7 @@
     var t = 0;
     deck.slides.forEach(function (s, i) {
       var sc = s.script || {};
-      lines.push('==== ' + (i + 1) + '. ' + s.title + ' (' + (sc.minutes || 0) + '분, 누적 ' + (t += (+sc.minutes || 0)) + '분) ====');
+      lines.push('==== ' + (i + 1) + '. ' + s.title + (s.role === 'briefing' ? ' [교관 참고 · 발표용 아님]' : '') + ' (' + (sc.minutes || 0) + '분, 누적 ' + (t += (+sc.minutes || 0)) + '분) ====');
       if (s.notes) lines.push('[요점] ' + s.notes.replace(/\n/g, ' '));
       if (sc.text) lines.push(sc.text);
       if (sc.cues && sc.cues.length) lines.push('[진행 신호] ' + sc.cues.join(' / '));
@@ -833,6 +856,8 @@
     var total = deck.slides.length;
     deck.slides.forEach(function (slide, i) {
       var s = pptx.addSlide();
+      // 교관 참고 장(발표용 아님)은 파일에는 두되 슬라이드 쇼에서는 건너뛰게 숨긴다
+      if (slide.role === 'briefing') s.hidden = true;
       addPrims(pptx, s, layoutSlide(deck, slide, i, total), opts);
       s.addNotes(notesText(slide, slide.layout === 'quiz' ? seriesOffset(deck, slide, i) : 0));
     });

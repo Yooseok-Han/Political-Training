@@ -1,0 +1,77 @@
+{
+  "id": "seo-jeong-woo-moon-gwang-wook",
+  "source": "research/heroes/k34-seo-jeong-woo-moon-gwang-wook.md",
+  "sourceHash": "27814f0990c2d618",
+  "generatedAt": "2026-11-27T12:56:20.229Z",
+  "map": {
+    "file": "img/generated/seo-jeong-woo-moon-gwang-wook-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.6667,
+        "lon": 125.6964,
+        "label": ""
+      }
+    ],
+    "place": "인천 옹진군 연평도",
+    "label": "인천 옹진군 연평도",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 인천 옹진군 연평도",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 옹진군 연평도(섬 기준) 좌표 — research/battles/31-yeonpyeong-island-shelling.md와 같음)"
+  },
+  "timeline": {
+    "file": "img/generated/seo-jeong-woo-moon-gwang-wook-timeline.png",
+    "width": 1600,
+    "height": 587,
+    "items": [
+      {
+        "when": "2010-11-23 13:30",
+        "what": "연평부대, 연평도 서방 해상으로 K-9 정기 해상사격훈련 시작(NLL 밖으로는 한 발도 쏘지 않음)"
+      },
+      {
+        "when": "2010-11-23 14:30",
+        "what": "사격훈련 종료"
+      },
+      {
+        "when": "2010-11-23 14:34",
+        "what": "북한, 연평도에 기습 포격. 포7중대 진지에 포탄 4발 낙탄"
+      },
+      {
+        "when": "2010-11-23 14:34 이후",
+        "what": "마지막 휴가를 나가려던 서정우 병장, 부대로 복귀하다 전사. 신병 문광욱 이병도 전투 준비 중 전사"
+      },
+      {
+        "when": "2010-11-23 14:47",
+        "what": "포7중대 K-9 대응사격 시작"
+      },
+      {
+        "when": "2010-11-23 15:12~15:41",
+        "what": "북한 2차 포격과 아군 대응사격. 북한 170여 발 발사"
+      },
+      {
+        "when": "2010-11-27",
+        "what": "해병대장 영결식, 국립대전현충원 안장(하사·일병 추서)"
+      },
+      {
+        "when": "2012-11-24",
+        "what": "연평도 평화공원에 두 해병의 부조를 새긴 위령탑 제막, 연평도 포격전 기념관 개관"
+      },
+      {
+        "when": "2015-11",
+        "what": "국립대전현충원 제2연평해전 전사자 곁 합동묘역으로 이장(언론 보도)"
+      },
+      {
+        "when": "2021-04",
+        "what": "국방부, '연평도 포격전' 공식 명칭 사용"
+      },
+      {
+        "when": "2025-11-23",
+        "what": "제15주년 연평도 포격전 전투영웅 추모 및 전승기념행사"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

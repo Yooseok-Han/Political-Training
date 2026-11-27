@@ -1,0 +1,77 @@
+{
+  "id": "yeonpyeong-7th-battery",
+  "source": "research/heroes/k35-yeonpyeong-7th-battery.md",
+  "sourceHash": "8d2b638efaf58f21",
+  "generatedAt": "2026-11-27T12:56:20.959Z",
+  "map": {
+    "file": "img/generated/yeonpyeong-7th-battery-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.6667,
+        "lon": 125.6964,
+        "label": ""
+      }
+    ],
+    "place": "인천 옹진군 연평도",
+    "label": "인천 옹진군 연평도",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 인천 옹진군 연평도",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 옹진군 연평도(섬 기준) 좌표 — 포7중대 진지의 정확한 좌표는 공개하지 않음)"
+  },
+  "timeline": {
+    "file": "img/generated/yeonpyeong-7th-battery-timeline.png",
+    "width": 1600,
+    "height": 587,
+    "items": [
+      {
+        "when": "2010-11-23 오전",
+        "what": "포7중대, 대대전술훈련평가(ATT) 사격 준비. 6문 중 4문 사격, 2문은 대비태세 유지"
+      },
+      {
+        "when": "2010-11-23 13:30",
+        "what": "K-9 해상 사격 시작 — 연평도 서방 4.5km 해상 표적"
+      },
+      {
+        "when": "2010-11-23 14:30",
+        "what": "사격 종료. 4포 불발탄 처리 중"
+      },
+      {
+        "when": "2010-11-23 14:34",
+        "what": "북한 기습 포격 — 중대 진지에 4발 낙탄, K-9 2문 화염. 중대장, 소산·방독면 착용 지시"
+      },
+      {
+        "when": "2010-11-23 14:34 이후",
+        "what": "화재 진압·피해 확인. 임준영 상병, 철모가 불타는 줄도 모르고 임무 수행"
+      },
+      {
+        "when": "2010-11-23 14:47",
+        "what": "부대장 사격 명령 — 기계획된 적 해안포 진지에 대응사격"
+      },
+      {
+        "when": "2010-11-23 15:12",
+        "what": "북한 2차 포격 재개 → 대포병레이더 탐지 개머리 포진지에 대응사격. 3포 수동(반자동) 사격 가담"
+      },
+      {
+        "when": "2010-11-23 15:41",
+        "what": "적 포성 멈춤. 이후 16일간 포상에서 비상대기"
+      },
+      {
+        "when": "2010-12-14",
+        "what": "국방부, 포7중대장·포반장·장병 전투 수기 공개"
+      },
+      {
+        "when": "2012-11-24",
+        "what": "연평도 포격전 기념관 개관 — 임준영 상병 불탄 철모 조형물·참전 장병 명판 전시"
+      },
+      {
+        "when": "2021-04",
+        "what": "국방부 공식 명칭 '연평도 포격전'으로 변경"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "baekmagoji-three-heroes",
+  "source": "research/heroes/k08-baekmagoji-three-heroes.md",
+  "sourceHash": "1bdd26862fd851bb",
+  "generatedAt": "2026-11-27T12:56:00.977Z",
+  "map": {
+    "file": "img/generated/baekmagoji-three-heroes-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 38.29,
+        "lon": 127.17,
+        "label": ""
+      }
+    ],
+    "place": "강원 철원읍 북방 395고지(백마고지)",
+    "label": "북방 395고지(백마고지)",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 강원 철원읍 북방 395고지(백마고지)",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 baekmagoji의 좌표(395고지 일대 지도상 근사값))"
+  },
+  "timeline": {
+    "file": "img/generated/baekmagoji-three-heroes-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1924-11-10",
+        "what": "안영권, 전라북도 김제군 금산면에서 출생"
+      },
+      {
+        "when": "1928-10-04",
+        "what": "오규봉, 충청남도 천안군 성환읍에서 출생, 성환초등학교 졸업"
+      },
+      {
+        "when": "1930-11-23",
+        "what": "강승우, 남제주군 성산읍에서 출생. 뒤에 일본 오사카 흥국산업학교 졸업"
+      },
+      {
+        "when": "1951-08",
+        "what": "강승우, 갑종 7기로 소위 임관"
+      },
+      {
+        "when": "1952-02-27",
+        "what": "안영권 입대"
+      },
+      {
+        "when": "1952-04-11",
+        "what": "오규봉, 제9사단 제30연대 1대대 1중대 소총병으로 참전"
+      },
+      {
+        "when": "1952-10-06",
+        "what": "중공군 제38군의 '10월 공세'로 백마고지(395고지) 전투 시작"
+      },
+      {
+        "when": "1952-10-12",
+        "what": "제30연대 1중대 역습이 적 기관총에 막힘. 강승우 소위가 안영권·오규봉 일병과 TNT·박격포탄·수류탄으로 적 기관총 특화점을 육탄으로 격파하고 세 사람 모두 전사"
+      },
+      {
+        "when": "1952-10-12",
+        "what": "1중대가 전열을 정비해 총돌격, 고지 탈환"
+      },
+      {
+        "when": "1952-10-15",
+        "what": "열흘간 12차례 공방, 7차례 주인이 바뀐 끝에 9사단이 백마고지 확보"
+      },
+      {
+        "when": "1953-07-01",
+        "what": "세 사람에게 을지무공훈장 추서. 강승우 중위, 안영권·오규봉 하사로 추서"
+      },
+      {
+        "when": "2011-10",
+        "what": "국가보훈처 '10월의 6·25전쟁영웅' 선정(2014년 10월 다시 선정)"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

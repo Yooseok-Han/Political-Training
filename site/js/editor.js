@@ -153,7 +153,7 @@
       var index = res[0]; state.presets = res[1]; state.schema = res[2];
       var sel = $('deckSelect');
       sel.innerHTML = '<option value="">자료 고르기…</option>' + (index.decks || []).map(function (d) {
-        return '<option value="' + C.esc(d.id) + '">' + C.esc((d.kind === 'film' ? '[영화] ' : '') + d.title) + '</option>';
+        return '<option value="' + C.esc(d.id) + '">' + C.esc((d.kind === 'film' ? '[영화] ' : d.kind === 'hero' ? '[영웅] ' : '') + d.title) + '</option>';
       }).join('');
       sel.addEventListener('change', function () { if (sel.value) location.search = '?id=' + encodeURIComponent(sel.value); });
       if (!id && index.decks && index.decks.length) id = index.decks[0].id;
@@ -178,10 +178,16 @@
   }
 
   // ------------------------------------------------------------ 그리기
+  /** 덱 종류 표시: 전쟁영화 / 국내·국제 전투사 / 국내·해외 전쟁영웅(생존 인물 표시) */
+  function kindLabel(d) {
+    if (d.kind === 'film') return '전쟁영화';
+    if (d.kind === 'hero') return ((d.scope === '국제' ? '해외' : (d.scope || '')) + ' 전쟁영웅').trim() + (d.living ? '(생존 인물)' : '');
+    return ((d.scope || '') + ' 전투사').trim();
+  }
   function renderAll() {
     var d = state.deck;
     $('deckTitle').textContent = d.title;
-    $('deckMeta').textContent = (d.kind === 'film' ? '전쟁영화' : (d.scope || '') + ' 전투사') + ' · ' + d.slides.length + '장 · 약 ' + Math.round(R.totalMinutes(d)) + '분';
+    $('deckMeta').textContent = kindLabel(d) + ' · ' + d.slides.length + '장 · 약 ' + Math.round(R.totalMinutes(d)) + '분';
     $('scriptLink').href = 'script.html?id=' + encodeURIComponent(d.id);
     $('undoBtn').disabled = !(d.history && d.history.length) && !state.draft && !state.proposal;
     renderThumbs();
@@ -510,14 +516,19 @@
       '5. 장마다 script(구어체 발표 대본: text, minutes, cues, transition)를 유지합니다. 글을 바꾼 장은 대본도 맞게 고치고, 장을 줄이거나 늘리면 각 장 minutes와 연결 멘트(transition)를 맞춥니다. 시간 요청이 없으면 덱 합계는 약 50분입니다.',
       '6. 장마다 prompts(추천 수정 프롬프트 3~5개)와 deckPrompts는 요청이 없으면 그대로 둡니다. 새 장에는 성격에 맞는 prompts를 3개 넣습니다.',
       '7. 퀴즈 정답은 body 항목의 answer에 둡니다(슬라이드에는 숨겨지고 노트에 들어갑니다). 슬라이드 글은 짧게, 자세한 설명은 notes와 script에 둡니다.',
-      '8. 장의 image(그림 경로·캡션·출처)와 table(표)은 요청이 없으면 그대로 둡니다. 그림 경로를 새로 지어내지 않습니다(덱에 이미 있는 경로만 옮기거나 뺄 수 있음). 그림을 쓰는 장의 출처 표기(credit)와 마지막 \'이미지 출처\' 장은 지우지 않습니다. table의 칸 글은 원본 자료의 표에 있는 사실만 씁니다.',
+      '8. 장의 image(그림 경로·캡션·출처)와 table(표)은 요청이 없으면 그대로 둡니다. 그림 경로를 새로 지어내지 않습니다(덱에 이미 있는 경로만 옮기거나 뺄 수 있음). 그림을 쓰는 장의 출처 표기(credit)와 마지막 \'이미지 출처\' 장은 지우지 않습니다. table의 칸 글은 원본 자료의 표에 있는 사실만 씁니다.'
+    ].concat(state.deck.kind === 'hero' ? [
+      '9. 전쟁영웅 덱입니다. 인물의 말(인용)은 원본 \'남긴 말\' 절에 출처와 함께 있는 것만 쓰고, 말이나 대사를 새로 만들지 않습니다. role이 briefing인 장(교관 참고·발표용 아님, 0분)은 요청이 없으면 그대로 둡니다.'
+    ] : []).concat(state.deck.living ? [
+      '10. 이 덱의 인물은 생존 인물(living: true)입니다. 공개된 공적 행적만 다루고, 가족·건강·주소·근황 등 사생활을 새로 넣거나 추측하지 않습니다.'
+    ] : []).concat([
       '',
       '<current_deck>', deckJson, '</current_deck>',
       '',
       '<research_source path="' + state.deck.source + '">',
       source || '(원본 파일을 불러오지 못했습니다. 각 장의 notes와 script에 원본 문장이 들어 있으니 그것만 사실의 근거로 씁니다.)',
       '</research_source>'
-    ].join('\n');
+    ]).join('\n');
   }
   function loadSdk() {
     return import(ANTHROPIC_SDK_URL).then(function (m) { return m.default || m.Anthropic; });

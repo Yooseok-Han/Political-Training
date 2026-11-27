@@ -1,0 +1,69 @@
+{
+  "id": "lee-chang-hwan-han-gyu-taek",
+  "source": "research/heroes/k14-lee-chang-hwan-han-gyu-taek.md",
+  "sourceHash": "dde207b587e1ee28",
+  "generatedAt": "2026-11-27T12:56:04.687Z",
+  "map": {
+    "file": "img/generated/lee-chang-hwan-han-gyu-taek-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 39.2,
+        "lon": 126.6,
+        "label": ""
+      }
+    ],
+    "place": "평안남도 양덕군",
+    "label": "평안남도 양덕군",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 평안남도 양덕군",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(추정 — 국가보훈처 공적자료(2022)의 '평안남도 양덕군 동양리'를 양덕군 중심부로 맞춘 대표값)"
+  },
+  "timeline": {
+    "file": "img/generated/lee-chang-hwan-han-gyu-taek-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1929-08-05",
+        "what": "이창환, 경상북도 경산에서 출생"
+      },
+      {
+        "when": "1930-04",
+        "what": "한규택, 제주도에서 출생(공적자료 본문 4월 13일, 인적사항 4월 16일)"
+      },
+      {
+        "when": "1950-08",
+        "what": "한규택, 제주에서 해병대 자원입대"
+      },
+      {
+        "when": "1950-09~10",
+        "what": "해병대 제1연대, 인천상륙·서울 수복 뒤 북진"
+      },
+      {
+        "when": "1950-11",
+        "what": "해병 제1연대, 북한 지역 수복지 평정작전 참여 — 평양~원산 도로 차단, 보급선을 위협하는 북한군 패잔병 소탕 임무"
+      },
+      {
+        "when": "1950-11-20",
+        "what": "대대 규모 패잔병이 평양~원산 도로 요충 양덕군 동양리 장악 시도. 3대대장이 11중대 출동"
+      },
+      {
+        "when": "1950-11-20",
+        "what": "제2분대장 이창환, 선두에서 분대를 이끌다 중화기로 무장한 적 200여 명의 기습을 받고도 적진에 돌입해 싸우다 전사"
+      },
+      {
+        "when": "1950-11-20",
+        "what": "기관총 사수 한규택, 부상한 몸으로 중대 철수를 끝까지 엄호하다 전사"
+      },
+      {
+        "when": "2022-11",
+        "what": "국가보훈처 '11월의 6·25전쟁영웅' 선정"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

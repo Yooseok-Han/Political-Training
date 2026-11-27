@@ -1,4 +1,4 @@
-/** 해시태그 목록: research/TAGS.md 분류별 표준 태그 + 자유 태그, 태그별 자료 수(전투+영화) */
+/** 해시태그 목록: research/TAGS.md 분류별 표준 태그 + 자유 태그, 태그별 자료 수(전투+전쟁영웅+영화) */
 import { $, esc, loadAll, tagHref, showError } from './app.js';
 
 (async function main() {
@@ -7,16 +7,19 @@ import { $, esc, loadAll, tagHref, showError } from './app.js';
   try { D = await loadAll(); } catch (e) { showError(root, e); return; }
   const count = new Map();
   const countB = new Map();
+  const countH = new Map();
   for (const it of D.items) for (const t of it.tags) {
     count.set(t, (count.get(t) || 0) + 1);
     if (it.kind === 'battle') countB.set(t, (countB.get(t) || 0) + 1);
+    if (it.kind === 'hero') countH.set(t, (countH.get(t) || 0) + 1);
   }
   const syn = D.synonyms.synonyms || {};
   const std = new Set();
   const chip = (t) => {
     const n = count.get(t) || 0;
     const b = countB.get(t) || 0;
-    const title = `전투사 ${b} · 영화 ${n - b}${syn[t] ? ` — 연관어: ${syn[t].join(', ')}` : ''}`;
+    const h = countH.get(t) || 0;
+    const title = `전투사 ${b} · 전쟁영웅 ${h} · 영화 ${n - b - h}${syn[t] ? ` — 연관어: ${syn[t].join(', ')}` : ''}`;
     return `<li><a class="tag${n ? '' : ' zero'}" href="${tagHref(t)}" title="${esc(title)}">${esc(t)} <span class="n">${n}</span></a></li>`;
   };
   let html = '';

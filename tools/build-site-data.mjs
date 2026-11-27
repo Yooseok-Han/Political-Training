@@ -440,6 +440,14 @@ function buildHero(file) {
   const era = fm.era || '';
   const eras = [...new Set([era, ...tags.map((t) => TAG_TO_ERA[t])].filter(Boolean))];
   const intro = splitIntro(sec['한 줄 소개']);
+  // 생존 인물: 한 줄 소개·안내문에 든 작성 원칙 문장("생존 인물이므로 공개된 공적 행적만 다룬다" 등)은
+  // 카드·상세에 '생존' 표시가 되므로 화면용 데이터에서 뺀다(사실 내용은 그대로, 원 자료 사본에는 남는다).
+  if (living) {
+    const meta = /생존|공개된\s*(?:군\s*)?공적[^.]*(?:쓴다|다룬다)|본인이 공개 석상/;
+    const scrub = (s) => String(s).split(/(?<=\.)\s+/).filter((x) => !meta.test(x)).join(' ').trim();
+    intro.text = intro.text.map(scrub).filter(Boolean);
+    intro.notes = intro.notes.map(scrub).filter((x) => x.replace(/<[^>]+>/g, '').trim());
+  }
   const lessonLines = [sec['정신전력 교훈'], sec['리더십·정신 분석']].flat().filter(Boolean).join(' ');
   const themes = THEMES.filter((t) => tags.includes('#' + t) || new RegExp(`\\*\\*${t}\\*\\*`).test(lessonLines));
   let timeline = parseTimeline(extra.timeline);

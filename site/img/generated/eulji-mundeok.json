@@ -1,0 +1,73 @@
+{
+  "id": "eulji-mundeok",
+  "source": "research/heroes/k15-eulji-mundeok.md",
+  "sourceHash": "64a58e74a622d7a7",
+  "generatedAt": "2026-11-27T12:56:05.318Z",
+  "map": {
+    "file": "img/generated/eulji-mundeok-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 39.62,
+        "lon": 125.66,
+        "label": ""
+      }
+    ],
+    "place": "살수(청천강) 하류 안주",
+    "label": "살수(청천강) 하류 안주",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 살수(청천강) 하류 안주",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 salsu의 좌표(살수=청천강 비정은 한국민족문화대백과사전 '살수대첩', 좌표는 지도상 근사값))"
+  },
+  "timeline": {
+    "file": "img/generated/eulji-mundeok-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "598",
+        "what": "수 문제의 1차 고구려 침공(전투사 salsu 배경)"
+      },
+      {
+        "when": "612 (영양왕 23)",
+        "what": "수 양제, 대군으로 고구려 침공. 육군은 요동성 공격"
+      },
+      {
+        "when": "612",
+        "what": "우중문·우문술이 이끄는 별동대 30만 5,000명이 평양성을 노리고 압록강 서쪽에 집결"
+      },
+      {
+        "when": "612",
+        "what": "을지문덕, 거짓 항복으로 적진에 들어가 수군의 군량 부족을 간파"
+      },
+      {
+        "when": "612",
+        "what": "싸울 때마다 패한 척 물러나며 수군을 평양성 부근까지 끌어들여 지치게 함"
+      },
+      {
+        "when": "612",
+        "what": "우중문에게 오언시 '여수장우중문시'를 보내 회군을 종용, 다시 거짓 항복으로 퇴각 구실 제공"
+      },
+      {
+        "when": "612 (음력 7월)",
+        "what": "살수(청천강)를 건너는 수군을 배후에서 공격 — 살수대첩. 별동대 30만 5,000명 중 2,700명만 살아 돌아감"
+      },
+      {
+        "when": "612",
+        "what": "수 양제, 총퇴각 결정"
+      },
+      {
+        "when": "1145",
+        "what": "김부식 『삼국사기』에 을지문덕 열전 수록"
+      },
+      {
+        "when": "1946-10-01",
+        "what": "서울 '황금정'을 '을지로'로 바꾸며 그의 성 '을지'를 따옴"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

@@ -2,14 +2,20 @@
 /**
  * 슬라이드용 그림 만들기 (npm run graphics)
  *
- *   node tools/build-graphics.mjs           # 모든 research 자료
+ *   node tools/build-graphics.mjs           # 모든 research 자료(전투사·영화·전쟁영웅)
  *   node tools/build-graphics.mjs 41 18     # 파일 이름에 41 또는 18이 들어간 자료만
+ *   node tools/build-graphics.mjs --update  # 예전에 만든(sourceHash 없는) 그림도 다시 그리기
+ *
+ * 다시 그리기 규칙: 그림 설명 파일(<id>.json)에 sourceHash가 있으면(이 규칙 이후 만든 것) 자료가 바뀔 때마다
+ * 다시 그리고, 내용이 같으면 파일을 건드리지 않는다. sourceHash가 없는 예전 그림(검증을 마친 전투·영화 덱이 쓰는 것)은
+ * 덱과 어긋나지 않도록 그대로 두고, --update를 줄 때만 다시 그린다.
  *
  * 1) research/images/<id>/ (사진·지도·초상 등, manifest.json 포함) → site/img/research/<id>/ 로 복사.
  *    긴 변 1600px·600KB를 넘는 그림은 python3 PIL이 있으면 줄여서 복사한다(PPTX 1개 30MB 이하 유지).
  * 2) 코드로 만드는 그림(사실 기반만) → site/img/generated/<id>-*.png
  *    - <id>-map.png      : frontmatter coords → 위치도(개념). Natural Earth(world-atlas) 지도에 지점 표시, 해당 지역 확대 + 전체 위치 작은 지도
- *    - <id>-timeline.png : frontmatter timeline → 연표(순서만 나타냄)
+ *                          (전쟁영웅: 대표 행적지 — 지점 이름은 coords 주석·coords_source의 장소 설명을 줄여 쓴다)
+ *    - <id>-timeline.png : frontmatter timeline → 연표(순서만 나타냄. 전쟁영웅은 '생애 연표')
  *    - <id>-forces.png   : '양측 전력 비교' 표의 수치 → 막대 도표(출처별로 다른 값은 범위 막대)
  *    그림 설명·출처는 site/img/generated/<id>.json 에 적고, tools/build-decks.mjs가 읽어 덱에 넣는다.
  * 색·글꼴: site/css/tokens.css(군별 강조색·글자색), 글꼴은 저장소 fonts/ 의 Pretendard.
@@ -20,7 +26,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs, isExcluded } from './lib/research.mjs';
+import crypto from 'node:crypto';
+import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs, isExcluded, isHeroFile, heroPlace, shortPlaceLabel } from './lib/research.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,6 +38,9 @@ const IMG_OUT = path.join(ROOT, 'site/img/research');
 const GEN_OUT = path.join(ROOT, 'site/img/generated');
 const FONTS = path.join(ROOT, 'fonts');
 const FILTERS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const UPDATE = process.argv.includes('--update');
+// 그림 그리는 코드가 바뀌면 올린다(sourceHash에 들어가 sourceHash 있는 그림을 다시 그리게 한다)
+const GRAPHICS_VERSION = 'g2';
 
 const { Resvg } = require('@resvg/resvg-js');
 const { geoMercator, geoPath, geoGraticule10, geoArea } = require('d3-geo');
@@ -78,7 +88,8 @@ const clean = (s) => String(s || '').replace(/\*\*/g, '').replace(/`/g, '').repl
 function toPng(svg, file) {
   const r = new Resvg(svg, { font: { fontFiles, loadSystemFonts: fontFiles.length === 0, defaultFontFamily: FONT }, fitTo: { mode: 'original' }, background: '#FFFFFF' });
   const png = r.render().asPng();
-  fs.writeFileSync(file, png);
+  // 내용이 같으면 쓰지 않는다(생성물 변경 없음)
+  if (!fs.existsSync(file) || !fs.readFileSync(file).equals(png)) fs.writeFileSync(file, png);
   return { bytes: png.length, ...imageSize(file) };
 }
 
@@ -152,7 +163,7 @@ function bboxFeature(lon0, lat0, lon1, lat1) {
   return { type: 'Feature', geometry: { type: 'LineString', coordinates: ring } };
 }
 
-function mapSvg({ pts, label, accent, domestic }) {
+function mapSvg({ pts, label, accent, domestic, what = '전장의 대표 위치' }) {
   const W = 1500, H = 1100, FOOT = 92;
   const mapH = H - FOOT;
   const sea = '#E6EDF3', land = '#F7F5EF', landStroke = '#9AA6B2';
@@ -180,7 +191,7 @@ function mapSvg({ pts, label, accent, domestic }) {
     svg += `<circle cx="${x}" cy="${y}" r="34" fill="${accent}" fill-opacity="0.16"/><circle cx="${x}" cy="${y}" r="14" fill="${accent}" stroke="#FFFFFF" stroke-width="5"/>`;
     const name = p.label || (i === 0 ? label : '');
     if (name) {
-      const size = 40, tw = em(name) * size;
+      const size = Math.max(28, Math.min(40, Math.floor(720 / Math.max(1, em(name))))), tw = em(name) * size;
       const left = x + 30 + tw > W - 20;
       const tx = left ? x - 30 : x + 30;
       svg += `<text x="${tx}" y="${y + 14}" font-size="${size}" font-weight="700" fill="${C.ink}" text-anchor="${left ? 'end' : 'start'}" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${esc(name)}</text>`;
@@ -204,7 +215,7 @@ function mapSvg({ pts, label, accent, domestic }) {
   const ll = `${p0.lat >= 0 ? '북위' : '남위'} ${Math.abs(p0.lat).toFixed(2)}°, ${p0.lon >= 0 ? '동경' : '서경'} ${Math.abs(p0.lon).toFixed(2)}°`;
   svg += `<rect x="0" y="${mapH}" width="${W}" height="${FOOT}" fill="#FFFFFF"/><line x1="0" y1="${mapH}" x2="${W}" y2="${mapH}" stroke="${C.line}" stroke-width="2"/>`;
   svg += `<text x="28" y="${mapH + 40}" font-size="30" font-weight="700" fill="${C.ink}">위치도(개념)</text>`;
-  svg += `<text x="230" y="${mapH + 40}" font-size="26" fill="${C.ink2}">${esc('표시 지점은 전장의 대표 위치이며 실제 전장 범위·당시 해안선과 다를 수 있음 · ' + ll)}</text>`;
+  svg += `<text x="230" y="${mapH + 40}" font-size="26" fill="${C.ink2}">${esc(`표시 지점은 ${what}이며 실제 ${what === '전장의 대표 위치' ? '전장 ' : ''}범위·당시 해안선과 다를 수 있음 · ` + ll)}</text>`;
   svg += `<text x="28" y="${mapH + 76}" font-size="22" fill="${C.ink3}">지도 데이터: Natural Earth (퍼블릭 도메인), world-atlas · 점선은 오늘날 국경</text>`;
   return svg + '</svg>';
 }
@@ -373,12 +384,13 @@ function copyImages(id) {
 const warnings = [];
 fs.mkdirSync(GEN_OUT, { recursive: true });
 fs.mkdirSync(IMG_OUT, { recursive: true });
-const files = ['battles', 'films'].flatMap((d) => {
+const files = ['battles', 'films', 'heroes'].flatMap((d) => {
   const dir = path.join(RESEARCH, d);
-  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => path.join(dir, f)) : [];
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md') && (d !== 'heroes' || isHeroFile(f))).sort().map((f) => path.join(dir, f)) : [];
 }).filter((f) => !FILTERS.length || FILTERS.some((x) => path.basename(f).includes(x)));
 
 const report = [];
+const kept = [];
 const ids = new Set();
 // research/images 의 모든 폴더를 복사한다(영화 manifest가 {ref: 전투 id}로 다른 폴더를 가리킬 수 있으므로 자료 파일과 관계없이)
 const copied = new Map();
@@ -396,27 +408,37 @@ for (const file of files) {
   const { fm, body } = parseFrontmatter(src);
   if (!fm || !fm.id) continue;
   const id = fm.id;
-  const kind = rel.includes('/films/') ? 'film' : 'battle';
+  const kind = rel.includes('/films/') ? 'film' : rel.includes('/heroes/') ? 'hero' : 'battle';
   const secs = parseSections(body);
   const extra = extraFrontmatter(src);
   const accent = accentOf(fm);
-  const meta = { id, source: rel, generatedAt: new Date().toISOString() };
+  const sourceHash = crypto.createHash('sha1').update(GRAPHICS_VERSION + '\n' + src).digest('hex').slice(0, 16);
+  const meta = { id, source: rel, sourceHash, generatedAt: new Date().toISOString() };
   const done = [];
   const c = copied.get(id);
   if (c && c.copied) done.push(`사진 ${c.copied}개${c.shrunk ? `(줄임 ${c.shrunk})` : ''} ${(c.bytes / 1048576).toFixed(1)}MB`);
   if (c && c.refs.length) done.push(`그림 참조 ${c.refs.join(', ')}`);
   ids.add(id);
   const outId = kind === 'film' && files.some((f) => f !== file && f.includes('/battles/') && parseFrontmatter(fs.readFileSync(f, 'utf8')).fm?.id === id) ? 'film-' + id : id;
+  const metaFile = path.join(GEN_OUT, `${outId}.json`);
+  // 예전 그림(sourceHash 없음)은 검증된 덱과 어긋나지 않게 그대로 둔다(--update로 다시 그림)
+  let old = null;
+  try { old = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : null; } catch { old = null; }
+  if (old && !old.sourceHash && !UPDATE) { kept.push(outId); if (done.length) report.push(`${outId}: ${done.join(', ')}`); continue; }
   // 위치도
   const pts = parseCoords(extra.coords);
   const genFiles = [];
   if (pts.length) {
-    const place = clean(String(fm.place || '').replace(/\s*\([^)]*\)/g, '').split(/[,，·/]/)[0]);
+    // 전쟁영웅은 장소(place) 대신 좌표 설명(coords 주석·coords_source)에서 대표 행적지 이름을 줄여 쓴다
+    const hp = kind === 'hero' ? heroPlace(src, extra) : null;
+    const place = hp ? hp.place : clean(String(fm.place || '').replace(/\s*\([^)]*\)/g, '').split(/[,，·/]/)[0]);
+    const label = hp ? shortPlaceLabel(place) : place;
     const domestic = pts.every(inKorea);
     const f = path.join(GEN_OUT, `${outId}-map.png`);
-    const r = toPng(mapSvg({ pts, label: place, accent, domestic }), f);
+    const r = toPng(mapSvg({ pts, label, accent, domestic, ...(hp ? { what: hp.memorial ? '기념 장소의 대표 위치' : '대표 행적지' } : {}) }), f);
     meta.map = { file: `img/generated/${outId}-map.png`, width: r.width, height: r.height, coords: pts, place,
-      caption: `위치도(개념)${place ? ' — ' + place : ''}`, credit: '지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords',
+      ...(hp ? { label, memorial: hp.memorial } : {}),
+      caption: `위치도(개념)${place ? ' — ' + (hp ? (hp.memorial ? '기념 장소: ' : '대표 행적지: ') : '') + place : ''}`, credit: '지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords',
       // 좌표 근거 전문은 '이미지 출처' 장·노트용(그림 아래 출처 줄은 짧게)
       creditFull: '지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords' + (extra.coords_source ? `(${clean(extra.coords_source)})` : '') };
     genFiles.push(f); done.push('위치도');
@@ -425,9 +447,9 @@ for (const file of files) {
   const tl = parseTimeline(extra.timeline);
   if (tl.length >= 2) {
     const f = path.join(GEN_OUT, `${outId}-timeline.png`);
-    const note = `연표: 연구 자료(${rel})의 timeline 기준 · 점 간격은 순서만 나타냄(시간 비례 아님)` + (tl.length > 12 ? ` · 주요 12개만 표시(전체 ${tl.length}개)` : '');
+    const note = `${kind === 'hero' ? '생애 연표' : '연표'}: 연구 자료(${rel})의 timeline 기준 · 점 간격은 순서만 나타냄(시간 비례 아님)` + (tl.length > 12 ? ` · 주요 12개만 표시(전체 ${tl.length}개)` : '');
     const r = toPng(timelineSvg({ items: tl, accent, note }), f);
-    meta.timeline = { file: `img/generated/${outId}-timeline.png`, width: r.width, height: r.height, items: tl, caption: '연표', credit: '연구 자료 timeline 기준(생성 도표)' };
+    meta.timeline = { file: `img/generated/${outId}-timeline.png`, width: r.width, height: r.height, items: tl, caption: kind === 'hero' ? '생애 연표' : '연표', credit: '연구 자료 timeline 기준(생성 도표)' };
     genFiles.push(f); done.push(`연표 ${tl.length}개`);
   }
   // 전력 비교 막대
@@ -443,16 +465,19 @@ for (const file of files) {
       metrics: fd.metrics.map((m) => ({ name: m.name, unit: m.unit, values: m.values.map((v) => v.text) })), caption: '양측 전력 비교(막대 도표)', credit: "연구 자료 '양측 전력 비교' 표 기준(생성 도표)" };
     genFiles.push(f); done.push(`전력 막대 ${fd.metrics.length}항목`);
   }
-  const metaFile = path.join(GEN_OUT, `${outId}.json`);
   // 이전에 만든 그림 중 이번에 만들지 않은 것은 지운다(자료에서 절이 빠진 경우)
   for (const k of ['map', 'timeline', 'forces']) {
     const f = path.join(GEN_OUT, `${outId}-${k}.png`);
     if (!meta[k] && fs.existsSync(f)) fs.rmSync(f);
   }
-  if (meta.map || meta.timeline || meta.forces) fs.writeFileSync(metaFile, JSON.stringify(meta, null, 2) + '\n');
-  else if (fs.existsSync(metaFile)) fs.rmSync(metaFile);
+  if (meta.map || meta.timeline || meta.forces) {
+    // 만든 시각만 다르면 그대로 둔다
+    const same = old && JSON.stringify({ ...old, generatedAt: 0 }) === JSON.stringify({ ...meta, generatedAt: 0 });
+    if (!same) fs.writeFileSync(metaFile, JSON.stringify(meta, null, 2) + '\n');
+  } else if (fs.existsSync(metaFile)) fs.rmSync(metaFile);
   if (done.length) report.push(`${outId}: ${done.join(', ')}`);
 }
 console.log(`그림 만들기: 자료 ${files.length}개 중 ${report.length}개${report.length ? '\n  ' + report.join('\n  ') : ''}`);
+if (kept.length) console.log(`예전 생성 그림 그대로 둠 ${kept.length}개(검증된 덱이 쓰는 그림 — 다시 그리려면 --update): ${kept.join(', ')}`);
 if (!fontFiles.length) console.log('경고: fonts/ 에 Pretendard가 없어 시스템 글꼴로 그렸습니다.');
 if (warnings.length) console.log(`경고 ${warnings.length}건:\n  ` + warnings.join('\n  '));

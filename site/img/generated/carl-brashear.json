@@ -1,0 +1,93 @@
+{
+  "id": "carl-brashear",
+  "source": "research/heroes/w18-carl-brashear.md",
+  "sourceHash": "88a5eb22ac6742a8",
+  "generatedAt": "2026-11-27T12:56:40.165Z",
+  "map": {
+    "file": "img/generated/carl-brashear-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.25,
+        "lon": -1.8,
+        "label": ""
+      }
+    ],
+    "place": "스페인 알메리아주 팔로마레스 앞바다",
+    "label": "알메리아주 팔로마레스 앞바다",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 스페인 알메리아주 팔로마레스 앞바다",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(스페인 알메리아주 팔로마레스 앞바다(1966년 수소폭탄 인양 해역) 지도상 근사값 [확인 필요])"
+  },
+  "timeline": {
+    "file": "img/generated/carl-brashear-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1931-01-19",
+        "what": "미국 켄터키주 토니빌의 소작농 가정에서 16남매 중 여섯째로 태어남"
+      },
+      {
+        "when": "1948-02-25",
+        "what": "해군 입대(트루먼 대통령의 군 인종 통합 명령 넉 달 전)"
+      },
+      {
+        "when": "1954",
+        "what": "해군 잠수·구난학교 졸업 — 흑인으로 처음 이 학교를 마친 잠수사(17명 중 16등)"
+      },
+      {
+        "when": "1950년대",
+        "what": "침몰한 바지선의 탄약 1만 6천여 발 인양, 추락 항공기·시신 수습 등 구난 잠수"
+      },
+      {
+        "when": "1959",
+        "what": "상사(Chief Petty Officer) 진급, 괌에서 3년간 폭파 잠수"
+      },
+      {
+        "when": "1966-01~03",
+        "what": "스페인 팔로마레스 상공 B-52 공중 충돌로 바다에 떨어진 수소폭탄 수색·인양에 구난함 호이스트호 승조원으로 참가"
+      },
+      {
+        "when": "1966-03-23",
+        "what": "인양 작업 중 끊어진 줄에 휩쓸릴 뻔한 동료를 밀쳐 구하고 자신은 왼쪽 다리에 중상"
+      },
+      {
+        "when": "1966-05",
+        "what": "감염과 괴사로 왼쪽 무릎 아래 절단"
+      },
+      {
+        "when": "1967~1968",
+        "what": "의족을 차고 잠수 복귀 훈련, 1968년 미 해군 최초로 절단 장애를 딛고 잠수사 재자격 취득"
+      },
+      {
+        "when": "1970",
+        "what": "흑인 최초(로 알려진) 미 해군 마스터 다이버 자격 취득"
+      },
+      {
+        "when": "1971",
+        "what": "갑판 주임상사(Master Chief Boatswain's Mate) 진급"
+      },
+      {
+        "when": "1979-04-01",
+        "what": "31년 복무 후 주임상사·마스터 다이버로 전역"
+      },
+      {
+        "when": "2000",
+        "what": "영화 '멘 오브 아너(Men of Honor)' 개봉, 국방장관 공로상 수상"
+      },
+      {
+        "when": "2006-07-25",
+        "what": "포츠머스 해군병원에서 별세"
+      },
+      {
+        "when": "2008-09-18",
+        "what": "화물 보급함 USNS Carl Brashear(T-AKE-7) 명명"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

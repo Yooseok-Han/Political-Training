@@ -1,0 +1,77 @@
+{
+  "id": "pohang-student-soldiers",
+  "source": "research/heroes/k07-pohang-student-soldiers.md",
+  "sourceHash": "bc0b597abd8de327",
+  "generatedAt": "2026-11-27T12:56:00.340Z",
+  "map": {
+    "file": "img/generated/pohang-student-soldiers-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 36.035,
+        "lon": 129.365,
+        "label": ""
+      }
+    ],
+    "place": "경북 포항시 포항여자고등학교",
+    "label": "경북 포항시 포항여자고등학교",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 경북 포항시 포항여자고등학교",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 pohang-girls-middle-school의 좌표(포항여자고등학교 일대 근사값))"
+  },
+  "timeline": {
+    "file": "img/generated/pohang-student-soldiers-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1950-06-29",
+        "what": "수원에서 결성된 '비상학도대' 학생 일부가 교복 차림으로 한강 방어선 국군부대에 들어가 참전"
+      },
+      {
+        "when": "1950-07-14",
+        "what": "대구에서 학생들만으로 육군 제3사단 학도의용군 71명 편성"
+      },
+      {
+        "when": "1950-08 초",
+        "what": "학도의용군, 안동지구 등에서 실제 전투 참가 시작"
+      },
+      {
+        "when": "1950-08-10",
+        "what": "북한군 제12사단이 포항 북쪽 흥해 점령. 제3사단 퇴로 차단, 포항 함락 위기"
+      },
+      {
+        "when": "1950-08-11 04:00",
+        "what": "증강된 연대 규모 북한군이 소티재를 넘어 포항 시내 진입. 포항여중(제3사단 후방지휘소)의 학도의용군이 스스로 2개 소대를 편성해 방어 시작"
+      },
+      {
+        "when": "1950-08-11",
+        "what": "11시간 방어. 제3사단 요원·경찰·행정기관 철수. 학도병 47~48명 전사, 실종 4명, 포로 13명. 이우근 전사"
+      },
+      {
+        "when": "1950-08-11",
+        "what": "이우근의 옷 속 수첩에서 어머니에게 쓰고 부치지 못한 편지 발견"
+      },
+      {
+        "when": "1950-08-18",
+        "what": "민부대(민기식 부대)가 포항 탈환"
+      },
+      {
+        "when": "1953-07-27",
+        "what": "정전. 실전 참여 학도의용군은 전쟁 기간 2만 7,700여 명"
+      },
+      {
+        "when": "2002-09",
+        "what": "포항시 북구 용흥동에 학도의용군 전승기념관 개관"
+      },
+      {
+        "when": "2010",
+        "what": "포항여중 전투를 모티프로 한 영화 「포화 속으로」 개봉"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}
