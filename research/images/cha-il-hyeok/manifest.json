@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-memorial.jpg",
+    "title": "차일혁 경무관 기념비(구례 화엄사)",
+    "description": "6·25전쟁 작전 중 화마로부터 화엄사를 지켜 낸 차일혁 경무관을 기리는 기념비(구례 화엄사).",
+    "date": "2023-04-25",
+    "author": "주경천",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%B0%A8%EC%9D%BC%ED%98%81_%EA%B2%BD%EB%AC%B4%EA%B4%80_%EA%B8%B0%EB%85%90%EB%B9%84.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "화엄사 각황전의 차일혁 경무관 추모재 안내",
+    "description": "2023년 화엄사 각황전에 걸린 차일혁 경무관 65주기 추모재 플래카드.",
+    "date": "2023-08-14",
+    "author": "주경천",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EA%B0%81%ED%99%A9%EC%A0%84.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "지리산 화엄사",
+    "description": "전남 구례 지리산 화엄사(2006년 촬영). 차일혁이 토벌 작전 중 지켜 낸 것으로 전하는 사찰이다.",
+    "date": "2006-10-06",
+    "author": "by eimoberg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Korea-Mountain-Jirisan-Hwaeomsa-01.jpg",
+    "kind": "photo"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "NH 97145",
+    "description": "1952년 4월 한국 해병대원을 내려놓는 미 해병대 HRS 헬리콥터(미 해군 역사유산사령부 사진). 도솔산 전투 이후 동부전선 산악 지대에서 싸운 한국 해병대의 모습이다.",
+    "date": "1952-04-20",
+    "author": "Naval History and Heritage Command NH 97145",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NH_97145.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "Marine HRS helo near Hill 812 during Battle of the Punchbowl 1951",
+    "description": "1951년 가을 펀치볼 일대 812고지 부근의 미 해병대 HRS 헬리콥터(미군 공식 사진). 도솔산이 있는 양구 펀치볼 일대 산악 지형을 보여 준다.",
+    "date": "1951-09-29",
+    "author": "USMC",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Marine_HRS_helo_near_Hill_812_during_Battle_of_the_Punchbowl_1951.JPEG",
+    "kind": "photo",
+    "related": true
+  }
+]

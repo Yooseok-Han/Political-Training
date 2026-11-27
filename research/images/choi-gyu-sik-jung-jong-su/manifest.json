@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-memorial.jpg",
+    "title": "세검정–자하문 검문소(2011)",
+    "description": "1·21 사태 때 최규식 서장이 무장공비를 멈춰 세운 자하문 고개 일대의 검문 초소(흰 건물은 기관총 벙커, 뒤편이 청와대). 2011년 7월 촬영.",
+    "date": "10 July 2011",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Segeomjeong-Jahamun_checkpoint_July_2011.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "1·21 사태 무장공비 사건 현장(1968)",
+    "description": "1968년 1·21 사태 당시 피해 현장(공보처 홍보국 사진, 1977년 이전 대한민국 정부 사진으로 퍼블릭 도메인).",
+    "date": "1968",
+    "author": "Bureau of Public Information (공보처 홍보국 사진담당관)",
+    "license": "PD-South Korea-photo-1977",
+    "license_url": "false",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BHRincident.png",
+    "kind": "photo"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "1·21 사태 무장공비 수색작전(1968.1.21~1.30)",
+    "description": "1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).",
+    "date": "1968",
+    "author": "Bureau of Public Information (공보처 홍보국 사진담당관)",
+    "license": "PD-South Korea-photo-1977",
+    "license_url": "false",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BlueHouseRaid1.png",
+    "kind": "photo"
+  },
+  {
+    "file": "04-memorial.jpg",
+    "title": "북악산 1·21 소나무",
+    "description": "1·21 사태 교전 때 총탄 자국이 남은 북악산 소나무. 정책브리핑(2016)은 15발의 총탄 자국이 남아 있다고 적는다.",
+    "date": "10 July 2011",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bukaksan_pine_tree_with_bulletholes_marked.jpg",
+    "kind": "memorial"
+  }
+]
