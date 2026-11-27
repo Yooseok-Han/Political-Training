@@ -1,0 +1,38 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "대한민국 공군 F-5 전투기(2011)",
+    "description": "대한민국 공군 F-5 계열 전투기(국방화보, 2011년 1월). 심정민 소령이 몰았던 F-5E와 같은 계열의 전투기다.",
+    "date": "2011-01-28 10:18",
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2011%EB%85%84_1%EC%9B%94_%EA%B3%B5%EA%B5%B0_F-4E_%EC%9D%B4%EB%A5%99_%EB%B0%8F_%EC%A0%95%EB%B9%84(8)_(7499852384).jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "F-5E 타이거 II",
+    "description": "노스롭 F-5E 타이거 II 전투기(미 공군 국립박물관 사진, 퍼블릭 도메인).",
+    "date": "",
+    "author": "[확인 필요]",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Northrop_F-5E_(Tail_No._01557)_061006-F-1234S-073.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "03-memorial.jpg",
+    "title": "국립대전현충원",
+    "description": "심정민 소령이 안장된 국립대전현충원 전경(2006년 촬영).",
+    "date": "Taken on 22 May 2006",
+    "author": "dokaspar",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery_-_panoramio_-_dokaspar.jpg",
+    "kind": "memorial",
+    "related": true
+  }
+]
