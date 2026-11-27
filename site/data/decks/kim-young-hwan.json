@@ -23,7 +23,7 @@
     "공군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:29.967Z",
+  "generatedAt": "2026-11-27T17:53:21.101Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -249,7 +249,7 @@
     },
     {
       "role": "life",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "생애 (1/2)",
       "body": [
         {
@@ -264,6 +264,15 @@
       ],
       "notes": "- 1920년 서울 사직동에서 태어났다. 아버지는 일본 육군 장교 출신 김준원, 형은 초대 공군참모총장과 국무총리를 지낸 김정렬이다(「김영환」).\n- 1931년 경기공립중학교를 졸업하고 연희전문학교를 거쳐 일본 간사이대학 법과 재학 중 징집되어 일본 육군 예비사관학교를 수료했고, 일본군 소위로 함흥 지구에 있다가 광복을 맞았다(「김영환」).\n- 광복 뒤 미군정청 총위부 정보국장대리를 지냈으나, 항공부대 창설을 주장하다 뜻대로 되지 않자 1947년 직책과 계급을 내놓았다. 1948년 5월 조선경비사관학교를 졸업하고 육군 소위로 임관해 항공부대 간부가 되었다(「김영환」).",
       "origin": "research",
+      "image": {
+        "src": "img/research/kim-young-hwan/02-photo.jpg",
+        "width": 1280,
+        "height": 853,
+        "alt": "해인사 장경판전. 팔만대장경판을 보관하는 건물로 1995년 유네스코 세계문화유산에 등재되었다.",
+        "caption": "해인사 장경판전.",
+        "credit": "Amlou2518 · CC BY-SA 4.0",
+        "kind": "photo"
+      },
       "script": {
         "text": "김영환의 생애를 따라가 보겠습니다. 1920년 서울 사직동에서 태어났습니다. 아버지는 일본 육군 장교 출신 김준원, 형은 초대 공군참모총장과 국무총리를 지낸 김정렬입니다. 1931년 경기공립중학교를 졸업하고 연희전문학교를 거쳐 일본 간사이대학 법과 재학 중 징집되어 일본 육군 예비사관학교를 수료했고, 일본군 소위로 함흥 지구에 있다가 광복을 맞았습니다. 광복 뒤 미군정청 총위부 정보국장대리를 지냈으나, 항공부대 창설을 주장하다 뜻대로 되지 않자 1947년 직책과 계급을 내놓았습니다. 1948년 5월 조선경비사관학교를 졸업하고 육군 소위로 임관해 항공부대 간부가 되었습니다.",
         "minutes": 1.5,
@@ -1376,8 +1385,12 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
+          "label": "해인사 장경판전.",
+          "text": "원본: Amlou2518 해인사 장경판전 · Amlou2518 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Amlou2518_해인사_장경판전.jpg"
+        },
+        {
           "label": "위치도(개념) — 대표 행적지: 해인사",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(한국어 위키백과 「해인사」 좌표(전투사 haeinsa-bombing-refusal 인용))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(한국어 위키백과 「해인사」 좌표(전투사 「해인사 폭격 명령 거부와 팔만대장경 수호 (김영환)」 인용))"
         },
         {
           "label": "고려대장경(팔만대장경) 경판.",
@@ -1388,7 +1401,7 @@
           "text": "원본: Haeinsa Temple 01 · Bernard Gagnon · CC0 · https://commons.wikimedia.org/wiki/File:Haeinsa_Temple_01.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 6·25전쟁기 출격 전 브리핑을 받는 한국 공군 조종사들.: 원본: Briefing-South-Korean-Pilots · 미상Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Briefing-South-Korean-Pilots.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 해인사: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(한국어 위키백과 「해인사」 좌표(전투사 haeinsa-bombing-refusal 인용))\n- 고려대장경(팔만대장경) 경판.: 원본: Tripitaka Koreana 02 · Bernard Gagnon · CC0 · https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg\n- 경남 합천 가야산 해인사 전경.: 원본: Haeinsa Temple 01 · Bernard Gagnon · CC0 · https://commons.wikimedia.org/wiki/File:Haeinsa_Temple_01.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 6·25전쟁기 출격 전 브리핑을 받는 한국 공군 조종사들.: 원본: Briefing-South-Korean-Pilots · 미상Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Briefing-South-Korean-Pilots.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 해인사 장경판전.: 원본: Amlou2518 해인사 장경판전 · Amlou2518 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Amlou2518_해인사_장경판전.jpg\n- 위치도(개념) — 대표 행적지: 해인사: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(한국어 위키백과 「해인사」 좌표(전투사 「해인사 폭격 명령 거부와 팔만대장경 수호 (김영환)」 인용))\n- 고려대장경(팔만대장경) 경판.: 원본: Tripitaka Koreana 02 · Bernard Gagnon · CC0 · https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg\n- 경남 합천 가야산 해인사 전경.: 원본: Haeinsa Temple 01 · Bernard Gagnon · CC0 · https://commons.wikimedia.org/wiki/File:Haeinsa_Temple_01.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

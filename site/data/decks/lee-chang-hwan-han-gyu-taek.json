@@ -23,7 +23,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.151Z",
+  "generatedAt": "2026-11-27T17:53:21.192Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -164,7 +164,7 @@
     },
     {
       "role": "era",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "시대 배경",
       "body": [
         {
@@ -179,6 +179,15 @@
       ],
       "notes": "- 1950년 9월 인천상륙작전과 서울 수복 뒤 국군과 유엔군은 38선을 넘어 북진했다. 북한 지역에는 퇴로를 잃은 북한군 패잔병들이 남아 국군과 유엔군의 전선을 어지럽히고 병력을 보충하며 아군 보급선을 위협했다(국가보훈처 2022).\n- 1950년 11월 한국 해병 제1연대는 북한 내 수복 지역 평정작전에 참여해 평양~원산 간 도로를 차단하고 패잔병을 소탕하는 임무를 맡았다(국가보훈처 2022).\n- 평양과 원산을 잇는 도로는 동서를 연결하는 보급의 동맥이었다. 그 요충을 적이 장악하면 아군의 보급과 이동이 끊길 수 있었다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/lee-chang-hwan-han-gyu-taek/03-photo.jpg",
+        "width": 960,
+        "height": 811,
+        "alt": "1950년 9월 20일 한강 일대 공세 중 숨어 있던 북한군을 붙잡아 수색하는 한국 해병대(미 육군 통신대 사진 SC 349049, 자료 사진).",
+        "caption": "1950년 9월 20일 한강 일대 공세 중 숨어 있던 북한군을 붙잡아 수색하는 한국 해병대.",
+        "credit": "Signal Corps Archive from United States · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "먼저 이창환과 한규택의 시대 배경부터 보겠습니다. 1950년 9월 인천상륙작전과 서울 수복 뒤 국군과 유엔군은 38선을 넘어 북진했습니다. 북한 지역에는 퇴로를 잃은 북한군 패잔병들이 남아 국군과 유엔군의 전선을 어지럽히고 병력을 보충하며 아군 보급선을 위협했습니다. 1950년 11월 한국 해병 제1연대는 북한 내 수복 지역 평정작전에 참여해 평양~원산 간 도로를 차단하고 패잔병을 소탕하는 임무를 맡았습니다. 평양과 원산을 잇는 도로는 동서를 연결하는 보급의 동맥이었습니다. 그 요충을 적이 장악하면 아군의 보급과 이동이 끊길 수 있었습니다.",
         "minutes": 1.5,
@@ -240,7 +249,7 @@
     },
     {
       "role": "life",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "생애",
       "body": [
         {
@@ -257,13 +266,22 @@
       ],
       "notes": "- 이창환(1929.8.5.~1950.11.20.): 경상북도 경산 출생. 해병대에 입대해 제1전투단(제1연대) 3대대 11중대 제2분대장이 되었다(국가보훈처 2022). 입대 시기는 [확인 필요].\n- 한규택(1930.4.~1950.11.20.): 제주도 출생. 1950년 8월 자원입대해 이창환 하사와 같은 소대의 기관총 사수로 참전했다(국가보훈처 2022). 공적자료 본문은 생일을 4월 13일, 인적사항 표기는 4월 16일로 적는다 [확인 필요].\n- 1950년 8월 제주에서는 많은 청년·학생이 해병대에 자원입대했다. 한규택도 그 가운데 한 사람이다. 국가보훈부는 2026년 8월 '해병대 병3·4기'를 이달의 6·25전쟁영웅으로 선정했다(국가보훈부 목록).",
       "origin": "research",
+      "image": {
+        "src": "img/research/lee-chang-hwan-han-gyu-taek/02-photo.jpg",
+        "width": 960,
+        "height": 803,
+        "alt": "1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대(미 육군 통신대 사진 SC 348702). 이창환·한규택이 속한 해병 제1연대가 북진하기 전 서울 탈환 작전 때의 모습이다(자료 사진).",
+        "caption": "1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대.",
+        "credit": "Signal Corps Archive from United States · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "이창환과 한규택의 생애를 따라가 보겠습니다. 먼저 이창환입니다. 경상북도 경산 출생입니다. 해병대에 입대해 제1전투단(제1연대) 3대대 11중대 제2분대장이 되었습니다. 입대 시기는 아직 확인이 필요합니다. [확인 필요] 다음으로 한규택입니다. 제주도 출생입니다. 1950년 8월 자원입대해 이창환 하사와 같은 소대의 기관총 사수로 참전했습니다. 공적자료 본문은 생일을 4월 13일, 인적사항 표기는 4월 16일로 적습니다. [확인 필요] 1950년 8월 제주에서는 많은 청년·학생이 해병대에 자원입대했습니다. 한규택도 그 가운데 한 사람입니다. 국가보훈부는 2026년 8월 '해병대 병3·4기'를 이달의 6·25전쟁영웅으로 선정했습니다(국가보훈부 목록).",
         "minutes": 2,
         "cues": [
           "성장·입대 과정에서 오늘의 장병과 닮은 점 찾기"
         ],
-        "transition": "이어서 '대표 행적지'로 넘어가겠습니다."
+        "transition": "이어서 '결정적 순간 1 · 출동'으로 넘어가겠습니다."
       },
       "prompts": [
         {
@@ -285,20 +303,16 @@
       ]
     },
     {
-      "role": "place",
+      "role": "moment",
       "layout": "map",
-      "title": "대표 행적지",
+      "title": "결정적 순간 1 · 출동",
       "body": [
         {
-          "label": "대표 행적지",
-          "text": "평안남도 양덕군"
-        },
-        {
-          "label": "위치 설명",
-          "text": "평안남도 양덕군 일대 대표값(동양리 정확 위치 미확인)"
+          "label": "11월 20일",
+          "text": "대대 규모의 북한군 패잔병이 평양~원산 도로의 요충인 평안남도 양덕군 동양리 일대를 장악하려 하자, 해병 제1연대 3대대장은 이를 막기 위해 11중대를 출동시켰다(국가보훈처 2022)."
         }
       ],
-      "notes": "위치도(개념): 평안남도 양덕군\n좌표 근거: 추정 — 평안남도 양덕군 일대 대표값(동양리 정확 위치 미확인)",
+      "notes": "- 11월 20일 — 출동: 대대 규모의 북한군 패잔병이 평양~원산 도로의 요충인 평안남도 양덕군 동양리 일대를 장악하려 하자, 해병 제1연대 3대대장은 이를 막기 위해 11중대를 출동시켰다(국가보훈처 2022).\n위치도(개념): 평안남도 양덕군",
       "origin": "research",
       "image": {
         "src": "img/generated/lee-chang-hwan-han-gyu-taek-map.png",
@@ -308,47 +322,6 @@
         "caption": "위치도(개념) — 대표 행적지: 평안남도 양덕군",
         "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
         "kind": "generated-map"
-      },
-      "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 평안남도 양덕군입니다. 평안남도 양덕군 일대 대표값(동양리 정확 위치 미확인)입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
-        "minutes": 1,
-        "cues": [
-          "지도에서 지점을 가리키며 설명",
-          "지도는 개념도이며 정확한 위치·범위가 아님을 안내"
-        ],
-        "transition": "이어서 '결정적 순간 1 · 출동'으로 넘어가겠습니다."
-      },
-      "prompts": [
-        {
-          "label": "위치 설명",
-          "text": "지도를 가리키며 이 인물의 대표 행적지를 설명하는 대본으로 바꿔줘. 자료에 있는 장소·사실만 써줘."
-        },
-        {
-          "label": "우리 지역과 연결",
-          "text": "이 장 대본 끝에 '우리 부대 주둔지와의 거리·방향'을 묻는 질문을 하나 넣어줘."
-        }
-      ]
-    },
-    {
-      "role": "moment",
-      "layout": "image-side",
-      "title": "결정적 순간 1 · 출동",
-      "body": [
-        {
-          "label": "11월 20일",
-          "text": "대대 규모의 북한군 패잔병이 평양~원산 도로의 요충인 평안남도 양덕군 동양리 일대를 장악하려 하자, 해병 제1연대 3대대장은 이를 막기 위해 11중대를 출동시켰다(국가보훈처 2022)."
-        }
-      ],
-      "notes": "- 11월 20일 — 출동: 대대 규모의 북한군 패잔병이 평양~원산 도로의 요충인 평안남도 양덕군 동양리 일대를 장악하려 하자, 해병 제1연대 3대대장은 이를 막기 위해 11중대를 출동시켰다(국가보훈처 2022).",
-      "origin": "research",
-      "image": {
-        "src": "img/research/lee-chang-hwan-han-gyu-taek/02-photo.jpg",
-        "width": 960,
-        "height": 803,
-        "alt": "1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대(미 육군 통신대 사진 SC 348702). 이창환·한규택이 속한 해병 제1연대가 북진하기 전 서울 탈환 작전 때의 모습이다(자료 사진).",
-        "caption": "1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대.",
-        "credit": "Signal Corps Archive from United States · 퍼블릭 도메인",
-        "kind": "photo"
       },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 11월 20일입니다. 출동입니다. 대대 규모의 북한군 패잔병이 평양~원산 도로의 요충인 평안남도 양덕군 동양리 일대를 장악하려 하자, 해병 제1연대 3대대장은 이를 막기 위해 11중대를 출동시켰습니다.",
@@ -504,7 +477,7 @@
       "origin": "research",
       "script": {
         "text": "다섯 번째 순간, 철수의 위기입니다. 중대는 적의 강한 저항에 막혀 철수조차 어려워졌습니다.",
-        "minutes": 1,
+        "minutes": 1.5,
         "cues": [
           "이 순간의 선택을 한 문장으로 정리"
         ],
@@ -542,7 +515,7 @@
       "origin": "research",
       "script": {
         "text": "여섯 번째 순간, 끝까지 엄호한 기관총입니다. 기관총 사수 한규택 하사는 이미 적탄에 맞아 피를 많이 흘리는 상태에서도, 11중대가 위기에서 벗어나 철수할 수 있도록 엄호하며 끝까지 임무를 수행하다 전사했습니다.",
-        "minutes": 1,
+        "minutes": 1.5,
         "cues": [
           "이 순간의 선택을 한 문장으로 정리"
         ],
@@ -580,7 +553,7 @@
       "origin": "research",
       "script": {
         "text": "일곱 번째 순간, 결과입니다. 두 사람의 희생으로 중대는 위기에서 벗어났습니다. 해병대는 이들의 \"투철한 사명감과 희생정신\"을 기려 흉상을 세웠습니다.",
-        "minutes": 1,
+        "minutes": 1.5,
         "cues": [
           "결정적 순간 전체를 한 문장으로 정리"
         ],
@@ -709,7 +682,7 @@
       },
       "script": {
         "text": "우리는 이창환과 한규택을 어떻게 기억하고 있을까요? 먼저 흉상입니다. 해병대가 경상북도 포항의 해병대 교육훈련단에 두 사람의 흉상을 세워 후대의 귀감으로 삼고 있습니다. 새로 해병이 되는 신병들이 훈련받는 곳에 분대장과 기관총 사수의 흉상이 서 있다는 점이 뜻깊습니다. 마지막으로 유해입니다. 북한 지역에서 전사해 유해 수습 여부는 아직 확인이 필요합니다. [확인 필요]",
-        "minutes": 1.5,
+        "minutes": 1,
         "cues": [
           "가까운 기념 시설·행사가 있으면 소개",
           "“우리가 기억해야 하는 이유는?” 묻기"
@@ -1330,23 +1303,27 @@
       "title": "이미지 출처",
       "body": [
         {
-          "label": "생애 연표",
-          "text": "연구 자료 timeline 기준(생성 도표)"
+          "label": "1950년 9월 20일 한강 일대 공세 중 숨어 있던 북한군을 붙잡아 수색하는 한국 해병대.",
+          "text": "원본: 북한군 포로를 수색하는 한국 해병대(1950-09-20) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_349049_-_ROK_Marines_instruct_search_of_North_Korean_prisoners,_flushed_from_hiding_place,_during_offensive_in_the_Han_River_area._20_September,_1950._(52522638405).jpg"
         },
         {
-          "label": "위치도(개념) — 대표 행적지: 평안남도 양덕군",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(추정 — 국가보훈처 공적자료(2022)의 '평안남도 양덕군 동양리'를 양덕군 중심부로 맞춘 대표값)"
+          "label": "생애 연표",
+          "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
           "label": "1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대.",
           "text": "원본: 한강으로 이동하는 한미 해병대(1950-09-20) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_348702_-_Amtracs_of_the_1st_Marine_Div.,_carrying_U.S._and_ROK_Marines,_move_to_the_Han_River_in_offensive_launched_against_the_North_Korean_troops_in_that_area._20_September,_1950._(52531816567).jpg"
         },
         {
+          "label": "위치도(개념) — 대표 행적지: 평안남도 양덕군",
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(추정 — 국가보훈처 공적자료(2022)의 '평안남도 양덕군 동양리'를 양덕군 중심부로 맞춘 대표값)"
+        },
+        {
           "label": "관련 사진: 1952년 미 해병대 헬리콥터에서 내리는 한국 해병대원.",
           "text": "원본: NH 97145 · Naval History and Heritage Command NH 97145 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:NH_97145.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 평안남도 양덕군: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(추정 — 국가보훈처 공적자료(2022)의 '평안남도 양덕군 동양리'를 양덕군 중심부로 맞춘 대표값)\n- 1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대.: 원본: 한강으로 이동하는 한미 해병대(1950-09-20) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_348702_-_Amtracs_of_the_1st_Marine_Div.,_carrying_U.S._and_ROK_Marines,_move_to_the_Han_River_in_offensive_launched_against_the_North_Korean_troops_in_that_area._20_September,_1950._(52531816567).jpg\n- 관련 사진: 1952년 미 해병대 헬리콥터에서 내리는 한국 해병대원.: 원본: NH 97145 · Naval History and Heritage Command NH 97145 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:NH_97145.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1950년 9월 20일 한강 일대 공세 중 숨어 있던 북한군을 붙잡아 수색하는 한국 해병대.: 원본: 북한군 포로를 수색하는 한국 해병대(1950-09-20) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_349049_-_ROK_Marines_instruct_search_of_North_Korean_prisoners,_flushed_from_hiding_place,_during_offensive_in_the_Han_River_area._20_September,_1950._(52522638405).jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1950년 9월 20일 미 제1해병사단 상륙장갑차에 타고 한강으로 이동하는 한미 해병대.: 원본: 한강으로 이동하는 한미 해병대(1950-09-20) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_348702_-_Amtracs_of_the_1st_Marine_Div.,_carrying_U.S._and_ROK_Marines,_move_to_the_Han_River_in_offensive_launched_against_the_North_Korean_troops_in_that_area._20_September,_1950._(52531816567).jpg\n- 위치도(개념) — 대표 행적지: 평안남도 양덕군: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(추정 — 국가보훈처 공적자료(2022)의 '평안남도 양덕군 동양리'를 양덕군 중심부로 맞춘 대표값)\n- 관련 사진: 1952년 미 해병대 헬리콥터에서 내리는 한국 해병대원.: 원본: NH 97145 · Naval History and Heritage Command NH 97145 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:NH_97145.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.726Z",
+  "generatedAt": "2026-11-27T17:53:21.573Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -339,7 +339,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 1 · 부임과 첫 시험",
       "body": [
         {
@@ -349,15 +349,6 @@
       ],
       "notes": "- 부임과 첫 시험(1951년 4월): 국가보훈부는 그가 1951년 4월 11일 미 8군사령관에 임명되어 \"중공군의 공세를 막고 여러 작전을 성공적으로 지휘하며 전선을 38도선 북쪽으로 북상시키는 탁월한 성과를 거두었다\"고 쓴다(2026년 6월 이달의 6·25전쟁영웅 선정 보도). 그는 압도적인 화력으로 적의 인해 공세를 막는 방식을 고집해, 많은 탄약을 쓰는 '밴플리트 탄약량(Van Fleet load)'이라는 말이 생겼다[확인 필요: 용어 출처 대조].",
       "origin": "research",
-      "image": {
-        "src": "img/research/james-van-fleet/02-van-fleet-yanggu-1951.jpg",
-        "width": 1280,
-        "height": 1577,
-        "alt": "1951년 10월 10일 강원 양구 남쪽 춘천 가도에서 참모들과 전선을 시찰하는 밴플리트 미 8군사령관(가운데에서 가리키는 사람). 미 육군 통신대 사진 SC 382750.",
-        "caption": "1951년 10월 10일 강원 양구 남쪽 춘천 가도에서 참모들과 전선을 시찰하는 밴플리트 미 8군사령관(가운데에서 가리키는 사람).",
-        "credit": "Faces of ROK: Korean War Photographs · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 부임과 첫 시험(1951년 4월)입니다. 국가보훈부는 그가 1951년 4월 11일 미 8군사령관에 임명되어 \"중공군의 공세를 막고 여러 작전을 성공적으로 지휘하며 전선을 38도선 북쪽으로 북상시키는 탁월한 성과를 거두었다\"고 씁니다. 그는 압도적인 화력으로 적의 인해 공세를 막는 방식을 고집해, 많은 탄약을 쓰는 '밴플리트 탄약량'이라는 말이 생겼습니다. [확인 필요]",
         "minutes": 1,
@@ -387,7 +378,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 2 · 5월 공세와 반격",
       "body": [
         {
@@ -397,15 +388,6 @@
       ],
       "notes": "- 5월 공세와 반격(1951년 5~6월): 중공군의 5월 공세를 막아 낸 뒤 반격해 전선을 다시 북쪽으로 밀었다. 같은 시기 국군 제6사단이 용문산에서 중공군을 막아 낸 전투도 그의 지휘 기간에 있었다.",
       "origin": "research",
-      "image": {
-        "src": "img/research/james-van-fleet/03-van-fleet-3rar-1951.jpg",
-        "width": 640,
-        "height": 404,
-        "alt": "1951년 12월 4일 가평 일대에서 호주 왕립연대 제3대대 장병을 사열하는 밴플리트(맨 왼쪽). 호주 전쟁기념관 소장 AWM 083857.",
-        "caption": "1951년 12월 4일 가평 일대에서 호주 왕립연대 제3대대 장병을 사열하는 밴플리트(맨 왼쪽).",
-        "credit": "photographer not identified · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "두 번째 순간, 5월 공세와 반격(1951년 5~6월)입니다. 중공군의 5월 공세를 막아 낸 뒤 반격해 전선을 다시 북쪽으로 밀었습니다. 같은 시기 국군 제6사단이 용문산에서 중공군을 막아 낸 전투도 그의 지휘 기간에 있었습니다.",
         "minutes": 1.5,
@@ -1397,14 +1379,6 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "1951년 10월 10일 강원 양구 남쪽 춘천 가도에서 참모들과 전선을 시찰하는 밴플리트 미 8군사령관(가운데에서 가리키는 사람).",
-          "text": "원본: 양구 남쪽 춘천 가도를 시찰하는 밴플리트(1951-10-10) · Faces of ROK: Korean War Photographs · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_382750_FEC-51-37048_-_10_October_1951_(52564448911).jpg"
-        },
-        {
-          "label": "1951년 12월 4일 가평 일대에서 호주 왕립연대 제3대대 장병을 사열하는 밴플리트(맨 왼쪽).",
-          "text": "원본: 호주군 제3대대를 사열하는 밴플리트(1951-12-04) · photographer not identified · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Van_Fleet_3RAR_(AWM_083857).jpg"
-        },
-        {
           "label": "위치도(개념) — 대표 행적지: 서울 노원구 화랑로 육군사관학교",
           "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 노원구 화랑로 육군사관학교(밴플리트 동상 소재) 지도상 근사값 — 그가 4년제 재건을 도운 육사를 대표 행적지로 잡았다)"
         },
@@ -1413,7 +1387,7 @@
           "text": "원본: 알링턴 국립묘지의 밴플리트 묘(2026) · Arlington National Cemetery · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Republic_of_Korea_Minister_of_National_Defense_Ahn_Gyu-back_visits_Arlington_National_Cemetery,_Virginia,_May_11,_2026_-_30.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 미 제8군사령관 제임스 A. 밴플리트 장군(미군 사진).: 원본: 제임스 밴플리트 장군 · Unknown War photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:James_A._Van_Fleet.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1951년 10월 10일 강원 양구 남쪽 춘천 가도에서 참모들과 전선을 시찰하는 밴플리트 미 8군사령관(가운데에서 가리키는 사람).: 원본: 양구 남쪽 춘천 가도를 시찰하는 밴플리트(1951-10-10) · Faces of ROK: Korean War Photographs · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_382750_FEC-51-37048_-_10_October_1951_(52564448911).jpg\n- 1951년 12월 4일 가평 일대에서 호주 왕립연대 제3대대 장병을 사열하는 밴플리트(맨 왼쪽).: 원본: 호주군 제3대대를 사열하는 밴플리트(1951-12-04) · photographer not identified · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Van_Fleet_3RAR_(AWM_083857).jpg\n- 위치도(개념) — 대표 행적지: 서울 노원구 화랑로 육군사관학교: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 노원구 화랑로 육군사관학교(밴플리트 동상 소재) 지도상 근사값 — 그가 4년제 재건을 도운 육사를 대표 행적지로 잡았다)\n- 2026년 5월 11일 알링턴 국립묘지 7구역의 밴플리트 장군 묘를 참배하는 대한민국 국방부 장관(알링턴 국립묘지 사진).: 원본: 알링턴 국립묘지의 밴플리트 묘(2026) · Arlington National Cemetery · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Republic_of_Korea_Minister_of_National_Defense_Ahn_Gyu-back_visits_Arlington_National_Cemetery,_Virginia,_May_11,_2026_-_30.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 미 제8군사령관 제임스 A. 밴플리트 장군(미군 사진).: 원본: 제임스 밴플리트 장군 · Unknown War photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:James_A._Van_Fleet.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 서울 노원구 화랑로 육군사관학교: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 노원구 화랑로 육군사관학교(밴플리트 동상 소재) 지도상 근사값 — 그가 4년제 재건을 도운 육사를 대표 행적지로 잡았다)\n- 2026년 5월 11일 알링턴 국립묘지 7구역의 밴플리트 장군 묘를 참배하는 대한민국 국방부 장관(알링턴 국립묘지 사진).: 원본: 알링턴 국립묘지의 밴플리트 묘(2026) · Arlington National Cemetery · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Republic_of_Korea_Minister_of_National_Defense_Ahn_Gyu-back_visits_Arlington_National_Cemetery,_Virginia,_May_11,_2026_-_30.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

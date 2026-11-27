@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:29.998Z",
+  "generatedAt": "2026-11-27T17:53:21.115Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -164,7 +164,7 @@
     },
     {
       "role": "era",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "시대 배경",
       "body": [
         {
@@ -179,6 +179,15 @@
       ],
       "notes": "- 백두산함은 1949년 10월 17일 해군 장병과 가족들이 모은 성금과 정부 지원금으로 사들인 대한민국 해군 최초의 전투함이다(국가보훈처 2021년 6월 공적자료). 6·25 당시 해군 전체 전력은 함정 37척, 병력 6천여 명이었다(한국민족문화대백과사전 「국군」).\n- 북한은 개전과 동시에 동해안 여러 곳에 상륙을 시도했다. 1,000톤급 무장수송선이 무장병력 600여 명을 태우고 부산 쪽으로 내려왔다(국가보훈처 2019·2021 공적자료).\n- 부산은 유엔군 병력과 물자가 들어올 유일한 대형 항구였다. 이곳에 적 부대가 상륙했다면 전쟁의 흐름이 달라질 수 있었다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/baekdusan-crew/01-photo.jpg",
+        "width": 500,
+        "height": 627,
+        "alt": "1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).",
+        "caption": "1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).",
+        "credit": "Official U.S. Navy Photograph, from th… · CC0",
+        "kind": "photo"
+      },
       "script": {
         "text": "먼저 백두산함 용사들의 시대 배경부터 보겠습니다. 백두산함은 1949년 10월 17일 해군 장병과 가족들이 모은 성금과 정부 지원금으로 사들인 대한민국 해군 최초의 전투함입니다. 6·25 당시 해군 전체 전력은 함정 37척, 병력 6천여 명이었습니다. 북한은 개전과 동시에 동해안 여러 곳에 상륙을 시도했습니다. 1,000톤급 무장수송선이 무장병력 600여 명을 태우고 부산 쪽으로 내려왔습니다. 부산은 유엔군 병력과 물자가 들어올 유일한 대형 항구였습니다. 이곳에 적 부대가 상륙했다면 전쟁의 흐름이 달라질 수 있었습니다.",
         "minutes": 1.5,
@@ -709,12 +718,12 @@
       "notes": "- 대한해협 전승비: 해군이 1988년 12월 부산 중구 중앙공원에 세웠고, 2010년 전병익·김창학의 흉상을 함께 설치했다(국가보훈처 2021).\n- 함정 이름: 14번째 유도탄고속함을 '김창학함', 18번째 유도탄고속함을 '전병익함'으로 명명했다(국가보훈처 2021). 김창학함 창설식은 2013년 9월 6일 열렸다(「김창학」).\n- 백두산함 돛대: 1959년 퇴역한 백두산함의 돛대가 해군사관학교에 세워져 있으며, 2010년 국가등록문화재가 되었다(전투사 korea-strait-naval-battle, 국가유산청 정보).",
       "origin": "research",
       "image": {
-        "src": "img/research/baekdusan-crew/01-photo.jpg",
-        "width": 500,
-        "height": 627,
-        "alt": "1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).",
-        "caption": "1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).",
-        "credit": "Official U.S. Navy Photograph, from th… · CC0",
+        "src": "img/research/baekdusan-crew/02-photo.jpg",
+        "width": 1280,
+        "height": 995,
+        "alt": "대한해협해전에서 활약한 해군 백두산함(국방화보 2010).",
+        "caption": "대한해협해전에서 활약한 해군 백두산함(국방화보 2010).",
+        "credit": "대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0",
         "kind": "photo"
       },
       "script": {
@@ -1355,19 +1364,23 @@
       "title": "이미지 출처",
       "body": [
         {
+          "label": "1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).",
+          "text": "원본: Backduesan Aug1950 · Official U.S. Navy Photograph, from the collecti… · CC0 · https://commons.wikimedia.org/wiki/File:Backduesan_Aug1950.jpg"
+        },
+        {
           "label": "생애 연표",
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
           "label": "위치도(개념) — 대표 행적지: 사격 개시 위치 북위 34°56′·동경 129°30′",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(정책브리핑(국방일보 제공, 2010-06-18) 최권삼 국방부 군사편찬연구소 연구원 글의 사격 개시 위치(전투사 korea-strait-naval-battle 인용))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(정책브리핑(국방일보 제공, 2010-06-18) 최권삼 국방부 군사편찬연구소 연구원 글의 사격 개시 위치(전투사 「대한해협해전 (백두산함)」 인용))"
         },
         {
-          "label": "1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).",
-          "text": "원본: Backduesan Aug1950 · Official U.S. Navy Photograph, from the collecti… · CC0 · https://commons.wikimedia.org/wiki/File:Backduesan_Aug1950.jpg"
+          "label": "대한해협해전에서 활약한 해군 백두산함(국방화보 2010).",
+          "text": "원본: 해군 백두산함 (7445948938) · 대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:해군_백두산함_(7445948938).jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 사격 개시 위치 북위 34°56′·동경 129°30′: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(정책브리핑(국방일보 제공, 2010-06-18) 최권삼 국방부 군사편찬연구소 연구원 글의 사격 개시 위치(전투사 korea-strait-naval-battle 인용))\n- 1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).: 원본: Backduesan Aug1950 · Official U.S. Navy Photograph, from the collecti… · CC0 · https://commons.wikimedia.org/wiki/File:Backduesan_Aug1950.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1950년 3월 하와이에서 무장을 갖추는 백두산함(PC-701)(미 해군 공식 사진).: 원본: Backduesan Aug1950 · Official U.S. Navy Photograph, from the collecti… · CC0 · https://commons.wikimedia.org/wiki/File:Backduesan_Aug1950.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 사격 개시 위치 북위 34°56′·동경 129°30′: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(정책브리핑(국방일보 제공, 2010-06-18) 최권삼 국방부 군사편찬연구소 연구원 글의 사격 개시 위치(전투사 「대한해협해전 (백두산함)」 인용))\n- 대한해협해전에서 활약한 해군 백두산함(국방화보 2010).: 원본: 해군 백두산함 (7445948938) · 대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:해군_백두산함_(7445948938).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

@@ -24,7 +24,7 @@
   ],
   "living": true,
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.937Z",
+  "generatedAt": "2026-11-27T17:50:09.432Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -348,13 +348,13 @@
       "notes": "- 기습(1973년 10월 6일 14시): 시리아 항공기 공습과 50분간의 포격 뒤 시리아 3개 보병사단이 정전선(퍼플 라인)을 넘었다. 카할라니의 대대는 북부 헤르모니트~부스터 능선 사이를 맡았다.",
       "origin": "research",
       "image": {
-        "src": "img/research/avigdor-kahalani/02-centurion-golan-1973.jpg",
-        "width": 1280,
-        "height": 830,
-        "alt": "1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차. 카할라니의 제77대대가 이 전차로 싸웠다(CC BY 4.0).",
-        "caption": "1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차.",
-        "credit": "Israel Press and Photo Agency (I.P.P.A… · CC BY 4.0",
-        "kind": "photo"
+        "src": "img/research/avigdor-kahalani/04-golan-theater-map.jpg",
+        "width": 960,
+        "height": 734,
+        "alt": "욤키푸르 전쟁 골란고원 전역 상황도(미 육군사관학교 역사학과 지도, 퍼블릭 도메인).",
+        "caption": "욤키푸르 전쟁 골란고원 전역 상황도.",
+        "credit": "Department of History, U.S. Military A… · 퍼블릭 도메인",
+        "kind": "map"
       },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 기습(1973년 10월 6일 14시)입니다. 시리아 항공기 공습과 50분간의 포격 뒤 시리아 3개 보병사단이 정전선(퍼플 라인)을 넘었습니다. 카할라니의 대대는 북부 헤르모니트~부스터 능선 사이를 맡았습니다.",
@@ -481,7 +481,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 4 · \"다시 올라간다\"",
       "body": [
         {
@@ -490,15 +490,6 @@
       ],
       "notes": "- \"다시 올라간다\": 카할라니는 무전으로 흩어진 전차들을 불러 모아 다시 램프로 올라가 쏘게 했다. 물러서려는 전차장들에게 그는 \"여기 겁쟁이가 있나?\"라고 다그쳤다고 회고했다(Ynetnews 인터뷰 제목 — 전투 자료 출처, [원문 대조 필요]).",
       "origin": "research",
-      "image": {
-        "src": "img/research/avigdor-kahalani/04-golan-theater-map.jpg",
-        "width": 960,
-        "height": 734,
-        "alt": "욤키푸르 전쟁 골란고원 전역 상황도(미 육군사관학교 역사학과 지도, 퍼블릭 도메인).",
-        "caption": "욤키푸르 전쟁 골란고원 전역 상황도.",
-        "credit": "Department of History, U.S. Military A… · 퍼블릭 도메인",
-        "kind": "map"
-      },
       "script": {
         "text": "네 번째 순간, \"다시 올라간다\"입니다. 카할라니는 무전으로 흩어진 전차들을 불러 모아 다시 램프로 올라가 쏘게 했습니다. 물러서려는 전차장들에게 그는 \"여기 겁쟁이가 있나?\"라고 다그쳤다고 회고했습니다.",
         "minutes": 1,
@@ -566,7 +557,7 @@
     },
     {
       "role": "moment",
-      "layout": "text",
+      "layout": "image-side",
       "title": "결정적 순간 6 · 결과",
       "body": [
         {
@@ -575,6 +566,15 @@
       ],
       "notes": "- 결과: 시리아군은 퇴각했고 10월 10일 정전선 밖으로 밀려났다. 사단장 에이탄은 무전으로 \"너희가 이스라엘 국민을 구했다\"고 했고, 여단장 벤갈은 카할라니에게 \"당신이 이스라엘 국민의 진정한 구원자\"라고 말했다고 전한다(전투 자료). 카할라니는 이스라엘 최고 무공훈장인 용맹훈장을 받았다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/avigdor-kahalani/02-centurion-golan-1973.jpg",
+        "width": 1280,
+        "height": 830,
+        "alt": "1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차. 카할라니의 제77대대가 이 전차로 싸웠다(CC BY 4.0).",
+        "caption": "1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차.",
+        "credit": "Israel Press and Photo Agency (I.P.P.A… · CC BY 4.0",
+        "kind": "photo"
+      },
       "script": {
         "text": "여섯 번째 순간, 결과입니다. 시리아군은 퇴각했고 10월 10일 정전선 밖으로 밀려났습니다. 사단장 에이탄은 무전으로 \"너희가 이스라엘 국민을 구했다\"고 했고, 여단장 벤갈은 카할라니에게 \"당신이 이스라엘 국민의 진정한 구원자\"라고 말했다고 전합니다. 카할라니는 이스라엘 최고 무공훈장인 용맹훈장을 받았습니다.",
         "minutes": 1,
@@ -1388,23 +1388,23 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차.",
-          "text": "원본: 골란고원의 이스라엘군 센추리온 전차(1973-10-11) · Israel Press and Photo Agency (I.P.P.A.) photogr… · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Israeli_Centurion_Tank_with_Turret_Traversed_During_Yom_Kippur_War,_11_October_1973.jpg"
+          "label": "욤키푸르 전쟁 골란고원 전역 상황도.",
+          "text": "원본: 1973년 골란고원 전역 지도 · Department of History, U.S. Military Academy. Se… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1973_Yom_Kippur_War_-_Golan_heights_theater.jpg"
         },
         {
           "label": "위치도(개념) — 대표 행적지: 골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡'",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡' — research/battles/53-golan-heights-1973.md 와 같은 기준(지도상 근사값))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡' — 「욤키푸르 전쟁 골란고원 방어전」 전투사 자료 와 같은 기준(지도상 근사값))"
         },
         {
           "label": "1973년 10월 개전 초 골란고원으로 진입하는 시리아군 전차·장갑차 행렬(퍼블릭 도메인).",
           "text": "원본: 골란고원으로 밀려드는 시리아 기갑 행렬(1973-10) · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Column_of_Syrian_tanks_and_armored_vehicles_invades_Golan_Heights_in_the_beginning_of_the_Yom_Kippur_war,_1973.jpg"
         },
         {
-          "label": "욤키푸르 전쟁 골란고원 전역 상황도.",
-          "text": "원본: 1973년 골란고원 전역 지도 · Department of History, U.S. Military Academy. Se… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1973_Yom_Kippur_War_-_Golan_heights_theater.jpg"
+          "label": "1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차.",
+          "text": "원본: 골란고원의 이스라엘군 센추리온 전차(1973-10-11) · Israel Press and Photo Agency (I.P.P.A.) photogr… · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Israeli_Centurion_Tank_with_Turret_Traversed_During_Yom_Kippur_War,_11_October_1973.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1973년 욤키푸르 전쟁 중 골란고원의 제7기갑여단 제77전차대대장 아비그도르 카할라니 중령.: 원본: 욤키푸르 전쟁 중의 카할라니 중령(1973) · Bamahane photographer · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Avigdor_Kahalani_during_the_Yom_kippur_War,_1973.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차.: 원본: 골란고원의 이스라엘군 센추리온 전차(1973-10-11) · Israel Press and Photo Agency (I.P.P.A.) photogr… · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Israeli_Centurion_Tank_with_Turret_Traversed_During_Yom_Kippur_War,_11_October_1973.jpg\n- 위치도(개념) — 대표 행적지: 골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡': 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡' — research/battles/53-golan-heights-1973.md 와 같은 기준(지도상 근사값))\n- 1973년 10월 개전 초 골란고원으로 진입하는 시리아군 전차·장갑차 행렬(퍼블릭 도메인).: 원본: 골란고원으로 밀려드는 시리아 기갑 행렬(1973-10) · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Column_of_Syrian_tanks_and_armored_vehicles_invades_Golan_Heights_in_the_beginning_of_the_Yom_Kippur_war,_1973.jpg\n- 욤키푸르 전쟁 골란고원 전역 상황도.: 원본: 1973년 골란고원 전역 지도 · Department of History, U.S. Military Academy. Se… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1973_Yom_Kippur_War_-_Golan_heights_theater.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1973년 욤키푸르 전쟁 중 골란고원의 제7기갑여단 제77전차대대장 아비그도르 카할라니 중령.: 원본: 욤키푸르 전쟁 중의 카할라니 중령(1973) · Bamahane photographer · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Avigdor_Kahalani_during_the_Yom_kippur_War,_1973.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 욤키푸르 전쟁 골란고원 전역 상황도.: 원본: 1973년 골란고원 전역 지도 · Department of History, U.S. Military Academy. Se… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1973_Yom_Kippur_War_-_Golan_heights_theater.jpg\n- 위치도(개념) — 대표 행적지: 골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡': 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡' — 「욤키푸르 전쟁 골란고원 방어전」 전투사 자료 와 같은 기준(지도상 근사값))\n- 1973년 10월 개전 초 골란고원으로 진입하는 시리아군 전차·장갑차 행렬(퍼블릭 도메인).: 원본: 골란고원으로 밀려드는 시리아 기갑 행렬(1973-10) · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Column_of_Syrian_tanks_and_armored_vehicles_invades_Golan_Heights_in_the_beginning_of_the_Yom_Kippur_war,_1973.jpg\n- 1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차.: 원본: 골란고원의 이스라엘군 센추리온 전차(1973-10-11) · Israel Press and Photo Agency (I.P.P.A.) photogr… · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Israeli_Centurion_Tank_with_Turret_Traversed_During_Yom_Kippur_War,_11_October_1973.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

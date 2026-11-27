@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.353Z",
+  "generatedAt": "2026-11-27T17:53:21.340Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -206,7 +206,7 @@
     },
     {
       "role": "era",
-      "layout": "image-side",
+      "layout": "bullets",
       "title": "시대 배경",
       "body": [
         {
@@ -218,15 +218,6 @@
       ],
       "notes": "- 1972년 봄, 북베트남군은 대공세를 펼쳤다. 안케 계곡은 베트남을 남북으로 가르는 안남산맥의 지맥으로, 해발 600m 정도지만 산세가 험한 전략 요충지였다. 중부 고원지대를 동서로 가르는 19번 도로가 지나는 곳이었다(한국민족문화대백과사전 「임동춘」).\n- 1972년 4월 11일 맹호부대 기갑연대는 파월 이래 처음으로 월맹 정규군 제3사단 12연대와 치열한 공방전을 벌였다. 적은 연대 병력의 3분의 1을 잃으면서도 저항을 계속했다(백과사전).",
       "origin": "research",
-      "image": {
-        "src": "img/research/lim-dong-chun/03-photo.jpg",
-        "width": 1280,
-        "height": 1012,
-        "alt": "맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습(미 육군 사진, 퍼블릭 도메인).",
-        "caption": "관련 사진: 맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습.",
-        "credit": "NARA photo 111-CCV-534-CC50886 by SP5 … · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "먼저 임동춘의 시대 배경부터 보겠습니다. 1972년 봄, 북베트남군은 대공세를 펼쳤습니다. 안케 계곡은 베트남을 남북으로 가르는 안남산맥의 지맥으로, 해발 600m 정도지만 산세가 험한 전략 요충지였습니다. 중부 고원지대를 동서로 가르는 19번 도로가 지나는 곳이었습니다. 1972년 4월 11일 맹호부대 기갑연대는 파월 이래 처음으로 월맹 정규군 제3사단 12연대와 치열한 공방전을 벌였습니다. 적은 연대 병력의 3분의 1을 잃으면서도 저항을 계속했습니다.",
         "minutes": 1.5,
@@ -288,7 +279,7 @@
     },
     {
       "role": "life",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "생애",
       "body": [
         {
@@ -303,6 +294,15 @@
       ],
       "notes": "- 전라북도 김제군 부량면 금강리에서 태어났다(백과사전). 출생일은 위키백과가 1949년 7월 19일로 적는다 [확인 필요: 공훈록 원문].\n- 1969년 갑종간부후보생 제230기로 임관했다. 230기는 1950년부터 이어진 갑종장교 과정의 마지막 기수다(육군 보도자료 2006·2007).\n- 위키백과는 그가 제20사단 소대장, 제2하사관학교 교관을 거쳐 1971년 7월 수도사단(맹호부대) 기갑연대 제2중대 제1소대장으로 베트남에서 근무했다고 적는다 [확인 필요]. 1972년 전투 당시 계급은 중위였다(백과사전).",
       "origin": "research",
+      "image": {
+        "src": "img/research/lim-dong-chun/02-photo.jpg",
+        "width": 1280,
+        "height": 983,
+        "alt": "베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진). 임동춘 중위가 속한 맹호부대의 주둔 환경을 보여 주는 자료 사진이다.",
+        "caption": "관련 사진: 베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진).",
+        "credit": "NARA photo 111-CCV-534-CC50873 by SP5 … · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "임동춘의 생애를 따라가 보겠습니다. 전라북도 김제군 부량면 금강리에서 태어났습니다. 출생일은 위키백과가 1949년 7월 19일로 적습니다. [확인 필요] 1969년 갑종간부후보생 제230기로 임관했습니다. 230기는 1950년부터 이어진 갑종장교 과정의 마지막 기수입니다. 위키백과는 그가 제20사단 소대장, 제2하사관학교 교관을 거쳐 1971년 7월 수도사단(맹호부대) 기갑연대 제2중대 제1소대장으로 베트남에서 근무했다고 적습니다. [확인 필요] 1972년 전투 당시 계급은 중위였습니다.",
         "minutes": 1.5,
@@ -338,10 +338,6 @@
         {
           "label": "대표 행적지",
           "text": "베트남 지아라이성 안케 고개"
-        },
-        {
-          "label": "위치 설명",
-          "text": "베트남 지아라이성 안케 고개 일대 지도상 대략값 — 638고지의 정확한 좌표는 공개 자료로 확인하지 못함"
         }
       ],
       "notes": "위치도(개념): 베트남 지아라이성 안케 고개\n좌표 근거: 베트남 지아라이성 안케 고개(An Khê Pass, 19번 도로) 일대 지도상 대략값 — 638고지의 정확한 좌표는 공개 자료로 확인하지 못함",
@@ -356,7 +352,7 @@
         "kind": "generated-map"
       },
       "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 베트남 지아라이성 안케 고개입니다. 베트남 지아라이성 안케 고개 일대 지도상 대략값 — 638고지의 정확한 좌표는 공개 자료로 확인하지 못함입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
+        "text": "지도를 보겠습니다. 표시한 곳은 베트남 지아라이성 안케 고개입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
         "minutes": 1.5,
         "cues": [
           "지도에서 지점을 가리키며 설명",
@@ -666,12 +662,12 @@
       "notes": "- 맹호부대 기갑연대 제2대대 제2중대 제1소대원: 소대장과 함께 638고지를 오른 장병들. 개인 명단은 공개 자료로 확인하지 못했다 [확인 필요].\n- 제2중대장·분대장들: 4차 공격에서 지휘 위치를 한 단계씩 앞당겨 함께 돌격했다(백과사전).\n- 갑종장교 동기·선배들: 갑종장교는 1950~1969년 4만 5천여 명이 배출되어 6·25전쟁과 베트남전에서 1,660명이 전사했다(육군 보도자료 2007). 그는 그 마지막 기수였다.",
       "origin": "research",
       "image": {
-        "src": "img/research/lim-dong-chun/02-photo.jpg",
+        "src": "img/research/lim-dong-chun/03-photo.jpg",
         "width": 1280,
-        "height": 983,
-        "alt": "베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진). 임동춘 중위가 속한 맹호부대의 주둔 환경을 보여 주는 자료 사진이다.",
-        "caption": "관련 사진: 베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진).",
-        "credit": "NARA photo 111-CCV-534-CC50873 by SP5 … · 퍼블릭 도메인",
+        "height": 1012,
+        "alt": "맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습(미 육군 사진, 퍼블릭 도메인).",
+        "caption": "관련 사진: 맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습.",
+        "credit": "NARA photo 111-CCV-534-CC50886 by SP5 … · 퍼블릭 도메인",
         "kind": "photo"
       },
       "script": {
@@ -1347,23 +1343,23 @@
           "text": "원본: 임동춘 대위 · War Memorial of Korea Open Archives · KOGL Type 1 · https://commons.wikimedia.org/wiki/File:임동춘_대위.jpg"
         },
         {
-          "label": "관련 사진: 맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습.",
-          "text": "원본: 맹호부대 사단장의 연대 방문(1968.8) · NARA photo 111-CCV-534-CC50886 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_CO,_August_1968.jpg"
-        },
-        {
           "label": "생애 연표",
           "text": "연구 자료 timeline 기준(생성 도표)"
+        },
+        {
+          "label": "관련 사진: 베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진).",
+          "text": "원본: 퀴논 부근 맹호부대 기지(1968.8) · NARA photo 111-CCV-534-CC50873 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_base_camp_2,_Qui_Nhon,_August_1968.jpg"
         },
         {
           "label": "위치도(개념) — 대표 행적지: 베트남 지아라이성 안케 고개",
           "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(베트남 지아라이성 안케 고개(An Khê Pass, 19번 도로) 일대 지도상 대략값 — 638고지의 정확한 좌표는 공개 자료로 확인하지 못함 [확인 필요])"
         },
         {
-          "label": "관련 사진: 베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진).",
-          "text": "원본: 퀴논 부근 맹호부대 기지(1968.8) · NARA photo 111-CCV-534-CC50873 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_base_camp_2,_Qui_Nhon,_August_1968.jpg"
+          "label": "관련 사진: 맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습.",
+          "text": "원본: 맹호부대 사단장의 연대 방문(1968.8) · NARA photo 111-CCV-534-CC50886 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_CO,_August_1968.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 안케패스 전투에서 전사한 임동춘 대위의 초상(공공누리 제1유형).: 원본: 임동춘 대위 · War Memorial of Korea Open Archives · KOGL Type 1 · https://commons.wikimedia.org/wiki/File:임동춘_대위.jpg\n- 관련 사진: 맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습.: 원본: 맹호부대 사단장의 연대 방문(1968.8) · NARA photo 111-CCV-534-CC50886 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_CO,_August_1968.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 베트남 지아라이성 안케 고개: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(베트남 지아라이성 안케 고개(An Khê Pass, 19번 도로) 일대 지도상 대략값 — 638고지의 정확한 좌표는 공개 자료로 확인하지 못함 [확인 필요])\n- 관련 사진: 베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진).: 원본: 퀴논 부근 맹호부대 기지(1968.8) · NARA photo 111-CCV-534-CC50873 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_base_camp_2,_Qui_Nhon,_August_1968.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 안케패스 전투에서 전사한 임동춘 대위의 초상(공공누리 제1유형).: 원본: 임동춘 대위 · War Memorial of Korea Open Archives · KOGL Type 1 · https://commons.wikimedia.org/wiki/File:임동춘_대위.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 관련 사진: 베트남 퀴논 부근 맹호부대(수도사단) 기지의 항공사진(미 육군 사진).: 원본: 퀴논 부근 맹호부대 기지(1968.8) · NARA photo 111-CCV-534-CC50873 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_base_camp_2,_Qui_Nhon,_August_1968.jpg\n- 위치도(개념) — 대표 행적지: 베트남 지아라이성 안케 고개: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(베트남 지아라이성 안케 고개(An Khê Pass, 19번 도로) 일대 지도상 대략값 — 638고지의 정확한 좌표는 공개 자료로 확인하지 못함 [확인 필요])\n- 관련 사진: 맹호부대 사단장이 헬기로 예하 연대를 방문하는 모습.: 원본: 맹호부대 사단장의 연대 방문(1968.8) · NARA photo 111-CCV-534-CC50886 by SP5 Dennis D. … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Tiger_Division_CO,_August_1968.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

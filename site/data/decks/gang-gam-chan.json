@@ -22,7 +22,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.184Z",
+  "generatedAt": "2026-11-27T17:50:38.100Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -424,10 +424,6 @@
         {
           "label": "대표 행적지",
           "text": "귀주(구주)=평북 구성"
-        },
-        {
-          "label": "위치 설명",
-          "text": "귀주(구주)=평북 구성 일대 근사값 — 전투사 gwiju와 같은 값"
         }
       ],
       "notes": "위치도(개념): 귀주(구주)=평북 구성\n좌표 근거: 귀주(구주)=평북 구성 일대 근사값 — 전투사 「귀주대첩(구주대첩)」와 같은 값",
@@ -442,7 +438,7 @@
         "kind": "generated-map"
       },
       "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 귀주(구주)=평북 구성입니다. 귀주(구주)=평북 구성 일대 근사값 — 전투사 gwiju와 같은 값입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
+        "text": "지도를 보겠습니다. 표시한 곳은 귀주(구주)=평북 구성입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
         "minutes": 1,
         "cues": [
           "지도에서 지점을 가리키며 설명",
@@ -1364,14 +1360,14 @@
         },
         {
           "label": "위치도(개념) — 대표 행적지: 귀주(구주)=평북 구성",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 gwiju의 좌표(한국민족문화대백과사전 '구주대첩'의 비정을 지도에 옮긴 근사값))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「귀주대첩(구주대첩)」의 좌표(한국민족문화대백과사전 '구주대첩'의 비정을 지도에 옮긴 근사값))"
         },
         {
           "label": "1019년 2월 강감찬이 거란군을 크게 무찌른 귀주대첩 기록화(공공누리 제1유형).",
           "text": "원본: Documentary painting of the Battle of Kwiju · War Memorial of Korea Open Archives · KOGL Type 1 · https://commons.wikimedia.org/wiki/File:Documentary_painting_of_the_Battle_of_Kwiju.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 『초등대한역사』(1908)에 실린 현종과 강감찬 삽화.: 원본: 초등대한역사 제3편 2 · Original: Jeong Inho Transcription: History Net,… · CC-PD-Mark · https://commons.wikimedia.org/wiki/File:초등대한역사_제3편_2.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 고려와 거란(요)의 영역과 전쟁 지도.: 원본: Goryeo–Khitan Liao War · 玖巧仔 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Goryeo–Khitan_Liao_War.png\n- 위치도(개념) — 대표 행적지: 귀주(구주)=평북 구성: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 gwiju의 좌표(한국민족문화대백과사전 '구주대첩'의 비정을 지도에 옮긴 근사값))\n- 1019년 2월 강감찬이 거란군을 크게 무찌른 귀주대첩 기록화(공공누리 제1유형).: 원본: Documentary painting of the Battle of Kwiju · War Memorial of Korea Open Archives · KOGL Type 1 · https://commons.wikimedia.org/wiki/File:Documentary_painting_of_the_Battle_of_Kwiju.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 『초등대한역사』(1908)에 실린 현종과 강감찬 삽화.: 원본: 초등대한역사 제3편 2 · Original: Jeong Inho Transcription: History Net,… · CC-PD-Mark · https://commons.wikimedia.org/wiki/File:초등대한역사_제3편_2.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 고려와 거란(요)의 영역과 전쟁 지도.: 원본: Goryeo–Khitan Liao War · 玖巧仔 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Goryeo–Khitan_Liao_War.png\n- 위치도(개념) — 대표 행적지: 귀주(구주)=평북 구성: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「귀주대첩(구주대첩)」의 좌표(한국민족문화대백과사전 '구주대첩'의 비정을 지도에 옮긴 근사값))\n- 1019년 2월 강감찬이 거란군을 크게 무찌른 귀주대첩 기록화(공공누리 제1유형).: 원본: Documentary painting of the Battle of Kwiju · War Memorial of Korea Open Archives · KOGL Type 1 · https://commons.wikimedia.org/wiki/File:Documentary_painting_of_the_Battle_of_Kwiju.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

@@ -23,7 +23,7 @@
     "공군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.602Z",
+  "generatedAt": "2026-11-27T17:53:21.495Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -237,7 +237,7 @@
     },
     {
       "role": "life",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "생애",
       "body": [
         {
@@ -252,6 +252,15 @@
       ],
       "notes": "- 1993년에 태어났다(언론 보도 [확인 필요]). 공군 조종사가 되어 제10전투비행단에서 F-5E를 몰았다(현충일 추념사 2022, 국방부 브리핑).\n- 2021년 11월 호국훈련 유공 표창을 받을 만큼 성실한 조종사였고, 공군은 그를 \"하늘을 사랑했던 모범적 군인\"으로 소개했다(언론 보도 — 검색 요약 [확인 필요: 공군 발표 원문]).\n- 출신(공군사관학교 등)·기수는 공식 원문으로 확인하지 못했다 [확인 필요].",
       "origin": "research",
+      "image": {
+        "src": "img/research/shim-jeong-min/01-photo.jpg",
+        "width": 1280,
+        "height": 853,
+        "alt": "대한민국 공군 F-5 계열 전투기(국방화보, 2011년 1월). 심정민 소령이 몰았던 F-5E와 같은 계열의 전투기다.",
+        "caption": "관련 사진: 대한민국 공군 F-5 계열 전투기(국방화보, 2011년 1월).",
+        "credit": "대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0",
+        "kind": "photo"
+      },
       "script": {
         "text": "심정민의 생애를 따라가 보겠습니다. 1993년에 태어났습니다. [확인 필요] 공군 조종사가 되어 제10전투비행단에서 F-5E를 몰았습니다(국방부 브리핑). 2021년 11월 호국훈련 유공 표창을 받을 만큼 성실한 조종사였고, 공군은 그를 \"하늘을 사랑했던 모범적 군인\"으로 소개했습니다. [확인 필요] 출신(공군사관학교 등)·기수는 공식 원문으로 확인하지 못했습니다. [확인 필요]",
         "minutes": 1.5,
@@ -292,12 +301,12 @@
       "notes": "- 2022년 1월 11일 오후, 이륙: 그는 F-5E를 몰고 수원기지를 이륙했다(언론 보도).",
       "origin": "research",
       "image": {
-        "src": "img/research/shim-jeong-min/01-photo.jpg",
+        "src": "img/research/shim-jeong-min/02-photo.jpg",
         "width": 1280,
-        "height": 853,
-        "alt": "대한민국 공군 F-5 계열 전투기(국방화보, 2011년 1월). 심정민 소령이 몰았던 F-5E와 같은 계열의 전투기다.",
-        "caption": "관련 사진: 대한민국 공군 F-5 계열 전투기(국방화보, 2011년 1월).",
-        "credit": "대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0",
+        "height": 835,
+        "alt": "노스롭 F-5E 타이거 II 전투기(미 공군 국립박물관 사진, 퍼블릭 도메인).",
+        "caption": "관련 사진: 노스롭 F-5E 타이거 II 전투기.",
+        "credit": "U.S. Air Force (National Museum of the… · 퍼블릭 도메인",
         "kind": "photo"
       },
       "script": {
@@ -329,7 +338,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 2 · 이상 발생",
       "body": [
         {
@@ -338,15 +347,6 @@
       ],
       "notes": "- 이상 발생: 이륙 후 상승 중 좌우 엔진 화재경고등이 켜지고 기수가 급강하했다고 공군은 밝혔다(언론 보도 — 공군 발표 인용).",
       "origin": "research",
-      "image": {
-        "src": "img/research/shim-jeong-min/02-photo.jpg",
-        "width": 1280,
-        "height": 835,
-        "alt": "노스롭 F-5E 타이거 II 전투기(미 공군 국립박물관 사진, 퍼블릭 도메인).",
-        "caption": "관련 사진: 노스롭 F-5E 타이거 II 전투기.",
-        "credit": "U.S. Air Force (National Museum of the… · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "두 번째 순간, 이상 발생입니다. 이륙 후 상승 중 좌우 엔진 화재경고등이 켜지고 기수가 급강하했다고 공군은 밝혔습니다.",
         "minutes": 1,

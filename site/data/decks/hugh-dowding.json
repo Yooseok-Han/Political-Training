@@ -23,7 +23,7 @@
     "공군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.907Z",
+  "generatedAt": "2026-11-27T17:53:40.782Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -249,7 +249,7 @@
     },
     {
       "role": "life",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "생애 (1/2)",
       "body": [
         {
@@ -267,6 +267,15 @@
       ],
       "notes": "- 성장·임관: 1882년 스코틀랜드 모펏에서 태어나 울리치 왕립육군사관학교를 나와 1900년 포병 장교가 되었다.\n- 조종사가 되다: 1차대전 직전 비행을 배워 왕립항공대에 들어갔고, 서부전선에서 조종사와 비행대대장으로 싸웠다. 부하들은 그를 '냉정하고 다가가기 어렵지만 유능한' 지휘관으로 기억했다.\n- 기술의 후원자: 1930년대 공군 보급·연구 책임자로 레이더의 가능성을 일찍 알아보고 개발을 밀어주었고, 8정 기관총을 단 단엽 전투기(허리케인·스핏파이어) 도입에도 힘썼다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/hugh-dowding/02-chain-home-radar.jpg",
+        "width": 1280,
+        "height": 979,
+        "alt": "다우딩 시스템의 눈이 된 체인 홈 레이더 기지(서식스 폴링, 1945년 IWM 사진 CH15173).",
+        "caption": "다우딩 시스템의 눈이 된 체인 홈 레이더 기지.",
+        "credit": "Royal Air Force official photographer · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "휴 다우딩의 생애를 따라가 보겠습니다. 먼저 성장·임관입니다. 1882년 스코틀랜드 모펏에서 태어나 울리치 왕립육군사관학교를 나와 1900년 포병 장교가 되었습니다. 다음으로 조종사가 되입니다. 1차대전 직전 비행을 배워 왕립항공대에 들어갔고, 서부전선에서 조종사와 비행대대장으로 싸웠습니다. 부하들은 그를 '냉정하고 다가가기 어렵지만 유능한' 지휘관으로 기억했습니다. 마지막으로 기술의 후원자입니다. 1930년대 공군 보급·연구 책임자로 레이더의 가능성을 일찍 알아보고 개발을 밀어주었고, 8정 기관총을 단 단엽 전투기(허리케인·스핏파이어) 도입에도 힘썼습니다.",
         "minutes": 1.5,
@@ -387,25 +396,16 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 2 · 전력을 지키는 용기",
       "body": [
         {
           "label": "1940년 5월 15~16일",
-          "text": "프랑스 전선에 전투기 대대를 계속 보내면서 본토 전투기 대대가 52개에서 36개로 줄었다."
+          "text": "프랑스 전선에 전투기 대대를 계속 보내면서 본토 전투기 대대가 52개에서 36개로 줄었다. 그는 처칠이 있는 회의에서 반대 의견을 밝히고, 이튿날 공군부에 \"본토 방어 전력이 빠져나가면 프랑스에서의 패배가 이 나라의 완전하고 돌이킬 수 없는 패배로 이어질 것\"이라는 취지의 편지를 보냈다[원문 대조 필요: 영국 국립기록원 소장 편지]."
         }
       ],
       "notes": "- 전력을 지키는 용기(1940년 5월 15~16일): 프랑스 전선에 전투기 대대를 계속 보내면서 본토 전투기 대대가 52개에서 36개로 줄었다. 그는 처칠이 있는 회의에서 반대 의견을 밝히고, 이튿날 공군부에 \"본토 방어 전력이 빠져나가면 프랑스에서의 패배가 이 나라의 완전하고 돌이킬 수 없는 패배로 이어질 것\"이라는 취지의 편지를 보냈다[원문 대조 필요: 영국 국립기록원 소장 편지].",
       "origin": "research",
-      "image": {
-        "src": "img/research/hugh-dowding/03-sector-ops-room-duxford.jpg",
-        "width": 1280,
-        "height": 938,
-        "alt": "1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드). 레이더·관측대 정보를 지도 위에 표시하고 전투기를 유도했다(IWM 사진 CH1401).",
-        "caption": "1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드).",
-        "credit": "Stanley Arthur Devon · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "두 번째 순간, 전력을 지키는 용기(1940년 5월 15~16일)입니다. 프랑스 전선에 전투기 대대를 계속 보내면서 본토 전투기 대대가 52개에서 36개로 줄었습니다. 그는 처칠이 있는 회의에서 반대 의견을 밝히고, 이튿날 공군부에 \"본토 방어 전력이 빠져나가면 프랑스에서의 패배가 이 나라의 완전하고 돌이킬 수 없는 패배로 이어질 것\"이라는 취지의 편지를 보냈다[원문 대조 필요: 영국 국립기록원 소장 편지].",
         "minutes": 1,
@@ -435,7 +435,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 3 · 됭케르크",
       "body": [
         {
@@ -445,15 +445,6 @@
       ],
       "notes": "- 됭케르크(1940년 5~6월): 제11비행단장 키스 파크와 함께 영국 원정군 철수를 위한 공중 엄호를 조직하면서도 본토 방어 전력은 남겨 두었다.",
       "origin": "research",
-      "image": {
-        "src": "img/research/hugh-dowding/04-pilot-scramble.jpg",
-        "width": 1280,
-        "height": 930,
-        "alt": "영국 본토 항공전 중 전투기로 달려가는 조종사(영국 정부 사진, 퍼블릭 도메인).",
-        "caption": "영국 본토 항공전 중 전투기로 달려가는 조종사.",
-        "credit": "Official photographer · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "세 번째 순간, 됭케르크(1940년 5~6월)입니다. 제11비행단장 키스 파크와 함께 영국 원정군 철수를 위한 공중 엄호를 조직하면서도 본토 방어 전력은 남겨 두었습니다.",
         "minutes": 1,
@@ -483,7 +474,7 @@
     },
     {
       "role": "moment",
-      "layout": "text",
+      "layout": "image-side",
       "title": "결정적 순간 4 · 소모전 관리",
       "body": [
         {
@@ -493,6 +484,15 @@
       ],
       "notes": "- 소모전 관리(1940년 7~9월): 그는 한 번에 모든 전투기를 던지지 않고, 레이더 경보에 따라 필요한 곳에 필요한 만큼 출격시켰다. 독일 전투기의 항속거리 밖 비행장으로 부대를 돌려 쉬게 하고, 조종사·기체 손실을 매일 따져 버틸 수 있는 속도로 싸웠다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/hugh-dowding/04-pilot-scramble.jpg",
+        "width": 1280,
+        "height": 930,
+        "alt": "영국 본토 항공전 중 전투기로 달려가는 조종사(영국 정부 사진, 퍼블릭 도메인).",
+        "caption": "영국 본토 항공전 중 전투기로 달려가는 조종사.",
+        "credit": "Official photographer · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "네 번째 순간, 소모전 관리(1940년 7~9월)입니다. 그는 한 번에 모든 전투기를 던지지 않고, 레이더 경보에 따라 필요한 곳에 필요한 만큼 출격시켰습니다. 독일 전투기의 항속거리 밖 비행장으로 부대를 돌려 쉬게 하고, 조종사·기체 손실을 매일 따져 버틸 수 있는 속도로 싸웠습니다.",
         "minutes": 1,
@@ -522,7 +522,7 @@
     },
     {
       "role": "moment",
-      "layout": "text",
+      "layout": "image-side",
       "title": "결정적 순간 5 · 고비",
       "body": [
         {
@@ -532,6 +532,15 @@
       ],
       "notes": "- 고비(1940년 8월 말~9월 15일): 독일 공군이 비행장과 레이더 기지를 집중 공격하다 런던 폭격으로 목표를 바꾸자 전투기사령부는 숨을 돌렸다. 9월 15일 대규모 공습을 막아 낸 날은 지금 '영국 본토 항공전의 날'로 기린다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/hugh-dowding/03-sector-ops-room-duxford.jpg",
+        "width": 1280,
+        "height": 938,
+        "alt": "1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드). 레이더·관측대 정보를 지도 위에 표시하고 전투기를 유도했다(IWM 사진 CH1401).",
+        "caption": "1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드).",
+        "credit": "Stanley Arthur Devon · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "다섯 번째 순간, 고비(1940년 8월 말~9월 15일)입니다. 독일 공군이 비행장과 레이더 기지를 집중 공격하다 런던 폭격으로 목표를 바꾸자 전투기사령부는 숨을 돌렸습니다. 9월 15일 대규모 공습을 막아 낸 날은 지금 '영국 본토 항공전의 날'로 기립니다.",
         "minutes": 1,
@@ -638,7 +647,7 @@
     },
     {
       "role": "companions",
-      "layout": "image-side",
+      "layout": "person",
       "title": "함께한 사람들",
       "body": [
         {
@@ -664,15 +673,6 @@
       ],
       "notes": "- 영국 공군 전투기사령부: 제10·11·12·13비행단. '소수의 사람들(The Few)'로 불린 조종사 약 3,000명(영연방·폴란드·체코 등 외국 조종사 포함).\n- 키스 파크 공군 소장: 런던과 남동부를 맡은 제11비행단장. 다우딩의 방식을 현장에서 실행했다.\n- 트래퍼드 리맬러리 공군 소장: 제12비행단장. 대규모 편대('빅 윙')를 주장하며 다우딩·파크와 부딪혔다.\n- 레이더 과학자(로버트 왓슨와트 등)·왕립관측대·여성 보조공군(WAAF): 레이더 기지와 작전실을 지켰다. 다우딩 시스템은 이들 없이는 돌아가지 않았다.\n- 아들 데릭 다우딩: 그 자신도 전투기 조종사로 항공전에 참가했다.",
       "origin": "research",
-      "image": {
-        "src": "img/research/hugh-dowding/02-chain-home-radar.jpg",
-        "width": 1280,
-        "height": 979,
-        "alt": "다우딩 시스템의 눈이 된 체인 홈 레이더 기지(서식스 폴링, 1945년 IWM 사진 CH15173).",
-        "caption": "다우딩 시스템의 눈이 된 체인 홈 레이더 기지.",
-        "credit": "Royal Air Force official photographer · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "휴 다우딩과 함께한 사람들입니다. 영국 공군 전투기사령부입니다. 제10·11·12·13비행단입니다. '소수의 사람들'로 불린 조종사 약 3,000명(영연방·폴란드·체코 등 외국 조종사 포함)입니다. 키스 파크 공군 소장입니다. 런던과 남동부를 맡은 제11비행단장입니다. 다우딩의 방식을 현장에서 실행했습니다. 트래퍼드 리맬러리 공군 소장입니다. 제12비행단장입니다. 대규모 편대('빅 윙')를 주장하며 다우딩·파크와 부딪혔습니다. 레이더 과학자(로버트 왓슨와트 등)·왕립관측대·여성 보조공군입니다. 레이더 기지와 작전실을 지켰습니다. 다우딩 시스템은 이들 없이는 돌아가지 않았습니다. 아들 데릭 다우딩입니다. 그 자신도 전투기 조종사로 항공전에 참가했습니다.",
         "minutes": 2,
@@ -1400,27 +1400,27 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "위치도(개념) — 대표 행적지: 영국 런던 북서쪽 스탠모어 벤틀리 프라이어리",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(영국 런던 북서쪽 스탠모어 벤틀리 프라이어리(전투기사령부 사령부) 지도상 근사값 — 전투지 좌표는 research/battles/47-battle-of-britain.md [51.3, 0.5] 참고)"
+          "label": "다우딩 시스템의 눈이 된 체인 홈 레이더 기지.",
+          "text": "원본: 체인 홈 레이더 기지(서식스 폴링) · Royal Air Force official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Chain_Home_radar_installation_at_Poling,_Sussex,_1945._CH15173.jpg"
         },
         {
-          "label": "1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드).",
-          "text": "원본: 덕스퍼드 섹터 작전실(1940-09) · Stanley Arthur Devon · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Interior_of_RAF_Fighter_Command's_Sector_'G'_Operations_Room_at_Duxford,_Cambridgeshire,_September_1940._CH1401.jpg"
+          "label": "위치도(개념) — 대표 행적지: 영국 런던 북서쪽 스탠모어 벤틀리 프라이어리",
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(영국 런던 북서쪽 스탠모어 벤틀리 프라이어리(전투기사령부 사령부) 지도상 근사값 — 전투지 좌표는 「영국 본토 항공전」 전투사 자료 [51.3, 0.5] 참고)"
         },
         {
           "label": "영국 본토 항공전 중 전투기로 달려가는 조종사.",
           "text": "원본: 긴급 출격하는 영국 공군 조종사 · Official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Pilot_seen_running_to_fighter.jpg"
         },
         {
-          "label": "다우딩 시스템의 눈이 된 체인 홈 레이더 기지.",
-          "text": "원본: 체인 홈 레이더 기지(서식스 폴링) · Royal Air Force official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Chain_Home_radar_installation_at_Poling,_Sussex,_1945._CH15173.jpg"
+          "label": "1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드).",
+          "text": "원본: 덕스퍼드 섹터 작전실(1940-09) · Stanley Arthur Devon · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Interior_of_RAF_Fighter_Command's_Sector_'G'_Operations_Room_at_Duxford,_Cambridgeshire,_September_1940._CH1401.jpg"
         },
         {
           "label": "영국 본토 항공전 기념비(CC BY-SA 3.0).",
           "text": "원본: 영국 본토 항공전 기념비 · Skyden67 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Battle_of_Britain_Memorial.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 영국 공군 전투기사령부 사령관 휴 다우딩 공군 대장.: 원본: 휴 다우딩 공군 대장 · Ministry of Information official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Hugh_Dowding.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 영국 런던 북서쪽 스탠모어 벤틀리 프라이어리: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(영국 런던 북서쪽 스탠모어 벤틀리 프라이어리(전투기사령부 사령부) 지도상 근사값 — 전투지 좌표는 research/battles/47-battle-of-britain.md [51.3, 0.5] 참고)\n- 1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드).: 원본: 덕스퍼드 섹터 작전실(1940-09) · Stanley Arthur Devon · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Interior_of_RAF_Fighter_Command's_Sector_'G'_Operations_Room_at_Duxford,_Cambridgeshire,_September_1940._CH1401.jpg\n- 영국 본토 항공전 중 전투기로 달려가는 조종사.: 원본: 긴급 출격하는 영국 공군 조종사 · Official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Pilot_seen_running_to_fighter.jpg\n- 다우딩 시스템의 눈이 된 체인 홈 레이더 기지.: 원본: 체인 홈 레이더 기지(서식스 폴링) · Royal Air Force official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Chain_Home_radar_installation_at_Poling,_Sussex,_1945._CH15173.jpg\n- 영국 본토 항공전 기념비(CC BY-SA 3.0).: 원본: 영국 본토 항공전 기념비 · Skyden67 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Battle_of_Britain_Memorial.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 영국 공군 전투기사령부 사령관 휴 다우딩 공군 대장.: 원본: 휴 다우딩 공군 대장 · Ministry of Information official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Hugh_Dowding.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 다우딩 시스템의 눈이 된 체인 홈 레이더 기지.: 원본: 체인 홈 레이더 기지(서식스 폴링) · Royal Air Force official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Chain_Home_radar_installation_at_Poling,_Sussex,_1945._CH15173.jpg\n- 위치도(개념) — 대표 행적지: 영국 런던 북서쪽 스탠모어 벤틀리 프라이어리: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(영국 런던 북서쪽 스탠모어 벤틀리 프라이어리(전투기사령부 사령부) 지도상 근사값 — 전투지 좌표는 「영국 본토 항공전」 전투사 자료 [51.3, 0.5] 참고)\n- 영국 본토 항공전 중 전투기로 달려가는 조종사.: 원본: 긴급 출격하는 영국 공군 조종사 · Official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Pilot_seen_running_to_fighter.jpg\n- 1940년 9월 영국 공군 전투기사령부 G 섹터 작전실(덕스퍼드).: 원본: 덕스퍼드 섹터 작전실(1940-09) · Stanley Arthur Devon · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Interior_of_RAF_Fighter_Command's_Sector_'G'_Operations_Room_at_Duxford,_Cambridgeshire,_September_1940._CH1401.jpg\n- 영국 본토 항공전 기념비(CC BY-SA 3.0).: 원본: 영국 본토 항공전 기념비 · Skyden67 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Battle_of_Britain_Memorial.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

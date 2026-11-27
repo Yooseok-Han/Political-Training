@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.792Z",
+  "generatedAt": "2026-11-27T17:50:24.688Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -350,13 +350,13 @@
       "notes": "- 흩어진 강하(1944년 6월 6일 01시 15분 무렵): 중대장이 탄 수송기가 독일 대공포에 격추되어 탑승자 전원이 숨졌다. 윈터스는 생트메르에글리즈 근처에 내렸으나 소총을 잃었다. 그는 위치를 파악하고 다른 사단 병사까지 모아 목표 지역으로 움직였다.",
       "origin": "research",
       "image": {
-        "src": "img/research/richard-winters/03-brecourt-manor.jpg",
+        "src": "img/research/richard-winters/05-bastogne-map.jpg",
         "width": 1280,
-        "height": 960,
-        "alt": "1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.",
-        "caption": "1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.",
-        "credit": "ReiAbreu · CC BY-SA 3.0",
-        "kind": "memorial"
+        "height": 763,
+        "alt": "벌지 전투 중 포위된 바스토뉴 일대 상황도(1944년 12월 19~23일). 윈터스는 제2대대 부대대장으로 포이 부근 방어선을 지켰다.",
+        "caption": "벌지 전투 중 포위된 바스토뉴 일대 상황도.",
+        "credit": "CORNELIUSSEON (talk · contribs) · 퍼블릭 도메인",
+        "kind": "map"
       },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 흩어진 강하(1944년 6월 6일 01시 15분 무렵)입니다. 중대장이 탄 수송기가 독일 대공포에 격추되어 탑승자 전원이 숨졌습니다. 윈터스는 생트메르에글리즈 근처에 내렸으나 소총을 잃었습니다. 그는 위치를 파악하고 다른 사단 병사까지 모아 목표 지역으로 움직였습니다.",
@@ -398,13 +398,13 @@
       "notes": "- 포대 발견(6월 6일 오전, 브레쿠르 장원): 유타 해변 둑길을 포격하는 독일군 포 4문이 장원 근처 참호에 있었다. 미군은 적을 약 50명으로 보았고, 윈터스의 병력은 13명이었다(영문 위키 — 단서; 수훈십자훈장 공적서는 \"사병 7명\"과 함께 했다고 씀).",
       "origin": "research",
       "image": {
-        "src": "img/research/richard-winters/05-bastogne-map.jpg",
+        "src": "img/research/richard-winters/03-brecourt-manor.jpg",
         "width": 1280,
-        "height": 763,
-        "alt": "벌지 전투 중 포위된 바스토뉴 일대 상황도(1944년 12월 19~23일). 윈터스는 제2대대 부대대장으로 포이 부근 방어선을 지켰다.",
-        "caption": "벌지 전투 중 포위된 바스토뉴 일대 상황도.",
-        "credit": "CORNELIUSSEON (talk · contribs) · 퍼블릭 도메인",
-        "kind": "map"
+        "height": 960,
+        "alt": "1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.",
+        "caption": "1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.",
+        "credit": "ReiAbreu · CC BY-SA 3.0",
+        "kind": "memorial"
       },
       "script": {
         "text": "두 번째 순간, 포대 발견(6월 6일 오전, 브레쿠르 장원)입니다. 유타 해변 둑길을 포격하는 독일군 포 4문이 장원 근처 참호에 있었습니다. 미군은 적을 약 50명으로 보았고, 윈터스의 병력은 13명이었습니다(수훈십자훈장 공적서는 \"사병 7명\"과 함께 했다고 씀).",
@@ -728,10 +728,6 @@
         {
           "label": "기념 장소",
           "text": "프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비'"
-        },
-        {
-          "label": "위치 설명",
-          "text": "프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비' 좌표 — 영문 위키백과(단서)."
         }
       ],
       "notes": "위치도(개념): 프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비'\n좌표 근거: 프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비' 좌표 — 영문 위키백과(단서). 브레쿠르 장원은 이곳에서 가깝다.",
@@ -746,7 +742,7 @@
         "kind": "generated-map"
       },
       "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 프랑스 노르망디 생트마리뒤몽 부근 '리처드 D입니다. 윈터스 리더십 기념비'입니다. 프랑스 노르망디 생트마리뒤몽 부근 '리처드 D입니다. 윈터스 리더십 기념비' 좌표 — 영문 위키백과입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
+        "text": "지도를 보겠습니다. 표시한 곳은 프랑스 노르망디 생트마리뒤몽 부근 '리처드 D입니다. 윈터스 리더십 기념비'입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
         "minutes": 1,
         "cues": [
           "지도에서 지점을 가리키며 설명",
@@ -1384,12 +1380,12 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.",
-          "text": "원본: 노르망디 브레쿠르 장원 · ReiAbreu · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Brecourt_Manor.JPG"
-        },
-        {
           "label": "벌지 전투 중 포위된 바스토뉴 일대 상황도.",
           "text": "원본: 바스토뉴 포위 상황도(1944-12) · CORNELIUSSEON (talk · contribs) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Bastogne_Map_December_19-23_1944.jpg"
+        },
+        {
+          "label": "1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.",
+          "text": "원본: 노르망디 브레쿠르 장원 · ReiAbreu · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Brecourt_Manor.JPG"
         },
         {
           "label": "프랑스 노르망디 생트마리뒤몽 부근 유타 해변 길목의 '리처드 D. 윈터스 리더십 기념비'.",
@@ -1400,7 +1396,7 @@
           "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비' 좌표 — 영문 위키백과(단서). 브레쿠르 장원은 이곳에서 가깝다.)"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1942년 조지아주 토코아 훈련소에서의 리처드 D. 윈터스.: 원본: 토코아 훈련소의 리처드 윈터스(1942) · United States Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Richard_Winters.jpeg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.: 원본: 노르망디 브레쿠르 장원 · ReiAbreu · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Brecourt_Manor.JPG\n- 벌지 전투 중 포위된 바스토뉴 일대 상황도.: 원본: 바스토뉴 포위 상황도(1944-12) · CORNELIUSSEON (talk · contribs) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Bastogne_Map_December_19-23_1944.jpg\n- 프랑스 노르망디 생트마리뒤몽 부근 유타 해변 길목의 '리처드 D. 윈터스 리더십 기념비'.: 원본: 리처드 윈터스 리더십 기념비 · Chatsam · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Mémorial_Richard_Winters_a_Utah_Beach_001.JPG\n- 위치도(개념) — 기념 장소: 프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비': 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비' 좌표 — 영문 위키백과(단서). 브레쿠르 장원은 이곳에서 가깝다.)\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1942년 조지아주 토코아 훈련소에서의 리처드 D. 윈터스.: 원본: 토코아 훈련소의 리처드 윈터스(1942) · United States Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Richard_Winters.jpeg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 벌지 전투 중 포위된 바스토뉴 일대 상황도.: 원본: 바스토뉴 포위 상황도(1944-12) · CORNELIUSSEON (talk · contribs) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Bastogne_Map_December_19-23_1944.jpg\n- 1944년 6월 6일 윈터스가 이끈 병력이 독일군 포대를 제압한 노르망디 생트마리뒤몽 부근 브레쿠르 장원의 현재 모습.: 원본: 노르망디 브레쿠르 장원 · ReiAbreu · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Brecourt_Manor.JPG\n- 프랑스 노르망디 생트마리뒤몽 부근 유타 해변 길목의 '리처드 D. 윈터스 리더십 기념비'.: 원본: 리처드 윈터스 리더십 기념비 · Chatsam · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Mémorial_Richard_Winters_a_Utah_Beach_001.JPG\n- 위치도(개념) — 기념 장소: 프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비': 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비' 좌표 — 영문 위키백과(단서). 브레쿠르 장원은 이곳에서 가깝다.)\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

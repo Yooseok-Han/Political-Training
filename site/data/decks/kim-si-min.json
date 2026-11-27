@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.248Z",
+  "generatedAt": "2026-11-27T17:50:24.316Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -293,10 +293,6 @@
         {
           "label": "대표 행적지",
           "text": "진주성"
-        },
-        {
-          "label": "위치 설명",
-          "text": "진주성(경남 진주시 남성동) 지도상 좌표 — 전투사 jinju-1592와 같은 값"
         }
       ],
       "notes": "위치도(개념): 진주성\n좌표 근거: 진주성(경남 진주시 남성동) 지도상 좌표 — 전투사 「진주성 전투(제1차, 진주대첩)」와 같은 값",
@@ -311,7 +307,7 @@
         "kind": "generated-map"
       },
       "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 진주성입니다. 진주성(경남 진주시 남성동) 지도상 좌표 — 전투사 jinju-1592와 같은 값입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
+        "text": "지도를 보겠습니다. 표시한 곳은 진주성입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
         "minutes": 1,
         "cues": [
           "지도에서 지점을 가리키며 설명",
@@ -1365,7 +1361,7 @@
         },
         {
           "label": "위치도(개념) — 대표 행적지: 진주성",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 jinju-1592의 좌표(진주성 지도상 좌표))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「진주성 전투(제1차, 진주대첩)」의 좌표(진주성 지도상 좌표))"
         },
         {
           "label": "진주성에 전시된 총통.",
@@ -1380,7 +1376,7 @@
           "text": "원본: Jinju Castle-KimSiMin-VictoryMonument · Kang Byeong Kee · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Jinju_Castle-KimSiMin-VictoryMonument.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 진주성: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 jinju-1592의 좌표(진주성 지도상 좌표))\n- 진주성에 전시된 총통.: 원본: Chongtongs-Jinju Castle · Kang Byeong Kee · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Chongtongs-Jinju_Castle.jpg\n- 진주성 공북문.: 원본: Jinjuseong Fortress 02 - Gongbukmun Gate · Bernard Gagnon · CC-Zero · https://commons.wikimedia.org/wiki/File:Jinjuseong_Fortress_02_-_Gongbukmun_Gate.jpg\n- 진주성 안의 김시민 장군 전공비.: 원본: Jinju Castle-KimSiMin-VictoryMonument · Kang Byeong Kee · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Jinju_Castle-KimSiMin-VictoryMonument.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 진주성: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「진주성 전투(제1차, 진주대첩)」의 좌표(진주성 지도상 좌표))\n- 진주성에 전시된 총통.: 원본: Chongtongs-Jinju Castle · Kang Byeong Kee · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Chongtongs-Jinju_Castle.jpg\n- 진주성 공북문.: 원본: Jinjuseong Fortress 02 - Gongbukmun Gate · Bernard Gagnon · CC-Zero · https://commons.wikimedia.org/wiki/File:Jinjuseong_Fortress_02_-_Gongbukmun_Gate.jpg\n- 진주성 안의 김시민 장군 전공비.: 원본: Jinju Castle-KimSiMin-VictoryMonument · Kang Byeong Kee · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Jinju_Castle-KimSiMin-VictoryMonument.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

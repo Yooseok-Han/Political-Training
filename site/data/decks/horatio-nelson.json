@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.885Z",
+  "generatedAt": "2026-11-27T17:50:24.757Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -304,7 +304,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "map",
       "title": "결정적 순간 1 · 의도의 공유",
       "body": [
         {
@@ -312,16 +312,16 @@
           "text": "넬슨은 함장들을 기함에 불러 저녁을 함께하며 전투 구상을 설명했다. 10월 9일에는 '트라팔가르 메모랜덤'을 돌려, 함대를 둘로 나눠 적 전열을 가로질러 끊겠다는 계획을 알렸다."
         }
       ],
-      "notes": "- 의도의 공유(1805년 9~10월, 카디스 앞바다): 넬슨은 함장들을 기함에 불러 저녁을 함께하며 전투 구상을 설명했다. 10월 9일에는 '트라팔가르 메모랜덤'을 돌려, 함대를 둘로 나눠 적 전열을 가로질러 끊겠다는 계획을 알렸다. 그는 \"신호가 보이지 않거나 이해되지 않으면, 적함 옆에 배를 대고 싸우는 함장은 결코 크게 잘못한 것이 아니다\"라는 취지로 썼다(영국도서관 소장 친필본 인용).",
+      "notes": "- 의도의 공유(1805년 9~10월, 카디스 앞바다): 넬슨은 함장들을 기함에 불러 저녁을 함께하며 전투 구상을 설명했다. 10월 9일에는 '트라팔가르 메모랜덤'을 돌려, 함대를 둘로 나눠 적 전열을 가로질러 끊겠다는 계획을 알렸다. 그는 \"신호가 보이지 않거나 이해되지 않으면, 적함 옆에 배를 대고 싸우는 함장은 결코 크게 잘못한 것이 아니다\"라는 취지로 썼다(영국도서관 소장 친필본 인용).\n위치도(개념): 스페인 남서부 트라팔가르곶 서쪽 해상",
       "origin": "research",
       "image": {
-        "src": "img/research/horatio-nelson/02-trafalgar-beginning.jpg",
-        "width": 1280,
-        "height": 889,
-        "alt": "1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림(영국 국립해양박물관 RMG BHC0548).",
-        "caption": "1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림.",
-        "credit": "Nicholas Pocock · 퍼블릭 도메인",
-        "kind": "artifact"
+        "src": "img/generated/horatio-nelson-map.png",
+        "width": 1500,
+        "height": 1100,
+        "alt": "위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상",
+        "caption": "위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상",
+        "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+        "kind": "generated-map"
       },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 의도의 공유(1805년 9~10월, 카디스 앞바다)입니다. 넬슨은 함장들을 기함에 불러 저녁을 함께하며 전투 구상을 설명했습니다. 10월 9일에는 '트라팔가르 메모랜덤'을 돌려, 함대를 둘로 나눠 적 전열을 가로질러 끊겠다는 계획을 알렸습니다. 그는 \"신호가 보이지 않거나 이해되지 않으면, 적함 옆에 배를 대고 싸우는 함장은 결코 크게 잘못한 것이 아니다\"라는 취지로 썼습니다(영국도서관 소장 친필본 인용).",
@@ -352,7 +352,7 @@
     },
     {
       "role": "moment",
-      "layout": "map",
+      "layout": "image-side",
       "title": "결정적 순간 2 · 출항",
       "body": [
         {
@@ -360,16 +360,16 @@
           "text": "프랑스·스페인 연합 함대 33척이 카디스를 나왔다. 영국 함대는 27척이었다."
         }
       ],
-      "notes": "- 출항(10월 19~20일): 프랑스·스페인 연합 함대 33척이 카디스를 나왔다. 영국 함대는 27척이었다.\n위치도(개념): 스페인 남서부 트라팔가르곶 서쪽 해상",
+      "notes": "- 출항(10월 19~20일): 프랑스·스페인 연합 함대 33척이 카디스를 나왔다. 영국 함대는 27척이었다.",
       "origin": "research",
       "image": {
-        "src": "img/generated/horatio-nelson-map.png",
-        "width": 1500,
-        "height": 1100,
-        "alt": "위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상",
-        "caption": "위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상",
-        "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
-        "kind": "generated-map"
+        "src": "img/research/horatio-nelson/02-trafalgar-beginning.jpg",
+        "width": 1280,
+        "height": 889,
+        "alt": "1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림(영국 국립해양박물관 RMG BHC0548).",
+        "caption": "1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림.",
+        "credit": "Nicholas Pocock · 퍼블릭 도메인",
+        "kind": "artifact"
       },
       "script": {
         "text": "두 번째 순간, 출항(10월 19~20일)입니다. 프랑스·스페인 연합 함대 33척이 카디스를 나왔습니다. 영국 함대는 27척이었습니다.",
@@ -448,7 +448,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 4 · 전열 돌파",
       "body": [
         {
@@ -457,15 +457,6 @@
       ],
       "notes": "- 전열 돌파: 넬슨의 빅토리호와 콜링우드의 로열소버린호가 이끄는 두 종대가 적 전열에 수직으로 파고들었다. 다가가는 동안 선두함들은 응사도 못 한 채 포격을 견뎠다.",
       "origin": "research",
-      "image": {
-        "src": "img/research/horatio-nelson/04-nelson-state-funeral.jpg",
-        "width": 1280,
-        "height": 1040,
-        "alt": "1806년 1월 9일 런던 세인트폴 대성당으로 향하는 넬슨의 국장 행렬을 그린 그림(퍼블릭 도메인).",
-        "caption": "1806년 1월 9일 런던 세인트폴 대성당으로 향하는 넬슨의 국장 행렬을 그린 그림(퍼블릭 도메인).",
-        "credit": "Augustus Charles Pugin · 퍼블릭 도메인",
-        "kind": "artifact"
-      },
       "script": {
         "text": "네 번째 순간, 전열 돌파입니다. 넬슨의 빅토리호와 콜링우드의 로열소버린호가 이끄는 두 종대가 적 전열에 수직으로 파고들었습니다. 다가가는 동안 선두함들은 응사도 못 한 채 포격을 견뎠습니다.",
         "minutes": 1,
@@ -533,7 +524,7 @@
     },
     {
       "role": "moment",
-      "layout": "text",
+      "layout": "image-side",
       "title": "결정적 순간 6 · 최후",
       "body": [
         {
@@ -543,6 +534,15 @@
       ],
       "notes": "- 최후(13시 15분 무렵 피격): 넬슨은 제독 정복과 훈장을 단 채 갑판에 서 있다가 프랑스 함선 저격수의 총탄에 맞았다. 그는 승리 소식을 듣고 약 3시간 뒤 숨졌다. 군의관 비티는 그가 \"하느님, 감사합니다. 나는 내 의무를 다했습니다\"라고 중얼거렸다고 기록했다(영문 위키 — 단서).",
       "origin": "research",
+      "image": {
+        "src": "img/research/horatio-nelson/04-nelson-state-funeral.jpg",
+        "width": 1280,
+        "height": 1040,
+        "alt": "1806년 1월 9일 런던 세인트폴 대성당으로 향하는 넬슨의 국장 행렬을 그린 그림(퍼블릭 도메인).",
+        "caption": "1806년 1월 9일 런던 세인트폴 대성당으로 향하는 넬슨의 국장 행렬을 그린 그림(퍼블릭 도메인).",
+        "credit": "Augustus Charles Pugin · 퍼블릭 도메인",
+        "kind": "artifact"
+      },
       "script": {
         "text": "여섯 번째 순간, 최후(13시 15분 무렵 피격)입니다. 넬슨은 제독 정복과 훈장을 단 채 갑판에 서 있다가 프랑스 함선 저격수의 총탄에 맞았습니다. 그는 승리 소식을 듣고 약 3시간 뒤 숨졌습니다. 군의관 비티는 그가 \"하느님, 감사합니다. 나는 내 의무를 다했습니다\"라고 중얼거렸다고 기록했습니다.",
         "minutes": 1,
@@ -1416,12 +1416,12 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림.",
-          "text": "원본: 트라팔가르 해전의 시작(1805-10-21) · Nicholas Pocock · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar,_21_October_1805-_Beginning_of_the_Action_RMG_BHC0548.tiff"
+          "label": "위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상",
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(스페인 남서부 트라팔가르곶 서쪽 해상 — 「트라팔가르 해전」 전투사 자료 와 같은 기준(영문 위키 좌표, 대략값))"
         },
         {
-          "label": "위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(스페인 남서부 트라팔가르곶 서쪽 해상 — research/battles/44-trafalgar.md 와 같은 기준(영문 위키 좌표, 대략값))"
+          "label": "1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림.",
+          "text": "원본: 트라팔가르 해전의 시작(1805-10-21) · Nicholas Pocock · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar,_21_October_1805-_Beginning_of_the_Action_RMG_BHC0548.tiff"
         },
         {
           "label": "트라팔가르 해전 직전 기함 빅토리호에 올린 넬슨의 신호를 깃발로 재현한 모습(CC BY-SA 3.0).",
@@ -1436,7 +1436,7 @@
           "text": "원본: 런던 트라팔가르 광장의 넬슨 기념탑 · Diliff · CC BY-SA 2.5 · https://commons.wikimedia.org/wiki/File:Nelson's_Column,_Trafalgar_Sq,_London_-_Sep_2006.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 영국 해군 호레이쇼 넬슨 제독의 초상화(퍼블릭 도메인).: 원본: 호레이쇼 넬슨 제독 초상 · Lemuel Francis Abbott · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:HoratioNelson1.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림.: 원본: 트라팔가르 해전의 시작(1805-10-21) · Nicholas Pocock · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar,_21_October_1805-_Beginning_of_the_Action_RMG_BHC0548.tiff\n- 위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(스페인 남서부 트라팔가르곶 서쪽 해상 — research/battles/44-trafalgar.md 와 같은 기준(영문 위키 좌표, 대략값))\n- 트라팔가르 해전 직전 기함 빅토리호에 올린 넬슨의 신호를 깃발로 재현한 모습(CC BY-SA 3.0).: 원본: \"영국은 모든 이가 의무를 다하기를 기대한다\" 신호기 · No machine-readable author provided. Tkgd2007 as… · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:England_expects...retouched.jpg\n- 1806년 1월 9일 런던 세인트폴 대성당으로 향하는 넬슨의 국장 행렬을 그린 그림(퍼블릭 도메인).: 원본: 넬슨의 국장(1806-01-09) · Augustus Charles Pugin · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Nelson_State_Funeral.jpg\n- 런던 트라팔가르 광장의 넬슨 기념탑.: 원본: 런던 트라팔가르 광장의 넬슨 기념탑 · Diliff · CC BY-SA 2.5 · https://commons.wikimedia.org/wiki/File:Nelson's_Column,_Trafalgar_Sq,_London_-_Sep_2006.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 영국 해군 호레이쇼 넬슨 제독의 초상화(퍼블릭 도메인).: 원본: 호레이쇼 넬슨 제독 초상 · Lemuel Francis Abbott · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:HoratioNelson1.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 스페인 남서부 트라팔가르곶 서쪽 해상: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(스페인 남서부 트라팔가르곶 서쪽 해상 — 「트라팔가르 해전」 전투사 자료 와 같은 기준(영문 위키 좌표, 대략값))\n- 1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림.: 원본: 트라팔가르 해전의 시작(1805-10-21) · Nicholas Pocock · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar,_21_October_1805-_Beginning_of_the_Action_RMG_BHC0548.tiff\n- 트라팔가르 해전 직전 기함 빅토리호에 올린 넬슨의 신호를 깃발로 재현한 모습(CC BY-SA 3.0).: 원본: \"영국은 모든 이가 의무를 다하기를 기대한다\" 신호기 · No machine-readable author provided. Tkgd2007 as… · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:England_expects...retouched.jpg\n- 1806년 1월 9일 런던 세인트폴 대성당으로 향하는 넬슨의 국장 행렬을 그린 그림(퍼블릭 도메인).: 원본: 넬슨의 국장(1806-01-09) · Augustus Charles Pugin · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Nelson_State_Funeral.jpg\n- 런던 트라팔가르 광장의 넬슨 기념탑.: 원본: 런던 트라팔가르 광장의 넬슨 기념탑 · Diliff · CC BY-SA 2.5 · https://commons.wikimedia.org/wiki/File:Nelson's_Column,_Trafalgar_Sq,_London_-_Sep_2006.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

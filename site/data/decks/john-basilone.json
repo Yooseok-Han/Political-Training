@@ -23,7 +23,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.845Z",
+  "generatedAt": "2026-11-27T17:50:24.727Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -1410,7 +1410,7 @@
         },
         {
           "label": "위치도(개념) — 대표 행적지: 일본 오가사와라 제도 이오지마",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(일본 오가사와라 제도 이오지마 — research/battles/51-iwo-jima.md 와 같은 기준(영문 위키 좌표). 전사 지점은 남쪽 레드 비치 2와 제1비행장 가장자리.)"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(일본 오가사와라 제도 이오지마 — 「이오지마 전투」 전투사 자료 와 같은 기준(영문 위키 좌표). 전사 지점은 남쪽 레드 비치 2와 제1비행장 가장자리.)"
         },
         {
           "label": "1945년 2월 이오지마 상륙 첫날 해변 화산재 모래에 엎드린 미 해병대원.",
@@ -1421,7 +1421,7 @@
           "text": "원본: 구축함 USS Basilone 명명식(1945-12-21) · UnknownUnknown · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Sergeant_Lena_Mae_Basilone_christens_USS_Basilone_(DD-824)_at_the_Consolidated_Steel_Corporation_Orange,_Texas_(USA),_on_21_December_1945_(NH_103377).jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 명예훈장을 받은 뒤 1943년 9월 워싱턴 해병대 본부를 찾은 존 바실론.: 원본: 존 바실론 소대선임하사(1943-09) · USMC Archives from Quantico, USA · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:John_Basilone,_September_1943_(10931006014).jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1942년 8월 7일 과달카날 해안에 상륙하는 미 제1해병사단.: 원본: 과달카날에 상륙하는 미 제1해병사단(1942-08-07) · U.S. Marine Corps · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:U.S._Marines_storm_ashore_on_Guadalcanal,_7_August_1942_(80-CF-112-5-3).jpg\n- 위치도(개념) — 대표 행적지: 일본 오가사와라 제도 이오지마: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(일본 오가사와라 제도 이오지마 — research/battles/51-iwo-jima.md 와 같은 기준(영문 위키 좌표). 전사 지점은 남쪽 레드 비치 2와 제1비행장 가장자리.)\n- 1945년 2월 이오지마 상륙 첫날 해변 화산재 모래에 엎드린 미 해병대원.: 원본: 이오지마 해변의 화산재에 몸을 숨긴 해병대원(1945-02) · Post-Work: User:W.wolny · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Marines_burrow_in_the_volcanic_sand_on_the_beach_of_Iwo_Jima.jpg\n- 1945년 12월 21일 바실론의 아내 레나 메이 바실론 하사(여군 해병)가 구축함 USS Basilone(DD-824)의 명명식을 하고 있다.: 원본: 구축함 USS Basilone 명명식(1945-12-21) · UnknownUnknown · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Sergeant_Lena_Mae_Basilone_christens_USS_Basilone_(DD-824)_at_the_Consolidated_Steel_Corporation_Orange,_Texas_(USA),_on_21_December_1945_(NH_103377).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 명예훈장을 받은 뒤 1943년 9월 워싱턴 해병대 본부를 찾은 존 바실론.: 원본: 존 바실론 소대선임하사(1943-09) · USMC Archives from Quantico, USA · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:John_Basilone,_September_1943_(10931006014).jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1942년 8월 7일 과달카날 해안에 상륙하는 미 제1해병사단.: 원본: 과달카날에 상륙하는 미 제1해병사단(1942-08-07) · U.S. Marine Corps · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:U.S._Marines_storm_ashore_on_Guadalcanal,_7_August_1942_(80-CF-112-5-3).jpg\n- 위치도(개념) — 대표 행적지: 일본 오가사와라 제도 이오지마: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(일본 오가사와라 제도 이오지마 — 「이오지마 전투」 전투사 자료 와 같은 기준(영문 위키 좌표). 전사 지점은 남쪽 레드 비치 2와 제1비행장 가장자리.)\n- 1945년 2월 이오지마 상륙 첫날 해변 화산재 모래에 엎드린 미 해병대원.: 원본: 이오지마 해변의 화산재에 몸을 숨긴 해병대원(1945-02) · Post-Work: User:W.wolny · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Marines_burrow_in_the_volcanic_sand_on_the_beach_of_Iwo_Jima.jpg\n- 1945년 12월 21일 바실론의 아내 레나 메이 바실론 하사(여군 해병)가 구축함 USS Basilone(DD-824)의 명명식을 하고 있다.: 원본: 구축함 USS Basilone 명명식(1945-12-21) · UnknownUnknown · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Sergeant_Lena_Mae_Basilone_christens_USS_Basilone_(DD-824)_at_the_Consolidated_Steel_Corporation_Orange,_Texas_(USA),_on_21_December_1945_(NH_103377).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

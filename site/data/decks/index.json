@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T13:07:07.319Z",
+  "generatedAt": "2026-11-27T17:51:04.261Z",
   "decks": [
     {
       "id": "1917",
@@ -931,7 +931,7 @@
         "#전쟁포로"
       ],
       "source": "research/heroes/w03-emil-kapaun.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/emil-kapaun.json",
@@ -1186,7 +1186,7 @@
         "#351고지"
       ],
       "source": "research/heroes/k10-go-tae-mun.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/go-tae-mun.json",
@@ -1620,7 +1620,7 @@
         "#제시브라운"
       ],
       "source": "research/heroes/w04-hudner-and-brown.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/hudner-and-brown.json",
@@ -2190,7 +2190,7 @@
         "#축석령"
       ],
       "source": "research/heroes/k01-kim-pung-ik.md",
-      "slides": 29,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/kim-pung-ik.json",
@@ -2376,7 +2376,7 @@
         "#분대장"
       ],
       "source": "research/heroes/k14-lee-chang-hwan-han-gyu-taek.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/lee-chang-hwan-han-gyu-taek.json",
@@ -2917,7 +2917,7 @@
         "#중앙청태극기"
       ],
       "source": "research/heroes/k06-park-jeong-mo.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/park-jeong-mo.json",

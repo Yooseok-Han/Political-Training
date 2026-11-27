@@ -24,7 +24,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:09:59.131Z",
+  "generatedAt": "2026-11-27T17:50:24.301Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -1435,7 +1435,7 @@
         },
         {
           "label": "위치도(개념) — 대표 행적지: 명량(울돌목)",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 myeongnyang-naval-battle의 좌표(영문 위키백과 「Battle of Myeongnyang」·「Myeongnyang Strait」))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「명량해전」의 좌표(영문 위키백과 「Battle of Myeongnyang」·「Myeongnyang Strait」))"
         },
         {
           "label": "이순신이 전사한 노량 관음포 부근 이락사(남해) 일대 풍경.",
@@ -1446,7 +1446,7 @@
           "text": "원본: Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215) · U.S. Navy photo by Petty Officer 3rd Class Esmer… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 충민사에 있던 이순신 초상(1929년 조선일보 게재).: 원본: Yi Sun-sin, Chungminsa, The Chosun Ilbo 1929 · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_Chungminsa,_The_Chosun_Ilbo_1929.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 조선 수군의 주력 전선 판옥선 모형.: 원본: Panokseon2 · Nikola tesla · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Panokseon2.jpg\n- 안중식, 「한산충무」(1918).: 원본: 한산충무 (閑山忠武) · An Chungsik (안중식) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:한산충무_(閑山忠武).jpg\n- 위치도(개념) — 대표 행적지: 명량(울돌목): 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 myeongnyang-naval-battle의 좌표(영문 위키백과 「Battle of Myeongnyang」·「Myeongnyang Strait」))\n- 이순신이 전사한 노량 관음포 부근 이락사(남해) 일대 풍경.: 원본: Northern view of Gwaneumpo at Yiraksa · RYU Cheol (Ryuch) · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG\n- 2025년 4월 진해에서 열린 이순신 탄신 480주년 행사(미 해군 공식 사진).: 원본: Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215) · U.S. Navy photo by Petty Officer 3rd Class Esmer… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 충민사에 있던 이순신 초상(1929년 조선일보 게재).: 원본: Yi Sun-sin, Chungminsa, The Chosun Ilbo 1929 · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_Chungminsa,_The_Chosun_Ilbo_1929.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 조선 수군의 주력 전선 판옥선 모형.: 원본: Panokseon2 · Nikola tesla · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Panokseon2.jpg\n- 안중식, 「한산충무」(1918).: 원본: 한산충무 (閑山忠武) · An Chungsik (안중식) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:한산충무_(閑山忠武).jpg\n- 위치도(개념) — 대표 행적지: 명량(울돌목): 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「명량해전」의 좌표(영문 위키백과 「Battle of Myeongnyang」·「Myeongnyang Strait」))\n- 이순신이 전사한 노량 관음포 부근 이락사(남해) 일대 풍경.: 원본: Northern view of Gwaneumpo at Yiraksa · RYU Cheol (Ryuch) · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG\n- 2025년 4월 진해에서 열린 이순신 탄신 480주년 행사(미 해군 공식 사진).: 원본: Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215) · U.S. Navy photo by Petty Officer 3rd Class Esmer… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

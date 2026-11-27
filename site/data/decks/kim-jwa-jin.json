@@ -1,7 +1,7 @@
 {
   "id": "kim-jwa-jin",
   "source": "research/heroes/k19-kim-jwa-jin.md",
-  "sourceHash": "41848a66898054fc",
+  "sourceHash": "e86d655422243dac",
   "kind": "hero",
   "scope": "국내",
   "title": "김좌진",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.266Z",
+  "generatedAt": "2026-11-27T17:50:24.328Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -302,10 +302,6 @@
         {
           "label": "대표 행적지",
           "text": "청산리"
-        },
-        {
-          "label": "위치 설명",
-          "text": "청산리(중국 지린성 허룽시 서부) 지도상 근사값 — 전투사 cheongsanri와 같은 값"
         }
       ],
       "notes": "위치도(개념): 청산리\n좌표 근거: 청산리(중국 지린성 허룽시 서부) 지도상 근사값 — 전투사 「청산리 전투(청산리 대첩)」와 같은 값",
@@ -320,7 +316,7 @@
         "kind": "generated-map"
       },
       "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 청산리입니다. 청산리(중국 지린성 허룽시 서부) 지도상 근사값 — 전투사 cheongsanri와 같은 값입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
+        "text": "지도를 보겠습니다. 표시한 곳은 청산리입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
         "minutes": 1,
         "cues": [
           "지도에서 지점을 가리키며 설명",
@@ -356,7 +352,7 @@
         "height": 875,
         "alt": "청산리 전투 승리 뒤의 북로군정서 대원들. 앞줄에 앉은 사람이 김좌진으로 전한다.",
         "caption": "청산리 전투 승리 뒤의 북로군정서 대원들.",
-        "credit": "Unknown author Unknown author · 퍼블릭 도메인",
+        "credit": "저작자 불명 (Unknown author) · 퍼블릭 도메인",
         "kind": "photo"
       },
       "script": {
@@ -1364,18 +1360,18 @@
         },
         {
           "label": "위치도(개념) — 대표 행적지: 청산리",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 cheongsanri의 좌표(청산리 지도상 근사값, 개별 전투 지점은 미확정))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「청산리 전투(청산리 대첩)」의 좌표(청산리 지도상 근사값, 개별 전투 지점은 미확정))"
         },
         {
           "label": "청산리 전투 승리 뒤의 북로군정서 대원들.",
-          "text": "원본: 青山里战斗胜利后的北路军政署队员 · Unknown author Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:青山里战斗胜利后的北路军政署队员.JPG"
+          "text": "원본: 青山里战斗胜利后的北路军政署队员 · 저작자 불명 (Unknown author) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:青山里战斗胜利后的北路军政署队员.JPG"
         },
         {
           "label": "중국 지린성의 청산리 전투 기념비.",
           "text": "원본: Battle of Qingshanli Monument 1 · H2v5o68z · CC-Zero · https://commons.wikimedia.org/wiki/File:Battle_of_Qingshanli_Monument_1.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 김좌진(1889~1930) 초상 사진.: 원본: KimChwajin (cropped) · Courtesy of the National Archives of Korea (orig… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:KimChwajin_(cropped).png\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 청산리: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 cheongsanri의 좌표(청산리 지도상 근사값, 개별 전투 지점은 미확정))\n- 청산리 전투 승리 뒤의 북로군정서 대원들.: 원본: 青山里战斗胜利后的北路军政署队员 · Unknown author Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:青山里战斗胜利后的北路军政署队员.JPG\n- 중국 지린성의 청산리 전투 기념비.: 원본: Battle of Qingshanli Monument 1 · H2v5o68z · CC-Zero · https://commons.wikimedia.org/wiki/File:Battle_of_Qingshanli_Monument_1.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 김좌진(1889~1930) 초상 사진.: 원본: KimChwajin (cropped) · Courtesy of the National Archives of Korea (orig… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:KimChwajin_(cropped).png\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 청산리: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「청산리 전투(청산리 대첩)」의 좌표(청산리 지도상 근사값, 개별 전투 지점은 미확정))\n- 청산리 전투 승리 뒤의 북로군정서 대원들.: 원본: 青山里战斗胜利后的北路军政署队员 · 저작자 불명 (Unknown author) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:青山里战斗胜利后的北路军政署队员.JPG\n- 중국 지린성의 청산리 전투 기념비.: 원본: Battle of Qingshanli Monument 1 · H2v5o68z · CC-Zero · https://commons.wikimedia.org/wiki/File:Battle_of_Qingshanli_Monument_1.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

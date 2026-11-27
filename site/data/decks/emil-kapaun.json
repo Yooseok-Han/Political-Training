@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.675Z",
+  "generatedAt": "2026-11-27T17:53:40.632Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -312,12 +312,12 @@
       "notes": "- 포화 속 구출(1950년 8월 2일, 금천 부근): 들것병이 없어 고립된 부상병이 있다는 말을 듣고 다른 장교와 함께 적 기관총·소총 사격을 뚫고 가 데려왔다. 이 공으로 동성훈장(V)을 받았다(공적서 — 영문 위키 인용).",
       "origin": "research",
       "image": {
-        "src": "img/research/emil-kapaun/02-kapaun-jeep-mass.jpg",
-        "width": 435,
-        "height": 435,
-        "alt": "1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부. 레이먼드 스키한 대령 촬영.",
-        "caption": "1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부.",
-        "credit": "Col. Raymond Skeehan · 퍼블릭 도메인",
+        "src": "img/research/emil-kapaun/03-1st-cav-pohang-1950.jpg",
+        "width": 1280,
+        "height": 1000,
+        "alt": "1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병. 카폰은 이 사단 제8기병연대의 군종신부였다. 미 육군 사진(NARA 111-SC-343656).",
+        "caption": "1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병.",
+        "credit": "US Army · 퍼블릭 도메인",
         "kind": "photo"
       },
       "script": {
@@ -326,7 +326,7 @@
         "cues": [
           "순간마다 “내가 그 자리에 있었다면?”을 마음속으로 묻게 하기"
         ],
-        "transition": "이어서 '대표 행적지'로 넘어가겠습니다."
+        "transition": "이어서 '결정적 순간 2 · 운산'으로 넘어가겠습니다."
       },
       "prompts": [
         {
@@ -348,20 +348,16 @@
       ]
     },
     {
-      "role": "place",
+      "role": "moment",
       "layout": "map",
-      "title": "대표 행적지",
+      "title": "결정적 순간 2 · 운산",
       "body": [
         {
-          "label": "대표 행적지",
-          "text": "평안북도 운산 전투지"
-        },
-        {
-          "label": "위치 설명",
-          "text": "평안북도 운산 전투지 — 영문 위키백과 'Battle of Unsan' 좌표(단서)."
+          "label": "1950년 11월 1일",
+          "text": "명예훈장 공적서에 따르면 그는 \"쏟아지는 적 사격 속을 침착하게 걸어 다니며\" 전우를 위로하고 응급처치를 했고, 무인지대의 부상병을 구해 왔다."
         }
       ],
-      "notes": "위치도(개념): 평안북도 운산 전투지\n좌표 근거: 평안북도 운산 전투지 — 영문 위키백과 'Battle of Unsan' 좌표(단서). 숨진 곳은 압록강 가 벽동 제5포로수용소.",
+      "notes": "- 운산(1950년 11월 1일): 명예훈장 공적서에 따르면 그는 \"쏟아지는 적 사격 속을 침착하게 걸어 다니며\" 전우를 위로하고 응급처치를 했고, 무인지대의 부상병을 구해 왔다.\n위치도(개념): 평안북도 운산 전투지",
       "origin": "research",
       "image": {
         "src": "img/generated/emil-kapaun-map.png",
@@ -371,47 +367,6 @@
         "caption": "위치도(개념) — 대표 행적지: 평안북도 운산 전투지",
         "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
         "kind": "generated-map"
-      },
-      "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 평안북도 운산 전투지입니다. 평안북도 운산 전투지 — 영문 위키백과 'Battle of Unsan' 좌표입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
-        "minutes": 1,
-        "cues": [
-          "지도에서 지점을 가리키며 설명",
-          "지도는 개념도이며 정확한 위치·범위가 아님을 안내"
-        ],
-        "transition": "이어서 '결정적 순간 2 · 운산'으로 넘어가겠습니다."
-      },
-      "prompts": [
-        {
-          "label": "위치 설명",
-          "text": "지도를 가리키며 이 인물의 대표 행적지를 설명하는 대본으로 바꿔줘. 자료에 있는 장소·사실만 써줘."
-        },
-        {
-          "label": "우리 지역과 연결",
-          "text": "이 장 대본 끝에 '우리 부대 주둔지와의 거리·방향'을 묻는 질문을 하나 넣어줘."
-        }
-      ]
-    },
-    {
-      "role": "moment",
-      "layout": "image-side",
-      "title": "결정적 순간 2 · 운산",
-      "body": [
-        {
-          "label": "1950년 11월 1일",
-          "text": "명예훈장 공적서에 따르면 그는 \"쏟아지는 적 사격 속을 침착하게 걸어 다니며\" 전우를 위로하고 응급처치를 했고, 무인지대의 부상병을 구해 왔다."
-        }
-      ],
-      "notes": "- 운산(1950년 11월 1일): 명예훈장 공적서에 따르면 그는 \"쏟아지는 적 사격 속을 침착하게 걸어 다니며\" 전우를 위로하고 응급처치를 했고, 무인지대의 부상병을 구해 왔다.",
-      "origin": "research",
-      "image": {
-        "src": "img/research/emil-kapaun/03-1st-cav-pohang-1950.jpg",
-        "width": 1280,
-        "height": 1000,
-        "alt": "1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병. 카폰은 이 사단 제8기병연대의 군종신부였다. 미 육군 사진(NARA 111-SC-343656).",
-        "caption": "1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병.",
-        "credit": "US Army · 퍼블릭 도메인",
-        "kind": "photo"
       },
       "script": {
         "text": "두 번째 순간, 운산(1950년 11월 1일)입니다. 명예훈장 공적서에 따르면 그는 \"쏟아지는 적 사격 속을 침착하게 걸어 다니며\" 전우를 위로하고 응급처치를 했고, 무인지대의 부상병을 구해 왔습니다.",
@@ -442,7 +397,7 @@
     },
     {
       "role": "moment",
-      "layout": "text",
+      "layout": "image-side",
       "title": "결정적 순간 3 · 남기로 한 결정",
       "body": [
         {
@@ -452,6 +407,15 @@
       ],
       "notes": "- 남기로 한 결정(11월 1~2일 밤): 대대가 포위되자 걸을 수 있는 인원에게 철수 명령이 내려졌다. 공적서는 그가 \"포로가 될 것이 확실함을 알면서도 부상병과 함께 남기를 택했다\"고 쓴다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/emil-kapaun/02-kapaun-jeep-mass.jpg",
+        "width": 435,
+        "height": 435,
+        "alt": "1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부. 레이먼드 스키한 대령 촬영.",
+        "caption": "1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부.",
+        "credit": "Col. Raymond Skeehan · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "세 번째 순간, 남기로 한 결정(11월 1~2일 밤)입니다. 대대가 포위되자 걸을 수 있는 인원에게 철수 명령이 내려졌습니다. 공적서는 그가 \"포로가 될 것이 확실함을 알면서도 부상병과 함께 남기를 택했다\"고 씁니다.",
         "minutes": 1,
@@ -1034,7 +998,7 @@
       "origin": "research",
       "script": {
         "text": "분임 토의 과제 2입니다. 상황을 먼저 보겠습니다. 훈련 중 '포로' 역할로 고립되었습니다. 함께 잡힌 동료 한 명이 겁에 질려 협조하겠다고 말합니다. 첫 번째 질문입니다. 수용소에서 카폰이 동료들의 희망을 지킨 방법 가운데 우리가 쓸 수 있는 것은 무엇일까요? 조별로 5분 동안 이야기를 나누고 결론을 한 문장으로 정리해 주십시오.",
-        "minutes": 3,
+        "minutes": 3.5,
         "cues": [
           "4~5명씩 조 편성",
           "상황을 읽고 1분 개인 생각 → 4분 조 토의",
@@ -1084,7 +1048,7 @@
       "origin": "research",
       "script": {
         "text": "이제 전체 토의 질문입니다. 첫 번째 질문입니다. 카폰은 총을 들지 않았는데도 최고 무공훈장을 받았습니다. '용기'란 무엇일까요? 두 번째 질문입니다. 그가 탈출 대신 부상병 곁에 남은 선택은 오늘 우리 부대에서 어떤 모습으로 나타날 수 있을까요? 세 번째 질문입니다. 극한 상황에서 사람들이 무너지지 않게 하는 힘은 무엇일까요? 네 번째 질문입니다. 70년 만에 신원이 확인되어 돌아온 유해는 우리에게 무엇을 말해 줄까요? 자유롭게 손을 들고 말씀해 주십시오.",
-        "minutes": 3.5,
+        "minutes": 4,
         "cues": [
           "질문별 3~4분",
           "발언을 연결해 정리",
@@ -1409,23 +1373,23 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부.",
-          "text": "원본: 지프 보닛을 제단 삼아 미사를 드리는 카폰 · Col. Raymond Skeehan · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Emil_Kapaun_Mass.jpg"
+          "label": "1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병.",
+          "text": "원본: 포항에 상륙하는 미 제1기병사단(1950) · US Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1st_Cavalry_Division_arrives_in_Korea.jpg"
         },
         {
           "label": "위치도(개념) — 대표 행적지: 평안북도 운산 전투지",
           "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(평안북도 운산 전투지 — 영문 위키백과 'Battle of Unsan' 좌표(단서). 숨진 곳은 압록강 가 벽동 제5포로수용소.)"
         },
         {
-          "label": "1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병.",
-          "text": "원본: 포항에 상륙하는 미 제1기병사단(1950) · US Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1st_Cavalry_Division_arrives_in_Korea.jpg"
+          "label": "1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부.",
+          "text": "원본: 지프 보닛을 제단 삼아 미사를 드리는 카폰 · Col. Raymond Skeehan · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Emil_Kapaun_Mass.jpg"
         },
         {
           "label": "하와이 호놀룰루의 국립태평양기념묘지(펀치볼).",
           "text": "원본: 하와이 국립태평양기념묘지 · Gage Skidmore from Surprise, AZ, United States o… · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:National_Memorial_Cemetery_of_the_Pacific_(51871630202).jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 미 육군 군종 대위 에밀 J. 카폰 신부.: 원본: 군종신부 에밀 카폰 · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Emil_Kapaun.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부.: 원본: 지프 보닛을 제단 삼아 미사를 드리는 카폰 · Col. Raymond Skeehan · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Emil_Kapaun_Mass.jpg\n- 위치도(개념) — 대표 행적지: 평안북도 운산 전투지: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(평안북도 운산 전투지 — 영문 위키백과 'Battle of Unsan' 좌표(단서). 숨진 곳은 압록강 가 벽동 제5포로수용소.)\n- 1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병.: 원본: 포항에 상륙하는 미 제1기병사단(1950) · US Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1st_Cavalry_Division_arrives_in_Korea.jpg\n- 하와이 호놀룰루의 국립태평양기념묘지(펀치볼).: 원본: 하와이 국립태평양기념묘지 · Gage Skidmore from Surprise, AZ, United States o… · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:National_Memorial_Cemetery_of_the_Pacific_(51871630202).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 미 육군 군종 대위 에밀 J. 카폰 신부.: 원본: 군종신부 에밀 카폰 · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Emil_Kapaun.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1950년 7월 경북 포항(영일만)에 상륙하는 미 제1기병사단 장병.: 원본: 포항에 상륙하는 미 제1기병사단(1950) · US Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:1st_Cavalry_Division_arrives_in_Korea.jpg\n- 위치도(개념) — 대표 행적지: 평안북도 운산 전투지: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(평안북도 운산 전투지 — 영문 위키백과 'Battle of Unsan' 좌표(단서). 숨진 곳은 압록강 가 벽동 제5포로수용소.)\n- 1950년 10월 7일 한국 전선에서 지프 앞부분을 제단 삼아 미사를 집전하는 카폰 신부.: 원본: 지프 보닛을 제단 삼아 미사를 드리는 카폰 · Col. Raymond Skeehan · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Emil_Kapaun_Mass.jpg\n- 하와이 호놀룰루의 국립태평양기념묘지(펀치볼).: 원본: 하와이 국립태평양기념묘지 · Gage Skidmore from Surprise, AZ, United States o… · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:National_Memorial_Cemetery_of_the_Pacific_(51871630202).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

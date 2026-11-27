@@ -19,7 +19,7 @@ tools/
   build-site-data.mjs     npm run data   research → site/data/*.json(battles·films·heroes·synonyms) + site/research/ 사본
   build-graphics.mjs      npm run graphics  research/images → site/img/research/<id>/ 복사(큰 그림은 줄임),
                           frontmatter coords·timeline·전력 비교 표 → site/img/generated/<id>-map|timeline|forces.png (+ <id>.json 설명)
-  build-decks.mjs         npm run decks  research → site/data/decks/<id>.json (슬라이드 덱 초안: 기본 10~14장, 심화 절이 있으면 확장판 28~32장)
+  build-decks.mjs         npm run decks  research → site/data/decks/<id>.json (슬라이드 덱 초안: 기본 10~14장, 심화 절이 있으면 확장판 28~32장, 전쟁영웅 24~30장)
   lib/research.mjs        research 공용 파서(coords·timeline·표·수치·그림 크기·manifest)
   build-slides.mjs        npm run slides 덱 JSON → site/slides/<id>.pptx
   build-index.mjs         npm run index  research → research/INDEX.md (자료 목록 표)
@@ -118,7 +118,7 @@ npx serve site        # http://localhost:3000
 2. **`npm run build`** — 아래 다섯 단계를 차례로 실행합니다(data → graphics → decks → slides → index).
    1. `npm run data` — 사이트 데이터(전투·영화·전쟁영웅)·연관어 사전 생성, `site/research/` 사본 갱신(그림 제외). 빠진 절·잘못된 연결(영화 `related_battle`, 영웅 `related_battles`·`→ kNN`)은 경고로 알려 줍니다.
    2. `npm run graphics` — 그림 복사·위치도·연표·막대 도표 생성(덱보다 먼저: 덱이 그림 크기·설명을 읽음).
-   3. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성. 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`.
+   3. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성(전투사·영화·전쟁영웅). 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`. 덱에 `sourceHash`가 있으면 research·그림이 바뀔 때 다시 만들고, `sourceHash`가 없는 예전 덱(검증을 마친 전투·영화 덱)과 그 그림은 그대로 둡니다 — research를 고친 뒤 다시 만들려면 `node tools/build-graphics.mjs --update <번호>`와 `node tools/build-decks.mjs --update <번호>`. `npm run slides`는 내용이 바뀐 PPTX만 새로 씁니다.
    4. `npm run slides` — PPTX 생성(그림 포함, 30MB 넘으면 실패 표시), `data/decks/index.json` 갱신.
    5. `npm run index` — `research/INDEX.md`(번호·전투명·구분·군별·시대·날짜·주제 태그·[확인 필요] 수·참고 논문 수, 영화 표) 갱신.
 3. `npm run check:slides`와 `npm run test:editor`로 점검하고, 로컬에서 확인한 뒤 커밋·배포합니다.

@@ -24,7 +24,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.492Z",
+  "generatedAt": "2026-11-27T17:50:09.316Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -1338,7 +1338,7 @@
         },
         {
           "label": "위치도(개념) — 대표 행적지: 인천 옹진군 연평도",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 옹진군 연평도(섬 기준) 좌표 — research/battles/31-yeonpyeong-island-shelling.md와 같음)"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 옹진군 연평도(섬 기준) 좌표 — 「연평도 포격전」 전투사 자료와 같음)"
         },
         {
           "label": "2010년 11월 23일 포격 때 포탄이 떨어진 연평도 지역을 표시한 지도.",
@@ -1349,7 +1349,7 @@
           "text": "원본: 북한 포격으로 불타는 연평도(2010.11.23) · 대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:2010.11.23_북한_해안포_발사로_불타는_연평도_(7445571570).jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 인천 옹진군 연평도: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 옹진군 연평도(섬 기준) 좌표 — research/battles/31-yeonpyeong-island-shelling.md와 같음)\n- 2010년 11월 23일 포격 때 포탄이 떨어진 연평도 지역을 표시한 지도.: 원본: 연평도 포격 낙탄 지점 지도 · Prioryman · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Yeonpyeong_shelling_locations.png\n- 2010년 11월 23일 북한이 발사한 포탄이 떨어져 곳곳이 불타는 연평도(국방화보).: 원본: 북한 포격으로 불타는 연평도(2010.11.23) · 대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:2010.11.23_북한_해안포_발사로_불타는_연평도_(7445571570).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 인천 옹진군 연평도: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 옹진군 연평도(섬 기준) 좌표 — 「연평도 포격전」 전투사 자료와 같음)\n- 2010년 11월 23일 포격 때 포탄이 떨어진 연평도 지역을 표시한 지도.: 원본: 연평도 포격 낙탄 지점 지도 · Prioryman · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Yeonpyeong_shelling_locations.png\n- 2010년 11월 23일 북한이 발사한 포탄이 떨어져 곳곳이 불타는 연평도(국방화보).: 원본: 북한 포격으로 불타는 연평도(2010.11.23) · 대한민국 국군 Republic of Korea Armed Forces · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:2010.11.23_북한_해안포_발사로_불타는_연평도_(7445571570).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

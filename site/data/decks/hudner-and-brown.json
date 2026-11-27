@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.686Z",
+  "generatedAt": "2026-11-27T17:50:09.358Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -144,7 +144,7 @@
       "origin": "research",
       "script": {
         "text": "본격적으로 들어가기 전에 질문 하나 드리겠습니다. 허드너는 살아 나올 가망이 거의 없는 곳에 스스로 내려갔습니다. 이 선택을 '무모함'이 아닌 '용기'로 만드는 것은 무엇일까요? 정답을 찾기보다 떠오르는 생각을 편하게 말해 보십시오.",
-        "minutes": 2,
+        "minutes": 2.5,
         "cues": [
           "질문을 천천히 두 번 읽기",
           "2~3명에게 30초씩 답변 듣기",
@@ -286,7 +286,7 @@
         "cues": [
           "성장·입대 과정에서 오늘의 장병과 닮은 점 찾기"
         ],
-        "transition": "이어서 '대표 행적지'로 넘어가겠습니다."
+        "transition": "이어서 '결정적 순간 1 · 출격'으로 넘어가겠습니다."
       },
       "prompts": [
         {
@@ -308,20 +308,16 @@
       ]
     },
     {
-      "role": "place",
+      "role": "moment",
       "layout": "map",
-      "title": "대표 행적지",
+      "title": "결정적 순간 1 · 출격",
       "body": [
         {
-          "label": "대표 행적지",
-          "text": "함경남도 장진호 서쪽 산악 브라운기 추락"
-        },
-        {
-          "label": "위치 설명",
-          "text": "함경남도 장진호 서쪽 산악(소몽리 부근) 브라운기 추락 지점 — 영문 위키백과 'Jesse L. Brown'의 좌표 40°36′N 127°06′E(단서)"
+          "label": "1950년 12월 4일 13시 38분, 레이테호",
+          "text": "포위된 해병대를 돕기 위해 6기 편대가 출격했다. 브라운의 호출부호는 '이로쿼이 13', 허드너는 그의 요기였다. 편대는 장진호 서쪽 유담리·하갈우리 일대를 낮게 날며 적을 찾았다(영문 위키백과 — 단서)."
         }
       ],
-      "notes": "위치도(개념): 함경남도 장진호 서쪽 산악 브라운기 추락\n좌표 근거: 함경남도 장진호 서쪽 산악(소몽리 부근) 브라운기 추락 지점 — 영문 위키백과 'Jesse L. Brown'의 좌표 40°36′N 127°06′E(단서)",
+      "notes": "- 출격(1950년 12월 4일 13시 38분, 레이테호): 포위된 해병대를 돕기 위해 6기 편대가 출격했다. 브라운의 호출부호는 '이로쿼이 13', 허드너는 그의 요기였다. 편대는 장진호 서쪽 유담리·하갈우리 일대를 낮게 날며 적을 찾았다(영문 위키백과 — 단서).\n위치도(개념): 함경남도 장진호 서쪽 산악 브라운기 추락",
       "origin": "research",
       "image": {
         "src": "img/generated/hudner-and-brown-map.png",
@@ -331,47 +327,6 @@
         "caption": "위치도(개념) — 대표 행적지: 함경남도 장진호 서쪽 산악 브라운기 추락",
         "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
         "kind": "generated-map"
-      },
-      "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 함경남도 장진호 서쪽 산악 브라운기 추락입니다. 함경남도 장진호 서쪽 산악(소몽리 부근) 브라운기 추락 지점 — 영문 위키백과 'Jesse L입니다. Brown'의 좌표 40°36′N 127°06′E입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
-        "minutes": 1,
-        "cues": [
-          "지도에서 지점을 가리키며 설명",
-          "지도는 개념도이며 정확한 위치·범위가 아님을 안내"
-        ],
-        "transition": "이어서 '결정적 순간 1 · 출격'으로 넘어가겠습니다."
-      },
-      "prompts": [
-        {
-          "label": "위치 설명",
-          "text": "지도를 가리키며 이 인물의 대표 행적지를 설명하는 대본으로 바꿔줘. 자료에 있는 장소·사실만 써줘."
-        },
-        {
-          "label": "우리 지역과 연결",
-          "text": "이 장 대본 끝에 '우리 부대 주둔지와의 거리·방향'을 묻는 질문을 하나 넣어줘."
-        }
-      ]
-    },
-    {
-      "role": "moment",
-      "layout": "image-side",
-      "title": "결정적 순간 1 · 출격",
-      "body": [
-        {
-          "label": "1950년 12월 4일 13시 38분, 레이테호",
-          "text": "포위된 해병대를 돕기 위해 6기 편대가 출격했다. 브라운의 호출부호는 '이로쿼이 13', 허드너는 그의 요기였다. 편대는 장진호 서쪽 유담리·하갈우리 일대를 낮게 날며 적을 찾았다(영문 위키백과 — 단서)."
-        }
-      ],
-      "notes": "- 출격(1950년 12월 4일 13시 38분, 레이테호): 포위된 해병대를 돕기 위해 6기 편대가 출격했다. 브라운의 호출부호는 '이로쿼이 13', 허드너는 그의 요기였다. 편대는 장진호 서쪽 유담리·하갈우리 일대를 낮게 날며 적을 찾았다(영문 위키백과 — 단서).",
-      "origin": "research",
-      "image": {
-        "src": "img/research/hudner-and-brown/05-hudner-2008.jpg",
-        "width": 1280,
-        "height": 1263,
-        "alt": "2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).",
-        "caption": "2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).",
-        "credit": "U.S. Navy photo by Mass Communication … · 퍼블릭 도메인",
-        "kind": "photo"
       },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 출격(1950년 12월 4일 13시 38분, 레이테호)입니다. 포위된 해병대를 돕기 위해 6기 편대가 출격했습니다. 브라운의 호출부호는 '이로쿼이 13', 허드너는 그의 요기였습니다. 편대는 장진호 서쪽 유담리·하갈우리 일대를 낮게 날며 적을 찾았습니다.",
@@ -729,7 +684,7 @@
     },
     {
       "role": "memory",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "기억과 기념",
       "body": [
         {
@@ -755,6 +710,15 @@
       ],
       "notes": "- 함정명: 호위함 USS Jesse L. Brown(FF-1089, 1973년 취역 — 미국에서 흑인 이름을 딴 세 번째 함정), 이지스 구축함 USS Thomas Hudner(DDG-116, 2017년 진수식에 허드너 본인 참석, 2018년 12월 1일 취역).\n- 묘역: 허드너는 2018년 4월 4일 알링턴 국립묘지에 안장되었다. 브라운의 유해는 아직 장진호 산중에 있다.\n- 유해 찾기: 허드너는 2013년 7월 89세의 나이로 평양을 찾아 브라운 유해 발굴을 요청했다.\n- 기록: 전기 『Devotion』(2015)과 영화 '디보션'(2022)이 두 사람의 이야기를 다룬다.\n- 본보기: 브라운의 소식에 자극받은 프랭크 피터슨은 훗날 해병대 최초의 흑인 조종사이자 장군(중장)이 되었다.",
       "origin": "research",
+      "image": {
+        "src": "img/research/hudner-and-brown/05-hudner-2008.jpg",
+        "width": 1280,
+        "height": 1263,
+        "alt": "2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).",
+        "caption": "2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).",
+        "credit": "U.S. Navy photo by Mass Communication … · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "우리는 토머스 허드너와 제시 브라운을 어떻게 기억하고 있을까요? 먼저 함정명입니다. 호위함 USS Jesse L입니다. Brown, 이지스 구축함 USS Thomas Hudner입니다. 다음으로 묘역입니다. 허드너는 2018년 4월 4일 알링턴 국립묘지에 안장되었습니다. 브라운의 유해는 아직 장진호 산중에 있습니다. 다음으로 유해 찾기입니다. 허드너는 2013년 7월 89세의 나이로 평양을 찾아 브라운 유해 발굴을 요청했습니다. 다음으로 기록입니다. 전기 『Devotion』과 영화 '디보션'이 두 사람의 이야기를 다룹니다. 마지막으로 본보기입니다. 브라운의 소식에 자극받은 프랭크 피터슨은 훗날 해병대 최초의 흑인 조종사이자 장군(중장)이 되었습니다.",
         "minutes": 1.5,
@@ -989,7 +953,7 @@
       "origin": "research",
       "script": {
         "text": "분임 토의 과제 1입니다. 상황을 먼저 보겠습니다. 산악 행군 중 앞서 가던 동료가 비탈로 미끄러져 다리를 다쳤습니다. 날은 저물고 기온은 계속 내려갑니다. 바로 내려가면 나도 다칠 수 있습니다. 첫 번째 질문입니다. 허드너의 선택과 편대의 대응(구조 요청·엄호)을 참고해, 바로 구하러 가기 전·후에 해야 할 일을 순서대로 정리해 봅시다. 조별로 5분 동안 이야기를 나누고 결론을 한 문장으로 정리해 주십시오.",
-        "minutes": 3,
+        "minutes": 3.5,
         "cues": [
           "4~5명씩 조 편성",
           "상황을 읽고 1분 개인 생각 → 4분 조 토의",
@@ -1411,15 +1375,15 @@
           "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(함경남도 장진호 서쪽 산악(소몽리 부근) 브라운기 추락 지점 — 영문 위키백과 'Jesse L. Brown'의 좌표 40°36′N 127°06′E(단서))"
         },
         {
-          "label": "2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).",
-          "text": "원본: 해군사관학교에서 연설하는 허드너(2008) · U.S. Navy photo by Mass Communication Specialist… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Thomas_J._Hudner_2008.jpg"
-        },
-        {
           "label": "1951년 4월 13일 백악관에서 명예훈장을 받은 허드너 중위를 트루먼 대통령이 축하하고 있다.",
           "text": "원본: 트루먼 대통령과 허드너(1951-04-13) · Naval Historical Center photo NH 97093 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Truman_Hudner_MOH.jpg"
+        },
+        {
+          "label": "2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).",
+          "text": "원본: 해군사관학교에서 연설하는 허드너(2008) · U.S. Navy photo by Mass Communication Specialist… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Thomas_J._Hudner_2008.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 미 해군 제32전투비행대대 토머스 J. 허드너 2세 중위.: 원본: 토머스 허드너 중위(1950) · Jwillbur at en.wikipedia · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Thomas_J_Hudner_1950.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1950년 항공모함 레이테호에서 제32전투비행대대 F4U-4 콜세어 조종석에 앉은 제시 L. 브라운 소위.: 원본: F4U-4 콜세어 조종석의 제시 브라운 소위 · U.S. Navy photo USN 1146845 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Ensign_Jesse_L._Brown,_USN,_in_a_Vought_F4U-4_Corsair,_in_1950_(USN_1146845).jpg\n- 위치도(개념) — 대표 행적지: 함경남도 장진호 서쪽 산악 브라운기 추락: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(함경남도 장진호 서쪽 산악(소몽리 부근) 브라운기 추락 지점 — 영문 위키백과 'Jesse L. Brown'의 좌표 40°36′N 127°06′E(단서))\n- 2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).: 원본: 해군사관학교에서 연설하는 허드너(2008) · U.S. Navy photo by Mass Communication Specialist… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Thomas_J._Hudner_2008.jpg\n- 1951년 4월 13일 백악관에서 명예훈장을 받은 허드너 중위를 트루먼 대통령이 축하하고 있다.: 원본: 트루먼 대통령과 허드너(1951-04-13) · Naval Historical Center photo NH 97093 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Truman_Hudner_MOH.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 미 해군 제32전투비행대대 토머스 J. 허드너 2세 중위.: 원본: 토머스 허드너 중위(1950) · Jwillbur at en.wikipedia · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Thomas_J_Hudner_1950.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1950년 항공모함 레이테호에서 제32전투비행대대 F4U-4 콜세어 조종석에 앉은 제시 L. 브라운 소위.: 원본: F4U-4 콜세어 조종석의 제시 브라운 소위 · U.S. Navy photo USN 1146845 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Ensign_Jesse_L._Brown,_USN,_in_a_Vought_F4U-4_Corsair,_in_1950_(USN_1146845).jpg\n- 위치도(개념) — 대표 행적지: 함경남도 장진호 서쪽 산악 브라운기 추락: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(함경남도 장진호 서쪽 산악(소몽리 부근) 브라운기 추락 지점 — 영문 위키백과 'Jesse L. Brown'의 좌표 40°36′N 127°06′E(단서))\n- 1951년 4월 13일 백악관에서 명예훈장을 받은 허드너 중위를 트루먼 대통령이 축하하고 있다.: 원본: 트루먼 대통령과 허드너(1951-04-13) · Naval Historical Center photo NH 97093 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Truman_Hudner_MOH.jpg\n- 2008년 12월 15일 미 해군사관학교 행사에서 연설하는 예비역 대령 허드너(미 해군 사진).: 원본: 해군사관학교에서 연설하는 허드너(2008) · U.S. Navy photo by Mass Communication Specialist… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Thomas_J._Hudner_2008.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

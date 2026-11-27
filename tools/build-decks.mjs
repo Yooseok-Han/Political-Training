@@ -863,7 +863,8 @@ function creditsSlide(S, slides, pool) {
     if (!src || seen.has(src)) continue;
     seen.add(src);
     const g = gen.get(src);
-    if (g) { items.push({ label: g.image.caption, text: g.credit }); continue; }
+    // 좌표 근거에 적힌 research 경로는 자료 이름으로 바꿔 쓴다
+    if (g) { items.push({ label: g.image.caption, text: refToTitle(g.credit) }); continue; }
     const u = info.get(src);
     if (!u) continue;
     items.push({ label: u.image.caption || u.title, text: [u.title !== u.image.caption ? '원본: ' + u.title : '', u.author, u.license, decode(u.url)].filter(Boolean).join(' · ') });
@@ -1290,10 +1291,17 @@ function stripRefs(s) {
 /** 절 → 목록 항목(라벨·본문·하위 줄). research 경로 메모는 항목째 버리지 않고 표기만 뗀다 */
 function heroList(sec) {
   if (!sec) return [];
-  return parseList(sec.lines.filter((l) => !/^\s*>/.test(l))).items
+  const all = parseList(sec.lines.filter((l) => !/^\s*>/.test(l))).items
     .map((it) => ({ label: stripRefs(it.label), text: stripRefs(it.text), children: it.children.map(stripRefs).filter(Boolean) }))
     .filter((it) => it.label || it.text);
+  // "※ 기록 차이: …" 같은 자료 메모는 장 글·대본에 넣지 않고 발표자 노트에만 남긴다
+  const isMemo = (it) => /^※/.test(it.label || it.text);
+  const out = all.filter((it) => !isMemo(it));
+  out.memo = all.filter(isMemo).map((it) => [it.label, it.text].filter(Boolean).join(': ').replace(/^※\s*/, '')).join(' / ');
+  return out;
 }
+/** 발표자 노트: 항목 전문 + 자료 메모(※) */
+const hNotes = (items, memo) => fullNotes(items) + ((memo != null ? memo : items.memo) ? '\n[자료 메모] ' + (memo != null ? memo : items.memo) : '');
 /** 절 → 항목(목록이 없으면 문단) */
 function heroItems(sec) {
   const l = heroList(sec);
@@ -1320,8 +1328,9 @@ const heroIndex = () => HEROES || (HEROES = researchIndex('heroes'));
 const filmIndex = () => FILMS || (FILMS = researchIndex('films'));
 /** 출처 줄의 research 경로 → 자료 이름: research/battles/17-hansando-naval-battle.md → 「한산도대첩」 전투사 자료 */
 function refToTitle(s) {
-  const name = (dir, file) => { const idx = dir === 'battles' ? battleIndex() : dir === 'films' ? filmIndex() : heroIndex(); const e = [...idx.values()].find((x) => x.file === `research/${dir}/${file}`); return e ? e.title : null; };
-  let t = String(s).replace(/`?research\/(battles|films|heroes)\/([^\s`,()]+\.md)`?/g, (m, dir, file) => { const n = name(dir, file); return n ? `「${n}」 ${dir === 'battles' ? '전투사' : dir === 'films' ? '영화' : '전쟁영웅'} 자료` : m; });
+  // "research/battles/22-…md" 또는 "research/battles/22"(번호만)
+  const name = (dir, file) => { const idx = dir === 'battles' ? battleIndex() : dir === 'films' ? filmIndex() : heroIndex(); const e = [...idx.values()].find((x) => x.file === `research/${dir}/${file}` || (/^[kw]?\d+$/.test(file) && x.file.startsWith(`research/${dir}/${file}-`))); return e ? e.title : null; };
+  let t = String(s).replace(/`?research\/(battles|films|heroes)\/([^\s`,()]+\.md|[kw]?\d+(?=[^\w-]|$))`?/g, (m, dir, file) => { const n = name(dir, file); return n ? `「${n}」 ${dir === 'battles' ? '전투사' : dir === 'films' ? '영화' : '전쟁영웅'} 자료` : m; });
   t = t.replace(/전투사\s+`?([a-z0-9-]+)`?/g, (m, id) => (battleIndex().has(id) ? `전투사 「${battleIndex().get(id).title}」` : m));
   return clean(t);
 }
@@ -1363,13 +1372,17 @@ const MATCH_STOP = new Set(('경기 강원 충남 충북 전남 전북 경남 �
 /** 그림의 촬영 날짜(사진만). 유물·그림·지도 사진의 날짜는 찍거나 그린 날이라 사건 날짜로 쓰지 않는다. 'uploaded on'(올린 날)도 뺀다 */
 function heroImageKey(p) {
   if (p.kind !== 'photo') return null;
-  return imageDayKey(/upload/i.test(String(p.date || '')) ? { ...p, date: '' } : p);
+  // 날짜 칸(촬영·스캔·올린 날)과 설명 속 날짜가 크게 다르면 설명을 믿는다("1950년 9월 …" 사진을 2022년에 디지털화한 경우)
+  const kd = /upload/i.test(String(p.date || '')) ? null : imageDayKey({ date: p.date, desc: '' });
+  const kx = imageDayKey({ date: '', desc: p.desc });
+  if (kd != null && kx != null && Math.abs(kd - kx) > 31) return kx;
+  return kd ?? kx;
 }
 function matchTokens(s, extraStop) {
   const out = new Set();
   for (let t of clean(s).split(/[\s·,，/'"“”‘’「」『』()（）\[\]~=]+/)) {
     t = t.replace(/(에서|으로|에게|까지|부터|과|와|의|을|를|은|는|이|가|에|로|도의)$/, '');
-    if (t.length < 2 || MATCH_STOP.has(t) || /^\d+$/.test(t) || (extraStop && extraStop.has(t))) continue;
+    if (t.length < 2 || MATCH_STOP.has(t) || /^\d+$/.test(t) || /\d+\s*(년|월|일|시|분|경|초|주년)|^\d/.test(t) && !/\d+(고지|호|함|번|진)/.test(t) || (extraStop && extraStop.has(t))) continue;
     out.add(t);
     const stem = t.replace(/(대첩|해전|전투|작전|공방전|시|군|구|읍|면|도)$/, '');
     if (stem !== t && stem.length >= 2 && !MATCH_STOP.has(stem) && !(extraStop && extraStop.has(stem))) out.add(stem);
@@ -1483,7 +1496,7 @@ function buildHero(ctx0) {
     () => knobs.moments > 4 && !!knobs.moments--];
   let slides;
   for (let guard = 0; guard < 30; guard++) {
-    slides = heroSlides(ctx, knobs, { name, many, gen, hp });
+    slides = heroSlides(ctx, knobs, { name, many, gen, hp, extra });
     if (slides.length <= HERO_MAX) break;
     let reduced = false;
     for (const r of reducers) if (r()) { reduced = true; break; }
@@ -1499,7 +1512,7 @@ function heroSources(sec) {
   }).filter((x) => x.text && !REF_RE.test(x.text + ' ' + (x.label || ''))) : [];
 }
 
-function heroSlides(ctx, knobs, { name, many, gen, hp }) {
+function heroSlides(ctx, knobs, { name, many, gen, hp, extra }) {
   const { fm, secs, title, oneLine, living, discussion, q1, lessons, learn } = ctx;
   const slides = [];
   const S = makeS(slides);
@@ -1542,7 +1555,13 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
     const m = g[0];
     const yy = (m.date + ' ' + m.label + ' ' + m.text).match(/(\d{3,4})년/);
     if (yy) carry = +yy[1];
-    if (carry == null) { const t0 = (gen.timeline && gen.timeline.items[0] && gen.timeline.items[0].when.match(/\d{3,4}/)) || null; carry = t0 ? +t0[0] : null; }
+    else {
+      // 해가 안 적힌 날짜("9월 25일")는 생애 연표에서 같은 달·날의 해를 찾는다
+      const md = (m.date + ' ' + m.label + ' ' + m.text).match(/(\d{1,2})월\s*(\d{1,2})일/);
+      const tl = (gen.timeline && gen.timeline.items) || [];
+      const hit = md && tl.find((t) => new RegExp(`\\d{3,4}-0?${md[1]}-0?${md[2]}(?!\\d)|${md[1]}월\\s*${md[2]}일`).test(t.when));
+      if (hit) carry = +hit.when.match(/\d{3,4}/)[0];
+    }
     return stageDayKey(m.date + ' ' + m.label + ' ' + m.text, carry);
   });
   const known = keys.filter((k) => k != null);
@@ -1555,8 +1574,15 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
     if (first == null || k < first - 400 || k > last + 400) continue;   // 동떨어진 시기의 사진은 결정적 순간에 쓰지 않는다
     let best = -1, bc = Infinity;
     keys.forEach((kk, gi) => { if (kk == null || gImg[gi] || gi === mapAt) return; const c = Math.abs(kk - k); if (c < bc) { bc = c; best = gi; } });
-    if (best >= 0 && bc <= 31) { gImg[best] = p; pool.left.splice(pool.left.indexOf(p), 1); pool.used.push(p); }
-    else free.push(p);
+    // 같은 주(7일 안)에 찍은 사진만 그 순간에. 같은 시기지만 날이 먼 사진은 생애·시대 배경 장에서 쓴다
+    if (best >= 0 && bc <= 7) { gImg[best] = p; pool.left.splice(pool.left.indexOf(p), 1); pool.used.push(p); }
+  }
+  // 둘째 차례: 아직 그림 없는 순간에, 날짜가 가장 가까운(45일 안) 같은 시기 사진을
+  for (const p of cand.filter((x) => pool.left.includes(x) && heroImageKey(x) != null)) {
+    const k = heroImageKey(p);
+    let best = -1, bc = Infinity;
+    keys.forEach((kk, gi) => { if (kk == null || gImg[gi] || gi === mapAt) return; const c = Math.abs(kk - k); if (c < bc) { bc = c; best = gi; } });
+    if (best >= 0 && bc <= 45) { gImg[best] = p; pool.left.splice(pool.left.indexOf(p), 1); pool.used.push(p); }
   }
   // 날짜 없는(또는 같은 시기) 그림은 빈 순간에 고르게
   const empty = gImg.map((x, i) => (x || i === mapAt ? -1 : i)).filter((i) => i >= 0);
@@ -1571,7 +1597,8 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
   const memory = heroItems(secs['기억과 기념']);
   let memoryImg = memory.length ? (takeIf((x) => x.kind === 'memorial') || takeIf((x) => /^(photo|artifact)$/.test(x.kind) && /기념|동상|묘역|묘비|현충|추모|이름을\s*(딴|이은)|기념관|기념비/.test(imgText(x)))) : null;
   const lifeItems = heroItems(secs['생애']);
-  const lifeImg = lifeItems.length ? takeIf((x) => x.kind === 'portrait') : null;
+  const lifeToks = matchTokens(lifeItems.map((x) => x.label + ' ' + x.text).join(' '), nameStop).filter((t) => t.length >= 3);
+  const lifeImg = lifeItems.length ? (takeIf((x) => x.kind === 'portrait') || takeIf((x) => x.kind === 'photo' && lifeToks.some((k) => imgText(x).includes(k)))) : null;
   const companions = heroList(secs['함께한 사람들']);
   const compToks = companions.flatMap((c) => matchTokens(c.label.replace(/\([^()]*\)/g, ' '), nameStop)).filter((t) => t.length >= 2);
   const compImg = companions.length && compToks.length ? takeIf((x) => x.kind !== 'map' && compToks.some((k) => imgText(x).includes(k))) : null;
@@ -1624,8 +1651,8 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
   if (era.length) {
     const say = `먼저 ${name}의 시대 배경부터 보겠습니다. ` + sayList(era);
     const cues = ['핵심 한두 줄만 짚기', '“이 시대에 군인이었다면 무엇이 가장 두려웠을까?” 짧게 묻기'];
-    if (eraImg) S('era', 'image-side', '시대 배경', era.map((x) => toItem(x, 120)), fullNotes(era), say, cues, { image: eraImg.image });
-    else S('era', 'bullets', '시대 배경', era.map((x) => toItem(x, 150)), fullNotes(era), say, cues);
+    if (eraImg) S('era', 'image-side', '시대 배경', era.map((x) => toItem(x, 120)), hNotes(era), say, cues, { image: eraImg.image });
+    else S('era', 'bullets', '시대 배경', era.map((x) => toItem(x, 150)), hNotes(era), say, cues);
   }
   // ---- 생애 연표
   if (gen.timeline) {
@@ -1642,14 +1669,21 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
       const ttl = parts.length > 1 ? `생애 (${pi + 1}/${parts.length})` : '생애';
       const say = (pi === 0 ? `${name}의 생애를 따라가 보겠습니다. ` : '생애를 이어서 보겠습니다. ') + sayList(part);
       const cues = pi === 0 ? ['성장·입대 과정에서 오늘의 장병과 닮은 점 찾기'] : ['생애의 전환점을 한 문장으로 정리'];
-      if (pi === 0 && lifeImg) S('life', 'image-side', ttl, part.map((x) => toItem(x, 120)), fullNotes(part), say, cues, { image: lifeImg.image });
-      else S('life', 'bullets', ttl, part.map((x) => toItem(x, 150)), fullNotes(part), say, cues);
+      if (pi === 0 && lifeImg) S('life', 'image-side', ttl, part.map((x) => toItem(x, 120)), hNotes(part), say, cues, { image: lifeImg.image });
+      else S('life', 'bullets', ttl, part.map((x) => toItem(x, 150)), hNotes(part), say, cues);
     });
   }
   // ---- 대표 행적지(결정적 순간에 이름이 나오지 않는 경우)
   const placeSlide = (role, ttl) => {
     const img = pool.useGenerated(gen.map, 'generated-map');
-    const desc = hp.note && !REF_RE.test(hp.note) ? short(hp.note.replace(/^(?:추정|대략값|대표 기념지)\s*[—–]\s*/, ''), 120) : '';
+    // 위치 설명: coords_source가 장소 이름 말고 더 알려 주는 것이 있을 때만(연구 자료 경로·같은 말 반복은 뺀다)
+    const cs = clean(String(extra.coords_source || '')).replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    const est = /^추정/.test(cs);
+    let desc = cs.replace(/^(?:추정|대략값|대표 기념지)\s*[—–]\s*/, '').split(/\s+[—–]\s+/)[0].trim();
+    const norm = (x) => x.replace(/[\s()'‘’]/g, '');
+    if (!desc || REF_RE.test(desc) || /전투사|위키|백과|브리핑|보도|자료/.test(desc) || norm(desc).includes(norm(hp.place)) || norm(hp.place).includes(norm(desc))) desc = '';
+    if (desc.length > 140) desc = desc.slice(0, 138).replace(/\s+\S*$/, '') + ' …';
+    if (desc && est) desc = '추정: ' + desc;
     S('place', 'map', ttl, [{ label: hp.memorial ? '기념 장소' : '대표 행적지', text: hp.place }, ...(desc && desc !== hp.place ? [{ label: '위치 설명', text: desc }] : [])],
       `위치도(개념): ${hp.place}\n좌표 근거: ${refToTitle(hp.note)}`,
       `지도를 보겠습니다. 표시한 곳은 ${speak(hp.place + '입니다.')}` + (desc ? ' ' + speak(desc) : '') + ' 지도는 대표 위치를 보여 주는 개념도입니다.',
@@ -1663,7 +1697,7 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
     const ttl = g.length === 1 ? `결정적 순간 ${n0} · ${g[0].head}` : `결정적 순간 ${n0}~${n0 + g.length - 1}`;
     const say = (gi === 0 ? '이제 결정적 순간을 하나씩 보겠습니다. ' : '') + g.map((m, k) => sayItem(m, `${ORD_N[n0 - 1 + k] || (n0 + k) + '번째'} 순간,`)).join(' ');
     const cues = gi === 0 ? ['순간마다 “내가 그 자리에 있었다면?”을 마음속으로 묻게 하기'] : gi === groups.length - 1 ? ['결정적 순간 전체를 한 문장으로 정리'] : ['이 순간의 선택을 한 문장으로 정리'];
-    const notes = fullNotes(g);
+    const notes = hNotes(g, gi === groups.length - 1 ? moments.memo : '');
     const img = gi === mapAt ? pool.useGenerated(gen.map, 'generated-map') : gImg[gi] && gImg[gi].image;
     if (g.length === 1) {
       const m = g[0];
@@ -1683,9 +1717,9 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
     // 카드가 많으면 한 줄 안팎으로 자른다(전문은 노트·대본에)
     const clip = (t, max) => { t = short(t, max); return t.length > max ? t.slice(0, max).replace(/\s+\S*$/, '') + ' …' : t; };
     const card = (c, max) => ({ label: c.label || '', text: clip(c.text, max) });
-    if (compImg) S('companions', 'image-side', '함께한 사람들', companions.map((c) => card(c, 90)), fullNotes(companions), say, cues, { image: compImg.image });
-    else if (companions.length >= 6) S('companions', 'bullets', '함께한 사람들', companions.map((c) => card(c, 90)), fullNotes(companions), say, cues);
-    else S('companions', 'person', '함께한 사람들', companions.map((c) => card(c, [140, 140, 140, 140, 110, 80][companions.length])), fullNotes(companions), say, cues);
+    if (compImg) S('companions', 'image-side', '함께한 사람들', companions.map((c) => card(c, 90)), hNotes(companions), say, cues, { image: compImg.image });
+    else if (companions.length >= 6) S('companions', 'bullets', '함께한 사람들', companions.map((c) => card(c, 90)), hNotes(companions), say, cues);
+    else S('companions', 'person', '함께한 사람들', companions.map((c) => card(c, [140, 140, 140, 140, 110, 80][companions.length])), hNotes(companions), say, cues);
   }
   // ---- 남긴 말(인용 장)
   const { groups: qg, all: qall } = heroQuotes(secs['남긴 말']);
@@ -1709,32 +1743,32 @@ function heroSlides(ctx, knobs, { name, many, gen, hp }) {
   if (honorsSec.length) {
     const say = '나라가 이 공을 어떻게 기렸는지 보겠습니다. ' + sayList(honorsSec);
     const cues = ['훈장의 이름보다 “무엇을 기린 것인가”를 강조'];
-    if (honorPic) S('honors', 'image-side', '훈장과 추서', honorsSec.map((x) => toItem(x, 110)), fullNotes(honorsSec), say, cues, { image: honorPic.image });
-    else S('honors', 'bullets', '훈장과 추서', honorsSec.map((x) => toItem(x, 140)), fullNotes(honorsSec), say, cues);
+    if (honorPic) S('honors', 'image-side', '훈장과 추서', honorsSec.map((x) => toItem(x, 110)), hNotes(honorsSec), say, cues, { image: honorPic.image });
+    else S('honors', 'bullets', '훈장과 추서', honorsSec.map((x) => toItem(x, 140)), hNotes(honorsSec), say, cues);
   }
   // ---- 기억과 기념
   if (memory.length) {
     const say = `우리는 ${nameJ('을', '를')} 어떻게 기억하고 있을까요? ` + sayList(memory);
     const cues = ['가까운 기념 시설·행사가 있으면 소개', '“우리가 기억해야 하는 이유는?” 묻기'];
     const memMap = gen.map && hp.memorial && !memoryImg;
-    if (memMap) S('memory', 'map', '기억과 기념', memory.map((x) => toItem(x, 110)), fullNotes(memory) + `\n위치도(개념): 기념 장소 — ${hp.place}`, say, cues, { image: pool.useGenerated(gen.map, 'generated-map') });
-    else if (memoryImg) S('memory', 'image-side', '기억과 기념', memory.map((x) => toItem(x, 110)), fullNotes(memory), say, cues, { image: memoryImg.image });
-    else S('memory', 'bullets', '기억과 기념', memory.map((x) => toItem(x, 140)), fullNotes(memory), say, cues);
+    if (memMap) S('memory', 'map', '기억과 기념', memory.map((x) => toItem(x, 110)), hNotes(memory) + `\n위치도(개념): 기념 장소 — ${hp.place}`, say, cues, { image: pool.useGenerated(gen.map, 'generated-map') });
+    else if (memoryImg) S('memory', 'image-side', '기억과 기념', memory.map((x) => toItem(x, 110)), hNotes(memory), say, cues, { image: memoryImg.image });
+    else S('memory', 'bullets', '기억과 기념', memory.map((x) => toItem(x, 140)), hNotes(memory), say, cues);
     if (gen.map && hp.place && hp.memorial && !memMap) placeSlide('place', '기념 장소');
   } else if (gen.map && hp.place && hp.memorial) placeSlide('place', '기념 장소');
   // ---- 리더십·정신 분석 · 교훈 · 배울 점 · 오늘의 나에게
   const lead = heroList(secs['리더십·정신 분석']);
-  if (lead.length) S('leadership', 'lesson', '리더십·정신 분석', lead.map((x) => toItem(x, 130)), fullNotes(lead),
+  if (lead.length) S('leadership', 'lesson', '리더십·정신 분석', lead.map((x) => toItem(x, 130)), hNotes(lead),
     `${name}의 리더십과 정신을 분석해 보겠습니다. ` + lead.map((x, i) => sayItem(x, (ORD[i] || (i + 1) + '번째') + ',')).join(' '),
     ['항목마다 “우리 부대라면?” 한 번씩 묻기', '읽은 뒤 5초 멈추기']);
-  if (lessons.length) S('lesson', 'lesson', '정신전력 교훈', lessons.map((x) => toItem({ ...x, label: stripRefs(x.label), text: stripRefs(x.text) }, 130)), fullNotes(lessons),
+  if (lessons.length) S('lesson', 'lesson', '정신전력 교훈', lessons.map((x) => toItem({ ...x, label: stripRefs(x.label), text: stripRefs(x.text) }, 130)), hNotes(lessons),
     '오늘 교육의 핵심, 정신전력 교훈입니다. ' + lessons.map((x, i) => sayItem(x, (ORD[i] || (i + 1) + '번째') + ',')).join(' '),
     ['교훈마다 우리 부대 생활에서 떠오르는 사례 하나씩 묻기', '교훈 문장을 함께 소리 내어 읽기']);
   const learnH = heroList(secs['우리 군이 배울 점']);
-  if (learnH.length) S('learn', 'bullets', '우리 군이 배울 점', learnH.map((x) => toItem(x, learnH.length > 4 ? 110 : 130)), fullNotes(learnH),
+  if (learnH.length) S('learn', 'bullets', '우리 군이 배울 점', learnH.map((x) => toItem(x, learnH.length > 4 ? 110 : 130)), hNotes(learnH),
     '우리 군이 배울 점을 정리해 보겠습니다. ' + sayList(learnH), ['오늘날 우리 부대 임무와 연결해 설명', '시대가 다르므로 그대로 옮길 수 없다는 점도 짚기']);
   const pledge = heroList(secs['오늘의 나에게']);
-  if (pledge.length) S('pledge', 'objectives', '오늘의 나에게', pledge.map((x) => ({ ...(x.label ? { label: x.label } : {}), text: short(x.text, 150) })), fullNotes(pledge),
+  if (pledge.length) S('pledge', 'objectives', '오늘의 나에게', pledge.map((x) => ({ ...(x.label ? { label: x.label } : {}), text: short(x.text, 150) })), hNotes(pledge),
     '오늘 배운 것을 내 생활로 가져와 보겠습니다. ' + pledge.map((x, i) => `${ORD[i] || i + 1 + '번째'}, ${sayItem(x)}`).join(' '),
     ['한 가지를 골라 오늘 바로 실천할 것을 정하게 하기', '1~2명에게 고른 것을 발표하게 하기']);
   // ---- 사례 토의 · 토의 · 퀴즈 · (관련 전투) · 정리 · 출처

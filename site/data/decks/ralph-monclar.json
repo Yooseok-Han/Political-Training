@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.636Z",
+  "generatedAt": "2026-11-27T17:50:24.584Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -391,7 +391,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 3 · 첫 전투",
       "body": [
         {
@@ -401,15 +401,6 @@
       ],
       "notes": "- 첫 전투(1951년 1월 10일, 원주 남쪽 247고지): 북한군 공세로 원주에서 밀려난 미 제2사단이 반격할 때 프랑스대대는 247고지에서 첫 전투를 치렀고, 원주 탈환에 힘을 보탰다(같은 자료).",
       "origin": "research",
-      "image": {
-        "src": "img/research/ralph-monclar/02-french-battalion-1951.jpg",
-        "width": 1280,
-        "height": 1061,
-        "alt": "1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병. 미 육군 통신대 사진(SC 364040).",
-        "caption": "1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병.",
-        "credit": "Signal Corps Archive from United States · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "세 번째 순간, 첫 전투(1951년 1월 10일, 원주 남쪽 247고지)입니다. 북한군 공세로 원주에서 밀려난 미 제2사단이 반격할 때 프랑스대대는 247고지에서 첫 전투를 치렀고, 원주 탈환에 힘을 보탰습니다.",
         "minutes": 1,
@@ -624,13 +615,13 @@
       "notes": "- 그 뒤의 프랑스대대: 대대는 1951년 가을 단장의 능선(931고지·851고지)과 1952년 10월 화살머리고지 전투 등에서 계속 싸웠다. 프랑스는 연인원 약 3,400명을 보내 262명이 전사하고 1,008명이 다쳤다(국가보훈부 영문 자료).",
       "origin": "research",
       "image": {
-        "src": "img/research/ralph-monclar/05-paris-korea-monument.jpg",
+        "src": "img/research/ralph-monclar/02-french-battalion-1951.jpg",
         "width": 1280,
-        "height": 853,
-        "alt": "프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).",
-        "caption": "프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).",
-        "credit": "Chabe01 · CC BY-SA 4.0",
-        "kind": "memorial"
+        "height": 1061,
+        "alt": "1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병. 미 육군 통신대 사진(SC 364040).",
+        "caption": "1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병.",
+        "credit": "Signal Corps Archive from United States · 퍼블릭 도메인",
+        "kind": "photo"
       },
       "script": {
         "text": "일곱 번째 순간, 그 뒤의 프랑스대대입니다. 대대는 1951년 가을 단장의 능선(931고지·851고지)과 1952년 10월 화살머리고지 전투 등에서 계속 싸웠습니다. 프랑스는 연인원 약 3,400명을 보내 262명이 전사하고 1,008명이 다쳤습니다.",
@@ -751,7 +742,7 @@
     },
     {
       "role": "memory",
-      "layout": "bullets",
+      "layout": "image-side",
       "title": "기억과 기념",
       "body": [
         {
@@ -769,6 +760,15 @@
       ],
       "notes": "- 안장: 파리 앵발리드(총독 재임 중 별세).\n- 한국: 경기 양평군 지평면 지평양조장 옆 프랑스군 전적비(몽클라르 지휘소 표시), 지평리 전투 전적지와 기념관. 2025년 11월에는 파리와 지평에 '쌍둥이 6·25 참전기념비'가 세워졌다는 보도가 있다(뉴시스 2025-11-30 [원문 대조 필요]).\n- 프랑스: 파리 15구 '몽클라르 장군 광장'(1979), 생시르 육군사관학교 제171기(1984~1987) 기수명, 지부티 제13외인반여단 주둔지 이름, 파리 '유엔 프랑스대대 광장'과 기념비.",
       "origin": "research",
+      "image": {
+        "src": "img/research/ralph-monclar/05-paris-korea-monument.jpg",
+        "width": 1280,
+        "height": 853,
+        "alt": "프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).",
+        "caption": "프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).",
+        "credit": "Chabe01 · CC BY-SA 4.0",
+        "kind": "memorial"
+      },
       "script": {
         "text": "우리는 랄프 몽클라르를 어떻게 기억하고 있을까요? 먼저 안장입니다. 파리 앵발리드(총독 재임 중 별세)입니다. 다음으로 한국입니다. 경기 양평군 지평면 지평양조장 옆 프랑스군 전적비(몽클라르 지휘소 표시), 지평리 전투 전적지와 기념관입니다. 2025년 11월에는 파리와 지평에 '쌍둥이 6·25 참전기념비'가 세워졌다는 보도가 있습니다. 마지막으로 프랑스입니다. 파리 15구 '몽클라르 장군 광장', 생시르 육군사관학교 제171기 기수명, 지부티 제13외인반여단 주둔지 이름, 파리 '유엔 프랑스대대 광장'과 기념비입니다.",
         "minutes": 1,
@@ -1423,12 +1423,8 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병.",
-          "text": "원본: 기관총 진지에서 적을 살피는 프랑스대대 장병(1951) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_364040_-_Men_of_the_French_Bn._scan_the_hillside_for_enemy_troops_from_their_machine_gun_emplacement_near_Oum_Ni(%3F),_Korea._(52098616759).jpg"
-        },
-        {
           "label": "위치도(개념) — 대표 행적지: 경기 양평군 지평면 지평리",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 양평군 지평면 지평리(지평리 전투지) 지도상 근사값 — research/battles/10-jipyeongri.md 와 같은 기준)"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 양평군 지평면 지평리(지평리 전투지) 지도상 근사값 — 「지평리 전투」 전투사 자료 와 같은 기준)"
         },
         {
           "label": "경기 양평군 지평면 지평양조장 옆의 프랑스군 전적비.",
@@ -1439,11 +1435,15 @@
           "text": "원본: 지평리 전투 상황도 · US Center for Military History · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Map_Chipyong-ni.jpg"
         },
         {
+          "label": "1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병.",
+          "text": "원본: 기관총 진지에서 적을 살피는 프랑스대대 장병(1951) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_364040_-_Men_of_the_French_Bn._scan_the_hillside_for_enemy_troops_from_their_machine_gun_emplacement_near_Oum_Ni(%3F),_Korea._(52098616759).jpg"
+        },
+        {
           "label": "프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).",
           "text": "원본: 파리의 프랑스 유엔군 대대 기념비 · Chabe01 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Monument_Bataillon_français_ONU_Corée_Paris_9.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1921년 10월 레바논 알레이에서 프레데리크 가드메르가 촬영한 마그랭 베르느레 대위의 컬러 사진.: 원본: 1921년의 마그랭 베르느레(훗날의 몽클라르) 대위 · Gadmer Frédéric · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Le_capitaine_Magrin-Vernerey_-_A29237.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병.: 원본: 기관총 진지에서 적을 살피는 프랑스대대 장병(1951) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_364040_-_Men_of_the_French_Bn._scan_the_hillside_for_enemy_troops_from_their_machine_gun_emplacement_near_Oum_Ni(%3F),_Korea._(52098616759).jpg\n- 위치도(개념) — 대표 행적지: 경기 양평군 지평면 지평리: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 양평군 지평면 지평리(지평리 전투지) 지도상 근사값 — research/battles/10-jipyeongri.md 와 같은 기준)\n- 경기 양평군 지평면 지평양조장 옆의 프랑스군 전적비.: 원본: 지평양조장 옆 프랑스군 전투 전적비 · Mer du Japon · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Monument_de_la_bataille_de_Jipyeong(1).JPG\n- 1951년 2월 지평리에서 미 제23연대전투단과 프랑스대대가 구축한 원형 방어진지와 중공군 공격 방향(미 육군 군사사센터 지도).: 원본: 지평리 전투 상황도 · US Center for Military History · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Map_Chipyong-ni.jpg\n- 프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).: 원본: 파리의 프랑스 유엔군 대대 기념비 · Chabe01 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Monument_Bataillon_français_ONU_Corée_Paris_9.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 1921년 10월 레바논 알레이에서 프레데리크 가드메르가 촬영한 마그랭 베르느레 대위의 컬러 사진.: 원본: 1921년의 마그랭 베르느레(훗날의 몽클라르) 대위 · Gadmer Frédéric · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Le_capitaine_Magrin-Vernerey_-_A29237.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 경기 양평군 지평면 지평리: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 양평군 지평면 지평리(지평리 전투지) 지도상 근사값 — 「지평리 전투」 전투사 자료 와 같은 기준)\n- 경기 양평군 지평면 지평양조장 옆의 프랑스군 전적비.: 원본: 지평양조장 옆 프랑스군 전투 전적비 · Mer du Japon · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Monument_de_la_bataille_de_Jipyeong(1).JPG\n- 1951년 2월 지평리에서 미 제23연대전투단과 프랑스대대가 구축한 원형 방어진지와 중공군 공격 방향(미 육군 군사사센터 지도).: 원본: 지평리 전투 상황도 · US Center for Military History · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Map_Chipyong-ni.jpg\n- 1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병.: 원본: 기관총 진지에서 적을 살피는 프랑스대대 장병(1951) · Signal Corps Archive from United States · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:SC_364040_-_Men_of_the_French_Bn._scan_the_hillside_for_enemy_troops_from_their_machine_gun_emplacement_near_Oum_Ni(%3F),_Korea._(52098616759).jpg\n- 프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).: 원본: 파리의 프랑스 유엔군 대대 기념비 · Chabe01 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Monument_Bataillon_français_ONU_Corée_Paris_9.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

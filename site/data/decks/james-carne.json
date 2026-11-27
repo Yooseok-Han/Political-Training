@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.745Z",
+  "generatedAt": "2026-11-27T17:53:40.670Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -350,13 +350,13 @@
       "notes": "- 넓은 정면(1951년 4월 초, 임진강 남안): 대대는 서울로 가는 주요 도하점을 지키기 위해 14km 정면에 흩어져 배치되었다.",
       "origin": "research",
       "image": {
-        "src": "img/research/james-carne/02-gloster-hill-1951.jpg",
-        "width": 909,
-        "height": 1300,
-        "alt": "1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).",
-        "caption": "1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).",
-        "credit": "British official photographer · 퍼블릭 도메인",
-        "kind": "photo"
+        "src": "img/research/james-carne/05-imjin-75th-2026.jpg",
+        "width": 1280,
+        "height": 853,
+        "alt": "2026년 4월 설마리 글로스터 기념비 앞에서 열린 임진강 전투 75주년 추모식에 모인 유엔군사령부 장병(미군 사진).",
+        "caption": "2026년 4월 설마리 글로스터 기념비 앞에서 열린 임진강 전투 75주년 추모식에 모인 유엔군사령부 장병(미군 사진).",
+        "credit": "Pfc. Luke Kern Choi · 퍼블릭 도메인",
+        "kind": "memorial"
       },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 넓은 정면(1951년 4월 초, 임진강 남안)입니다. 대대는 서울로 가는 주요 도하점을 지키기 위해 14km 정면에 흩어져 배치되었습니다.",
@@ -398,13 +398,13 @@
       "notes": "- 공세 시작(4월 22일 밤): 중공군이 임진강을 건너 거듭 몰려왔다. 영국 국립육군박물관(NAM)은 이 전투를 영국군이 6·25전쟁에서 치른 가장 치열한 전투 가운데 하나로 소개한다(검색 요약).",
       "origin": "research",
       "image": {
-        "src": "img/research/james-carne/05-imjin-75th-2026.jpg",
+        "src": "img/research/james-carne/03-glosters-hill327-1951.jpg",
         "width": 1280,
-        "height": 853,
-        "alt": "2026년 4월 설마리 글로스터 기념비 앞에서 열린 임진강 전투 75주년 추모식에 모인 유엔군사령부 장병(미군 사진).",
-        "caption": "2026년 4월 설마리 글로스터 기념비 앞에서 열린 임진강 전투 75주년 추모식에 모인 유엔군사령부 장병(미군 사진).",
-        "credit": "Pfc. Luke Kern Choi · 퍼블릭 도메인",
-        "kind": "memorial"
+        "height": 890,
+        "alt": "1951년 3월 한국에서 327고지를 공격하러 전진하는 글로스터셔 연대 보병과 영국군 센추리온 전차(IWM BF454 계열 사진).",
+        "caption": "1951년 3월 한국에서 327고지를 공격하러 전진하는 글로스터셔 연대 보병과 영국군 센추리온 전차.",
+        "credit": "Unknown authorUnknown author · 퍼블릭 도메인",
+        "kind": "photo"
       },
       "script": {
         "text": "두 번째 순간, 공세 시작(4월 22일 밤)입니다. 중공군이 임진강을 건너 거듭 몰려왔습니다. 영국 국립육군박물관은 이 전투를 영국군이 6·25전쟁에서 치른 가장 치열한 전투 가운데 하나로 소개합니다.",
@@ -480,10 +480,6 @@
         {
           "label": "대표 행적지",
           "text": "경기 파주시 적성면 설마리 '글로스터 고지'"
-        },
-        {
-          "label": "위치 설명",
-          "text": "경기 파주시 적성면 설마리 '글로스터 고지'(235고지) 일대 지도상 근사값 — 영문 위키백과 'Battle of the Imjin River' 좌표를 참고"
         }
       ],
       "notes": "위치도(개념): 경기 파주시 적성면 설마리 '글로스터 고지'\n좌표 근거: 경기 파주시 적성면 설마리 '글로스터 고지'(235고지) 일대 지도상 근사값 — 영문 위키백과 'Battle of the Imjin River' 좌표(37.9425, 126.939)를 참고",
@@ -498,7 +494,7 @@
         "kind": "generated-map"
       },
       "script": {
-        "text": "지도를 보겠습니다. 표시한 곳은 경기 파주시 적성면 설마리 '글로스터 고지'입니다. 경기 파주시 적성면 설마리 '글로스터 고지'(235고지) 일대 지도상 근사값 — 영문 위키백과 'Battle of the Imjin River' 좌표를 참고입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
+        "text": "지도를 보겠습니다. 표시한 곳은 경기 파주시 적성면 설마리 '글로스터 고지'입니다. 지도는 대표 위치를 보여 주는 개념도입니다.",
         "minutes": 1,
         "cues": [
           "지도에서 지점을 가리키며 설명",
@@ -530,12 +526,12 @@
       "notes": "- 글로스터 고지(4월 24일): 살아남은 장병이 235고지에 모였다. 미 제3사단장으로부터 진지를 지키며 증원을 기다리라는 명령을 받았지만, 구원 부대는 약 1.8km 앞에서 막혀 돌아가야 했다.",
       "origin": "research",
       "image": {
-        "src": "img/research/james-carne/03-glosters-hill327-1951.jpg",
-        "width": 1280,
-        "height": 890,
-        "alt": "1951년 3월 한국에서 327고지를 공격하러 전진하는 글로스터셔 연대 보병과 영국군 센추리온 전차(IWM BF454 계열 사진).",
-        "caption": "1951년 3월 한국에서 327고지를 공격하러 전진하는 글로스터셔 연대 보병과 영국군 센추리온 전차.",
-        "credit": "Unknown authorUnknown author · 퍼블릭 도메인",
+        "src": "img/research/james-carne/02-gloster-hill-1951.jpg",
+        "width": 909,
+        "height": 1300,
+        "alt": "1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).",
+        "caption": "1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).",
+        "credit": "British official photographer · 퍼블릭 도메인",
         "kind": "photo"
       },
       "script": {
@@ -1407,27 +1403,27 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).",
-          "text": "원본: 글로스터 고지(235고지)를 가리키는 장교(1951-05) · British official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Gloster_Hill.jpg"
-        },
-        {
           "label": "2026년 4월 설마리 글로스터 기념비 앞에서 열린 임진강 전투 75주년 추모식에 모인 유엔군사령부 장병(미군 사진).",
           "text": "원본: 임진강 전투 75주년 추모식(2026) · Pfc. Luke Kern Choi · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:75th_Anniversary_Battle_of_the_Imjin_River_Commemoration_Ceremony_(9634475).jpg"
-        },
-        {
-          "label": "위치도(개념) — 대표 행적지: 경기 파주시 적성면 설마리 '글로스터 고지'",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주시 적성면 설마리 '글로스터 고지'(235고지) 일대 지도상 근사값 — 영문 위키백과 'Battle of the Imjin River' 좌표(37.9425, 126.939)를 참고)"
         },
         {
           "label": "1951년 3월 한국에서 327고지를 공격하러 전진하는 글로스터셔 연대 보병과 영국군 센추리온 전차.",
           "text": "원본: 327고지 공격에 나선 글로스터 대대와 센추리온 전차(1951-03) · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Centurion_tanks_and_infantry_of_the_Gloucestershire_Regiment_advancing_to_attack_Hill_327_in_Korea,_March_1951._BF454.jpg"
         },
         {
+          "label": "위치도(개념) — 대표 행적지: 경기 파주시 적성면 설마리 '글로스터 고지'",
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주시 적성면 설마리 '글로스터 고지'(235고지) 일대 지도상 근사값 — 영문 위키백과 'Battle of the Imjin River' 좌표(37.9425, 126.939)를 참고)"
+        },
+        {
+          "label": "1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).",
+          "text": "원본: 글로스터 고지(235고지)를 가리키는 장교(1951-05) · British official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Gloster_Hill.jpg"
+        },
+        {
           "label": "경기 파주시 적성면 설마천로의 영국군 설마리 전투 추모공원(2023년 촬영, CC0).",
           "text": "원본: 파주 영국군 설마리 전투 추모공원 · Suohros · CC0 · https://commons.wikimedia.org/wiki/File:The_Valley_of_the_British_Military_Memorial_Park_in_Paju.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 포로에서 풀려난 뒤 빅토리아 십자훈장을 받은 무렵의 글로스터셔 연대 제1대대장 제임스 P. 칸 중령.: 원본: 제임스 칸 중령(1953) · British official photographer. Originally upload… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Lieutenant_Colonel_James_Power_Carne_VC,_DSO.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).: 원본: 글로스터 고지(235고지)를 가리키는 장교(1951-05) · British official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Gloster_Hill.jpg\n- 2026년 4월 설마리 글로스터 기념비 앞에서 열린 임진강 전투 75주년 추모식에 모인 유엔군사령부 장병(미군 사진).: 원본: 임진강 전투 75주년 추모식(2026) · Pfc. Luke Kern Choi · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:75th_Anniversary_Battle_of_the_Imjin_River_Commemoration_Ceremony_(9634475).jpg\n- 위치도(개념) — 대표 행적지: 경기 파주시 적성면 설마리 '글로스터 고지': 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주시 적성면 설마리 '글로스터 고지'(235고지) 일대 지도상 근사값 — 영문 위키백과 'Battle of the Imjin River' 좌표(37.9425, 126.939)를 참고)\n- 1951년 3월 한국에서 327고지를 공격하러 전진하는 글로스터셔 연대 보병과 영국군 센추리온 전차.: 원본: 327고지 공격에 나선 글로스터 대대와 센추리온 전차(1951-03) · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Centurion_tanks_and_infantry_of_the_Gloucestershire_Regiment_advancing_to_attack_Hill_327_in_Korea,_March_1951._BF454.jpg\n- 경기 파주시 적성면 설마천로의 영국군 설마리 전투 추모공원(2023년 촬영, CC0).: 원본: 파주 영국군 설마리 전투 추모공원 · Suohros · CC0 · https://commons.wikimedia.org/wiki/File:The_Valley_of_the_British_Military_Memorial_Park_in_Paju.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 포로에서 풀려난 뒤 빅토리아 십자훈장을 받은 무렵의 글로스터셔 연대 제1대대장 제임스 P. 칸 중령.: 원본: 제임스 칸 중령(1953) · British official photographer. Originally upload… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Lieutenant_Colonel_James_Power_Carne_VC,_DSO.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 2026년 4월 설마리 글로스터 기념비 앞에서 열린 임진강 전투 75주년 추모식에 모인 유엔군사령부 장병(미군 사진).: 원본: 임진강 전투 75주년 추모식(2026) · Pfc. Luke Kern Choi · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:75th_Anniversary_Battle_of_the_Imjin_River_Commemoration_Ceremony_(9634475).jpg\n- 1951년 3월 한국에서 327고지를 공격하러 전진하는 글로스터셔 연대 보병과 영국군 센추리온 전차.: 원본: 327고지 공격에 나선 글로스터 대대와 센추리온 전차(1951-03) · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Centurion_tanks_and_infantry_of_the_Gloucestershire_Regiment_advancing_to_attack_Hill_327_in_Korea,_March_1951._BF454.jpg\n- 위치도(개념) — 대표 행적지: 경기 파주시 적성면 설마리 '글로스터 고지': 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주시 적성면 설마리 '글로스터 고지'(235고지) 일대 지도상 근사값 — 영문 위키백과 'Battle of the Imjin River' 좌표(37.9425, 126.939)를 참고)\n- 1951년 5월 글로스터셔 연대 제1대대 장교가 군사 참관인에게 대대가 싸운 235고지(글로스터 고지)를 가리키고 있다(영국 정부 공식 사진).: 원본: 글로스터 고지(235고지)를 가리키는 장교(1951-05) · British official photographer · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Gloster_Hill.jpg\n- 경기 파주시 적성면 설마천로의 영국군 설마리 전투 추모공원(2023년 촬영, CC0).: 원본: 파주 영국군 설마리 전투 추모공원 · Suohros · CC0 · https://commons.wikimedia.org/wiki/File:The_Valley_of_the_British_Military_Memorial_Park_in_Paju.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

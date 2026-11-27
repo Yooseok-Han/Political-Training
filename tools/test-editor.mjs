@@ -5,7 +5,8 @@
  * 실제 Claude API는 부르지 않는다. api.anthropic.com 요청을 가로채 가짜 스트리밍 응답(SSE)을 돌려주고,
  * CDN(jsdelivr)의 PptxGenJS·Anthropic SDK는 로컬 node_modules 파일로 바꿔 끼운다(오프라인 점검).
  * 점검: 렌더링, 직접 편집(글·대본), 추천 프롬프트 추가·수정·삭제·내 프롬프트, 되돌리기, 장 추가·이동·삭제,
- *       Claude 수정안 적용/취소/거절, PPTX·JSON 내보내기, 대본 페이지(인쇄용·.md/.txt), 360px 폭 가로 스크롤.
+ *       Claude 수정안 적용/취소/거절, PPTX·JSON 내보내기, 대본 페이지(인쇄용·.md/.txt), 360px 폭 가로 스크롤,
+ *       전쟁영웅 덱(덱 메타·표지 초상·교관 참고 장·대본 페이지).
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -321,6 +322,36 @@ await check('360px 폭: 편집기·대본 페이지 가로 스크롤 없음', as
   await m.screenshot({ path: path.join(OUTDIR, '04-mobile.png') });
   await m.close();
 });
+
+// 전쟁영웅 덱: 덱 메타 '전쟁영웅', 표지 초상, 교관 참고 장(발표용 아님), 대본 페이지 — 덱 목록에 영웅 덱이 있을 때만
+const heroIdx = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/decks/index.json'), 'utf8')).decks.filter((d) => d.kind === 'hero');
+const HERO_ID = (heroIdx.find((d) => d.id === 'hong-beom-do') || heroIdx[0] || {}).id;
+if (HERO_ID) {
+  await check(`전쟁영웅 덱(${HERO_ID}): 덱 메타·표지 그림·교관 참고 장·대본 페이지`, async () => {
+    const hero = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/decks', HERO_ID + '.json'), 'utf8'));
+    const hp = await ctx.newPage();
+    hp.on('pageerror', (e) => pageErrors.push('hero editor: ' + e.message));
+    await hp.goto(`${BASE}editor.html?id=${HERO_ID}`);
+    await hp.waitForFunction((n) => document.querySelectorAll('#thumbs li').length === n, hero.slides.length, { timeout: 10000 });
+    assert((await hp.locator('#deckMeta').textContent()).includes('전쟁영웅'), '덱 메타에 전쟁영웅 표시 없음');
+    assert((await hp.locator('#deckSelect option', { hasText: '[영웅]' }).count()) > 0, '자료 고르기에 [영웅] 표시 없음');
+    assert(await hp.locator('#preview .dr-text.dr-over').count() === 0, '표지 미리보기 넘침');
+    if (hero.slides[0].image) assert(await hp.locator('#preview img.dr-img').count() === 1, '표지 초상 그림 없음');
+    const bi = hero.slides.findIndex((s) => s.role === 'briefing');
+    if (bi >= 0) {
+      await hp.click(`#thumbs button[data-i="${bi}"]`);
+      await hp.waitForFunction(() => document.querySelector('#preview .dr-slide').textContent.includes('발표용 아님'));
+    }
+    const sp = await ctx.newPage();
+    sp.on('pageerror', (e) => pageErrors.push('hero script: ' + e.message));
+    await sp.goto(`${BASE}script.html?id=${HERO_ID}`);
+    await sp.waitForSelector('.sc-slide');
+    assert(await sp.locator('.sc-slide').count() === hero.slides.length, '대본 페이지 장 수 다름');
+    assert((await sp.locator('#meta').textContent()).includes('전쟁영웅'), '대본 페이지 메타에 전쟁영웅 없음');
+    await hp.screenshot({ path: path.join(OUTDIR, '05-hero-editor.png') });
+    await hp.close(); await sp.close();
+  });
+}
 
 await check('페이지 오류 없음', async () => { assert(!pageErrors.length, pageErrors.join(' | ')); });
 

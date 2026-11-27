@@ -1,7 +1,7 @@
 {
   "id": "hong-beom-do",
   "source": "research/heroes/k20-hong-beom-do.md",
-  "sourceHash": "e206a2582bcde245",
+  "sourceHash": "3ee93493469184b0",
   "kind": "hero",
   "scope": "국내",
   "title": "홍범도",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.284Z",
+  "generatedAt": "2026-11-27T17:53:21.281Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -61,7 +61,7 @@
         "height": 518,
         "alt": "홍범도(1921년 사진).",
         "caption": "홍범도(1921년 사진).",
-        "credit": "Unknown author Unknown author · 퍼블릭 도메인",
+        "credit": "저작자 불명 (Unknown author) · 퍼블릭 도메인",
         "kind": "portrait"
       },
       "script": {
@@ -342,13 +342,13 @@
       "notes": "- 국경을 넘어(1919년 8월): 200명의 부하를 이끌고 두만강을 건너 혜산진·갑산 등지의 일본군을 습격했다. 이어 압록강을 건너 강계 만포진을 습격하고 자성에서 3일 동안 일본군과 싸웠다(「홍범도」).",
       "origin": "research",
       "image": {
-        "src": "img/research/hong-beom-do/02-photo.jpg",
-        "width": 960,
-        "height": 709,
-        "alt": "홍범도와 젊은 대원들.",
-        "caption": "홍범도와 젊은 대원들.",
-        "credit": "Unknown author Unknown author · 퍼블릭 도메인",
-        "kind": "photo"
+        "src": "img/research/hong-beom-do/03-artifact.jpg",
+        "width": 1280,
+        "height": 802,
+        "alt": "홍범도 장군의 권총집(유물).",
+        "caption": "홍범도 장군의 권총집(유물).",
+        "credit": "Hyun616 · CC BY-SA 4.0",
+        "kind": "artifact"
       },
       "script": {
         "text": "이제 결정적 순간을 하나씩 보겠습니다. 첫 번째 순간, 국경을 넘어(1919년 8월)입니다. 200명의 부하를 이끌고 두만강을 건너 혜산진·갑산 등지의 일본군을 습격했습니다. 이어 압록강을 건너 강계 만포진을 습격하고 자성에서 3일 동안 일본군과 싸웠습니다.",
@@ -505,7 +505,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 5 · 청산리",
       "body": [
         {
@@ -515,15 +515,6 @@
       ],
       "notes": "- 청산리(1920년 10월): 청산리 전투에 제1연대장으로 참가해 제2연대장 김좌진, 제3연대장 최진동 등과 함께 일본군을 크게 격파했다(「홍범도」).",
       "origin": "research",
-      "image": {
-        "src": "img/research/hong-beom-do/03-artifact.jpg",
-        "width": 1280,
-        "height": 802,
-        "alt": "홍범도 장군의 권총집(유물).",
-        "caption": "홍범도 장군의 권총집(유물).",
-        "credit": "Hyun616 · CC BY-SA 4.0",
-        "kind": "artifact"
-      },
       "script": {
         "text": "다섯 번째 순간, 청산리(1920년 10월)입니다. 청산리 전투에 제1연대장으로 참가해 제2연대장 김좌진, 제3연대장 최진동 등과 함께 일본군을 크게 격파했습니다.",
         "minutes": 1,
@@ -1369,26 +1360,22 @@
       "body": [
         {
           "label": "홍범도(1921년 사진).",
-          "text": "원본: Hong Beom-do 1921 · Unknown author Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg"
+          "text": "원본: Hong Beom-do 1921 · 저작자 불명 (Unknown author) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg"
         },
         {
           "label": "생애 연표",
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "홍범도와 젊은 대원들.",
-          "text": "원본: 洪范图与年轻战士 · Unknown author Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:洪范图与年轻战士.jpg"
+          "label": "홍범도 장군의 권총집(유물).",
+          "text": "원본: 홍범도 권총집 · Hyun616 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:홍범도_권총집.jpg"
         },
         {
           "label": "위치도(개념) — 대표 행적지: 봉오동",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 bongodong의 좌표(봉오동 지도상 근사값, 정확한 전투 지점은 미확정))"
-        },
-        {
-          "label": "홍범도 장군의 권총집(유물).",
-          "text": "원본: 홍범도 권총집 · Hyun616 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:홍범도_권총집.jpg"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「봉오동 전투」의 좌표(봉오동 지도상 근사값, 정확한 전투 지점은 미확정))"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 홍범도(1921년 사진).: 원본: Hong Beom-do 1921 · Unknown author Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 홍범도와 젊은 대원들.: 원본: 洪范图与年轻战士 · Unknown author Unknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:洪范图与年轻战士.jpg\n- 위치도(개념) — 대표 행적지: 봉오동: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 bongodong의 좌표(봉오동 지도상 근사값, 정확한 전투 지점은 미확정))\n- 홍범도 장군의 권총집(유물).: 원본: 홍범도 권총집 · Hyun616 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:홍범도_권총집.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 홍범도(1921년 사진).: 원본: Hong Beom-do 1921 · 저작자 불명 (Unknown author) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 홍범도 장군의 권총집(유물).: 원본: 홍범도 권총집 · Hyun616 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:홍범도_권총집.jpg\n- 위치도(개념) — 대표 행적지: 봉오동: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「봉오동 전투」의 좌표(봉오동 지도상 근사값, 정확한 전투 지점은 미확정))\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

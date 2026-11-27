@@ -24,7 +24,7 @@
     "경찰"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.384Z",
+  "generatedAt": "2026-11-27T17:50:24.423Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -364,7 +364,7 @@
     },
     {
       "role": "moment",
-      "layout": "image-side",
+      "layout": "text",
       "title": "결정적 순간 2 · 청운동 노상",
       "body": [
         {
@@ -374,15 +374,6 @@
       ],
       "notes": "- 22시 35분경, 청운동 노상: 그는 직접 현장에 출동해 빠른 속도로 행진해 오던 일당을 정지시키고, 배치 경찰관에게 검문·검색하게 했다(백과사전).",
       "origin": "research",
-      "image": {
-        "src": "img/research/choi-gyu-sik-jung-jong-su/03-photo.jpg",
-        "width": 1280,
-        "height": 1003,
-        "alt": "1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).",
-        "caption": "1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).",
-        "credit": "Bureau of Public Information (공보처 홍보국 … · 퍼블릭 도메인",
-        "kind": "photo"
-      },
       "script": {
         "text": "두 번째 순간, 22시 35분경, 청운동 노상입니다. 그는 직접 현장에 출동해 빠른 속도로 행진해 오던 일당을 정지시키고, 배치 경찰관에게 검문·검색하게 했습니다.",
         "minutes": 1,
@@ -497,7 +488,7 @@
     },
     {
       "role": "moment",
-      "layout": "text",
+      "layout": "image-side",
       "title": "결정적 순간 5 · 쓰러질 때까지 지휘",
       "body": [
         {
@@ -506,6 +497,15 @@
       ],
       "notes": "- 쓰러질 때까지 지휘: 최 서장은 부상에도 현장에서 경찰관들을 지휘하며 격렬한 총격전을 벌였고, 쓰러지면서 공비 1명을 사살했다. 이 필사의 저지로 공비들이 흩어져 청와대 기습이 완전히 저지되었다(백과사전).",
       "origin": "research",
+      "image": {
+        "src": "img/research/choi-gyu-sik-jung-jong-su/03-photo.jpg",
+        "width": 1280,
+        "height": 1003,
+        "alt": "1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).",
+        "caption": "1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).",
+        "credit": "Bureau of Public Information (공보처 홍보국 … · 퍼블릭 도메인",
+        "kind": "photo"
+      },
       "script": {
         "text": "다섯 번째 순간, 쓰러질 때까지 지휘입니다. 최 서장은 부상에도 현장에서 경찰관들을 지휘하며 격렬한 총격전을 벌였고, 쓰러지면서 공비 1명을 사살했습니다. 이 필사의 저지로 공비들이 흩어져 청와대 기습이 완전히 저지되었습니다.",
         "minutes": 1,
@@ -1370,12 +1370,12 @@
           "text": "원본: 1·21 사태 무장공비 사건 현장(1968) · Bureau of Public Information (공보처 홍보국 사진담당관) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:BHRincident.png"
         },
         {
-          "label": "1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).",
-          "text": "원본: 1·21 사태 무장공비 수색작전(1968.1.21~1.30) · Bureau of Public Information (공보처 홍보국 사진담당관) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:BlueHouseRaid1.png"
-        },
-        {
           "label": "1·21 사태 때 최규식 서장이 무장공비를 멈춰 세운 자하문 고개 일대의 검문 초소.",
           "text": "원본: 세검정–자하문 검문소(2011) · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Segeomjeong-Jahamun_checkpoint_July_2011.jpg"
+        },
+        {
+          "label": "1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).",
+          "text": "원본: 1·21 사태 무장공비 수색작전(1968.1.21~1.30) · Bureau of Public Information (공보처 홍보국 사진담당관) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:BlueHouseRaid1.png"
         },
         {
           "label": "1·21 사태 교전 때 총탄 자국이 남은 북악산 소나무.",
@@ -1383,10 +1383,10 @@
         },
         {
           "label": "위치도(개념) — 기념 장소: 서울 종로구 자하문(창의문) 고개 최규식 경무관 동상",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 종로구 자하문(창의문) 고개 최규식 경무관 동상 일대 — research/battles/14-january-21-raid.md와 같은 지도상 좌표)"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 종로구 자하문(창의문) 고개 최규식 경무관 동상 일대 — 「1·21 사태(북한 무장공비 청와대 기습 미수 사건) 대응」 전투사 자료와 같은 지도상 좌표)"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1968년 1·21 사태 당시 피해 현장.: 원본: 1·21 사태 무장공비 사건 현장(1968) · Bureau of Public Information (공보처 홍보국 사진담당관) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:BHRincident.png\n- 1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).: 원본: 1·21 사태 무장공비 수색작전(1968.1.21~1.30) · Bureau of Public Information (공보처 홍보국 사진담당관) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:BlueHouseRaid1.png\n- 1·21 사태 때 최규식 서장이 무장공비를 멈춰 세운 자하문 고개 일대의 검문 초소.: 원본: 세검정–자하문 검문소(2011) · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Segeomjeong-Jahamun_checkpoint_July_2011.jpg\n- 1·21 사태 교전 때 총탄 자국이 남은 북악산 소나무.: 원본: 북악산 1·21 소나무 · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Bukaksan_pine_tree_with_bulletholes_marked.jpg\n- 위치도(개념) — 기념 장소: 서울 종로구 자하문(창의문) 고개 최규식 경무관 동상: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 종로구 자하문(창의문) 고개 최규식 경무관 동상 일대 — research/battles/14-january-21-raid.md와 같은 지도상 좌표)\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 1968년 1·21 사태 당시 피해 현장.: 원본: 1·21 사태 무장공비 사건 현장(1968) · Bureau of Public Information (공보처 홍보국 사진담당관) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:BHRincident.png\n- 1·21 사태 때 최규식 서장이 무장공비를 멈춰 세운 자하문 고개 일대의 검문 초소.: 원본: 세검정–자하문 검문소(2011) · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Segeomjeong-Jahamun_checkpoint_July_2011.jpg\n- 1·21 사태 이후 한미 군경이 벌인 무장공비 수색작전(공보처 홍보국 사진).: 원본: 1·21 사태 무장공비 수색작전(1968.1.21~1.30) · Bureau of Public Information (공보처 홍보국 사진담당관) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:BlueHouseRaid1.png\n- 1·21 사태 교전 때 총탄 자국이 남은 북악산 소나무.: 원본: 북악산 1·21 소나무 · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Bukaksan_pine_tree_with_bulletholes_marked.jpg\n- 위치도(개념) — 기념 장소: 서울 종로구 자하문(창의문) 고개 최규식 경무관 동상: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 종로구 자하문(창의문) 고개 최규식 경무관 동상 일대 — 「1·21 사태(북한 무장공비 청와대 기습 미수 사건) 대응」 전투사 자료와 같은 지도상 좌표)\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

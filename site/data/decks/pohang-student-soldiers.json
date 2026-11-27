@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-27T13:06:30.073Z",
+  "generatedAt": "2026-11-27T17:50:09.161Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -1371,7 +1371,7 @@
         },
         {
           "label": "위치도(개념) — 대표 행적지: 경북 포항시 포항여자고등학교",
-          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 pohang-girls-middle-school의 좌표(포항여자고등학교 일대 근사값))"
+          "text": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「포항여중 전투(학도의용군 포항 방어전)」의 좌표(포항여자고등학교 일대 근사값))"
         },
         {
           "label": "6·25전쟁 때 대구의 학도의용군.",
@@ -1382,7 +1382,7 @@
           "text": "원본: P'ohang-dong Map 1 · Center of Military History, United States Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:P'ohang-dong_Map_1.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 경북 포항시 포항여자고등학교: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 pohang-girls-middle-school의 좌표(포항여자고등학교 일대 근사값))\n- 6·25전쟁 때 대구의 학도의용군.: 원본: 대구의 어느 학도의용군 · Unknown · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:대구의_어느_학도의용군.PNG\n- 1950년 8월 포항 일대 전투 상황도(영문).: 원본: P'ohang-dong Map 1 · Center of Military History, United States Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:P'ohang-dong_Map_1.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 경북 포항시 포항여자고등학교: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「포항여중 전투(학도의용군 포항 방어전)」의 좌표(포항여자고등학교 일대 근사값))\n- 6·25전쟁 때 대구의 학도의용군.: 원본: 대구의 어느 학도의용군 · Unknown · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:대구의_어느_학도의용군.PNG\n- 1950년 8월 포항 일대 전투 상황도(영문).: 원본: P'ohang-dong Map 1 · Center of Military History, United States Army · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:P'ohang-dong_Map_1.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",
