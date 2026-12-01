@@ -1,7 +1,8 @@
 {
   "id": "jinju-1592",
   "source": "research/battles/04-jinju-1592.md",
-  "generatedAt": "2026-11-19T16:44:37.633Z",
+  "sourceHash": "9733fe26d2dfb5e4",
+  "generatedAt": "2026-11-27T17:57:36.377Z",
   "map": {
     "file": "img/generated/jinju-1592-map.png",
     "width": 1500,
@@ -60,8 +61,8 @@
         "what": "왜군 퇴각, 김시민 이마에 총상"
       },
       {
-        "when": "1592-10 하순",
-        "what": "김시민 순국(백과사전 '며칠 뒤', 언론은 10월 18일)"
+        "when": "1592-10-18",
+        "what": "김시민 순국(『난중잡록』 10월 18일 조. 백과사전은 '며칠 뒤')"
       },
       {
         "when": "1593-06",

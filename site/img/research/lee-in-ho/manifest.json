@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "뚜이호아 부근에서 방어 진지를 구축하는 한국 해병(청룡부대)",
+    "description": "베트남 뚜이호아 부근에서 방어 진지를 만드는 청룡부대 해병(미 육군 전사 자료, 퍼블릭 도메인). 이인호 대위가 전사한 해풍작전도 뚜이호아 지역에서 벌어졌다. 사진 속 인물은 이인호가 아니다.",
+    "date": "1975",
+    "author": "Larsen, Stanley Robert and Collins, James Lawton",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Korean_Marines_prepare_defensive_positions_near_Tuy_Hoa.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "청룡부대 파월 1주년 기념식(1966.9.20)",
+    "description": "1966년 9월 20일 베트남 도착 1주년 기념식에서 정렬한 청룡부대(해병 제2여단) 기수단. 이인호 대위가 전사(1966.8.11)한 직후의 청룡부대 모습이다.",
+    "date": "1966-09-20",
+    "author": "DEFENSE DEPT PHOTO (MARINE CORPS) A369489 by SSgt Fleetwood",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A369489.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "청룡부대(해병 제2사단) 부대 휘장",
+    "description": "대한민국 해병대 청룡부대(현 해병 제2사단) 휘장.",
+    "date": "2020-08-10",
+    "author": "en:Republic of Korea Marine Corps",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ROKMC_Blue_Dragon_Unit_Insignia.png",
+    "kind": "artifact"
+  }
+]

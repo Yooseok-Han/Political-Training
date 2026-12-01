@@ -1,0 +1,57 @@
+[
+  {
+    "file": "02-kurt-lee-korea.jpg",
+    "title": "6·25전쟁 중의 리 중위",
+    "description": "6·25전쟁 중 미 제7해병연대 제1대대 B중대 소대장이던 추엔 리 중위(미 해병대 사진).",
+    "date": "1952-11-16",
+    "author": "U.S. Marine Corps",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cheweenlee1.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-route-to-fox-hill.jpg",
+    "title": "유담리에서 폭스 고지까지의 야간 돌파로(1950-12-01~02)",
+    "description": "장진호 전투 중 미 제7해병연대 제1대대가 눈보라 속에 산길로 덕동 고개의 폭스 고지까지 나아간 경로도(미 해병대대학 자료). 리 중위의 소대가 선두를 맡았다.",
+    "date": "Unknown date",
+    "author": "Marine Corps University",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ridgerunner%27s_route_from_Yudam-ni_to_Fox_Hill,_Dec._1-2,1950.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "04-marines-engage.jpg",
+    "title": "바위 뒤에서 교전하는 미 해병대",
+    "description": "6·25전쟁 중 큰 바위를 엄폐물 삼아 적과 교전하는 미 해병대원(미 해병대 공식 사진, 프랭크 C. 커 하사 촬영).",
+    "date": "Korean War",
+    "author": "Sergeant Frank C. Kerr, U.S. Marines (Official Marine Corps Photo # A5465) (http://www.tecom.usmc.mil/HD/images/KWC/Combat_photos/Chosin/A-5465.JPG)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Marines_engage_during_the_Korean_War.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-kurt-lee-2010.jpg",
+    "title": "2010년의 커트 리",
+    "description": "2010년 6월 미 의회도서관 '참전용사 역사 프로젝트' 구술 인터뷰에 나선 커트 추엔 리.",
+    "date": "2010-06-24",
+    "author": "Library of Congress: Veterans History Project",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kurt_Chew-Een_Lee_-_2010.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "01-kurt-lee-portrait.jpg",
+    "title": "커트 추엔 리 중위",
+    "description": "미 해병대 최초의 아시아계 정규 장교 커트 추엔 리(중위 시절, 미 해병대 사진).",
+    "date": "1950sdate QS:P,+1950-00-00T00:00:00Z/8",
+    "author": "USMC",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kurt_C._Lee.jpg",
+    "kind": "portrait"
+  }
+]

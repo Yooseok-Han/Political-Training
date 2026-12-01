@@ -1,7 +1,8 @@
 {
   "id": "arrowhead-hill",
   "source": "research/battles/13-arrowhead-hill.md",
-  "generatedAt": "2026-11-19T16:44:42.616Z",
+  "sourceHash": "b0d4592516000730",
+  "generatedAt": "2026-11-27T17:57:40.995Z",
   "map": {
     "file": "img/generated/arrowhead-hill-map.png",
     "width": 1500,
@@ -62,5 +63,26 @@
     ],
     "caption": "연표",
     "credit": "연구 자료 timeline 기준(생성 도표)"
+  },
+  "forces": {
+    "file": "img/generated/arrowhead-hill-forces.png",
+    "width": 1600,
+    "height": 356,
+    "sides": [
+      "1952년 10월",
+      "1953년 6~7월"
+    ],
+    "metrics": [
+      {
+        "name": "피해",
+        "unit": "명",
+        "values": [
+          "아군 부상 130 등, 중공군 사망 600(영문 위키 정보상자, 국방부 1974 인용, 단서). 프랑스 대대 공병소대원 20명 전사(국가보훈부)",
+          "1차 공격(6.29~30) 중공군 약 400여 명 손실(국가보훈부). 전체 수치는 '결과와 의의' 참조"
+        ]
+      }
+    ],
+    "caption": "양측 전력 비교(막대 도표)",
+    "credit": "연구 자료 '양측 전력 비교' 표 기준(생성 도표)"
   }
 }

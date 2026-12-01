@@ -1,6 +1,7 @@
 {
   "id": "incheon-landing",
   "source": "research/battles/32-incheon-landing.md",
+  "sourceHash": "7c182b9154e4de39",
   "kind": "battle",
   "scope": "국내",
   "title": "인천상륙작전과 9·28 서울 수복",
@@ -25,7 +26,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-11-19T16:51:22.598Z",
+  "generatedAt": "2026-11-27T17:58:32.671Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -626,7 +627,7 @@
         "height": 1068,
         "alt": "Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall at Inchon.",
         "caption": "Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall…",
-        "credit": "Unknown author Unknown author or not p… · 퍼블릭 도메인",
+        "credit": "저작자 불명 (Unknown author) or not provided · 퍼블릭 도메인",
         "kind": "photo"
       },
       "script": {
@@ -901,7 +902,7 @@
           "text": "양측 사상자: 백과사전은 상륙 단계 손실이 '매우 미미'했다고만 쓴다."
         }
       ],
-      "notes": "- 우회 기동으로 북한군의 병참선을 한꺼번에 끊어 낙동강 방어선에서 반격할 계기를 만들었고, 인천 항만과 서울로 이어지는 병참시설을 북진에 쓸 수 있게 되었다. 서울 수복은 국군·유엔군의 사기를 크게 높이고 북한군의 사기를 결정적으로 떨어뜨렸다(한국민족문화대백과사전).\n- 한국 해병대에게는 한반도 최초의 연합상륙작전 참가였고, 미군 지휘관들로부터 '전투 수행에 어떠한 결함도 찾을 수 없었다'는 평가를 받았다고 전한다(김호춘 2016).\n- 북한은 해안 상륙 가능성에 대비하고 있었지만 인천을 확정하지 못했고, 김일성이 낙동강 공세에 전력을 쏟아 후방 방어와 철수가 늦어졌다는 연구가 있다(김광수 2010). 반면 북한군이 인천 상륙을 예상했으므로 '기습이 아니었다'는 견해(박명림, 김광수 2010에서 재인용)도 있어 '완벽한 기습' 여부는 논쟁이 있다.\n- 양측 사상자: 백과사전은 상륙 단계 손실이 '매우 미미'했다고만 쓴다. 상륙부터 서울 수복까지의 국군·유엔군·북한군 사상자 총수는 이번에 공신력 있는 출처로 확인하지 못했다. [확인 필요]",
+      "notes": "- 우회 기동으로 북한군의 병참선을 한꺼번에 끊어 낙동강 방어선에서 반격할 계기를 만들었고, 인천 항만과 서울로 이어지는 병참시설을 북진에 쓸 수 있게 되었다. 서울 수복은 국군·유엔군의 사기를 크게 높이고 북한군의 사기를 결정적으로 떨어뜨렸다(한국민족문화대백과사전).\n- 한국 해병대에게는 한반도 최초의 연합상륙작전 참가였고, 미군 지휘관들로부터 '전투 수행에 어떠한 결함도 찾을 수 없었다'는 평가를 받았다고 전한다(김호춘 2016).\n- 북한은 해안 상륙 가능성에 대비하고 있었지만 인천을 확정하지 못했고, 김일성이 낙동강 공세에 전력을 쏟아 후방 방어와 철수가 늦어졌다는 연구가 있다(김광수 2010). 반면 북한군이 인천 상륙을 예상했으므로 '기습이 아니었다'는 견해(박명림, 김광수 2010에서 재인용)도 있어 '완벽한 기습' 여부는 논쟁이 있다.\n- 양측 사상자: 백과사전은 상륙 단계 손실이 '매우 미미'했다고만 쓴다. 상륙부터 서울 수복까지의 국군·유엔군·북한군 사상자 총수는 이번에 공신력 있는 출처로 확인하지 못했다. [확인 필요: 미 해병대 공간사 Montross·Canzona 2권 부록 '인천-서울 작전 사상자'(미 제1해병사단 한정)와 애플먼 원문은 세션 접속 불가로 미열람]",
       "origin": "research",
       "script": {
         "text": "전투의 결과와 의의를 보겠습니다. 우회 기동으로 북한군의 병참선을 한꺼번에 끊어 낙동강 방어선에서 반격할 계기를 만들었고, 인천 항만과 서울로 이어지는 병참시설을 북진에 쓸 수 있게 되었습니다. 서울 수복은 국군·유엔군의 사기를 크게 높이고 북한군의 사기를 결정적으로 떨어뜨렸습니다. 한국 해병대에게는 한반도 최초의 연합상륙작전 참가였고, 미군 지휘관들로부터 '전투 수행에 어떠한 결함도 찾을 수 없었다'는 평가를 받았다고 전합니다. 북한은 해안 상륙 가능성에 대비하고 있었지만 인천을 확정하지 못했고, 김일성이 낙동강 공세에 전력을 쏟아 후방 방어와 철수가 늦어졌다는 연구가 있습니다. 반면 북한군이 인천 상륙을 예상했으므로 '기습이 아니었다'는 견해(박명림)도 있어 '완벽한 기습' 여부는 논쟁이 있습니다. 양측 사상자입니다. 백과사전은 상륙 단계 손실이 '매우 미미'했다고만 씁니다. 상륙부터 서울 수복까지의 국군·유엔군·북한군 사상자 총수는 이번에 공신력 있는 출처로 확인하지 못했습니다. [확인 필요]",
@@ -979,19 +980,19 @@
       "title": "기억과 기념",
       "body": [
         {
-          "text": "인천 연수구에 인천상륙작전기념관이 있다 [개관 연도 확인 필요]."
+          "text": "인천 연수구 옥련동(청량로)에 인천상륙작전기념관이 있다."
         },
         {
           "text": "팔미도 등대는 상륙작전 때 쓰인 역사적 등대로 기록된다(백과사전 '팔미도 등대')."
         },
         {
-          "text": "9·28 서울 수복을 기념하는 행사가 매년 열린다 [주관 확인 필요]."
+          "text": "9·28 서울 수복을 기념하는 행사가 매년 열린다."
         }
       ],
-      "notes": "- 인천 연수구에 인천상륙작전기념관이 있다 [개관 연도 확인 필요]. 매년 9월 15일 무렵 인천에서 기념행사가 열린다.\n- 팔미도 등대는 상륙작전 때 쓰인 역사적 등대로 기록된다(백과사전 '팔미도 등대').\n- 9·28 서울 수복을 기념하는 행사가 매년 열린다 [주관 확인 필요].",
+      "notes": "- 인천 연수구 옥련동(청량로)에 인천상륙작전기념관이 있다. 작전 개시일에 맞춰 1984년 9월 15일 개관했다(인천광역시·관광 안내, 검색 발췌; 백과사전에도 '1990년 이전 촬영' 기념관 사진 수록). 매년 9월 15일 무렵 인천에서 기념행사가 열린다.\n- 팔미도 등대는 상륙작전 때 쓰인 역사적 등대로 기록된다(백과사전 '팔미도 등대').\n- 9·28 서울 수복을 기념하는 행사가 매년 열린다. 해병대사령부가 매년 옛 중앙청 자리(경복궁 앞뜰) 등에서 기념식을 열어 왔고(서울기록원 사진 설명), 최근에는 서울시청 광장에서 서울시 행사와 함께 열린다(문화일보 2024 제74주년 행사 보도, 서울시 2025 안보페스타 안내, 검색 발췌).",
       "origin": "research",
       "script": {
-        "text": "이 전투를 우리는 어떻게 기억하고 있을까요? 인천 연수구에 인천상륙작전기념관이 있습니다. [확인 필요] 매년 9월 15일 무렵 인천에서 기념행사가 열립니다. 팔미도 등대는 상륙작전 때 쓰인 역사적 등대로 기록됩니다. 9·28 서울 수복을 기념하는 행사가 매년 열립니다. [확인 필요]",
+        "text": "이 전투를 우리는 어떻게 기억하고 있을까요? 인천 연수구 옥련동(청량로)에 인천상륙작전기념관이 있습니다. 작전 개시일에 맞춰 1984년 9월 15일 개관했습니다(인천광역시·관광 안내, 검색 발췌). 매년 9월 15일 무렵 인천에서 기념행사가 열립니다. 팔미도 등대는 상륙작전 때 쓰인 역사적 등대로 기록됩니다. 9·28 서울 수복을 기념하는 행사가 매년 열립니다. 해병대사령부가 매년 옛 중앙청 자리(경복궁 앞뜰) 등에서 기념식을 열어 왔고, 최근에는 서울시청 광장에서 서울시 행사와 함께 열립니다(검색 발췌).",
         "minutes": 1,
         "cues": [
           "가까운 기념 시설·행사가 있으면 소개",
@@ -1478,6 +1479,18 @@
           "text": "https://en.wikipedia.org/wiki/Battle_of_Inchon"
         },
         {
+          "text": "한국민족문화대백과사전, 「9·28 서울 수복」: https://encykorea.aks.ac.kr/Article/E0005982 (2026-11-26 원문 열람 — 행사 주관 서술은 없음)"
+        },
+        {
+          "text": "서울기록원, 서울 수복 기념식 사진 설명(해병대사령부 매년 기념식): https://archives.seoul.go.kr/photo/collection/detail/33 (검색 결과 발췌)"
+        },
+        {
+          "text": "문화일보, 제74주년 서울수복 기념행사(서울시청 광장, 해병대): https://www.munhwa.com/article/11456004 (검색 결과 발췌)"
+        },
+        {
+          "text": "인천광역시 누리집·관광 안내(인천상륙작전기념관 1984-09-15 개관, 연수구 청량로 138): https://www.incheon.go.kr/IC040316/1519268 , https://www.ktriptips.com/kor/culture/130060 (검색 결과 발췌)"
+        },
+        {
           "label": "논문",
           "text": "서치종, 「인천상륙작전(Operation Chromite)의 계획수립과정과 4가지 작전계획」, 『군사』(국방부 군사편찬연구소) 131, 2024 (초록 확인)"
         },
@@ -1490,7 +1503,7 @@
           "text": "김호춘, 「해병대 전통정신계승 방안에 관한 연구 - 인천상륙작전 중심으로」, 『융합보안 논문지』 16(6), 2016 (초록 확인)"
         }
       ],
-      "notes": "> 검증 메모(2026-11-18 작성): 한국민족문화대백과사전 5개 항목 원문과 논문 3편 초록으로 교차 확인했다. 상륙 시각(02:00)은 백과사전 기준이며, 이는 함대의 작전 개시 시각으로 월미도 상륙 자체는 아침이라는 서술이 많으므로 교재에서는 '9월 15일 새벽 작전 개시'로 쓰는 것이 안전하다. 남은 것: 상륙~서울 수복 기간 양측 사상자 총수, 한국 해병대 참가 병력 수, 팔미도 등대 점등 작전(켈로부대 등)의 세부.\n[참고 논문]\n- 서치종, 「인천상륙작전(Operation Chromite)의 계획수립과정과 4가지 작전계획」, 『군사』(국방부 군사편찬연구소) 131, 2024. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=ced585a1834d55a27ecd42904f0c5d65 (초록 확인 — 블루하트 계획 취소, 크로마이트 100-A·B·C·D 네 가지 계획)\n- 김광수, 「인천상륙작전과 북한군의 대응」, 『군사연구』(육군군사연구소) 130, 2010. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=74bf2f9c3f79fe574884a65323211ff0 (초록 확인 — 북한은 상륙 가능성에 대비했으나 인천을 확정 못 함, 김일성의 낙동강 공세 집착과 철수 지연, '기습 아니었다'는 견해 검토)\n- 김호춘, 「해병대 전통정신계승 방안에 관한 연구 - 인천상륙작전 중심으로」, 『융합보안 논문지』 16(6), 2016. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=286285abbcf8bd2c7f7a54760bb41745 (초록 확인 — 한국 해병대의 참전과 미군 지휘관 평가)\n※ RISS 검색(2026-11-18)으로 서지·초록을 확인했다.\n원본 자료: research/battles/32-incheon-landing.md",
+      "notes": "> 검증 메모(2026-11-18 작성): 한국민족문화대백과사전 5개 항목 원문과 논문 3편 초록으로 교차 확인했다. 상륙 시각(02:00)은 백과사전 기준이며, 이는 함대의 작전 개시 시각으로 월미도 상륙 자체는 아침이라는 서술이 많으므로 교재에서는 '9월 15일 새벽 작전 개시'로 쓰는 것이 안전하다. 남은 것: 상륙~서울 수복 기간 양측 사상자 총수, 한국 해병대 참가 병력 수, 팔미도 등대 점등 작전(켈로부대 등)의 세부. > 검증 메모(2026-11-26): 미확인 표시 4건 처리 — 확정 2, 정정 0, 범위 0, 확인 불가 2(사유 표기), 삭제 0. 기념관 개관(1984-09-15)과 9·28 기념행사 주관(해병대사령부, 최근 서울시와 함께)을 확인했다. 서울 수복까지 총 사상자는 미 해병대·미 육군 공간사 원문이 세션에서 막혀 남겼다. 기록: research/verification/32-incheon-landing.md\n[참고 논문]\n- 서치종, 「인천상륙작전(Operation Chromite)의 계획수립과정과 4가지 작전계획」, 『군사』(국방부 군사편찬연구소) 131, 2024. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=ced585a1834d55a27ecd42904f0c5d65 (초록 확인 — 블루하트 계획 취소, 크로마이트 100-A·B·C·D 네 가지 계획)\n- 김광수, 「인천상륙작전과 북한군의 대응」, 『군사연구』(육군군사연구소) 130, 2010. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=74bf2f9c3f79fe574884a65323211ff0 (초록 확인 — 북한은 상륙 가능성에 대비했으나 인천을 확정 못 함, 김일성의 낙동강 공세 집착과 철수 지연, '기습 아니었다'는 견해 검토)\n- 김호춘, 「해병대 전통정신계승 방안에 관한 연구 - 인천상륙작전 중심으로」, 『융합보안 논문지』 16(6), 2016. https://www.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=286285abbcf8bd2c7f7a54760bb41745 (초록 확인 — 한국 해병대의 참전과 미군 지휘관 평가)\n※ RISS 검색(2026-11-18)으로 서지·초록을 확인했다.\n원본 자료: research/battles/32-incheon-landing.md",
       "origin": "research",
       "script": {
         "text": "오늘 내용은 화면의 자료들을 바탕으로 했습니다. 공개 자료와 함께 학술 논문 3편도 참고했습니다. 화면이나 자료에 [확인 필요]로 표시된 내용은 아직 원문 확인이 끝나지 않은 부분이니, 그 점을 감안해 주십시오.",
@@ -1538,14 +1551,14 @@
         },
         {
           "label": "Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall…",
-          "text": "원본: Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall at Inchon. - NARA - 532403 · Unknown author Unknown author or not provided · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Carrying_scaling_ladders%2C_U.S._Marines_in_landing_crafts_head_for_the_seawall_at_Inchon._-_NARA_-_532403.tif"
+          "text": "원본: Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall at Inchon. - NARA - 532403 · 저작자 불명 (Unknown author) or not provided · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Carrying_scaling_ladders%2C_U.S._Marines_in_landing_crafts_head_for_the_seawall_at_Inchon._-_NARA_-_532403.tif"
         },
         {
           "label": "Second Platoon of \"G\" Company, 5th Regiment …",
           "text": "원본: 127-N-A3365 · National Archives 5891318 official USMC photo 12… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:127-N-A3365.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- Counteroffensive After the Battle of Inchon: Seokjihyang · CC-Zero · https://commons.wikimedia.org/wiki/File:Counteroffensive_After_the_Battle_of_Inchon.jpg\n- 위치도(개념) — 인천: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 월미도(그린비치) 일대 — 영문 위키백과 정보상자 좌표)\n- 연표: 연구 자료 timeline 기준(생성 도표)\n- Four LSTs unload men and equipment while high and dry at low tide on Inchon's…: 원본: 80-G-420027 Inchon Invasion, September 1950 · Unknown Marine · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:80-G-420027_Inchon_Invasion%2C_September_1950.jpg\n- Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall…: 원본: Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall at Inchon. - NARA - 532403 · Unknown author Unknown author or not provided · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Carrying_scaling_ladders%2C_U.S._Marines_in_landing_crafts_head_for_the_seawall_at_Inchon._-_NARA_-_532403.tif\n- Second Platoon of \"G\" Company, 5th Regiment …: 원본: 127-N-A3365 · National Archives 5891318 official USMC photo 12… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:127-N-A3365.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- Counteroffensive After the Battle of Inchon: Seokjihyang · CC-Zero · https://commons.wikimedia.org/wiki/File:Counteroffensive_After_the_Battle_of_Inchon.jpg\n- 위치도(개념) — 인천: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(인천 월미도(그린비치) 일대 — 영문 위키백과 정보상자 좌표)\n- 연표: 연구 자료 timeline 기준(생성 도표)\n- Four LSTs unload men and equipment while high and dry at low tide on Inchon's…: 원본: 80-G-420027 Inchon Invasion, September 1950 · Unknown Marine · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:80-G-420027_Inchon_Invasion%2C_September_1950.jpg\n- Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall…: 원본: Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall at Inchon. - NARA - 532403 · 저작자 불명 (Unknown author) or not provided · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Carrying_scaling_ladders%2C_U.S._Marines_in_landing_crafts_head_for_the_seawall_at_Inchon._-_NARA_-_532403.tif\n- Second Platoon of \"G\" Company, 5th Regiment …: 원본: 127-N-A3365 · National Archives 5891318 official USMC photo 12… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:127-N-A3365.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
       "origin": "research",
       "script": {
         "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",

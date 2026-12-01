@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-davis-flight-gear.jpg",
+    "title": "비행 장구를 갖춘 데이비스",
+    "description": "비행 장구를 착용한 조지 A. 데이비스 2세(1950년 무렵). 뒤로 미 공군 항공기가 보인다. 미 공군 공식 사진.",
+    "date": "circa 1950date QS:P,+1950-00-00T00:00:00Z/9,P1480,Q5727902",
+    "author": "U.S. Air Force photo",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lt._Col._George_A._Davis_Jr.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-davis-1945.jpg",
+    "title": "2차대전 시기의 데이비스",
+    "description": "2차대전 중 태평양 전선에서 P-47로 일본기 7기를 격추하던 무렵의 조지 A. 데이비스 2세(1945년, 미 육군항공대 사진).",
+    "date": "1945",
+    "author": "US Army Air Corps",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:George_Andrew_Davis.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "03-mig15-kimpo-1953.jpg",
+    "title": "김포 기지의 미그-15(1953)",
+    "description": "1953년 9월 북한 조종사가 몰고 귀순해 김포 기지에 내린 미그-15. 데이비스가 미그 회랑에서 맞선 기종이다.",
+    "date": "1953-09-21",
+    "author": "USAF",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MiG-15_at_Kimpo_AB_Sept_1953.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04-p47-thunderbolt.jpg",
+    "title": "P-47 썬더볼트",
+    "description": "데이비스가 2차대전 뉴기니·필리핀 전선에서 몰았던 P-47 썬더볼트 계열 전투기(미 공군 사진).",
+    "date": "29 November 2006 (original upload date)",
+    "author": "US Air Force",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Republic_P-47N_Thunderbolt_in_flight.jpg",
+    "kind": "photo"
+  }
+]

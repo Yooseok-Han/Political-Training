@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "천안함의 마지막 훈련 모습(2010.3.23)",
+    "description": "피격 사흘 전인 2010년 3월 23일 서해에서 군수지원함 천지함으로부터 유류를 받은 뒤 항해하는 천안함(국방화보).",
+    "date": "2010-03-23",
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2010.4.16_%EC%B2%9C%EC%95%88%ED%95%A8_%EB%A7%88%EC%A7%80%EB%A7%89_%ED%9B%88%EB%A0%A8_%EB%AA%A8%EC%8A%B5_(7445518816).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "천안함 함미 인양 작업(2010.4.12)",
+    "description": "백령도 연화리 앞바다에서 민간 구조업체와 해군 해난구조대가 함미를 연안 쪽으로 옮기는 모습(국방화보).",
+    "date": "2012-06-26 10:47",
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2010.4.12_%EC%B2%9C%EC%95%88%ED%95%A8_%ED%95%A8%EB%AF%B8_%EB%B6%80%EB%B6%84_%EC%9D%B8%EC%96%91%EC%9E%91%EC%97%85_(7445519368).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "천안함을 공격한 CHT-02D 어뢰 잔해 전시",
+    "description": "민군합동조사단이 사고 해역에서 수거한 북한 CHT-02D 어뢰 추진부 잔해. 피격 1주기에 전쟁기념관에 전시되었다(2011.3.23 촬영).",
+    "date": "2011-03-23",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CHT-02D_torpedo_wreckage_on_display_at_the_War_Memorial_of_Korea,_23_March_2011.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04-memorial.jpg",
+    "title": "평택 2함대 천안함 추모 시설(2018)",
+    "description": "2018년 2월 8일 경기 평택 해군 제2함대의 천안함 추모 시설을 찾은 방문객(VOA 사진, 퍼블릭 도메인).",
+    "date": "2018-02-08",
+    "author": "S. Herman (Voice of America)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pences_at_Cheonan_memorial_with_North_Korean_defectors_and_Fred_Warmbier.png",
+    "kind": "memorial"
+  }
+]

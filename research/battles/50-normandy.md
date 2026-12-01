@@ -39,7 +39,7 @@ timeline:
 
 ## 배경
 - 독일은 프랑스 해안을 따라 '대서양 방벽'을 구축했다. 소련은 서방 연합국에 제2전선 개설을 강하게 요구해 왔다.
-- 연합국은 1942년 디에프 기습 상륙의 실패 등을 교훈 삼아 2년 가까이 대규모 상륙을 준비했다 [디에프 교훈 반영 정도 확인 필요].
+- 연합국은 1942년 디에프 기습 상륙의 실패에서 방어가 굳은 항구를 정면 공격하는 위험과 강력한 함포·항공 화력 지원의 필요성 등을 배웠고, 2년 가까이 대규모 상륙을 준비했다(캐나다 보훈부 'The Dieppe Raid'는 화력 지원·전술 개선이 D-Day 피해를 줄였다고 평가, IWM 'Why D-Day was so important'). 다만 디에프의 교훈이 D-Day에 얼마나 직접 반영되었는지는 역사가 사이에 논쟁이 있다(캐나다 주노 비치 센터).
 
 ## 참전 세력과 지휘관
 - **연합국**: 연합군 최고사령관 드와이트 아이젠하워(미), 지상군 사령관 버나드 몽고메리(영), 해군 버트럼 램지(영), 항공 트래퍼드 리맬러리(영). 미 제1군 오마 브래들리, 영 제2군 마일스 뎀프시 등.
@@ -47,7 +47,7 @@ timeline:
 - **규모(D-Day 당일)**: 상륙 병력 약 156,000명(History.com)으로 흔히 인용되며, '약 16만 명'(PBS·국립2차대전박물관), '15만 명'(CBS) 등 표현 차이가 있다. 역사가 스티븐 앰브로스는 당일 상륙 인원과 사상자를 정확히 셀 수 없다고 했다(국립2차대전박물관).
 
 ## 전개
-1. **기만과 준비**: 연합군은 '포티튜드 작전'으로 주공이 칼레 방면에 올 것처럼 독일군을 속였다. 상륙 직전 기상 악화로 하루 연기되었고, 아이젠하워는 짧은 기상 호전 예보에 근거해 6월 6일 결행을 결심했다 [포티튜드 세부 확인 필요].
+1. **기만과 준비**: 연합군은 '포티튜드 작전'으로 주공이 칼레 방면에 올 것처럼 독일군을 속였다. 상륙 직전 기상 악화로 하루 연기되었고, 아이젠하워는 기상참모 제임스 스태그의 짧은 기상 호전 예보에 근거해 6월 6일 결행을 결심했다. 포티튜드 작전에서는 패튼이 지휘하는 가상의 '미 제1집단군(FUSAG)'을 내세워 파드칼레 상륙을 믿게 했다(IWM 'How the D-Day landings were delayed by a weather forecast', 미국 국립2차대전박물관 'Pressure: The D-Day Weather Forecast Story', 미 육군 D-Day 누리집).
 2. **공수 강하(6월 5~6일 밤)**: 미 제82·101공수사단이 유타 해변 후방에, 영 제6공수사단이 동쪽 측면에 강하해 교량·교차로를 확보했다. 강하 지점은 크게 흩어졌지만 소부대들이 스스로 목표를 찾아 싸웠다.
 3. **해안 상륙(6월 6일 새벽~)**: 함포·항공 폭격 뒤 다섯 해안에 상륙했다. 미군이 맡은 오마하 해변에서는 사전 폭격이 독일 진지를 제대로 무력화하지 못해 큰 피해를 입었으나, 하급 지휘관과 병사들이 소규모로 절벽을 올라 진지를 하나씩 제거하며 돌파했다.
 4. **교두보 확대(6~7월)**: 인공항구(멀버리)로 보급을 이어가며 셰르부르를 점령하고 캉 방면에서 독일 기갑부대와 격전을 치렀다. 프랑스 보카주(관목 울타리) 지형에서 진격이 더뎠다.
@@ -55,12 +55,12 @@ timeline:
 
 ## 결과와 의의
 - D-Day 당일 연합군 확인 전사자 4,414명(미군 2,501명, 기타 연합국 1,913명, History.com). 당일 연합군 사상자 합계는 약 10,000명(History.com)~10,300명 이상(국립2차대전박물관). 독일군 당일 사상자는 약 4,000~9,000명으로 추정된다.
-- 노르망디 전역 전체의 사상자는 양측 각각 수십만 명 규모로 추정되나 이번 조사에서 수치를 확정하지 못했다 [확인 필요].
+- 노르망디 전역(6~8월) 사상자는 연합군 20만여 명(미군 약 12만 4천~13만 5천 명, 영국·캐나다·폴란드군 약 8만 3천 명 중 전사 약 1만 6천 명), 독일군은 사상·포로 합계 약 30만~40만 명으로 추정된다. 집계 기간과 기준에 따라 차이가 있다(IWM 'Falaise Pocket'·'Why D-Day was so important', 브리태니커 미군 6.6~9.14 추정 13만 5천 명, 영어 위키백과 'Operation Overlord' 미군 124,394명).
 - 서부전선이 열려 소련과 함께 독일을 양면에서 압박하게 되었고, 서유럽 해방과 전쟁 종결을 앞당겼다.
 
 ## 인물 이야기
-- **드와이트 아이젠하워**: 상륙을 결행하기 전, 실패할 경우 "모든 책임은 오직 나에게 있다"는 내용의 성명서 초안을 미리 써 두었다(미국 국립문서보관소 소장으로 널리 알려짐) [원문 확인 필요]. 결과에 대한 책임을 스스로 지려는 지휘관의 자세를 보여 준다.
-- **시어도어 루스벨트 2세 준장**: 유타 해변 1진과 함께 상륙한 최고령 장성으로, 예정보다 남쪽에 상륙하자 "여기서부터 전쟁을 시작한다"며 즉석에서 계획을 바꿔 부대를 지휘했다. 그 공로로 명예훈장을 받았다 [확인 필요: 발언 문구].
+- **드와이트 아이젠하워**: 상륙을 결행하기 전, 실패할 경우 "이 시도에 비난이나 잘못이 있다면 그것은 오로지 나의 것이다(If any blame or fault attaches to the attempt it is mine alone)"라는 성명서 초안('In Case of Failure' 메모)을 6월 5일 미리 써 두었다. 날짜를 '7월 5일'로 잘못 적은 이 메모는 부관 해리 부처가 보관해 지금은 미국 국립문서기록관리청 산하 아이젠하워 대통령도서관이 소장한다(NARA 『Prologue』 2004년 여름호 "Eisenhower's Two D-Day Messages", 아이젠하워 도서관 'World War II: D-Day, The Invasion of Normandy'). 결과에 대한 책임을 스스로 지려는 지휘관의 자세를 보여 준다.
+- **시어도어 루스벨트 2세 준장**: 유타 해변 1진과 함께 상륙한 최고령 장성으로, 예정보다 남쪽에 상륙하자 "여기서부터 전쟁을 시작한다(We'll start the war from right here!)"며 즉석에서 계획을 바꿔 부대를 지휘했다(당시 56세). 1944년 7월 12일 심장마비로 숨진 뒤 그 공로로 명예훈장이 추서되었다(미 육군 D-Day 누리집, 미 의회명예훈장협회 CMOHS).
 
 ## 시대 배경
 - 1940년 프랑스가 무너진 뒤 서유럽 대륙은 독일 점령 아래 있었다. 1941년 6월부터 소련이 독일 지상군 주력을 상대했고, 스탈린은 영·미에 '제2전선'을 열라고 거듭 요구했다.
@@ -83,7 +83,7 @@ timeline:
 | 항공 | 상륙 전야 폭격기 2,200여 대 등 압도적 제공권 | 노르망디·저지대 570대, 독일 본토 964대 |
 | D-Day 손실 | 사상 최소 10,000명, 확인 전사 4,414명 | 약 1,000명 사망(영어 위키백과 '오버로드 작전') ~ 4,000~9,000명 사상(기존 본문 범위) |
 | 노르망디 전역(6~8월) 손실 | 미군 사상 124,394명(전사 20,668), 영·캐나다군 사상 83,045명(전사 15,995) | 독일 보고 손실 158,930명(8월 14일까지), 팔레즈 포위망 5만 명, 포로 약 23만 3천 명 |
-※ 출처: 영어 위키백과 'Normandy landings'·'Operation Overlord'(함정·병력·전역 사상자). 기존 본문의 [확인 필요]였던 '전역 전체 사상자'를 이 수치로 보완한다(원문 대조 권장). 노르망디 해방 과정에서 프랑스 민간인 13,632~19,890명이 숨졌고, 상륙 전 폭격으로 11,000~19,000명이 더 숨진 것으로 추정된다.
+※ 출처: 영어 위키백과 'Normandy landings'·'Operation Overlord'(함정·병력·전역 사상자). 영·캐나다군 전역 사상자(약 8만 3천 명, 전사 약 1만 6천 명)는 IWM 'Falaise Pocket'과 일치함을 확인했다(2026-11-24). 노르망디 해방 과정에서 프랑스 민간인 13,632~19,890명이 숨졌고, 상륙 전 폭격으로 11,000~19,000명이 더 숨진 것으로 추정된다.
 
 ## 지형과 기상
 - **다섯 해변**: 서쪽부터 유타(미), 오마하(미), 골드(영), 주노(캐나다), 소드(영). 동서 약 80km에 걸쳤다. 유타 뒤쪽은 독일군이 일부러 물을 채운 저지대로, 몇 개의 둑길만 내륙으로 이어졌다. 오마하는 해변 뒤로 높이 수십 m의 절벽이 이어져, 다섯 개의 좁은 골짜기(드로)로만 빠져나갈 수 있었다.
@@ -136,11 +136,11 @@ timeline:
 - **합동·연합작전의 모델**: 노르망디는 여러 나라의 육·해·공군을 하나의 사령부가 지휘한 연합작전의 모델로 남았다. 1950년 인천상륙작전도 2차대전 상륙작전 경험 위에서 계획되었다.
 
 ## 기억과 기념
-- **노르망디 미군 묘지(콜빌쉬르메르)**: 오마하 해변 위 언덕에 미군 9,000여 명이 잠들어 있다 [확인 필요: 정확한 안장자 수].
+- **노르망디 미군 묘지(콜빌쉬르메르)**: 오마하 해변 위 언덕에 미군 9,389명이 잠들어 있고, 실종자 1,557명의 이름이 실종자 벽에 새겨져 있다(미국 전쟁기념물위원회 ABMC, 2026-11 기준 — 유해 신원 확인에 따라 안장자 수가 조금씩 늘어난다).
 - **영연방·캐나다·독일 묘지**: 바이외 영연방 묘지, 베니쉬르메르 캐나다 묘지, 라캉브 독일군 묘지 등이 있다. 노르망디에는 독일군 약 8만 명이 묻혀 있다.
 - **현장 유적**: 오마하 해변의 인공항구 잔해와 장애물 일부, 포탄 구덩이와 벙커가 그대로 남은 푸앵트 뒤 오크, 아로망슈의 멀버리 B 잔해, 페가수스 다리(원래 다리는 인근 박물관에 보존) 등이 있다.
 - **D-Day 기념식**: 해마다 6월 6일 각국 정상과 참전용사가 참석하는 기념식이 열린다.
-- **세계유산**: 영어 위키백과는 2026년 7월 'D-Day 상륙 해변'이 유네스코 세계유산으로 지정되었다고 적고 있다 [확인 필요: 유네스코 공식 자료 대조].
+- **세계유산**: 2026년 7월 26일 부산에서 열린 제48차 유네스코 세계유산위원회에서 '1944년 노르망디 D-Day 상륙 해변(Beaches of the D-Day Landings, Normandy, 1944)'이 기준 (vi)으로 세계유산에 등재되었다. 다섯 해변과 푸앵트 뒤 오크가 포함된다(유네스코 세계유산센터 등재 번호 1581, 프랑스 외교부 발표).
 
 ## 오늘의 의미
 - 상륙작전은 지금도 가장 복잡한 합동작전이다. 우리 해병대와 해군의 상륙작전, 한미 연합 상륙훈련(쌍룡훈련 등)과 연결해 생각할 수 있다.
@@ -224,10 +224,20 @@ timeline:
 - D-Day Overlord(노르망디 전투 기록 사이트), 팔레즈 포위망: https://www.dday-overlord.com/?p=132947
 - 영어 위키백과, "Normandy landings"(함정 수, 기상, 해변별 전개, 기념 정리 — 단서로 활용, 2026-11-19 API로 원문 열람): https://en.wikipedia.org/wiki/Normandy_landings
 - 영어 위키백과, "Operation Overlord"(전역 전체 사상자·민간인 피해·인공항구 — 단서로 활용): https://en.wikipedia.org/wiki/Operation_Overlord
-- American Battle Monuments Commission, Normandy American Cemetery: https://www.abmc.gov/normandy [원문 대조 필요]
+- American Battle Monuments Commission, "About Normandy American Cemetery"(안장 9,389명·실종 1,557명): https://www.abmc.gov/cemeteries-memorials/about-normandy-american-cemetery/ (기존 주소 https://www.abmc.gov/normandy 는 현재 페이지로 정정)
+- IWM, "Falaise Pocket": https://www.iwm.org.uk/history/second-world-war/north-west-europe/falaise / "Why D-Day Was So Important to Allied Victory": https://www.iwm.org.uk/history/second-world-war/d-day/why-d-day-was-so-important-to-allied-victory / "How The D-Day Landings Were Delayed By A Weather Forecast": https://www.iwm.org.uk/history/second-world-war/d-day/how-d-day-was-delayed-by-a-weather-forecast
+- 미국 국립2차대전박물관, "Pressure, the D-Day Weather Forecast Story": https://www.nationalww2museum.org/war/articles/pressure-d-day-weather-forecast-story
+- 미 육군, "D-Day - Operation Overlord Heritage Site": https://www.army.mil/d-day/history.html
+- 캐나다 보훈부, "The Dieppe Raid": https://www.veterans.gc.ca/en/remembrance/military-history/second-world-war/dieppe-raid / 주노 비치 센터, "Modern Memory": https://www.junobeach.org/dieppe/modern-memory/
+- 미국 국립문서기록관리청(NARA), "Eisenhower's Two D-Day Messages", *Prologue* 2004년 여름호: https://www.archives.gov/publications/prologue/2004/summer/ike-two-d-day-messages
+- 아이젠하워 대통령도서관, "World War II: D-Day, The Invasion of Normandy": https://www.eisenhowerlibrary.gov/research/online-documents/world-war-ii-d-day-invasion-normandy
+- 미 의회명예훈장협회(CMOHS), "Theodore Roosevelt Jr": https://www.cmohs.org/recipients/theodore-roosevelt-1
+- 유네스코 세계유산센터, "Beaches of the D-Day Landings, Normandy, 1944"(No. 1581): https://whc.unesco.org/en/list/1581/documents/ / 프랑스 외교부 발표: https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/comite-du-patrimoine-mondial-de-l-unesco-deux-inscriptions-de-sites-francais-sur-la-liste-du
 - 이미지: research/images/normandy/manifest.json (Wikimedia Commons, 미군·IWM·캐나다 기록 퍼블릭 도메인 사진, CC BY-SA)
 
 ※ 작성 기준일 2026-11-17. 원문 페이지 직접 열람이 차단되어 웹 검색 결과 요약으로 교차 확인했다. 교재 확정 전 원문 대조를 권장한다.
+
+> 검증 메모(2026-11-24 갱신): 미확인 표시 9건을 처리했다(확정 7, 정정 1, 범위 1, 확인 불가 0, 삭제 0). 디에프 교훈(논쟁 병기), 기상 연기·포티튜드, 전역 사상자 범위, 아이젠하워 'In Case of Failure' 메모, 루스벨트 2세 발언, 노르망디 미군 묘지 안장자 수(9,389명), 2026년 세계유산 등재, ABMC 주소를 대조했다. IWM·국립2차대전박물관·미 육군 군사사센터는 직접 열람이 차단되어 검색 결과 요약으로 확인했다. 기록: research/verification/50-normandy.md
 
 ## 해시태그
 #국제전투사 #합동작전 #연합작전 #2차세계대전 #상륙작전 #기만작전 #동맹 #준비태세 #디데이 #아이젠하워 #오마하해변

@@ -1,0 +1,36 @@
+[
+  {
+    "file": "01-map.jpg",
+    "title": "아덴만 여명작전 상황도",
+    "description": "1: 삼호주얼리호 피랍 장소, 2: 1차 구출 작전, 3: 2차 구출 작전(여명작전) 위치와 선박 이동 경로를 표시한 지도.",
+    "date": "2011-02-07",
+    "author": "Garam",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Operation_Dawn_of_Gulf_of_Aden.png",
+    "kind": "map"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "구축함 최영함(DDH-981)",
+    "description": "아덴만 여명작전을 수행한 청해부대 6진의 최영함(2010년 7월 부산, 미 해군 사진).",
+    "date": "2010-07-25",
+    "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Adam K. Thomas derivative work: KimChee (talk)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Choi_Young_(DDH-981)_cropped.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "해군 링스(Lynx) 해상작전헬기",
+    "description": "이륙하는 대한민국 해군 링스 헬기(2006 림팩 훈련, 미 해군 사진). 여명작전 때 같은 기종이 검문검색대의 승선을 엄호했다.",
+    "date": "June 23 - July 4, 2006",
+    "author": "US Navy",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:LYNX_ROK_aircraft_0133.jpg",
+    "kind": "photo",
+    "related": true
+  }
+]

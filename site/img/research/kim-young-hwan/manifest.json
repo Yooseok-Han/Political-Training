@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "Haeinsa Temple 01",
+    "description": "경남 합천 가야산 해인사 전경. 김영환이 폭격하지 않아 지켜 낸 사찰이다.",
+    "date": "2022-10-07",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Haeinsa_Temple_01.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "Amlou2518 해인사 장경판전",
+    "description": "해인사 장경판전. 팔만대장경판을 보관하는 건물로 1995년 유네스코 세계문화유산에 등재되었다.",
+    "date": "2016-08-10 11:13:06",
+    "author": "Amlou2518",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amlou2518_%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "Tripitaka Koreana 02",
+    "description": "고려대장경(팔만대장경) 경판. 2007년 유네스코 세계기록유산에 등재되었다.",
+    "date": "2022-10-07",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04-photo.jpg",
+    "title": "Briefing-South-Korean-Pilots",
+    "description": "6·25전쟁기 출격 전 브리핑을 받는 한국 공군 조종사들(미 공군 공식 사진, 자료 사진). 사진 속 인물이 김영환인지는 확인되지 않았다.",
+    "date": "촬영 날짜: 1950년 6월 27일",
+    "author": "미상Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Briefing-South-Korean-Pilots.jpg",
+    "kind": "photo"
+  }
+]

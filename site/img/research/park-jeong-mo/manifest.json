@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "127-N-A3365",
+    "description": "1950년 9월 서울 시가전에서 저격병을 소탕하는 미 제5해병연대 G중대 2소대(미 해병대 공식 사진). 한국 해병대와 미 해병대가 함께 서울을 탈환하던 시기의 모습이다.",
+    "date": "Taken on 23 September 1950",
+    "author": "National Archives 5891318 official USMC photo 127-N-A3365",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:127-N-A3365.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "Carrying scaling ladders, U.S. Marines in landing crafts head for the seawall at Inchon. - NARA - 532403",
+    "description": "1950년 9월 15일 인천상륙작전에서 사다리를 들고 해안 방벽을 오르는 해병대(미 정부 공식 사진). 박정모도 해병대 소대장으로 인천상륙작전에 참가했다.",
+    "date": "Taken on 15 September 1950",
+    "author": "저작자 불명 (Unknown author) or not provided",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Carrying_scaling_ladders%2C_U.S._Marines_in_landing_crafts_head_for_the_seawall_at_Inchon._-_NARA_-_532403.tif",
+    "kind": "photo"
+  },
+  {
+    "file": "03-map.jpg",
+    "title": "Counteroffensive After the Battle of Inchon",
+    "description": "인천상륙작전 뒤 서울 수복과 반격 경과 지도.",
+    "date": "15 July 2017, 14:16:47",
+    "author": "Seokjihyang",
+    "license": "CC-Zero",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Counteroffensive_After_the_Battle_of_Inchon.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "04-photo.jpg",
+    "title": "한강 방면 전선으로 가기 위해 상륙장갑차에 오르는 한국 해병대(1950년 9월)",
+    "description": "1950년 9월 서울 탈환 공세 때 미 제5해병연대의 상륙장갑차(앰트랙)에 올라 한강 방면 전선으로 이동하는 한국 해병대(미 육군 통신대 사진 SC 348695). 박정모의 해병대가 서울로 진격하던 시기의 모습이다.",
+    "date": "2022-11-29 11:14",
+    "author": "Signal Corps Archive from United States",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SC_348695_-_ROK_Marines_are_loaded_on_amtrac_of_the_5th_Marine_Regt._prior_to_moving_to_the_front_lines_in_the_Han_River_area,_in_offensive_launched_by_U.N._forces_against_the_North_Korean_enemy_troops_in_that_area_(52530695602).jpg",
+    "kind": "photo"
+  }
+]

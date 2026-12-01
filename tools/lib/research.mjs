@@ -283,3 +283,52 @@ export function allLines(sec) {
   if (!sec) return [];
   return [...sec.lines, ...sec.order.flatMap((k) => sec.subs[k])];
 }
+
+// ---------------------------------------------------------------- 전쟁영웅(research/heroes/) 도우미
+/** research/heroes/ 의 인물 파일(k01-…, w01-…)만. EXCLUDED.md 같은 검토 메모는 뺀다 */
+export const isHeroFile = (name) => /^[kw]\d+-.*\.md$/.test(name);
+
+/** frontmatter `coords:` 줄 끝의 YAML 주석(# 뒤 글) — 사람이 적은 지점 설명 */
+export function coordsComment(src) {
+  const m = frontmatterText(src).match(/^coords:[^\n#]*#\s*(.+)$/m);
+  return m ? m[1].trim() : '';
+}
+
+/**
+ * 좌표 설명(coords 주석 또는 coords_source) → 위치도에 쓸 짧은 장소 이름과 성격.
+ *  "추정 — 축석령 고개(경기 의정부시 …) 대표값 [확인 필요]" → {place: '축석령 고개', memorial: false}
+ *  "대표 기념지 — 경남 창원시 진해구 해군사관학교(동상 소재지) 지도상 대략값. …" → {place: '경남 창원시 진해구 해군사관학교', memorial: true}
+ * 설명에 없는 이름을 만들지 않는다(글을 줄이기만 한다).
+ */
+export function heroPlace(src, extra = {}) {
+  const notes = [coordsComment(src), String(extra.coords_source || '')].filter(Boolean);
+  const qual = (s) => /^(추정|대략값|근사값|대표 기념지|대표값)$/.test(s) || /research\/|\.md\b|전투사\s+[a-z]|같은\s*(값|좌표|기준|추정값)|위키|백과|브리핑|보도|자료|좌표는/.test(s);
+  for (const note of notes) {
+    const t = note.replace(/`/g, '').replace(/\*\*/g, '').replace(/\[[^\]]*\]?/g, ' ').replace(/\s+/g, ' ').trim();
+    for (let seg of t.split(/\s+[—–]\s+/)) {
+      // 괄호 먼저: 짧은 다른 이름(울돌목 등)만 남기고 설명·출처 괄호는 뗀다(괄호 안 쉼표에서 끊기지 않게)
+      seg = seg.replace(/\s*\(([^()]*)\)/g, (m, inner) => (inner.length <= 6 && !/\d|기준|소재|섬|좌표|사진|일대|부근|거점/.test(inner) ? `(${inner})` : ''));
+      seg = seg.split(/(?<![A-Z])[.。;]\s|,\s|\s\/\s/)[0].trim();
+      if (!seg || qual(seg)) continue;
+      for (let k = 0; k < 3; k++) seg = seg.replace(/\s*(?:의\s*)?(?:지도상\s*)?(?:대표값|근사값|대략값|좌표|일대|부근|중심부|대표 거점|지점)\s*$/g, '').trim();
+      seg = seg.replace(/^(?:추정|대략값|대표 기념지)\s*/, '').trim();
+      if (seg.length < 2) continue;
+      return { place: seg, memorial: /대표 기념지/.test(note) || /동상|기념(?:비|탑|관|공원|지)|현충원|묘역|추모|공원/.test(seg), note: t };
+    }
+  }
+  return { place: '', memorial: false, note: notes[0] || '' };
+}
+
+/** 위치도 점 옆에 쓸 짧은 이름: 긴 장소 설명이면 끝쪽 낱말(구체적인 이름)만 남긴다(최대 max자) */
+export function shortPlaceLabel(place, max = 16) {
+  const t = String(place || '').replace(/['‘’"“”]/g, '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const words = t.split(' ');
+  let out = '';
+  for (let i = words.length - 1; i >= 0; i--) {
+    const next = words[i] + (out ? ' ' + out : '');
+    if (next.length > max && out) break;
+    out = next;
+  }
+  return out.length > max + 6 ? out.slice(0, max) + '…' : out;
+}

@@ -1,10 +1,10 @@
 /** 대시보드: 통합 검색(해시태그·문장·연관 검색어·자동완성), 필터, 정렬, 인기 자료, 연표 */
-import { $, $$, esc, loadAll, card, branchBadges, itemHref, likeState, loadLikes, wireLikes, likeNote, feedbackStatus, showError, BRANCHES, THEMES } from './app.js';
+import { $, $$, esc, loadAll, card, branchBadges, itemHref, kindLabel, likeState, loadLikes, wireLikes, likeNote, feedbackStatus, showError, BRANCHES, THEMES } from './app.js';
 import { SearchIndex } from './search.js';
 
 const state = { q: '', tags: [], kind: 'all', scope: 'all', branch: 'all', theme: 'all', era: 'all', sort: 'auto' };
 const SEGS = {
-  kind: [['all', '전체'], ['battle', '전투사'], ['film', '영화·드라마']],
+  kind: [['all', '전체'], ['battle', '전투사'], ['hero', '전쟁영웅'], ['film', '영화·드라마']],
   scope: [['all', '전체'], ['국내', '국내'], ['국제', '국제']],
   branch: [['all', '전체'], ...BRANCHES.map((b) => [b, b])],
   theme: [['all', '전체'], ...THEMES.map((t) => [t, t])]
@@ -37,7 +37,8 @@ function passFilters(it, { ignore = [] } = {}) {
   if (state.branch !== 'all' && !it.branch.includes(state.branch)) return false;
   if (state.theme !== 'all' && !it.themes.includes(state.theme)) return false;
   if (state.era !== 'all') {
-    const eras = it.kind === 'film' ? it.eras || [] : [it.era];
+    // 영화·영웅은 여러 시대(태그로 찾은 시대 포함)에 걸칠 수 있다
+    const eras = it.eras && it.eras.length ? it.eras : [it.era];
     if (!eras.includes(state.era)) return false;
   }
   return true;
@@ -45,18 +46,20 @@ function passFilters(it, { ignore = [] } = {}) {
 
 function sortResults(list, hasWords) {
   const mode = state.sort === 'auto' ? (hasWords ? 'score' : 'group') : state.sort;
-  // 기본 순서(검색어 없음): 국내 전투 → 국제 전투 → 영화, 묶음 안은 자료 번호(파일 이름 앞 숫자)순
-  const rank = (it) => (it.kind === 'film' ? 2 : it.scope === '국제' ? 1 : 0);
-  const num = (it) => parseInt(String(it.file || '').split('/').pop(), 10) || 999;
+  // 기본 순서(검색어 없음): 국내 전투 → 국제 전투 → 전쟁영웅 → 영화, 묶음 안은 자료 번호(파일 이름 앞 숫자)순.
+  // 전쟁영웅은 영웅 목록의 기본 순서(국내 현대 → 국내 6·25 → 국내 전근대·독립운동 → 국제)를 따른다.
+  const rank = (it) => (it.kind === 'film' ? 3 : it.kind === 'hero' ? 2 : it.scope === '국제' ? 1 : 0);
+  const num = (it) => (it.kind === 'hero' ? it.order ?? 999 : parseInt(String(it.file || '').split('/').pop(), 10) || 999);
   const group = (a, b) => rank(a.item) - rank(b.item) || num(a.item) - num(b.item);
-  const chrono = (a, b) => a.item.sortYear - b.item.sortYear || (a.item.kind === b.item.kind ? 0 : a.item.kind === 'battle' ? -1 : 1);
+  const kindRank = { battle: 0, hero: 1, film: 2 };
+  const chrono = (a, b) => a.item.sortYear - b.item.sortYear || (kindRank[a.item.kind] ?? 3) - (kindRank[b.item.kind] ?? 3);
   const likes = (x) => (likeState.get(x.item.id) || {}).count || 0;
   const cmp = {
     score: (a, b) => b.score - a.score || chrono(a, b),
     chrono,
     group,
     likes: (a, b) => likes(b) - likes(a) || chrono(a, b),
-    title: (a, b) => a.item.title.localeCompare(b.item.title, 'ko')
+    title: (a, b) => (a.item.name || a.item.title).localeCompare(b.item.name || b.item.title, 'ko')
   }[mode] || chrono;
   return list.sort(cmp);
 }
@@ -95,7 +98,7 @@ function render() {
   if (state.tags.length) parts.push(state.tags.map(esc).join(' + '));
   if (res.words.length) parts.push(`‘${esc(state.q.replace(/#\S+/g, '').trim())}’`);
   $('#resultTitle').innerHTML = `${parts.length ? parts.join(' · ') + ' 검색 결과' : '전체 자료'} <b>${filtered.length}</b>건`;
-  document.title = parts.length ? `${state.tags.join(' ')} ${state.q} — 정신전력교육 자료실`.trim() : '정신전력교육 자료실 — 전투사·전쟁영화';
+  document.title = parts.length ? `${state.tags.join(' ')} ${state.q} — 정신전력교육 자료실`.trim() : '정신전력교육 자료실 — 전투사·전쟁영웅·전쟁영화';
 
   const cards = $('#cards');
   if (!filtered.length) {
@@ -138,7 +141,7 @@ function renderPopular() {
     .sort((a, b) => b.n - a.n || a.it.sortYear - b.it.sortYear)
     .slice(0, 5);
   $('#popList').innerHTML = list.length
-    ? list.map((x, i) => `<li><span class="no">${i + 1}</span><span><a href="${itemHref(x.it)}">${esc(x.it.title)}</a><span class="sub">${x.it.kind === 'film' ? esc(x.it.mediaType) : '전투사'} · ${esc(x.it.branch.join('·'))}</span></span><span class="cnt">👍 ${x.n}</span></li>`).join('')
+    ? list.map((x, i) => `<li><span class="no">${i + 1}</span><span><a href="${itemHref(x.it)}">${esc(x.it.name || x.it.title)}</a><span class="sub">${esc(kindLabel(x.it))}${x.it.branch.length ? ` · ${esc(x.it.branch.join('·'))}` : ''}</span></span><span class="cnt">👍 ${x.n}</span></li>`).join('')
     : `<li class="none">아직 좋아요를 받은 자료가 없습니다. 교육에 도움이 된 자료에 👍를 눌러 주세요.</li>`;
 }
 
@@ -265,7 +268,7 @@ function wire() {
   idx = new SearchIndex(D.items, D.synonyms);
   readUrl();
   $('#q').value = state.q;
-  $('#stats').innerHTML = `<li>전투사 <b>${D.battles.length}</b></li><li>영화·드라마 <b>${D.films.length}</b></li><li>해시태그 <b>${idx.allTags.length}</b></li><li>슬라이드 <b>${D.decks.size}</b></li>`;
+  $('#stats').innerHTML = `<li>전투사 <b>${D.battles.length}</b></li><li>전쟁영웅 <b>${D.heroes.length}</b></li><li>영화·드라마 <b>${D.films.length}</b></li><li>해시태그 <b>${idx.allTags.length}</b></li><li>슬라이드 <b>${D.decks.size}</b></li>`;
   const eras = [...new Set([...D.eraOrder, ...D.battles.map((b) => b.era)])].filter((e) => D.items.some((it) => it.era === e || (it.eras || []).includes(e)));
   $('#era').insertAdjacentHTML('beforeend', eras.map((e) => `<option value="${esc(e)}">${esc(e)}</option>`).join(''));
   $('#popTheme').insertAdjacentHTML('beforeend', THEMES.map((t) => `<option value="${t}">${t}</option>`).join(''));

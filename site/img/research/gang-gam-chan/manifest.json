@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-portrait.jpg",
+    "title": "초등대한역사 제3편 2",
+    "description": "『초등대한역사』(1908)에 실린 현종과 강감찬 삽화. 후대에 그린 상상화다.",
+    "date": "31 October 2014, 11:27:38",
+    "author": "Original: Jeong Inho Transcription: History Net, National Institute of Korean History",
+    "license": "CC-PD-Mark",
+    "license_url": "false",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%B4%88%EB%93%B1%EB%8C%80%ED%95%9C%EC%97%AD%EC%82%AC_%EC%A0%9C3%ED%8E%B8_2.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-artifact.jpg",
+    "title": "Documentary painting of the Battle of Kwiju",
+    "description": "1019년 2월 강감찬이 거란군을 크게 무찌른 귀주대첩 기록화(공공누리 제1유형).",
+    "date": "12 December 2023",
+    "author": "War Memorial of Korea Open Archives",
+    "license": "KOGL Type 1",
+    "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Documentary_painting_of_the_Battle_of_Kwiju.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "03-map.jpg",
+    "title": "Goryeo–Khitan Liao War",
+    "description": "고려와 거란(요)의 영역과 전쟁 지도.",
+    "date": "6 January 2019",
+    "author": "玖巧仔",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Goryeo%E2%80%93Khitan_Liao_War.png",
+    "kind": "map"
+  }
+]

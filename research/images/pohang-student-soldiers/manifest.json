@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "대구의 어느 학도의용군",
+    "description": "6·25전쟁 때 대구의 학도의용군. 교복 차림으로 참전한 학생 병사들의 모습이다(포항여중 전투 참전자 사진은 아님).",
+    "date": "1950",
+    "author": "Unknown",
+    "license": "PD-South Korea",
+    "license_url": "false",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EA%B5%AC%EC%9D%98_%EC%96%B4%EB%8A%90_%ED%95%99%EB%8F%84%EC%9D%98%EC%9A%A9%EA%B5%B0.PNG",
+    "kind": "photo"
+  },
+  {
+    "file": "02-map.jpg",
+    "title": "P'ohang-dong Map 1",
+    "description": "1950년 8월 포항 일대 전투 상황도(영문). 학도의용군이 싸운 포항 시가 방어전의 배경이다.",
+    "date": "1 June 2013, 09:14:38",
+    "author": "Center of Military History, United States Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:P%27ohang-dong_Map_1.jpg",
+    "kind": "map"
+  }
+]

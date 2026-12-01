@@ -1,7 +1,8 @@
 {
   "id": "incheon-landing",
   "source": "research/battles/32-incheon-landing.md",
-  "generatedAt": "2026-11-19T16:44:51.754Z",
+  "sourceHash": "7e9ea1d0316332a5",
+  "generatedAt": "2026-11-27T17:57:49.191Z",
   "map": {
     "file": "img/generated/incheon-landing-map.png",
     "width": 1500,

@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "유도탄고속함 1번함 윤영하함",
+    "description": "윤영하 소령의 이름을 이은 유도탄고속함 1번함 윤영하함(PKG-711).",
+    "date": "2007년 10월 28일 (원본 올리기 일시)",
+    "author": "영어 위키백과의 Helznite",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gumdoksuri-class_(ROKS_Yoon_Youngha).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "참수리 357호 재현정 함교 부분",
+    "description": "전쟁기념관에 전시된 357호 재현 고속정의 함교(조타실) 부분. 정장 윤영하가 지휘하던 곳이다(재현 전시물, 2011).",
+    "date": "2003-03-23",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PKM_357_mid_and_Bridge_section.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-memorial.jpg",
+    "title": "전쟁기념관의 참수리 357호 재현 고속정(2011)",
+    "description": "제2연평해전 당시 피격 상태를 재현한 참수리급 고속정(전쟁기념관).",
+    "date": "2011-03-23",
+    "author": "Mztourist",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PKM_357_at_the_War_Memorial_of_Korea,_23_March_2011.jpg",
+    "kind": "memorial"
+  }
+]

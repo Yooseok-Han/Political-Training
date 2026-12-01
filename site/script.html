@@ -74,7 +74,8 @@
       $('title').textContent = deck.title + ' — 발표 대본';
       $('sub').textContent = deck.subtitle || '';
       var total = R.totalMinutes(deck);
-      $('meta').textContent = deck.slides.length + '장 · 예상 약 ' + Math.round(total) + '분 · 버전 ' + deck.version + ' · 원본 자료: ' + deck.source;
+      var kind = deck.kind === 'film' ? '전쟁영화' : deck.kind === 'hero' ? ((deck.scope === '국제' ? '해외' : (deck.scope || '')) + ' 전쟁영웅').trim() : ((deck.scope || '') + ' 전투사').trim();
+      $('meta').textContent = kind + ' · ' + deck.slides.length + '장 · 예상 약 ' + Math.round(total) + '분 · 버전 ' + deck.version + ' · 원본 자료: ' + deck.source;
       $('editLink').href = 'editor.html?id=' + encodeURIComponent(deck.id);
       document.title = deck.title + ' · 발표 대본';
       var acc = 0, show = $('showThumbs').checked;
@@ -84,7 +85,8 @@
         return '<article class="sc-slide" style="' + (show ? '' : 'grid-template-columns:minmax(0,1fr)') + '">' +
           (show ? '<div class="sc-thumb">' + R.renderSlideHtml(deck, s, i, deck.slides.length) + '</div>' : '') +
           '<div><h2>' + (i + 1) + '. ' + C.esc(s.title) + ' <span class="sc-time">' + (sc.minutes || 0) + '분 · 누적 ' + Math.round(acc * 10) / 10 + '분</span>' +
-          (s.origin === 'instructor' ? '<span class="sc-origin">교관 수정</span>' : '') + '</h2>' +
+          (s.origin === 'instructor' ? '<span class="sc-origin">교관 수정</span>' : '') +
+          (s.role === 'briefing' ? '<span class="sc-origin">교관 참고 · 발표용 아님</span>' : '') + '</h2>' +
           (s.notes ? '<p class="sc-notes">요점: ' + C.esc(s.notes) + '</p>' : '') +
           '<p class="sc-text">' + C.esc(sc.text || '') + '</p>' +
           (sc.cues && sc.cues.length ? '<ul class="sc-cues">' + sc.cues.map(function (c) { return '<li>' + C.esc(c) + '</li>'; }).join('') + '</ul>' : '') +

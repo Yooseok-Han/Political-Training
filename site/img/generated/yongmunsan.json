@@ -1,7 +1,8 @@
 {
   "id": "yongmunsan",
   "source": "research/battles/11-yongmunsan.md",
-  "generatedAt": "2026-11-19T16:44:41.583Z",
+  "sourceHash": "c4c498df88cdfcd0",
+  "generatedAt": "2026-11-27T17:57:39.868Z",
   "map": {
     "file": "img/generated/yongmunsan-map.png",
     "width": 1500,

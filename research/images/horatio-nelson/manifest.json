@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01-nelson-portrait.jpg",
+    "title": "호레이쇼 넬슨 제독 초상",
+    "description": "영국 해군 호레이쇼 넬슨 제독의 초상화(퍼블릭 도메인). 오른팔 소매가 비어 있다.",
+    "date": "1799date QS:P571,+1799-00-00T00:00:00Z/9",
+    "author": "Lemuel Francis Abbott",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:HoratioNelson1.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-trafalgar-beginning.jpg",
+    "title": "트라팔가르 해전의 시작(1805-10-21)",
+    "description": "1805년 10월 21일 트라팔가르 해전 개시 장면을 그린 그림(영국 국립해양박물관 RMG BHC0548).",
+    "date": "circa 1808date QS:P571,+1808-00-00T00:00:00Z/9,P1480,Q572790",
+    "author": "Nicholas Pocock",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar,_21_October_1805-_Beginning_of_the_Action_RMG_BHC0548.tiff",
+    "kind": "artifact"
+  },
+  {
+    "file": "03-england-expects-signal.jpg",
+    "title": "\"영국은 모든 이가 의무를 다하기를 기대한다\" 신호기",
+    "description": "트라팔가르 해전 직전 기함 빅토리호에 올린 넬슨의 신호를 깃발로 재현한 모습(CC BY-SA 3.0).",
+    "date": "22 October 2005 (according to Exif data)",
+    "author": "No machine-readable author provided. Tkgd2007 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:England_expects...retouched.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04-nelson-state-funeral.jpg",
+    "title": "넬슨의 국장(1806-01-09)",
+    "description": "1806년 1월 9일 런던 세인트폴 대성당으로 향하는 넬슨의 국장 행렬을 그린 그림(퍼블릭 도메인).",
+    "date": "1806",
+    "author": "Augustus Charles Pugin",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nelson_State_Funeral.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "05-nelsons-column.jpg",
+    "title": "런던 트라팔가르 광장의 넬슨 기념탑",
+    "description": "런던 트라팔가르 광장의 넬슨 기념탑(2006년 촬영, CC BY-SA 2.5).",
+    "date": "2006-09-06",
+    "author": "Diliff",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nelson%27s_Column,_Trafalgar_Sq,_London_-_Sep_2006.jpg",
+    "kind": "memorial"
+  }
+]

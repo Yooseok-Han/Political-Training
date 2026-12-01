@@ -1,0 +1,47 @@
+[
+  {
+    "file": "01-memorial.jpg",
+    "title": "강재구 소령 동상",
+    "description": "강재구 소령을 기리는 동상(2019년 촬영).",
+    "date": "2019-12-02",
+    "author": "Tmdgh0420",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EA%B0%95%EC%9E%AC%EA%B5%AC_%EC%86%8C%EB%A0%B9_%EB%8F%99%EC%83%81.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "02-artifact.jpg",
+    "title": "강재구 소령 유품",
+    "description": "강재구 소령의 유품 전시(2019년 촬영).",
+    "date": "2019-12-02",
+    "author": "Tmdgh0420",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EA%B0%95%EC%9E%AC%EA%B5%AC_%EC%86%8C%EB%A0%B9_%EC%9C%A0%ED%92%88.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "태극무공훈장",
+    "description": "강재구 소령에게 추서된 것과 같은 태극무공훈장(무공훈장 1등급) 전시물(2019년 촬영).",
+    "date": "2019-12-02",
+    "author": "Tmdgh0420",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%83%9C%EA%B7%B9%EB%AC%B4%EA%B3%B5%ED%9B%88%EC%9E%A5.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "04-photo.jpg",
+    "title": "맹호부대 파월 환송식(1965.10.12)",
+    "description": "1965년 10월 12일 서울 여의도 비행장에서 열린 맹호부대 파월 장병 환송식. 강재구 대위가 순직(10월 4일)한 지 8일 뒤, 그의 중대원들이 속한 맹호부대가 베트남으로 떠났다.",
+    "date": "촬영 날짜: 1965년 10월 12일",
+    "author": "서울특별시",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%ED%95%AD-%EB%A7%B9%ED%98%B8%EB%B6%80%EB%8C%80_%ED%8C%8C%EC%9B%94_%ED%99%98%EC%86%A1%EC%8B%9D-%EC%84%9C%EC%9A%B8%EC%8B%9C.jpg",
+    "kind": "photo",
+    "related": true
+  }
+]

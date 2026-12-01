@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-memorial.jpg",
+    "title": "국립서울현충원 묘역",
+    "description": "국립서울현충원 묘역 전경(제26번 묘역). 김현숙은 1981년 국립서울현충원 국가유공자 묘역에 안장되었다(사진은 다른 묘역).",
+    "date": "2010-10-31",
+    "author": "Kys951",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_National_Cemetery_26th_Sanctuary.JPG",
+    "kind": "memorial"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "국립서울현충원 현충관",
+    "description": "국립서울현충원 안의 현충관.",
+    "date": "2019-06-23",
+    "author": "Shinhee Kim",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%98%84%EC%B6%A9%EA%B4%80.jpg",
+    "kind": "memorial"
+  }
+]

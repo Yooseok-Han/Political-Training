@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-portrait.jpg",
+    "title": "지덕칠 중사",
+    "description": "해군 위생하사관 지덕칠 중사의 초상(공공누리 제1유형).",
+    "date": "날짜를 알 수 없음",
+    "author": "War Memorial of Korea Open Archives",
+    "license": "KOGL Type 1",
+    "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A7%80%EB%8D%95%EC%B9%A0_%EC%A4%91%EC%82%AC.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "청룡부대 파월 1주년 기념식(1966.9.20)",
+    "description": "1966년 9월 20일 베트남 도착 1주년 기념식에서 정렬한 청룡부대 기수단. 지덕칠 하사가 위생하사관으로 배속된 직후의 청룡부대 모습이다.",
+    "date": "1966-09-20",
+    "author": "DEFENSE DEPT PHOTO (MARINE CORPS) A369489 by SSgt Fleetwood",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A369489.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "호이안 남쪽 한국 해병여단 본부 근처의 포병 사격(1968.7.10)",
+    "description": "다낭 남쪽 호이안 부근 한국 해병여단(청룡부대) 본부 근처에서 105mm 곡사포 사격을 준비하는 장병(미 해병대 사진). 청룡부대의 작전 환경을 보여 주는 자료 사진이다.",
+    "date": "1968-07-10",
+    "author": "USMC Archives from Quantico, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fire_Mission,_10_July_1968_(21876480254).jpg",
+    "kind": "photo",
+    "related": true
+  }
+]

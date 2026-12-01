@@ -1,0 +1,68 @@
+[
+  {
+    "file": "01-portrait.jpg",
+    "title": "Yi Sun-sin, Chungminsa, The Chosun Ilbo 1929",
+    "description": "충민사에 있던 이순신 초상(1929년 조선일보 게재). 후대에 그린 영정이다.",
+    "date": "Unknown",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_Chungminsa,_The_Chosun_Ilbo_1929.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-artifact.jpg",
+    "title": "한산충무 (閑山忠武)",
+    "description": "안중식, 「한산충무」(1918). 한산도의 이순신을 그린 그림이다.",
+    "date": "1918",
+    "author": "An Chungsik (안중식)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%ED%95%9C%EC%82%B0%EC%B6%A9%EB%AC%B4_(%E9%96%91%E5%B1%B1%E5%BF%A0%E6%AD%A6).jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "진도 울돌목 (1379)",
+    "description": "명량해전이 벌어진 전남 진도 울돌목(공공누리 제1유형).",
+    "date": "Taken on 28 April 2020",
+    "author": "Korea Aerospace Research Institute",
+    "license": "KOGL Type 1",
+    "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A7%84%EB%8F%84_%EC%9A%B8%EB%8F%8C%EB%AA%A9_(1379).jpeg",
+    "kind": "photo"
+  },
+  {
+    "file": "04-artifact.jpg",
+    "title": "Panokseon2",
+    "description": "조선 수군의 주력 전선 판옥선 모형.",
+    "date": "uploaded on 27 March 2006",
+    "author": "Nikola tesla",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panokseon2.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "05-memorial.jpg",
+    "title": "Northern view of Gwaneumpo at Yiraksa",
+    "description": "이순신이 전사한 노량 관음포 부근 이락사(남해) 일대 풍경.",
+    "date": "2008-05-09",
+    "author": "RYU Cheol (Ryuch)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG",
+    "kind": "memorial"
+  },
+  {
+    "file": "06-memorial.jpg",
+    "title": "Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215)",
+    "description": "2025년 4월 진해에서 열린 이순신 탄신 480주년 행사(미 해군 공식 사진).",
+    "date": "Taken on 28 April 2025, 04:11:00",
+    "author": "U.S. Navy photo by Petty Officer 3rd Class Esmeralda Becerra",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg",
+    "kind": "memorial"
+  }
+]

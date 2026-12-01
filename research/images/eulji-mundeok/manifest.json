@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-portrait.jpg",
+    "title": "초등대한역사 제2편 10",
+    "description": "『초등대한역사』(1908)에 실린 을지문덕 삽화. 후대에 그린 상상화다.",
+    "date": "31 October 2014, 11:27:37",
+    "author": "Original: Jeong Inho Transcription: History Net, National Institute of Korean History",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%B4%88%EB%93%B1%EB%8C%80%ED%95%9C%EC%97%AD%EC%82%AC_%EC%A0%9C2%ED%8E%B8_10.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-artifact.jpg",
+    "title": "Documentary painting of the Battle of Salsu",
+    "description": "살수대첩 기록화(전쟁기념관 소장, 공공누리 제1유형).",
+    "date": "10 December 2023",
+    "author": "War Memorial of Korea Open Archives",
+    "license": "KOGL Type 1",
+    "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Documentary_painting_of_the_Battle_of_Salsu.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "03-map.jpg",
+    "title": "612 Sui-Goguryeo war",
+    "description": "612년 고구려-수 전쟁 경과 지도.",
+    "date": "13 August 2019",
+    "author": "Qiushufang",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:612_Sui-Goguryeo_war.png",
+    "kind": "map"
+  }
+]

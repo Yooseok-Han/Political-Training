@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "방어 진지를 구축하는 청룡부대 해병",
+    "description": "베트남 뚜이호아 부근에서 방어 진지를 만드는 청룡부대 해병(미 육군 전사 자료, 퍼블릭 도메인). 제11중대의 중대 전술기지처럼 진지를 편성하는 모습을 보여 주는 자료 사진이며, 짜빈동 현장 사진은 아니다.",
+    "date": "1975",
+    "author": "Larsen, Stanley Robert and Collins, James Lawton",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Korean_Marines_prepare_defensive_positions_near_Tuy_Hoa.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "청룡부대 파월 1주년 기념식(1966.9.20)",
+    "description": "짜빈동 전투 다섯 달 전, 베트남 도착 1주년 기념식에서 정렬한 청룡부대 기수단.",
+    "date": "1966-09-20",
+    "author": "DEFENSE DEPT PHOTO (MARINE CORPS) A369489 by SSgt Fleetwood",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A369489.jpg",
+    "kind": "photo",
+    "related": true
+  },
+  {
+    "file": "03-artifact.jpg",
+    "title": "청룡부대(해병 제2사단) 부대 휘장",
+    "description": "'신화를 남긴 해병'의 전통을 이은 청룡부대(현 해병 제2사단) 휘장.",
+    "date": "2020-08-10",
+    "author": "en:Republic of Korea Marine Corps",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ROKMC_Blue_Dragon_Unit_Insignia.png",
+    "kind": "artifact"
+  }
+]

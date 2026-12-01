@@ -1,7 +1,8 @@
 {
   "id": "noryang-naval-battle",
   "source": "research/battles/19-noryang-naval-battle.md",
-  "generatedAt": "2026-11-19T16:44:45.314Z",
+  "sourceHash": "a298f04cadaf4941",
+  "generatedAt": "2026-11-27T17:57:43.293Z",
   "map": {
     "file": "img/generated/noryang-naval-battle-map.png",
     "width": 1500,

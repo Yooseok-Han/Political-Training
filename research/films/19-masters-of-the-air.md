@@ -5,8 +5,8 @@ type: 드라마
 scope: 국제
 year: 2024
 director: 여러 감독 공동 연출 (제작총괄 스티븐 스필버그·톰 행크스 등, Apple TV+)
-rating: "15세 이상 관람가 [확인 필요]"
-runtime: "9부작 [확인 필요: 편당 상영시간]"
+rating: "15세 이상 관람가 (5화만 청소년 관람불가. 애플코리아 자체등급분류, 2024년. 해외: 미국 TV-MA)"
+runtime: "9부작, 편당 49~78분 (합계 514분)"
 branch: [공군]
 related_battle:
 tags: ["#전쟁영화", "#국제전투사", "#공군", "#2차세계대전", "#공중폭격", "#공중전", "#전우애", "#희생정신", "#인내", "#B17폭격기", "#제100폭격전대"]
@@ -36,7 +36,7 @@ themes: [군인정신, 전우애, 용기, 리더십]
 ### 각색·창작된 부분
 - 미 공군 협회지(Air & Space Forces Magazine)는 "세부는 잘 살렸지만 맥락이 빠졌다"고 평가했다. 전략폭격의 전체적 효과와 논쟁, 독일 민간인 피해 등의 맥락이 약하다는 지적이다.
 - 예고편 단계부터 일부 기술적 세부가 당시와 맞지 않는다는 지적이 있었다.
-- 인물 간 대화·사생활과 공중전 장면의 시각 연출은 극적으로 재구성되었다. 특정 출격의 세부 순서·인물 배치는 [확인 필요].
+- 인물 간 대화·사생활과 공중전 장면의 시각 연출은 극적으로 재구성되었다.
 
 ## 교육 활용 장면 (회차를 말로 설명)
 1. **첫 출격 전 브리핑과 이륙 장면:** 볼 점: 임무 준비 절차와 승무원 간 역할 분담(조종·항법·폭격·사수).
@@ -64,7 +64,7 @@ themes: [군인정신, 전우애, 용기, 리더십]
 
 ## 교육 진행 팁
 - **상영 범위:** 9부작. 첫 출격과 대규모 손실이 그려지는 초반 회차 가운데 1~2개를 골라 상영한다. 회차 구성은 정식 서비스 목록으로 확인한다.
-- **관람 주의:** 국내 등급은 15세로 표기한 자료가 있으나 공식 확인은 [확인 필요](미국 TV-MA). 공중에서 승무원이 피격되는 장면 등 충격적인 묘사가 있다.
+- **관람 주의:** 국내 등급은 회차별로 다르다. 1~4화·6~9화는 15세 이상 관람가, 5화는 청소년 관람불가(핵심 유해정보: 폭력성)다(애플코리아 자체등급분류, 영상물등급위원회 공개 기록. 미국은 TV-MA). 5화를 상영할 때는 만 19세 미만 인원이 없는지 먼저 확인한다. 공중에서 승무원이 피격되는 장면 등 충격적인 묘사가 있다.
 - **사실 구분:** 연대기는 사실에 충실하지만 대화·연출은 재구성임을 알린다.
 - **공군 소재 실화 영상물이 드물다**는 점에서 공군 정신전력교육의 핵심 자료로 활용할 수 있다. 국내 공군 실화 영화(6·25 공군 작전)는 이번 조사에서 적합한 최신 작품을 찾지 못했다.
 - Apple TV+ 등 정식 서비스 또는 군 보유 자료로 상영한다(부대 단체 상영 시 이용 약관 확인).
@@ -73,7 +73,7 @@ themes: [군인정신, 전우애, 용기, 리더십]
 - 「밴드 오브 브라더스」(2001), 「퍼시픽」(2010)에 이은 스필버그·행크스 제작 2차 세계대전 3부작의 마지막 작품으로, 2024년 1~3월 애플TV+에서 9부작으로 공개되었다.
 - 원작은 역사학자 도널드 L. 밀러의 『Masters of the Air』다. 육군(공수부대)·해병대에 이어 이번에는 미 육군항공대(오늘날 미 공군의 전신) 폭격기 승무원을 다룬다.
 - 제100폭격전대 기지(소프 애벗츠) 재현 등 고증에 공을 들였다는 평가와, 전략폭격의 큰 맥락이 빠졌다는 비평이 함께 있다(Air & Space Forces Magazine, National Geographic).
-- 공중전 장면은 대형 LED 화면을 활용한 가상 촬영 등 컴퓨터그래픽 비중이 크다 [확인 필요: 촬영 기법 세부].
+- 공중전 장면은 대형 LED 화면을 활용한 가상 촬영 등 컴퓨터그래픽 비중이 크다. 배우들은 LED 벽과 천장으로 둘러싼 촬영장(LED 볼륨) 안의 실물 크기 B-17 조종석 세트(짐벌 위)에 앉아, 미리 만든 비행·공중전 영상을 보며 연기했다. 가상 제작은 럭스 마키나(Lux Machina)·디멘션(Dimension)·DNEG 등이 맡았고, 최종 영상은 후반 작업에서 완성했다(위키백과, British Cinematographer, Dimension Studio 제작 사례). 공중전 CG가 B-17을 '만화처럼' 보이게 했다는 비판도 있었다(위키백과가 인용한 리뷰).
 
 ## 실제 역사 상세
 관련 전투사 파일이 없어 출처 있는 단계로 정리한다. 영국 본토 항공전([`research/battles/47-battle-of-britain.md`](../battles/47-battle-of-britain.md))과 함께 보면 유럽 항공전의 흐름을 잡기 좋다.
@@ -81,21 +81,21 @@ themes: [군인정신, 전우애, 용기, 리더십]
 2. **1943년 6월 제100폭격전대 도착:** B-17 폭격기 부대인 제100폭격전대가 영국 소프 애벗츠 기지에 자리 잡았다(History Revealed).
 3. **호위 전투기의 한계:** 1943년에는 폭격기를 독일 깊숙이까지 따라갈 장거리 호위 전투기가 부족했다. 폭격기들은 밀집 편대로 서로를 지키며 독일 전투기와 대공포를 뚫어야 했다.
 4. **1943년 8월 17일 슈바인푸르트·레겐스부르크 작전:** 제100폭격전대는 레겐스부르크 항공기 공장을 폭격한 뒤 알프스를 넘어 북아프리카로 가는 공격대에 속했다. 이 작전에서 제100폭격전대는 B-17 9대를 잃었다(위키미디어 사진 설명).
-5. **1943년 10월 '검은 주간':** 브레멘·뮌스터 공습에서 제100폭격전대가 큰 손실을 입었다. 뮌스터 공습에서는 출격기 가운데 로버트 로젠탈의 기체만 돌아왔다는 이야기가 널리 알려졌다 [확인 필요: 출격·귀환 대수]. 이 무렵 클레븐·이건이 격추되어 포로가 되었다. 10월 14일 슈바인푸르트 2차 공습에서도 제8공군 전체가 큰 손실을 입었다.
+5. **1943년 10월 '검은 주간':** 브레멘·뮌스터 공습에서 제100폭격전대가 큰 손실을 입었다. 1943년 10월 10일 뮌스터 공습에서는 제100폭격전대 가운데 뮌스터까지 간 B-17 13대 중 로버트 로젠탈 승무원의 '로열 플러시'호 1대만 기지로 돌아왔다. 이 기체도 엔진 2개가 멈추고 날개에 큰 구멍이 난 채 귀환했다(미국 국립2차대전박물관 「Mission to Munster」, 미국 항공박물관 American Air Museum). 이 무렵 클레븐·이건이 격추되어 포로가 되었다. 10월 14일 슈바인푸르트 2차 공습에서도 제8공군 전체가 큰 손실을 입었다.
 6. **'블러디 헌드레드':** 손실이 잦은 데다 손실이 몰려 일어나 제100폭격전대는 '블러디 헌드레드'라 불렸다. 다만 제8공군에서 손실이 가장 많았던 부대는 다른 전대(제91폭격전대)였다는 설명도 있다(기존 '실제 역사 배경' 절).
 7. **1944년 장거리 호위 전투기 등장:** P-51 머스탱 등 장거리 호위 전투기가 늘면서 폭격기 손실이 줄고 독일 공군이 약해졌다. 흑인 조종사 부대인 터스키기 비행사(제332전투비행전대)도 이탈리아에서 폭격기 호위 임무를 맡았다.
 8. **포로 생활과 탈출:** 격추된 승무원들은 독일 공군이 운영한 포로수용소(스탈라크 루프트 III 등)에 수감되었다. 1944년 3월 스탈라크 루프트 III에서 대규모 탈출(이른바 '대탈주')이 있었고, 다시 잡힌 50명이 처형되었다. 1945년 초 소련군이 다가오자 포로들은 혹한 속에 강제 이동되었다.
-9. **1945년 종전:** 1945년 4월 말 미군이 모스부르크 수용소를 해방했다 [확인 필요: 날짜]. 제8공군의 주간 폭격은 큰 희생을 치렀으며, 전략폭격의 효과와 민간인 피해를 둘러싼 논쟁은 지금도 이어진다.
+9. **1945년 종전:** 1945년 4월 29일 미 제14기갑사단 A전투단이 모스부르크의 스탈라크 VII-A 수용소를 해방했다. 뉘른베르크(스탈라크 XIII-D)에서 옮겨 온 제100폭격전대 포로들도 이때 풀려났다(위키백과 「Stalag VII-A」가 인용한 미 육군 역사 자료, Moosburg Online). 제8공군의 주간 폭격은 큰 희생을 치렀으며, 전략폭격의 효과와 민간인 피해를 둘러싼 논쟁은 지금도 이어진다.
 
 ## 실존 인물과 극중 인물
 | 인물 | 실제 역사 | 드라마 속 묘사 | 구분 |
 |---|---|---|---|
-| 게일 '벅' 클레븐 | 제100폭격전대 대대장(소령). 1943년 격추·포로, 1945년 이동 중 탈출했다고 알려짐 [확인 필요] | 침착한 지휘관 | 실존 |
+| 게일 '벅' 클레븐 | 제100폭격전대 대대장(소령). 1943년 10월 8일 브레멘 상공에서 격추·포로. 1945년 모스부르크로 가는 강제 이동 중 탈출해 연합군 전선에 닿았고 4월 소프 애벗츠 기지로 돌아왔다(위키백과 「Gale Cleven」, Find a Grave·All That's Interesting 전기. 탈출 시점은 3월~4월로 자료마다 조금 다름) | 침착한 지휘관 | 실존 |
 | 존 '버키' 이건 | 제100폭격전대 대대장(소령). 1943년 격추·포로 | 클레븐의 절친. 활달한 지휘관 | 실존 |
 | 로버트 '로지' 로젠탈 | 조종사. 50회 넘는 출격으로 유명 | 끝까지 출격을 이어 가는 조종사 | 실존 |
 | 해리 크로스비 | 항법사. 회고록 저자 | 해설자 역할의 항법사 | 실존 |
-| 터스키기 비행사(리처드 메이컨, 알렉산더 제퍼슨 등) | 제332전투비행전대 조종사. 격추 후 포로 | 포로수용소에서 주인공들과 만남 | 실존 [확인 필요: 인물 표기] |
-| 대원들의 연인·가족 | 실제 인물 여부 일부 [확인 필요] | 대사·사생활은 재구성 | 각색 |
+| 터스키기 비행사(리처드 D. 메이컨, 알렉산더 제퍼슨, 로버트 대니얼스) | 제332전투비행전대 조종사. 1944년 8월 남프랑스 상륙(드라군 작전) 지원 중 격추되어 포로 | 스탈라크 루프트 III에서 클레븐 등과 만남 | 실존(드라마도 실명 사용 — 위키백과 출연진·줄거리) |
+| 대원들의 연인·가족 | 클레븐의 약혼자 마저리(마지) 스펜서는 실존 인물로, 1945년 7월 클레븐과 결혼했다(위키백과 「Gale Cleven」). 크로스비와 얽히는 영국 여군 장교 웨스게이트 등 다른 인물은 [확인 필요: 실존 여부를 다룬 자료 미확인] | 대사·사생활은 재구성 | 각색 |
 | 독일군 조종사·대공포 요원 | 실존 집단 | 얼굴 없는 적으로 주로 묘사 | 집단 묘사 |
 
 ## 장면별 교육 활용 (회차는 말로 설명)
@@ -116,7 +116,7 @@ themes: [군인정신, 전우애, 용기, 리더십]
 | '블러디 헌드레드' | 가장 피해가 큰 부대처럼 느껴짐 | 별명은 사실. 손실 최다 부대는 다른 전대라는 설명도 있음 | 기존 '실제 역사 배경' 절 |
 | 전략폭격 맥락 | 효과·논쟁·민간인 피해 설명 약함 | 전략폭격의 효과와 윤리를 둘러싼 논쟁 존재 | Air & Space Forces Magazine |
 | 터스키기 비행사 | 포로수용소에서 만남 | 역사적 사실에 기반. 이야기 연결이 어색하다는 비평 | Time Out, The Conversation |
-| 기술 세부 | 일부 장비·표식 | 당시와 맞지 않는다는 지적 [확인 필요: 구체 항목] | 기존 '사실과 각색' 절 |
+| 기술 세부 | 일부 장비·표식 | 당시와 맞지 않는다는 지적 [확인 필요: 구체적인 장비·표식 항목을 적은 자료 미확인] | 기존 '사실과 각색' 절 |
 | 대사·사생활 | 연애·갈등 장면 | 극적으로 재구성 | Military Historian |
 
 ## 군별 활용 포인트
@@ -175,13 +175,26 @@ themes: [군인정신, 전우애, 용기, 리더십]
 - History Revealed, Masters of the Air real history: the 'Bloody Hundredth': https://historyrevealed.com/period/second-world-war/masters-of-the-air-real-history-bloody-hundredth-true-story
 - Mighty Eighth Air Force Museum, Masters of the Air: https://www.8af.org/masters-of-the-air.cfm
 - Apple TV, Masters of the Air: https://tv.apple.com/show/masters-of-the-air/umc.cmc.7bxcni0vwgll9kmicq738k5q2
-- Pickle(국내 OTT 정보, 15세 표기): https://pickle.plus/kr/ott/%EB%A7%88%EC%8A%A4%ED%84%B0%EC%8A%A4-%EC%98%A4%EB%B8%8C-%EB%94%94-%EC%97%90%EC%96%B4-%EB%8B%A4%EC%8B%9C%EB%B3%B4%EA%B8%B0-%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4
-- 참고: 영상물등급위원회 원문에 접속하지 못해 국내 등급을 공식 확인하지 못했다.
+- Pickle(국내 OTT 정보, 15세 표기 — 공식 기록상 5화는 청소년관람불가): https://pickle.plus/kr/ott/%EB%A7%88%EC%8A%A4%ED%84%B0%EC%8A%A4-%EC%98%A4%EB%B8%8C-%EB%94%94-%EC%97%90%EC%96%B4-%EB%8B%A4%EC%8B%9C%EB%B3%B4%EA%B8%B0-%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4
+- 영상물등급위원회 자체등급분류 검색, 검색어 '마스터스 오브 디 에어' — 애플코리아 유한회사 시즌 1 에피소드 1~9 기록(자체등급분류번호 2024-APPL-00012·00013·00014·00022·00023·00036·00053·00061·00090), 2026-11-24 확인: https://www.kmrb.or.kr/main/gd/grade/selectGradeList.do?category=ORS&mi=1094
+- 영상물등급위원회 자체등급분류 상세(회차별 관람등급·시청제공시간, 2026-11-24 확인): 1화 15세이상관람가·63분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3081&mi=1094 / 2화 15세·56분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3082&mi=1094 / 3화 15세·49분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3150&mi=1094 / 4화 15세·52분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3262&mi=1094 / 5화 청소년관람불가·54분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3263&mi=1094 / 6화 15세·61분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3489&mi=1094 / 7화 15세·49분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3851&mi=1094 / 8화 15세·52분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=3858&mi=1094 / 9화 15세·78분 https://www.kmrb.or.kr/main/gd/grade/selectGradeInfo.do?category=ORS&rcvNo=4148&mi=1094
+- 참고: 국내 등급·편당 상영시간은 위 공식 기록으로 확인했다(2026-11-24). 상영시간은 각 회차의 '시청제공시간'이며 합계는 514분이다. 국내 서비스 제공일은 2024년 1월 26일(1·2화)부터 3월 15일(9화)까지다. KOBIS 영화정보에는 이 작품이 등록되어 있지 않다.
 - (심화 보강 출처)
 - Wikipedia, 100th Bombardment Group(단서용): https://en.wikipedia.org/wiki/100th_Air_Refueling_Wing
 - Wikipedia, Schweinfurt–Regensburg mission(단서용): https://en.wikipedia.org/wiki/Schweinfurt%E2%80%93Regensburg_mission
 - Wikipedia, Stalag Luft III(단서용): https://en.wikipedia.org/wiki/Stalag_Luft_III
 - 전투사 자료: research/battles/47-battle-of-britain.md, 26-rokaf-first-combat-sortie.md
+- (2026-11-27 검증 보강 출처)
+- 위키백과(영문), Masters of the Air(가상 제작·출연진·평가, 2026-11-27 열람): https://en.wikipedia.org/wiki/Masters_of_the_Air
+- British Cinematographer, Lux Machina·MARS Volume(검색 결과 발췌로 확인): https://britishcinematographer.co.uk/sponsored-feature-lux-machina-mars-volume-and-sony/
+- Dimension Studio, Masters of the Air 가상 제작 사례(검색 결과 발췌로 확인): https://dimensionstudio.co/work/apple-tv--masters-of-the-air
+- 미국 국립2차대전박물관, Mission to Munster(검색 결과 발췌로 확인): https://www.nationalww2museum.org/war/articles/mission-munster
+- American Air Museum in Britain, Robert Rosenthal(검색 결과 발췌로 확인): https://www.americanairmuseum.com/person/185577
+- 위키백과(영문), Stalag VII-A(2026-11-27 열람): https://en.wikipedia.org/wiki/Stalag_VII-A
+- Moosburg Online, Stalag VII A 해방 증언(검색 결과 발췌로 확인): https://moosburg.org/info/stalag/murphyeng.html
+- 위키백과(영문), Gale Cleven(2026-11-27 열람): https://en.wikipedia.org/wiki/Gale_Cleven
+
+> 검증 메모(2026-11-27, fact-verifier): 미확인 표시 8건 처리 — 확정 5, 정정 0, 범위 0, 확인 불가 2, 삭제 1. 근거 없는 지엽적 문장('특정 출격의 세부 순서·인물 배치') 1건을 삭제했다. 상세: research/verification/19-masters-of-the-air.md
 
 ## 해시태그
 #전쟁영화 #국제전투사 #공군 #2차세계대전 #공중폭격 #공중전 #전우애 #희생정신 #인내 #B17폭격기 #제100폭격전대

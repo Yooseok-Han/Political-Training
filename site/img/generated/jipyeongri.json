@@ -1,7 +1,8 @@
 {
   "id": "jipyeongri",
   "source": "research/battles/10-jipyeongri.md",
-  "generatedAt": "2026-11-19T16:44:41.091Z",
+  "sourceHash": "a1e283f29a4444f9",
+  "generatedAt": "2026-11-27T17:57:39.350Z",
   "map": {
     "file": "img/generated/jipyeongri-map.png",
     "width": 1500,

@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "북한 포격으로 불타는 연평도(2010.11.23)",
+    "description": "2010년 11월 23일 북한이 발사한 포탄이 떨어져 곳곳이 불타는 연평도(국방화보). 서정우 하사와 문광욱 일병이 전사한 그날의 모습이다.",
+    "date": "2010-11-23",
+    "author": "대한민국 국군 Republic of Korea Armed Forces",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2010.11.23_%EB%B6%81%ED%95%9C_%ED%95%B4%EC%95%88%ED%8F%AC_%EB%B0%9C%EC%82%AC%EB%A1%9C_%EB%B6%88%ED%83%80%EB%8A%94_%EC%97%B0%ED%8F%89%EB%8F%84_(7445571570).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "포격으로 불탄 연평도 마을(2010.11)",
+    "description": "북한 포격 뒤 화재 피해를 입은 연평도 마을(2010년 11월 29일 촬영).",
+    "date": "2010-11-29 14:16",
+    "author": "Woongjae Shin",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fire_damage_on_Yeonpyeong_Island.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-map.jpg",
+    "title": "연평도 포격 낙탄 지점 지도",
+    "description": "2010년 11월 23일 포격 때 포탄이 떨어진 연평도 지역을 표시한 지도.",
+    "date": "2010-11-26",
+    "author": "Prioryman (talk)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yeonpyeong_shelling_locations.png",
+    "kind": "map"
+  }
+]

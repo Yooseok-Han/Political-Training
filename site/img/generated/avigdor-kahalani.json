@@ -1,0 +1,85 @@
+{
+  "id": "avigdor-kahalani",
+  "source": "research/heroes/w15-avigdor-kahalani.md",
+  "sourceHash": "d652a53510ee159d",
+  "generatedAt": "2026-11-27T12:56:37.772Z",
+  "map": {
+    "file": "img/generated/avigdor-kahalani-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 33.17,
+        "lon": 35.79,
+        "label": ""
+      }
+    ],
+    "place": "골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡'",
+    "label": "쿠네이트라 북쪽 눈물의 계곡",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡'",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(골란고원 북부 쿠네이트라 북쪽 '눈물의 계곡' — research/battles/53-golan-heights-1973.md 와 같은 기준(지도상 근사값))"
+  },
+  "timeline": {
+    "file": "img/generated/avigdor-kahalani-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1944-06-16",
+        "what": "영국 위임통치기 팔레스타인 네스지오나에서 예멘계 유대인 이민 가정에서 태어남"
+      },
+      {
+        "when": "1962",
+        "what": "징집되어 이스라엘군 제7기갑여단에 배치, 전차장 과정·장교 과정을 우등으로 수료"
+      },
+      {
+        "when": "1964",
+        "what": "서독에서 이스라엘군 첫 M48 패튼 전차를 인수하는 대표단에 참여"
+      },
+      {
+        "when": "1967-06",
+        "what": "6일 전쟁에서 전차 중대장으로 싸우다 전차 화재로 중화상, 수훈장"
+      },
+      {
+        "when": "1973-10-06",
+        "what": "욤키푸르 전쟁 개전. 29세 중령으로 제7기갑여단 제77전차대대('오즈 77') 지휘, 골란고원 북부 방어"
+      },
+      {
+        "when": "1973-10-06~08",
+        "what": "헤르모니트~부스터 능선 사이 '눈물의 계곡'에서 시리아 기갑부대의 밤낮 공격을 막음"
+      },
+      {
+        "when": "1973-10-09",
+        "what": "최대 고비. 남은 전차 7대를 모아 탱크 램프를 다시 장악, 증원과 함께 시리아군 퇴각을 이끌어 냄"
+      },
+      {
+        "when": "1973-10-10",
+        "what": "시리아군이 퍼플 라인 밖으로 밀려남"
+      },
+      {
+        "when": "1975",
+        "what": "회고록 『용기의 고지(The Heights of Courage)』 출간"
+      },
+      {
+        "when": "1970~1980년대",
+        "what": "미 육군 지휘참모대학 수료 등 고급 지휘관 과정, 준장으로 전역"
+      },
+      {
+        "when": "1992~1999",
+        "what": "국회(크네세트) 의원, 1996~1999 국내치안부 장관"
+      },
+      {
+        "when": "2007~2015",
+        "what": "이스라엘 장병 복지협회 회장"
+      },
+      {
+        "when": "2023",
+        "what": "건국 75주년 기념 성화 점화자로 선정"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

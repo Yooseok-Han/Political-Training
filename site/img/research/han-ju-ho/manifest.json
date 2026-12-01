@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-memorial.jpg",
+    "title": "국립대전현충원 한주호 준위 묘소(2010)",
+    "description": "국립대전현충원에 안장된 한주호 준위(2010년 5월 촬영).",
+    "date": "2010-05-02",
+    "author": "Jmk2765",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%95%B4%EA%B5%B0_UDT_%ED%95%9C%EC%A3%BC%ED%98%B8_%EC%A4%80%EC%9C%84.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "천안함 구조 해역의 미 해군 구조함 살보함(2010.4.9)",
+    "description": "2010년 4월 9일 천안함 구조·인양 해역에서 미 해군 구조함 살보(Salvor)함 위로 한국 해난구조대 잠수사를 끌어올리는 모습(미 해군 사진). 한주호 준위는 3월 30일 잠수 수색 중 쓰러져 이 함정으로 옮겨졌다.",
+    "date": "Taken on 9 April 2010",
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Byron C. Linder",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:US_Navy_100409-N-9123L-002_Dive_tenders_recover_divers_aboard_the_Military_Sealift_Command_rescue_and_salvage_ship_USNS_Salvor_(T-ARS_52).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "천안함 인양·수색 현장(2010.4.14)",
+    "description": "백령도 인근 천안함 인양·수색 현장에서 고무보트로 이동하는 폭발물처리 요원(미 해군 사진).",
+    "date": "2010-04-14",
+    "author": "Mass Communication Specialist 2nd Class Byron C. Linder",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ROKS_Cheonan_salvage_and_recovery_site,_toward_island.jpg",
+    "kind": "photo"
+  }
+]

@@ -1,7 +1,8 @@
 {
   "id": "gwiju",
   "source": "research/battles/03-gwiju.md",
-  "generatedAt": "2026-11-19T16:44:37.097Z",
+  "sourceHash": "f141e3cf99f50971",
+  "generatedAt": "2026-11-27T17:57:35.841Z",
   "map": {
     "file": "img/generated/gwiju-map.png",
     "width": 1500,

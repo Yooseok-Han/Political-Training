@@ -1,15 +1,16 @@
 {
   "id": "korea-strait-naval-battle",
   "source": "research/battles/20-korea-strait-naval-battle.md",
-  "generatedAt": "2026-11-19T16:44:45.794Z",
+  "sourceHash": "ea8a8c632d808590",
+  "generatedAt": "2026-11-27T17:57:43.793Z",
   "map": {
     "file": "img/generated/korea-strait-naval-battle-map.png",
     "width": 1500,
     "height": 1100,
     "coords": [
       {
-        "lat": 35.1794,
-        "lon": 129.0756,
+        "lat": 34.9333,
+        "lon": 129.5,
         "label": ""
       }
     ],
@@ -21,7 +22,7 @@
   "timeline": {
     "file": "img/generated/korea-strait-naval-battle-timeline.png",
     "width": 1600,
-    "height": 562,
+    "height": 557,
     "items": [
       {
         "when": "1945-11-11",
@@ -32,8 +33,12 @@
         "what": "대한민국 해군 정식 발족(「국군」)"
       },
       {
-        "when": "1949",
-        "what": "함정건조 갹출 운동으로 미국에서 구잠함 구입, 백두산함(PC-701)으로 명명(입항일 등 세부 `[확인 필요]`)"
+        "when": "1949-10-17",
+        "what": "함정건조 갹출 운동으로 모은 돈으로 미국에서 구잠함 구입(최영섭 증언, 정책브리핑 2015), 1949-12-26 백두산함(PC-701) 명명식(정책브리핑 2010)"
+      },
+      {
+        "when": "1950-03-16",
+        "what": "하와이 호놀룰루에서 3인치 포 장착, 1950-04-10 진해 입항(정책브리핑 2010·2015)"
       },
       {
         "when": "1950-06-25 오전",

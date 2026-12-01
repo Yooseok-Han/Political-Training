@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "80-G-420027 Inchon Invasion, September 1950",
+    "description": "1950년 9월 인천상륙작전에서 갯벌에 올라앉아 병력과 장비를 내리는 LST들. X-RAY 첩보대가 수집한 조수·해안 정보가 필요했던 바로 그 해안이다.",
+    "date": "Taken on 15 September 1950",
+    "author": "Unknown Marine",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:80-G-420027_Inchon_Invasion%2C_September_1950.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "A U.N. LST slips into the harbor at Inchon prior to invasion by U.S. Marines HD-SN-99-03074",
+    "description": "인천상륙작전 직전 인천항으로 들어가는 유엔군 LST(미군 공식 사진).",
+    "date": "Taken on 13 December 1950",
+    "author": "저작자 불명 (Unknown author)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_U.N._LST_slips_into_the_harbor_at_Inchon_prior_to_invasion_by_U.S._Marines_HD-SN-99-03074.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-map.jpg",
+    "title": "Counteroffensive After the Battle of Inchon",
+    "description": "인천상륙작전 뒤 반격 경과 지도.",
+    "date": "15 July 2017, 14:16:47",
+    "author": "Seokjihyang",
+    "license": "CC-Zero",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Counteroffensive_After_the_Battle_of_Inchon.jpg",
+    "kind": "map"
+  }
+]

@@ -1,7 +1,8 @@
 {
   "id": "dien-bien-phu",
   "source": "research/battles/52-dien-bien-phu.md",
-  "generatedAt": "2026-11-19T16:45:00.992Z",
+  "sourceHash": "ad3e5bb8745112f8",
+  "generatedAt": "2026-11-27T17:57:57.478Z",
   "map": {
     "file": "img/generated/dien-bien-phu-map.png",
     "width": 1500,

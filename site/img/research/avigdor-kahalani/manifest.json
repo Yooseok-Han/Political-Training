@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-kahalani-1973.jpg",
+    "title": "욤키푸르 전쟁 중의 카할라니 중령(1973)",
+    "description": "1973년 욤키푸르 전쟁 중 골란고원의 제7기갑여단 제77전차대대장 아비그도르 카할라니 중령(이스라엘군 기관지 '바마하네' 사진, CC BY-SA 3.0).",
+    "date": "1973-10-10",
+    "author": "Bamahane photographer",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Avigdor_Kahalani_during_the_Yom_kippur_War,_1973.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-centurion-golan-1973.jpg",
+    "title": "골란고원의 이스라엘군 센추리온 전차(1973-10-11)",
+    "description": "1973년 10월 11일 골란고원의 이스라엘군 센추리온 전차. 카할라니의 제77대대가 이 전차로 싸웠다(CC BY 4.0).",
+    "date": "1973/10/11",
+    "author": "Israel Press and Photo Agency (I.P.P.A.) photographer",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Israeli_Centurion_Tank_with_Turret_Traversed_During_Yom_Kippur_War,_11_October_1973.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-syrian-armor-column-1973.jpg",
+    "title": "골란고원으로 밀려드는 시리아 기갑 행렬(1973-10)",
+    "description": "1973년 10월 개전 초 골란고원으로 진입하는 시리아군 전차·장갑차 행렬(퍼블릭 도메인).",
+    "date": "1973-10",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Column_of_Syrian_tanks_and_armored_vehicles_invades_Golan_Heights_in_the_beginning_of_the_Yom_Kippur_war,_1973.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "04-golan-theater-map.jpg",
+    "title": "1973년 골란고원 전역 지도",
+    "description": "욤키푸르 전쟁 골란고원 전역 상황도(미 육군사관학교 역사학과 지도, 퍼블릭 도메인).",
+    "date": "",
+    "author": "Department of History, U.S. Military Academy. See Department Maps page.",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1973_Yom_Kippur_War_-_Golan_heights_theater.jpg",
+    "kind": "map"
+  }
+]

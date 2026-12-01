@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01-doss-portrait.jpg",
+    "title": "데스먼드 도스 일병",
+    "description": "미 제77보병사단 제307보병연대 의무병 데스먼드 T. 도스(미 육군 사진).",
+    "date": "",
+    "author": "불명 (원본 페이지에 저작자 정보 없음. 출처 칸: Office of Medical History, United States Army)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DossDesmondT_USArmy.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-doss-maeda-escarpment.jpg",
+    "title": "마에다 절벽 위의 도스",
+    "description": "1945년 5월 오키나와 우라소에 마에다 절벽('핵소 고지') 위에 선 도스. 이 절벽에서 그는 부상병들을 밧줄로 내려보냈다(미 육군 사진).",
+    "date": "1945-05-04",
+    "author": "US Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Doss_Maeda.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-doss-truman-moh.jpg",
+    "title": "트루먼 대통령에게 명예훈장을 받는 도스(1945-10-12)",
+    "description": "1945년 10월 12일 백악관에서 트루먼 대통령에게 명예훈장을 받는 데스먼드 도스(미 정부 사진).",
+    "date": "1945-10-12",
+    "author": "US Federal Government",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Desmond_Doss_CMH_award.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "04-okinawa-aid-station.jpg",
+    "title": "오키나와의 부상병 응급처치소",
+    "description": "1945년 오키나와 전투에서 응급처치소로 향하는 부상병(미군 사진). 도스 같은 중대 의무병이 최전선에서 부상병을 후송했다.",
+    "date": "1945-04-20",
+    "author": "U.S. Army Signal Corps",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SC_207308_-_Two_wounded_men_make_their_way_to_a_medical_aid_station_on_Okinawa.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "05-okinawa-map.jpg",
+    "title": "오키나와 남부 진격 지도",
+    "description": "1945년 오키나와 남부 미군 진격 상황도. 우라소에·슈리 일대가 도스의 활동 지역이다(미 육군 지도).",
+    "date": "2015-11-09",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Invasionof_okinawa_2.jpg",
+    "kind": "map"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "Destroyed T-34 Tank, 17 September 1950 (15930053232)",
+    "description": "1950년 9월 김포 가는 길에서 미 제5해병연대가 파괴한 북한군 T-34 전차. 김풍익·장세풍이 6월 26일 축석령에서 맞선 전차와 같은 기종이다(자료 사진).",
+    "date": "17 September 1950",
+    "author": "USMC Archives from Quantico, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Destroyed_T-34_Tank%2C_17_September_1950_%2815930053232%29.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-artifact.jpg",
+    "title": "M3 105mm 곡사포",
+    "description": "미국 하와이 육군박물관 앞의 M3 105mm 곡사포. 김풍익·장세풍의 포병학교 교도대대가 6·25 개전 초 보유한 주력 화포와 같은 기종이다(국가보훈부 공적자료의 '105밀리 M3 곡사포').",
+    "date": "2006-10-05",
+    "author": "Max Smith",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:M3_105mm_Howitzer.jpg",
+    "kind": "artifact"
+  }
+]

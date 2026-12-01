@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01-magrin-vernerey-1921.jpg",
+    "title": "1921년의 마그랭 베르느레(훗날의 몽클라르) 대위",
+    "description": "1921년 10월 레바논 알레이에서 프레데리크 가드메르가 촬영한 마그랭 베르느레 대위의 컬러 사진(알베르 칸 박물관 '지구의 기록' 소장). 1차대전에서 여러 차례 부상한 뒤의 모습이다.",
+    "date": "6 October 1921",
+    "author": "Gadmer Frédéric",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Le_capitaine_Magrin-Vernerey_-_A29237.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-french-battalion-1951.jpg",
+    "title": "기관총 진지에서 적을 살피는 프랑스대대 장병(1951)",
+    "description": "1951년 4월 10일 한국 중부전선에서 기관총 진지를 지키며 앞 산비탈을 살피는 유엔군 프랑스대대 장병. 미 육군 통신대 사진(SC 364040).",
+    "date": "2022-05-25 15:00",
+    "author": "Signal Corps Archive from United States",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SC_364040_-_Men_of_the_French_Bn._scan_the_hillside_for_enemy_troops_from_their_machine_gun_emplacement_near_Oum_Ni(%3F),_Korea._(52098616759).jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-jipyeong-brewery-monument.jpg",
+    "title": "지평양조장 옆 프랑스군 전투 전적비",
+    "description": "경기 양평군 지평면 지평양조장 옆의 프랑스군 전적비. 지평리 전투 때 몽클라르 중령이 이 양조장을 대대 지휘소로 썼음을 알린다.",
+    "date": "1 February 2010",
+    "author": "Mer du Japon",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Monument_de_la_bataille_de_Jipyeong%281%29.JPG",
+    "kind": "memorial"
+  },
+  {
+    "file": "04-chipyong-ni-map.jpg",
+    "title": "지평리 전투 상황도",
+    "description": "1951년 2월 지평리에서 미 제23연대전투단과 프랑스대대가 구축한 원형 방어진지와 중공군 공격 방향(미 육군 군사사센터 지도).",
+    "date": "",
+    "author": "US Center for Military History",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Map_Chipyong-ni.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "05-paris-korea-monument.jpg",
+    "title": "파리의 프랑스 유엔군 대대 기념비",
+    "description": "프랑스 파리 '유엔 프랑스대대 광장'의 6·25전쟁 프랑스대대 기념비(2017년 촬영).",
+    "date": "2017-04-23 18:21:29",
+    "author": "Chabe01",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Monument_Bataillon_fran%C3%A7ais_ONU_Cor%C3%A9e_Paris_9.jpg",
+    "kind": "memorial"
+  }
+]

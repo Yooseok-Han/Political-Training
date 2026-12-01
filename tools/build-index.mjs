@@ -2,7 +2,7 @@
 /**
  * research/INDEX.md 만들기 (npm run index)
  *
- * research/battles/*.md, research/films/*.md 의 frontmatter와 본문을 읽어 자료 목록 표를 만든다.
+ * research/battles/*.md, research/films/*.md, research/heroes/*.md 의 frontmatter와 본문을 읽어 자료 목록 표를 만든다.
  *  - 전투사 표: 번호, 전투명, 구분(국내/국제), 군별, 시대, 날짜, 주제 태그, [확인 필요] 개수, 참고 논문 수
  *  - 영화 표:   번호, 제목, 연도, 감독, 관련 전투, 군별, 주제 태그, [확인 필요] 개수
  * [확인 필요]는 '참고 논문'·'출처' 절 앞 본문에서 `[... 확인 필요 ...]` 표시만 센다(검증 메모·논문 설명은 빼고).
@@ -55,15 +55,16 @@ function topicTags(fm) {
 function read(dir) {
   const d = path.join(RESEARCH, dir);
   if (!fs.existsSync(d)) return [];
-  return fs.readdirSync(d).filter((f) => /^\d+.*\.md$/.test(f)).sort().map((f) => {
+  return fs.readdirSync(d).filter((f) => /^[kw]?\d+.*\.md$/.test(f)).sort().map((f) => {
     const src = fs.readFileSync(path.join(d, f), 'utf8');
     const { fm, body } = frontmatter(src);
-    return { file: `${dir}/${f}`, num: parseInt(f, 10), fm, body };
+    return { file: `${dir}/${f}`, num: /^\d/.test(f) ? parseInt(f, 10) : f.match(/^[kw]\d+/)[0], fm, body };
   });
 }
 
 const battles = read('battles');
 const films = read('films');
+const heroes = read('heroes');
 const titleOf = new Map(battles.map((b) => [b.fm.id, b.fm.title]));
 const numOf = new Map(battles.map((b) => [b.fm.id, b.num]));
 
@@ -77,7 +78,7 @@ const lines = [
 const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
 const dom = battles.filter((b) => b.fm.scope !== '국제');
 const intl = battles.filter((b) => b.fm.scope === '국제');
-lines.push(`전투사 ${battles.length}건(국내 ${dom.length} · 국제 ${intl.length}), 영화 ${films.length}건 · [확인 필요] 합계 ${sum(battles, (b) => checkCount(b.body)) + sum(films, (f) => checkCount(f.body))}개 · 참고 논문 합계 ${sum(battles, (b) => paperCount(b.body))}편`, '');
+lines.push(`전투사 ${battles.length}건(국내 ${dom.length} · 국제 ${intl.length}), 영화 ${films.length}건, 전쟁영웅 ${heroes.length}건 · [확인 필요] 합계 ${sum(battles, (b) => checkCount(b.body)) + sum(films, (f) => checkCount(f.body)) + sum(heroes, (h) => checkCount(h.body))}개 · 참고 논문 합계 ${sum(battles, (b) => paperCount(b.body)) + sum(heroes, (h) => paperCount(h.body))}편`, '');
 
 lines.push('## 전투사', '');
 lines.push('| 번호 | 전투명 | 구분 | 군별 | 시대 | 날짜 | 주제 태그 | [확인 필요] | 참고 논문 |');
@@ -94,6 +95,14 @@ for (const f of films) {
   const rel = arr(fm.related_battle).filter(Boolean).map((id) => (titleOf.has(id) ? `[${titleOf.get(id)}](battles/${fs.readdirSync(path.join(RESEARCH, 'battles')).find((x) => parseInt(x, 10) === numOf.get(id))})` : id)).join(', ');
   lines.push(`| ${f.num} | [${cell(fm.title)}](${f.file}) | ${cell(fm.year)} | ${cell(fm.director)} | ${rel || '—'} | ${cell(arr(fm.branch).join('·'))} | ${cell(topicTags(fm))} | ${checkCount(f.body)} |`);
 }
+lines.push('', '## 전쟁영웅', '');
+lines.push('| 번호 | 인물 | 구분 | 군별 | 시대 | 관련 전투 | 주제 태그 | [확인 필요] | 참고 논문 |');
+lines.push('|---|---|---|---|---|---|---|---:|---:|');
+for (const h of heroes) {
+  const { fm } = h;
+  const rel = arr(fm.related_battles).filter(Boolean).map((id) => titleOf.get(id) || id).join(', ');
+  lines.push(`| ${h.num} | [${cell(fm.title)}](${h.file}) | ${cell(fm.scope)} | ${cell(arr(fm.branch).join('·'))} | ${cell(fm.era)} | ${cell(rel)} | ${cell(topicTags(fm))} | ${checkCount(h.body)} | ${paperCount(h.body)} |`);
+}
 lines.push('');
 fs.writeFileSync(OUT, lines.join('\n'));
-console.log(`research/INDEX.md: 전투사 ${battles.length}건, 영화 ${films.length}건`);
+console.log(`research/INDEX.md: 전투사 ${battles.length}건, 영화 ${films.length}건, 전쟁영웅 ${heroes.length}건`);

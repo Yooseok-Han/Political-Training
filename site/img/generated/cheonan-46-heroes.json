@@ -1,0 +1,81 @@
+{
+  "id": "cheonan-46-heroes",
+  "source": "research/heroes/k33-cheonan-46-heroes.md",
+  "sourceHash": "96148ec2229414d7",
+  "generatedAt": "2026-11-27T12:56:19.371Z",
+  "map": {
+    "file": "img/generated/cheonan-46-heroes-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.9292,
+        "lon": 124.6006,
+        "label": ""
+      }
+    ],
+    "place": "백령도 서남방 천안함 피격 해역",
+    "label": "서남방 천안함 피격 해역",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 백령도 서남방 천안함 피격 해역",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(백령도 서남방 천안함 피격 해역 — research/battles/23-cheonan-sinking.md와 같은 좌표(영문·한국어 위키백과 기준))"
+  },
+  "timeline": {
+    "file": "img/generated/cheonan-46-heroes-timeline.png",
+    "width": 1600,
+    "height": 587,
+    "items": [
+      {
+        "when": "1988",
+        "what": "포항급 초계함 천안함(PCC-772) 취역"
+      },
+      {
+        "when": "2010-03-26 21:22",
+        "what": "백령도 서남방 경비 중 북한 어뢰 공격으로 선체 절단·침몰"
+      },
+      {
+        "when": "2010-03-26~27",
+        "what": "승조원 104명 중 58명 구조, 46명 실종"
+      },
+      {
+        "when": "2010-03-30",
+        "what": "실종자 잠수 수색 중 UDT 한주호 준위 순직"
+      },
+      {
+        "when": "2010-04-15 / 04-24",
+        "what": "함미(침몰 20일 만)·함수(29일 만) 인양"
+      },
+      {
+        "when": "2010-04-29",
+        "what": "46용사 영결식, 국립대전현충원 안장"
+      },
+      {
+        "when": "2010-05-20",
+        "what": "민군합동조사단, 북한 소형 잠수정 어뢰 공격 결론 발표"
+      },
+      {
+        "when": "2012",
+        "what": "민평기 상사 어머니가 유족보상금을 무기 구입에 헌납 — 2함대 초계함에 K6 기관총('3·26 기관총') 장착"
+      },
+      {
+        "when": "2014-03-12",
+        "what": "임재엽 상사 흉상(천안함 선체 77.2g 포함) 모교 충남기계공고에 제막 — 46용사 첫 흉상"
+      },
+      {
+        "when": "2016-03-25",
+        "what": "제1회 서해수호의 날(매년 3월 넷째 금요일)"
+      },
+      {
+        "when": "2023-05",
+        "what": "신형 호위함(FFG-826)이 '천안함' 이름을 이어 취역(정부 기념사: '신천안함')"
+      },
+      {
+        "when": "2026-03-27",
+        "what": "제11회 서해수호의 날, 국립대전현충원에서 55영웅 호명"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

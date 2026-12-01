@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * research/ 마크다운(전투사·전쟁영화) → site/data/decks/<id>.json 덱 초안.
+ * research/ 마크다운(전투사·전쟁영화·전쟁영웅) → site/data/decks/<id>.json 덱 초안.
  *
- *   node tools/build-decks.mjs            # 완성된 자료 전부
+ *   node tools/build-decks.mjs            # 완성된 자료 전부(새 덱 만들기 + sourceHash 있는 덱은 자료가 바뀌면 다시 만들기)
  *   node tools/build-decks.mjs 18 41      # 파일 이름에 18 또는 41이 들어간 자료만
+ *   node tools/build-decks.mjs --kind=hero  # 종류(battle·film·hero)만
+ *   node tools/build-decks.mjs --update   # sourceHash 없는 예전 덱(검증을 마친 전투·영화 덱)도 research에서 다시 만들기
  *   node tools/build-decks.mjs --force    # 교관이 고친 덱(history 있음)도 덮어쓰기
  *
  * 규칙
@@ -12,11 +14,17 @@
  *  - frontmatter와 주요 절이 다 있는 파일만 만든다. 빠진 파일은 목록으로 알려 주고 건너뛴다.
  *  - 이미 교관이 고친 덱(history가 있거나 origin=instructor인 장이 있음)은 --force 없이는 덮어쓰지 않는다.
  *  - 장마다 추천 프롬프트는 site/data/prompt-presets.json(byRole → byLayout)에서 채운다.
+ *  - 덱에는 sourceHash(원본 자료·그림 설명의 지문)를 적는다. sourceHash가 있는 덱은 자료가 바뀌면 다시 만들고
+ *    내용이 같으면 파일을 건드리지 않는다. sourceHash가 없는 예전 덱(검증을 마친 전투·영화 덱)은 --update 때만 다시 만든다.
+ *  - 전쟁영웅(research/heroes/k··-·, w··-·): 24~30장 인물 덱(kind: hero). 표지 초상, 교관 참고 장(발표용 아님·슬라이드 쇼에서 숨김),
+ *    생애 연표·대표 행적지 위치도, 결정적 순간 4~8장, '남긴 말'은 출처가 붙은 직접 인용만 인용 장으로. 생존 인물(living: true)은
+ *    공개된 공적 행적만(research 파일 범위) 쓰고 교관 참고 장에 사생활 금지 안내를 단다.
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { parseTable, imageSize, readManifest, manifestRefs, shortLicense, isRelated, captionText } from './lib/research.mjs';
+import { parseTable, imageSize, readManifest, manifestRefs, shortLicense, isRelated, captionText, isHeroFile, extraFrontmatter, heroPlace } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --research=<폴더> --out=<폴더>: 시험용(기본: 저장소 research/ → site/data/decks/)
@@ -29,6 +37,8 @@ const TOTAL_MINUTES = 50;
 
 const args = process.argv.slice(2);
 const FORCE = args.includes('--force');
+const UPDATE = args.includes('--update');
+const KIND = (args.find((a) => a.startsWith('--kind=')) || '').slice(7);
 const FILTERS = args.filter((a) => !a.startsWith('--'));
 
 // ------------------------------------------------------------------ 마크다운 파싱
@@ -291,7 +301,8 @@ const plainTitle = (t) => String(t).replace(/\s*\([^)]*\)\s*$/, '').trim();
 // ------------------------------------------------------------------ 덱 만들기
 const REQUIRED = {
   battle: ['한 줄 요약', '배경', '전개', '결과와 의의', '정신전력 교훈', '토의 질문', '퀴즈', '출처'],
-  film: ['한 줄 소개', '실제 역사 배경', '사실과 각색', '교육 활용 장면', '정신전력 교훈', '토의 질문', '출처']
+  film: ['한 줄 소개', '실제 역사 배경', '사실과 각색', '교육 활용 장면', '정신전력 교훈', '토의 질문', '출처'],
+  hero: ['한 줄 소개', '결정적 순간', '정신전력 교훈', '토의 질문', '퀴즈', '출처']
 };
 const WEIGHTS = { title: 1, intro: 3, background: 4, forces: 3, timeline: 7, decisive: 4, person: 4, result: 4, lesson: 5, learn: 4, facts: 5, scenes: 8, discussion: 9, quiz: 4, tips: 2, summary: 2, sources: 1 };
 
@@ -375,7 +386,7 @@ function buildDeck(file) {
   const rel = file.startsWith(ROOT + path.sep) ? path.relative(ROOT, file).split(path.sep).join('/') : 'research/' + path.relative(RESEARCH, file).split(path.sep).join('/');
   const src = fs.readFileSync(file, 'utf8');
   const { fm, body } = parseFrontmatter(src);
-  const kind = rel.includes('/films/') ? 'film' : 'battle';
+  const kind = rel.includes('/films/') ? 'film' : rel.includes('/heroes/') ? 'hero' : 'battle';
   const secs = parseSections(body);
   const scope = fm && fm.scope;
   const missing = checkComplete(fm, secs, kind, scope);
@@ -399,9 +410,12 @@ function buildDeck(file) {
     slides.push({ role, layout, title: t, body: bodyItems, notes, origin: 'research', _say: say, _cues: cues, ...extra });
 
   const subtitle = kind === 'film'
-    ? [fm.year && fm.year + '년', fm.director && '감독 ' + fm.director, fm.rating, fm.runtime && fm.runtime + '분'].filter(Boolean).join(' · ')
+    ? [fm.year && fm.year + '년', fm.director && '감독 ' + fm.director, fm.rating, fm.runtime && (typeof fm.runtime === 'number' || /^\d+$/.test(String(fm.runtime)) ? fm.runtime + '분' : String(fm.runtime))].filter(Boolean).join(' · ')
     : [humanDate(fm.date), shortPlace(fm.place)].filter(Boolean).join(' · ');
 
+  if (kind === 'hero') {
+    return buildHero({ fm, rel, src, kind, secs, scope, tags, branch, discussion, q1, lessons, learn, sources, sourceNote, papers, paperNote, hasCheck });
+  }
   if (isExpanded(secs, kind)) {
     return buildExpanded({ fm, rel, src, kind, secs, scope, title, subtitle, tags, branch, oneLine, discussion, q1, lessons, learn, sources, sourceNote, papers, paperNote, hasCheck });
   }
@@ -548,7 +562,8 @@ function finalizeDeck(slides, meta, step) {
   const units = TOTAL_MINUTES / step;
   const raw = w.map((x) => (x / sum) * units);
   // 최소 시간: 확장판 내용 장은 1분, 출처 장은 30초
-  const minU = slides.map((s) => (step < 1 && !/^(sources|credits)$/.test(s.role) ? Math.round(1 / step) : 1));
+  // 교관 참고 장(briefing)은 발표하지 않으므로 0분
+  const minU = slides.map((s) => (s.role === 'briefing' ? 0 : step < 1 && !/^(sources|credits)$/.test(s.role) ? Math.round(1 / step) : 1));
   const mins = raw.map((x, i) => Math.max(minU[i], Math.floor(x)));
   let left = units - mins.reduce((a, b) => a + b, 0);
   const order = raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]);
@@ -556,7 +571,8 @@ function finalizeDeck(slides, meta, step) {
   // 최소 1단위 때문에 넘치면 가장 긴 장부터 줄인다
   while (left < 0) { let mi = 0; mins.forEach((m, i) => { if (m - minU[i] > mins[mi] - minU[mi]) mi = i; }); if (mins[mi] <= minU[mi]) break; mins[mi]--; left++; }
   const finalSlides = slides.map((s, i) => {
-    const next = slides[i + 1];
+    // 연결 멘트는 발표하지 않는 교관 참고 장(briefing)을 건너뛰고 다음 발표 장으로 잇는다
+    const next = slides.slice(i + 1).find((x) => x.role !== 'briefing');
     const transition = next ? (next.role === 'sources' ? '마지막으로 자료 출처를 안내하겠습니다.' : next.role === 'credits' ? '끝으로 오늘 쓴 그림의 출처를 안내하겠습니다.' : `이어서 '${next.title}'${next.title.match(/[가-힣]$/) ? josaRo(next.title).slice(next.title.length) : '(으)로'} 넘어가겠습니다.`) : '이상으로 오늘 교육을 마치겠습니다.';
     const prompts = (PRESETS.byRole[s.role] || PRESETS.byLayout[s.layout] || []).map((p) => ({ ...p }));
     const { _say, _cues, _w, _opt, ...rest } = s;
@@ -565,6 +581,7 @@ function finalizeDeck(slides, meta, step) {
   return {
     deck: {
       id: meta.fm.id, source: meta.rel, kind: meta.kind, scope: meta.scope || '', title: meta.title, subtitle: meta.subtitle, tags: meta.tags, branch: meta.branch,
+      ...(meta.living ? { living: true } : {}),
       version: 1, generatedAt: new Date().toISOString(),
       deckPrompts: PRESETS.deckPrompts.map((p) => ({ ...p })),
       history: [], slides: finalSlides
@@ -588,7 +605,9 @@ const W2 = {
   title: 1, objectives: 1.5, intro: 2.5, era: 2, strategy: 2, forces: 2, 'forces-chart': 1, terrain: 2, weapons: 1.5, chronology: 1.5,
   stage: 1.6, decisive: 2.5, 'decisive-quote': 1.5, person: 2, result: 2, aftermath: 1.5, memory: 1.5, lesson: 2.5, learn: 2, today: 2,
   case: 3.5, discussion: 4, quiz: 2, tips: 1, summary: 1.5, sources: 0.5, credits: 0.5,
-  production: 1.5, history: 1.8, photo: 1, cast: 2, scenes: 2.5, facts: 2, branches: 1.5
+  production: 1.5, history: 1.8, photo: 1, cast: 2, scenes: 2.5, facts: 2, branches: 1.5,
+  // 전쟁영웅 덱
+  briefing: 0, life: 1.8, moment: 1.7, place: 1.2, companions: 1.8, quote: 1.5, honors: 1.2, leadership: 2.2, pledge: 2, related: 0.8
 };
 const secHas = (sec) => !!sec && (sec.lines.some((l) => l.trim()) || Object.values(sec.subs).some((ls) => ls.some((l) => l.trim())));
 function isExpanded(secs, kind) { return DEEP[kind].filter((k) => secHas(secs[k])).length >= 3; }
@@ -805,7 +824,7 @@ function commonTail(ctx, S, knobs, extra) {
       '이제 전체 토의 질문입니다. ' + discussion.map((x, i) => `${ORD_N[i] || (i + 1) + '번째'} 질문입니다. ${speak(x.text)}`).join(' ') + ' 자유롭게 손을 들고 말씀해 주십시오.',
       ['질문별 3~4분', '발언을 연결해 정리', '정답을 주기보다 근거를 묻기']);
   }
-  const quiz = quizItems(secs['퀴즈']);
+  const quiz = ctx.quiz || quizItems(secs['퀴즈']);
   if (quiz.length) {
     const n = quiz.length <= 4 ? 1 : quiz.length <= 8 ? 2 : knobs.quiz;
     const parts = chunk(quiz, n);
@@ -844,7 +863,8 @@ function creditsSlide(S, slides, pool) {
     if (!src || seen.has(src)) continue;
     seen.add(src);
     const g = gen.get(src);
-    if (g) { items.push({ label: g.image.caption, text: g.credit }); continue; }
+    // 좌표 근거에 적힌 research 경로는 자료 이름으로 바꿔 쓴다
+    if (g) { items.push({ label: g.image.caption, text: refToTitle(g.credit) }); continue; }
     const u = info.get(src);
     if (!u) continue;
     items.push({ label: u.image.caption || u.title, text: [u.title !== u.image.caption ? '원본: ' + u.title : '', u.author, u.license, decode(u.url)].filter(Boolean).join(' · ') });
@@ -1247,32 +1267,574 @@ function expandedFilm(ctx, knobs) {
   return slides;
 }
 
+// ------------------------------------------------------------------ 전쟁영웅 덱(24~30장)
+/*
+ * research/heroes/<k|w>NN-<id>.md → 인물 덱. 순서(내용이 없는 절은 장을 만들지 않는다):
+ *   표지(초상) → [교관 참고: 발표용 아님] → 학습 목표 → 도입 질문 → 시대 배경 → 생애 연표(그림) → 생애(1~2)
+ *   → [대표 행적지 위치도] → 결정적 순간(4~8, 사진·위치도) → 함께한 사람들 → 남긴 말(인용, 출처 있는 직접 인용만)
+ *   → 훈장과 추서 → 기억과 기념(사진) → 리더십·정신 분석 → 정신전력 교훈 → 우리 군이 배울 점 → 오늘의 나에게
+ *   → 사례 토의(2) → 토의 질문 → 퀴즈(2~3) → 관련 전투 → 정리 → 출처 → 이미지 출처
+ * 30장을 넘으면 선택 장(두 번째 인용·세 번째 퀴즈·두 번째 생애·두 번째 출처)부터 줄이고, 그래도 넘으면 결정적 순간을 묶는다(최소 4장).
+ */
+const HERO_MAX = 30;
+const REF_RE = /research\/|\.md\b/;
+/** 본문 속 research 경로 표기(작업 메모)를 뗀다: "(research/battles/50-normandy.md)" → "", "(2016, research/films/…)" → "(2016)" */
+function stripRefs(s) {
+  let t = String(s || '');
+  t = t.replace(/\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g, (m, inner) => {
+    if (!REF_RE.test(inner)) return m;
+    const parts = inner.split(/\s*[,;，]\s*/).filter((p) => p.trim() && !REF_RE.test(p) && !/^→/.test(p.trim()));
+    return parts.length ? '(' + parts.join(', ') + ')' : '';
+  });
+  return t.replace(/`?research\/[^\s`)]*`?/g, '').replace(/\s+([.,])/g, '$1').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+}
+/** 절 → 목록 항목(라벨·본문·하위 줄). research 경로 메모는 항목째 버리지 않고 표기만 뗀다 */
+function heroList(sec) {
+  if (!sec) return [];
+  const all = parseList(sec.lines.filter((l) => !/^\s*>/.test(l))).items
+    .map((it) => ({ label: stripRefs(it.label), text: stripRefs(it.text), children: it.children.map(stripRefs).filter(Boolean) }))
+    .filter((it) => it.label || it.text);
+  // "※ 기록 차이: …" 같은 자료 메모는 장 글·대본에 넣지 않고 발표자 노트에만 남긴다
+  const isMemo = (it) => /^※/.test(it.label || it.text);
+  const out = all.filter((it) => !isMemo(it));
+  out.memo = all.filter(isMemo).map((it) => [it.label, it.text].filter(Boolean).join(': ').replace(/^※\s*/, '')).join(' / ');
+  return out;
+}
+/** 발표자 노트: 항목 전문 + 자료 메모(※) */
+const hNotes = (items, memo) => fullNotes(items) + ((memo != null ? memo : items.memo) ? '\n[자료 메모] ' + (memo != null ? memo : items.memo) : '');
+/** 절 → 항목(목록이 없으면 문단) */
+function heroItems(sec) {
+  const l = heroList(sec);
+  if (l.length) return l;
+  return sec ? paragraphs(sec.lines).map((t) => ({ label: '', text: stripRefs(t), children: [] })) : [];
+}
+
+let BATTLES = null, HEROES = null, FILMS = null;
+function researchIndex(dir) {
+  const out = new Map();
+  const d = path.join(RESEARCH, dir);
+  if (!fs.existsSync(d)) return out;
+  for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.md') && (dir !== 'heroes' || isHeroFile(x))).sort()) {
+    const src = fs.readFileSync(path.join(d, f), 'utf8');
+    const { fm, body } = parseFrontmatter(src);
+    if (!fm || !fm.id) continue;
+    const secs = parseSections(body);
+    out.set(fm.id, { id: fm.id, file: `research/${dir}/${f}`, num: f.split('-')[0], title: dir === 'heroes' ? heroTitle(fm) : clean(fm.title), date: humanDate(fm.date), place: shortPlace(fm.place), oneLine: textOf(secs['한 줄 요약']) || paragraphs((secs['한 줄 소개'] || { lines: [] }).lines).join(' '), src });
+  }
+  return out;
+}
+const battleIndex = () => BATTLES || (BATTLES = researchIndex('battles'));
+const heroIndex = () => HEROES || (HEROES = researchIndex('heroes'));
+const filmIndex = () => FILMS || (FILMS = researchIndex('films'));
+/** 출처 줄의 research 경로 → 자료 이름: research/battles/17-hansando-naval-battle.md → 「한산도대첩」 전투사 자료 */
+function refToTitle(s) {
+  // "research/battles/22-…md" 또는 "research/battles/22"(번호만)
+  const name = (dir, file) => { const idx = dir === 'battles' ? battleIndex() : dir === 'films' ? filmIndex() : heroIndex(); const e = [...idx.values()].find((x) => x.file === `research/${dir}/${file}` || (/^[kw]?\d+$/.test(file) && x.file.startsWith(`research/${dir}/${file}-`))); return e ? e.title : null; };
+  let t = String(s).replace(/`?research\/(battles|films|heroes)\/([^\s`,()]+\.md|[kw]?\d+(?=[^\w-]|$))`?/g, (m, dir, file) => { const n = name(dir, file); return n ? `「${n}」 ${dir === 'battles' ? '전투사' : dir === 'films' ? '영화' : '전쟁영웅'} 자료` : m; });
+  t = t.replace(/전투사\s+`?([a-z0-9-]+)`?/g, (m, id) => (battleIndex().has(id) ? `전투사 「${battleIndex().get(id).title}」` : m));
+  return clean(t);
+}
+/** 덱 제목: frontmatter title에서 설명 괄호(띄어 쓴 괄호)를 뗀다 — "이순신 (조선 …)" → "이순신" */
+function heroTitle(fm) { return clean(fm.title).replace(/\s+\([^()]*(?:\([^()]*\)[^()]*)*\)/g, '').replace(/\s+/g, ' ').trim(); }
+function heroRoles(fm) { return [...clean(fm.title).matchAll(/\s\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)].map((m) => m[1].trim()); }
+/** 생몰 연도: 한 사람이고 둘 다 있으면 "1545~1598", 여러 사람·생년 미상이면 사망(사건) 해만. 생존 인물은 쓰지 않는다 */
+function heroYears(fm, many) {
+  if (String(fm.living) === 'true') return '';
+  const y = (v) => { const m = String(v || '').match(/\b(\d{3,4})\b/); return m ? m[1] : ''; };
+  const b = String(fm.born || ''), d = String(fm.died || '');
+  if (/\//.test(d) || !y(d)) return '';
+  if (!many && !/\//.test(b) && y(b)) return `${y(b)}~${y(d)}`;
+  return `${y(d)}년`;
+}
+/** 결정적 순간 라벨 → {head: 장 제목, date: 날짜·때} */
+function splitMomentLabel(label) {
+  const head = clean(label);
+  let m = head.match(/^(.+?)\s*\(([^()]*\d[^()]*)\)\s*$/);
+  if (m) return { head: m[1].trim(), date: m[2].trim() };
+  m = head.match(/^([^,，—–]{1,26}?)\s*(?:[,，]|\s[—–])\s*(.+)$/);
+  if (m && /(\d{3,4}년|\d{1,2}월|\d{1,2}일|\d{1,2}시(?!간)|\d{1,2}:\d{2}|새벽|오전|오후|밤)/.test(m[1])) return { head: m[2].trim(), date: m[1].trim() };
+  return { head, date: '' };
+}
+/** 슬라이드용 짧은 글: 앞 문장부터 max자 안에서 1~2문장 */
+function brief(s, max = 180) {
+  const ss = sentences(s);
+  let out = short(ss[0] || s, max);
+  for (let i = 1; i < ss.length; i++) { const nx = short(ss[i], max); if ((out + ' ' + nx).length > max) break; out += ' ' + nx; }
+  return out;
+}
+// 이름 맞추기(그림 설명 ↔ 장 글)에 쓰지 않을 낱말
+const MATCH_STOP = new Set(('경기 강원 충남 충북 전남 전북 경남 경북 서울 인천 부산 대구 대전 광주 울산 제주 평북 평남 평안남도 평안북도 함경남도 함경북도 황해도 ' +
+  '일본 중국 베트남 프랑스 영국 스페인 미국 러시아 핀란드 이스라엘 아프가니스탄 독일 북한 한국 대한민국 조선 고려 고구려 ' +
+  '북방 남방 북쪽 남쪽 동쪽 서쪽 서남방 남서쪽 남서부 북서쪽 북부 남부 부근 일대 하류 상공 해상 해역 앞바다 기슭 고개 고지 산악 지점 추락 대표 자리인 소재지 현 ' +
+  '결과 그뒤 추서 의의 순간 전투 해전 작전 전쟁 출동 출격 승리 공격 기습 결심 판단 행동 임무 준비 사고 마지막 최후 이후 당시 첫 두 세 번째 아군 적군 적 부대 장병 사진 모습 전경 ' +
+  '육군 해군 공군 해병대 해병 경찰 미군 국군 유엔군 소대 중대 대대 연대 사단 군단 함대 기지 진지 섬 ' +
+  '수군 백성 병사 전우 대원 동료 의료진 장교 부하 승조원 조종사 가족 어머니 아버지 아내 정부 지휘관 함장 분대 반원 포대 동지 학생 시민 주민').split(/\s+/));
+/** 그림의 촬영 날짜(사진만). 유물·그림·지도 사진의 날짜는 찍거나 그린 날이라 사건 날짜로 쓰지 않는다. 'uploaded on'(올린 날)도 뺀다 */
+function heroImageKey(p) {
+  if (p.kind !== 'photo') return null;
+  // 날짜 칸(촬영·스캔·올린 날)과 설명 속 날짜가 크게 다르면 설명을 믿는다("1950년 9월 …" 사진을 2022년에 디지털화한 경우)
+  const kd = /upload/i.test(String(p.date || '')) ? null : imageDayKey({ date: p.date, desc: '' });
+  const kx = imageDayKey({ date: '', desc: p.desc });
+  if (kd != null && kx != null && Math.abs(kd - kx) > 31) return kx;
+  return kd ?? kx;
+}
+function matchTokens(s, extraStop) {
+  const out = new Set();
+  for (let t of clean(s).split(/[\s·,，/'"“”‘’「」『』()（）\[\]~=]+/)) {
+    t = t.replace(/(에서|으로|에게|까지|부터|과|와|의|을|를|은|는|이|가|에|로|도의)$/, '');
+    if (t.length < 2 || MATCH_STOP.has(t) || /^\d+$/.test(t) || /\d+\s*(년|월|일|시|분|경|초|주년)|^\d/.test(t) && !/\d+(고지|호|함|번|진)/.test(t) || (extraStop && extraStop.has(t))) continue;
+    out.add(t);
+    const stem = t.replace(/(대첩|해전|전투|작전|공방전|시|군|구|읍|면|도)$/, '');
+    if (stem !== t && stem.length >= 2 && !MATCH_STOP.has(stem) && !(extraStop && extraStop.has(stem))) out.add(stem);
+  }
+  return [...out];
+}
+const imgText = (p) => clean((p.title || '') + ' ' + (p.desc || ''));
+
+/** '남긴 말' 절 → 인용 묶음. 출처가 붙은 직접 인용만(전해지는 말·간접 인용·[확인 필요]·"찾지 못했다"는 뺀다) */
+function heroQuotes(sec) {
+  const raw = [];
+  if (!sec) return { groups: [], all: [] };
+  let para = '';
+  for (const line of sec.lines) {
+    if (!line.trim() || /^\s*>/.test(line)) continue;
+    const li = line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)$/);
+    if (li) raw.push({ text: stripRefs(clean(li[1])), para });
+    else if (/^\s{2,}\S/.test(line) && raw.length) raw[raw.length - 1].text += ' ' + stripRefs(clean(line));
+    else para = stripRefs(clean(line));
+  }
+  const parse = (it) => {
+    const t = it.text;
+    if (/찾지 못했|확인하지 못했|확인하지 못해|싣지 않는다|인용하지 않는다|남기지 않았다|전해진다|전해지는 말|취지로|취지의|\(취지\)|확인 필요/.test(t)) return null;
+    const qi = t.search(/["“]/);
+    if (qi < 0) return null;
+    const rest = t.slice(qi + 1);
+    const ci = rest.search(/["”]/);
+    if (ci < 1) return null;
+    let quote = rest.slice(0, ci).trim();
+    let after = rest.slice(ci + 1).trim();
+    if (/^[가-힣]/.test(after)) return null;                         // 문장 속 일부 인용("…"을 했다)
+    const prefix = t.slice(0, qi).trim();
+    let speaker = '';
+    if (prefix) {
+      const pm = prefix.match(/^(.{1,60}?)[:：]\s*(.*)$/);
+      const bad = (x) => x.length > 14 || /[은는이가을를에의]$/.test(x);
+      if (pm) { speaker = pm[1].trim(); if (pm[2]) { if (bad(pm[2])) return null; speaker += ' ' + pm[2].trim(); } }
+      else if (!bad(prefix)) speaker = prefix;
+      else return null;
+    }
+    // 번역·원문: "English"(번역) / "必死則生(풀이)" / "한국어(English)"
+    let main = quote, orig = '';
+    const tm = after.match(/^\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*/);
+    const hasKo = (x) => /[가-힣]/.test(x);
+    if (tm && hasKo(tm[1]) && !hasKo(quote)) { main = tm[1].trim(); orig = quote; after = after.slice(tm[0].length).trim(); }
+    else {
+      const im = quote.match(/^(.*?)\s*\(([^()]{6,})\)\s*$/);
+      if (im && hasKo(im[1]) !== hasKo(im[2])) { main = hasKo(im[1]) ? im[1].trim() : im[2].trim(); orig = hasKo(im[1]) ? im[2].trim() : im[1].trim(); }
+    }
+    const source = after.replace(/^[—–-]\s*/, '').trim();
+    if (!speaker && !source && !it.para) return null;              // 출처 없는 말은 싣지 않는다
+    return { main, orig, speaker, source, para: it.para, raw: t };
+  };
+  const ok = raw.map((it) => ({ it, q: parse(it) }));
+  // 같은 문단 아래 출처 표기 없는 인용들(편지 구절, 원문+풀이)은 한 묶음으로
+  const groups = [];
+  for (const { q } of ok) {
+    if (!q) continue;
+    const last = groups[groups.length - 1];
+    if (last && !q.speaker && !q.source && last.bare && last.para === q.para) { last.quotes.push(q); continue; }
+    groups.push({ bare: !q.speaker && !q.source, para: q.para, quotes: [q] });
+  }
+  for (const g of groups) {
+    // 원문(한자·영어)과 우리말 풀이가 따로 적힌 경우: 우리말을 주 인용으로
+    if (g.quotes.length === 2 && !/[가-힣]/.test(g.quotes[0].main) && /[가-힣]/.test(g.quotes[1].main)) g.quotes = [{ ...g.quotes[1], orig: g.quotes[0].main }];
+    const q0 = g.quotes[0];
+    const src = (x) => brief(refToTitle(x).replace(/^\(|\)$/g, ''), 110);
+    g.attr = q0.speaker ? q0.speaker + (q0.source ? ' — ' + src(q0.source) : '') : src(q0.source || g.para);
+  }
+  return { groups, all: raw.map((x) => x.text), para: raw.length ? '' : '' };
+}
+
+/** 퀴즈: 한 줄 형식("문제? ① … ④ … — 정답 ③ 해설")도 문제·보기·정답으로 나눈다 */
+function heroQuizItems(sec) {
+  return quizItems(sec).map((q) => {
+    let { text } = q;
+    const out = { ...q };
+    if (!out.answer) {
+      const am = text.match(/\s*[—–-]\s*정답\s*[:：]?\s*(.+)$/);
+      if (am) { out.answer = am[1].trim().replace(/^([①-⑩])\s*[.:]?\s*/, '$1 — ').replace(/ — $/, ''); text = text.slice(0, am.index).trim(); }
+    }
+    const k = text.indexOf('①');
+    if (k > 0 && !(out.sub && out.sub.length)) { out.sub = [text.slice(k).trim()]; text = text.slice(0, k).trim(); }
+    out.text = text;
+    out.answer = out.answer ? stripRefs(out.answer).replace(/\s+—\s*$/, '') : out.answer;
+    return out;
+  });
+}
+
+function buildHero(ctx0) {
+  const { fm, rel, src, secs } = ctx0;
+  const title = heroTitle(fm);
+  const name = title.replace(/\([^()]*\)/g, '').replace(/\s+/g, ' ').trim();   // 말할 때 쓰는 이름
+  const many = /[·]|과\s|와\s|용사|장병|들(\s|$)|중대|부대|의용군/.test(title);
+  const roles = heroRoles(fm);
+  const years = heroYears(fm, many);
+  const subtitle = [roles.join(' / '), years].filter(Boolean).join(' · ');
+  const living = String(fm.living) === 'true';
+  const oneLine = stripRefs(paragraphs((secs['한 줄 소개'] || { lines: [] }).lines).join(' '));
+  const gen = loadGenerated(fm.id);
+  const extra = extraFrontmatter(src);
+  const hp = heroPlace(src, extra);
+  const discussion = heroList(secs['토의 질문']);
+  const ctx = { ...ctx0, title, subtitle, oneLine, living, discussion, q1: discussion[0] ? discussion[0].text : '', lessons: heroList(secs['정신전력 교훈']),
+    quiz: heroQuizItems(secs['퀴즈']), sources: heroSources(secs['출처']) };
+  // placeSplit: 위치도를 붙일 순간에 맞는 사진도 있으면 위치도를 바로 앞 장으로 따로 둠(끄면 위치도만 그 순간에)
+  // placeAlone: 결정적 순간에 행적지 이름이 안 나오면 위치도를 따로 한 장(끄면 첫 순간 장에)
+  const knobs = { quotes: 2, quiz: 3, life2: true, sources2: true, placeSplit: true, placeAlone: true, moments: 8 };
+  const reducers = [() => knobs.quotes > 1 && !!knobs.quotes--, () => knobs.quiz > 2 && !!knobs.quiz--, () => knobs.life2 && !(knobs.life2 = false),
+    () => knobs.sources2 && !(knobs.sources2 = false), () => knobs.placeSplit && !(knobs.placeSplit = false), () => knobs.placeAlone && !(knobs.placeAlone = false),
+    () => knobs.moments > 4 && !!knobs.moments--];
+  let slides;
+  for (let guard = 0; guard < 30; guard++) {
+    slides = heroSlides(ctx, knobs, { name, many, gen, hp, extra });
+    if (slides.length <= HERO_MAX) break;
+    let reduced = false;
+    for (const r of reducers) if (r()) { reduced = true; break; }
+    if (!reduced) break;
+  }
+  return finalizeDeck(slides, { ...ctx, living }, 0.5);
+}
+function heroSources(sec) {
+  return sec ? parseList(sec.lines).items.map((it) => {
+    const s = refToTitle(it.label ? it.label + ': ' + it.text : it.text);
+    const m = s.match(/^(.*?)[:：]\s*(https?:\/\/\S+)\s*$/);
+    return m ? { label: m[1].trim(), text: m[2] } : { text: s };
+  }).filter((x) => x.text && !REF_RE.test(x.text + ' ' + (x.label || ''))) : [];
+}
+
+function heroSlides(ctx, knobs, { name, many, gen, hp, extra }) {
+  const { fm, secs, title, oneLine, living, discussion, q1, lessons, learn } = ctx;
+  const slides = [];
+  const S = makeS(slides);
+  const pool = imagePool(loadImages(fm.id));
+  const nameStop = new Set(matchTokens(title + ' ' + (fm.name || '')));
+  const isKo = /[가-힣]$/.test(name);
+  const nameJ = (a, b) => (isKo ? josa(name, a, b) : name + a);
+
+  // ---- 그림 미리 배정
+  const portrait = pool.byKind(/^portrait$/);
+  const honorsRe = /훈장|메달|Medal|십자\s*훈장|명예\s*훈장|무공훈장|공로상|award/i;
+  const honorsSec = heroItems(secs['훈장과 추서']);
+  const takeIf = (pred) => { const i = pool.left.findIndex(pred); if (i < 0) return null; const [x] = pool.left.splice(i, 1); pool.used.push(x); return x; };
+  const honorPic = honorsSec.length ? takeIf((x) => x.kind !== 'map' && honorsRe.test(imgText(x))) : null;
+
+  // ---- 결정적 순간: 그림 배정(지명 → 날짜 → 날짜 없는 그림 순)
+  const moments = heroList(secs['결정적 순간']).map((m) => ({ ...m, ...splitMomentLabel(m.label) }));
+  const groups = moments.length > knobs.moments ? chunk(moments, knobs.moments) : moments.map((m) => [m]);
+  const gImg = groups.map(() => null);
+  let mapAt = -1, mapBefore = -1;
+  // 위치도: 대표 행적지 이름이 나오는 순간에 붙인다
+  if (gen.map && hp.place && !hp.memorial) {
+    const toks = matchTokens(hp.place, nameStop);
+    mapAt = groups.findIndex((g) => g.some((m) => { const t = clean(m.label + ' ' + m.text); return toks.some((k) => t.includes(k)); }));
+  }
+  // 지명·이름이 맞는 그림(기념 사진도 허용). 위치도를 붙일 순간에 맞는 사진이 있으면 사진을 쓰고 위치도는 바로 앞 장으로
+  groups.forEach((g, gi) => {
+    const toks = matchTokens(g.map((m) => m.head + ' ' + m.date).join(' '), nameStop);
+    if (!toks.length) return;
+    if (gi === mapAt && !knobs.placeSplit) return;
+    const p = takeIf((x) => /^(photo|map|painting|artifact|memorial)$/.test(x.kind) && toks.some((k) => imgText(x).includes(k)));
+    if (!p) return;
+    gImg[gi] = p;
+    if (gi === mapAt) { mapBefore = gi; mapAt = -1; }
+  });
+  if (gen.map && hp.place && !hp.memorial && mapAt < 0 && mapBefore < 0 && !knobs.placeAlone && groups.length) mapAt = gImg.findIndex((x) => !x) >= 0 ? gImg.findIndex((x) => !x) : 0;
+  // 날짜가 맞는 사진
+  let carry = null;
+  const keys = groups.map((g) => {
+    const m = g[0];
+    const yy = (m.date + ' ' + m.label + ' ' + m.text).match(/(\d{3,4})년/);
+    if (yy) carry = +yy[1];
+    else {
+      // 해가 안 적힌 날짜("9월 25일")는 생애 연표에서 같은 달·날의 해를 찾는다
+      const md = (m.date + ' ' + m.label + ' ' + m.text).match(/(\d{1,2})월\s*(\d{1,2})일/);
+      const tl = (gen.timeline && gen.timeline.items) || [];
+      const hit = md && tl.find((t) => new RegExp(`\\d{3,4}-0?${md[1]}-0?${md[2]}(?!\\d)|${md[1]}월\\s*${md[2]}일`).test(t.when));
+      if (hit) carry = +hit.when.match(/\d{3,4}/)[0];
+    }
+    return stageDayKey(m.date + ' ' + m.label + ' ' + m.text, carry);
+  });
+  const known = keys.filter((k) => k != null);
+  const first = known.length ? Math.min(...known) : null, last = known.length ? Math.max(...known) : null;
+  const cand = pool.left.filter((x) => /^(photo|map|painting|artifact)$/.test(x.kind));
+  const free = [];
+  for (const p of cand) {
+    const k = heroImageKey(p);
+    if (k == null) { free.push(p); continue; }
+    if (first == null || k < first - 400 || k > last + 400) continue;   // 동떨어진 시기의 사진은 결정적 순간에 쓰지 않는다
+    let best = -1, bc = Infinity;
+    keys.forEach((kk, gi) => { if (kk == null || gImg[gi] || gi === mapAt) return; const c = Math.abs(kk - k); if (c < bc) { bc = c; best = gi; } });
+    // 같은 주(7일 안)에 찍은 사진만 그 순간에. 같은 시기지만 날이 먼 사진은 생애·시대 배경 장에서 쓴다
+    if (best >= 0 && bc <= 7) { gImg[best] = p; pool.left.splice(pool.left.indexOf(p), 1); pool.used.push(p); }
+  }
+  // 둘째 차례: 아직 그림 없는 순간에, 날짜가 가장 가까운(45일 안) 같은 시기 사진을
+  for (const p of cand.filter((x) => pool.left.includes(x) && heroImageKey(x) != null)) {
+    const k = heroImageKey(p);
+    let best = -1, bc = Infinity;
+    keys.forEach((kk, gi) => { if (kk == null || gImg[gi] || gi === mapAt) return; const c = Math.abs(kk - k); if (c < bc) { bc = c; best = gi; } });
+    if (best >= 0 && bc <= 45) { gImg[best] = p; pool.left.splice(pool.left.indexOf(p), 1); pool.used.push(p); }
+  }
+  // 날짜 없는(또는 같은 시기) 그림은 빈 순간에 고르게
+  const empty = gImg.map((x, i) => (x || i === mapAt ? -1 : i)).filter((i) => i >= 0);
+  const nFree = Math.min(free.length, empty.length);
+  for (let i = 0; i < nFree; i++) {
+    const at = empty[Math.min(empty.length - 1, Math.round(i * empty.length / nFree))];
+    if (gImg[at]) continue;
+    gImg[at] = free[i]; pool.left.splice(pool.left.indexOf(free[i]), 1); pool.used.push(free[i]);
+  }
+
+  // 기억과 기념 그림, 생애 그림, 함께한 사람들 그림
+  const memory = heroItems(secs['기억과 기념']);
+  let memoryImg = memory.length ? (takeIf((x) => x.kind === 'memorial') || takeIf((x) => /^(photo|artifact)$/.test(x.kind) && /기념|동상|묘역|묘비|현충|추모|이름을\s*(딴|이은)|기념관|기념비/.test(imgText(x)))) : null;
+  const lifeItems = heroItems(secs['생애']);
+  const lifeToks = matchTokens(lifeItems.map((x) => x.label + ' ' + x.text).join(' '), nameStop).filter((t) => t.length >= 3);
+  const lifeImg = lifeItems.length ? (takeIf((x) => x.kind === 'portrait') || takeIf((x) => x.kind === 'photo' && lifeToks.some((k) => imgText(x).includes(k)))) : null;
+  const companions = heroList(secs['함께한 사람들']);
+  const compToks = companions.flatMap((c) => matchTokens(c.label.replace(/\([^()]*\)/g, ' '), nameStop)).filter((t) => t.length >= 2);
+  const compImg = companions.length && compToks.length ? takeIf((x) => x.kind !== 'map' && compToks.some((k) => imgText(x).includes(k))) : null;
+  // 남은 사진: 결정적 순간보다 뒤(훗날)의 사진은 기억과 기념에, 앞선 시기 사진은 시대 배경에
+  if (!memoryImg && memory.length) memoryImg = takeIf((x) => x.kind === 'photo' && last != null && (heroImageKey(x) ?? -Infinity) > last + 400);
+  const era = heroItems(secs['시대 배경']);
+  const eraImg = era.length ? takeIf((x) => x.kind === 'photo' && first != null && (heroImageKey(x) ?? Infinity) < first) : null;
+
+  // ---- 표지
+  const lessonHeads = lessons.map((l) => clean(l.label || '').split(/\s+[—–]\s+/)[0]).filter(Boolean);
+  S('title', 'title', title, [], `${title}. ${ctx.subtitle}\n한 줄 소개: ${oneLine}` + (portrait ? `\n표지 그림: ${portrait.desc || portrait.title}` : ''),
+    `안녕하십니까. 오늘 정신전력교육에서는 ${nameJ('을', '를')} 만나 보겠습니다. ${speak(oneLine)}`,
+    ['인사 후 오늘 교육 시간(약 50분)과 진행 순서(생애 → 결정적 순간 → 교훈 → 토의 → 퀴즈)를 안내'], portrait ? { image: portrait.image } : {});
+  // ---- 교관 참고(발표용 아님)
+  const briefing = [];
+  const bq = [];
+  for (const l of (secs['한 줄 소개'] || { lines: [] }).lines) { if (/^\s*>/.test(l)) bq.push(l.replace(/^\s*>\s?/, '')); else if (bq.length && bq[bq.length - 1] !== '') bq.push(''); }
+  const blocks = bq.join('\n').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  for (const b of blocks) {
+    let t = b.replace(/\s+/g, ' ');
+    // (→ k29) 같은 상호 참조는 덱 이름으로
+    t = t.replace(/\(→\s*([kw]\d+)\)/g, (m, num) => { const h = [...heroIndex().values()].find((x) => x.num === num); return h ? `('${h.title}' 덱)` : ''; });
+    t = refToTitle(t);
+    const lm = t.match(/^\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/) || t.match(/^(교육 (?:전 참고|시 유의)[^:：]*)[:：]\s*(.*)$/);
+    briefing.push(lm ? { label: clean(lm[1]).replace(/[:：]$/, ''), text: clean(lm[2]) } : { label: '자료 안내', text: clean(t) });
+  }
+  if (living) briefing.push({ label: '생존 인물', text: '공개된 공적 행적만 다룬다. 교육 중 가족·건강·근황 등 사생활을 묻거나 덧붙이지 않는다.' });
+  if (briefing.length) {
+    S('briefing', 'bullets', '교관 참고 — 발표 전 확인(발표용 아님)', briefing, '[교관 참고 — 발표용 아님, 슬라이드 쇼에서 숨김]\n' + briefing.map((b) => `- ${b.label ? b.label + ': ' : ''}${b.text}`).join('\n'),
+      '이 장은 교관 참고용이라 교육 중에는 띄우지 않습니다(슬라이드 쇼에서 숨김). 교육 전에 다음 내용을 확인해 두십시오. ' + briefing.map((b) => speak((b.label ? b.label + ': ' : '') + b.text)).join(' '),
+      ['교관 참고용 장: 발표하지 않음(PPTX에서 숨김 처리)', '교육 범위와 표현을 미리 정해 두기']);
+  }
+  // ---- 학습 목표·도입 질문
+  const objectives = [
+    `${name}의 시대 배경과 ${many ? '주요 행적' : '생애'}을 설명할 수 있다.`,
+    `${name}의 결정적 순간과 그 행동의 의미를 말할 수 있다.`,
+    lessons.length && `정신전력 교훈${lessonHeads.length ? `(${lessonHeads.slice(0, 3).join('·')})` : ''}을 우리 부대 생활과 연결할 수 있다.`,
+    secHas(secs['사례 토의']) && '사례 토의로 비슷한 상황에서 내가 할 행동을 정할 수 있다.'
+  ].filter(Boolean);
+  S('objectives', 'objectives', '학습 목표', objectives.map((t) => ({ text: t })), '학습 목표(교육 설계용 문장, 사실 서술 아님)\n' + objectives.map((t, i) => `${i + 1}. ${t}`).join('\n'),
+    '오늘 교육을 마치면 여러분이 할 수 있어야 할 것을 먼저 말씀드리겠습니다. ' + objectives.map((t, i) => `${ORD[i] || i + 1 + '번째'}, ${speak(t)}`).join(' '),
+    ['목표를 한 줄씩 짚고, 교육 끝 정리에서 다시 확인하겠다고 예고']);
+  if (q1) {
+    S('intro', 'text', '도입 질문', [{ label: '생각해 봅시다', text: q1 }],
+      `도입 질문: ${q1}\n정답을 찾기보다 생각을 끌어내는 질문이다. 교육 마지막 '정리'에서 다시 묻는다.`,
+      `본격적으로 들어가기 전에 질문 하나 드리겠습니다. ${speak(q1)} 정답을 찾기보다 떠오르는 생각을 편하게 말해 보십시오.`,
+      ['질문을 천천히 두 번 읽기', '2~3명에게 30초씩 답변 듣기', '답을 정리하지 말고 교육 끝에 다시 묻겠다고 예고']);
+  }
+  // ---- 시대 배경
+  if (era.length) {
+    const say = `먼저 ${name}의 시대 배경부터 보겠습니다. ` + sayList(era);
+    const cues = ['핵심 한두 줄만 짚기', '“이 시대에 군인이었다면 무엇이 가장 두려웠을까?” 짧게 묻기'];
+    if (eraImg) S('era', 'image-side', '시대 배경', era.map((x) => toItem(x, 120)), hNotes(era), say, cues, { image: eraImg.image });
+    else S('era', 'bullets', '시대 배경', era.map((x) => toItem(x, 150)), hNotes(era), say, cues);
+  }
+  // ---- 생애 연표
+  if (gen.timeline) {
+    const img = pool.useGenerated(gen.timeline, 'generated-timeline');
+    S('chronology', 'chart', many ? '연표' : '생애 연표', [], '[연표]\n' + gen.timeline.items.map((t) => `- ${t.when}: ${t.what}`).join('\n'),
+      `${name}의 ${many ? '발자취' : '생애'}를 연표로 먼저 훑어보겠습니다. ` + gen.timeline.items.slice(0, 12).map((t) => speak(`${t.when}, ${t.what}.`)).join(' '),
+      ['연표 전체를 한 번 훑고, 다음 장부터 자세히 본다고 안내'], { image: img });
+  }
+  // ---- 생애
+  if (lifeItems.length) {
+    const len = lifeItems.reduce((a, x) => a + (x.text || '').length, 0);
+    const parts = knobs.life2 && (lifeItems.length >= 5 || (lifeItems.length >= 3 && len > 900)) ? chunk(lifeItems, 2) : [lifeItems];
+    parts.forEach((part, pi) => {
+      const ttl = parts.length > 1 ? `생애 (${pi + 1}/${parts.length})` : '생애';
+      const say = (pi === 0 ? `${name}의 생애를 따라가 보겠습니다. ` : '생애를 이어서 보겠습니다. ') + sayList(part);
+      const cues = pi === 0 ? ['성장·입대 과정에서 오늘의 장병과 닮은 점 찾기'] : ['생애의 전환점을 한 문장으로 정리'];
+      if (pi === 0 && lifeImg) S('life', 'image-side', ttl, part.map((x) => toItem(x, 120)), hNotes(part), say, cues, { image: lifeImg.image });
+      else S('life', 'bullets', ttl, part.map((x) => toItem(x, 150)), hNotes(part), say, cues);
+    });
+  }
+  // ---- 대표 행적지(결정적 순간에 이름이 나오지 않는 경우)
+  const placeSlide = (role, ttl) => {
+    const img = pool.useGenerated(gen.map, 'generated-map');
+    // 위치 설명: coords_source가 장소 이름 말고 더 알려 주는 것이 있을 때만(연구 자료 경로·같은 말 반복은 뺀다)
+    const cs = clean(String(extra.coords_source || '')).replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    const est = /^추정/.test(cs);
+    let desc = cs.replace(/^(?:추정|대략값|대표 기념지)\s*[—–]\s*/, '').split(/\s+[—–]\s+/)[0].trim();
+    const norm = (x) => x.replace(/[\s()'‘’]/g, '');
+    if (!desc || REF_RE.test(desc) || /전투사|위키|백과|브리핑|보도|자료/.test(desc) || norm(desc).includes(norm(hp.place)) || norm(hp.place).includes(norm(desc))) desc = '';
+    if (desc.length > 140) desc = desc.slice(0, 138).replace(/\s+\S*$/, '') + ' …';
+    if (desc && est) desc = '추정: ' + desc;
+    S('place', 'map', ttl, [{ label: hp.memorial ? '기념 장소' : '대표 행적지', text: hp.place }, ...(desc && desc !== hp.place ? [{ label: '위치 설명', text: desc }] : [])],
+      `위치도(개념): ${hp.place}\n좌표 근거: ${refToTitle(hp.note)}`,
+      `지도를 보겠습니다. 표시한 곳은 ${speak(hp.place + '입니다.')}` + (desc ? ' ' + speak(desc) : '') + ' 지도는 대표 위치를 보여 주는 개념도입니다.',
+      ['지도에서 지점을 가리키며 설명', '지도는 개념도이며 정확한 위치·범위가 아님을 안내'], { image: img });
+  };
+  if (gen.map && hp.place && !hp.memorial && mapAt < 0 && mapBefore < 0) placeSlide('place', '대표 행적지');
+  // ---- 결정적 순간
+  groups.forEach((g, gi) => {
+    if (gi === mapBefore) placeSlide('place', '대표 행적지');
+    const n0 = moments.indexOf(g[0]) + 1;
+    const ttl = g.length === 1 ? `결정적 순간 ${n0} · ${g[0].head}` : `결정적 순간 ${n0}~${n0 + g.length - 1}`;
+    const say = (gi === 0 ? '이제 결정적 순간을 하나씩 보겠습니다. ' : '') + g.map((m, k) => sayItem(m, `${ORD_N[n0 - 1 + k] || (n0 + k) + '번째'} 순간,`)).join(' ');
+    const cues = gi === 0 ? ['순간마다 “내가 그 자리에 있었다면?”을 마음속으로 묻게 하기'] : gi === groups.length - 1 ? ['결정적 순간 전체를 한 문장으로 정리'] : ['이 순간의 선택을 한 문장으로 정리'];
+    const notes = hNotes(g, gi === groups.length - 1 ? moments.memo : '');
+    const img = gi === mapAt ? pool.useGenerated(gen.map, 'generated-map') : gImg[gi] && gImg[gi].image;
+    if (g.length === 1) {
+      const m = g[0];
+      const body = [{ ...(m.date ? { label: m.date } : {}), text: brief(m.text, img ? 170 : 190) }, ...(m.children.length ? [{ text: '', sub: m.children.map((c) => short(c, 100)) }] : [])].filter((x) => x.text || (x.sub && x.sub.length));
+      if (img) S('moment', gi === mapAt ? 'map' : 'image-side', ttl, body, notes + (gi === mapAt ? `\n위치도(개념): ${hp.place}` : ''), say, cues, { image: img });
+      else S('moment', 'text', ttl, body, notes, say, cues);
+    } else {
+      const body = g.map((m) => ({ label: [m.head, m.date].filter(Boolean).join(' · '), text: short(m.text, 120) }));
+      if (img) S('moment', gi === mapAt ? 'map' : 'image-side', ttl, body, notes, say, cues, { image: img });
+      else S('moment', 'timeline', ttl, body, notes, say, cues);
+    }
+  });
+  // ---- 함께한 사람들
+  if (companions.length) {
+    const say = `${name}${isKo ? (jong(lastHangul(name) || '가') > 0 ? '과' : '와') : '와'} 함께한 사람들입니다. ` + companions.map((c) => sayItem(c)).join(' ');
+    const cues = ['한 사람의 영웅 뒤에 함께한 전우·부대가 있었음을 강조', '“우리 분대에서 나는 누구의 전우인가?” 묻기'];
+    // 카드가 많으면 한 줄 안팎으로 자른다(전문은 노트·대본에)
+    const clip = (t, max) => { t = short(t, max); return t.length > max ? t.slice(0, max).replace(/\s+\S*$/, '') + ' …' : t; };
+    const card = (c, max) => ({ label: c.label || '', text: clip(c.text, max) });
+    if (compImg) S('companions', 'image-side', '함께한 사람들', companions.map((c) => card(c, 90)), hNotes(companions), say, cues, { image: compImg.image });
+    else if (companions.length >= 6) S('companions', 'bullets', '함께한 사람들', companions.map((c) => card(c, 90)), hNotes(companions), say, cues);
+    else S('companions', 'person', '함께한 사람들', companions.map((c) => card(c, [140, 140, 140, 140, 110, 80][companions.length])), hNotes(companions), say, cues);
+  }
+  // ---- 남긴 말(인용 장)
+  const { groups: qg, all: qall } = heroQuotes(secs['남긴 말']);
+  if (qg.length) {
+    const nq = Math.min(knobs.quotes, qg.length);
+    for (let i = 0; i < nq; i++) {
+      const mine = i === nq - 1 ? qg.slice(i) : [qg[i]];
+      const g = mine[0];
+      const body = [{ text: g.quotes[0].main, label: g.attr }];
+      if (g.quotes[0].orig) body.push({ label: '원문', text: g.quotes[0].orig });
+      g.quotes.slice(1).forEach((q) => body.push({ text: '“' + q.main + '”' }));
+      mine.slice(1).forEach((o) => body.push({ label: o.attr, text: '“' + o.quotes[0].main + '”' }));
+      const say = (i === 0 ? '기록으로 남은 말을 함께 읽어 보겠습니다. ' : '남은 말을 하나 더 읽어 보겠습니다. ') +
+        mine.map((o) => `${speak(o.attr.replace(/\s*[—–]\s*/, '. ') + '.')} ${o.quotes.map((q) => speakQuote(q.main)).join(' ')}`).join(' ');
+      S('quote', 'quote', nq > 1 ? `남긴 말 (${i + 1}/${nq})` : '남긴 말', body,
+        '[남긴 말 — 출처가 붙은 직접 인용만 장에 실음]\n' + mine.map((o) => '- ' + o.quotes.map((q) => q.raw).join(' / ')).join('\n') + (i === nq - 1 ? '\n[절 전체(장에 싣지 않은 간접 인용·미확인 포함)]\n' + qall.map((x) => '- ' + x).join('\n') : ''),
+        say, ['인용문을 천천히 읽은 뒤 5초 멈추기', '“이 말을 우리 부대 생활에 옮긴다면?” 1~2명에게 묻기']);
+    }
+  }
+  // ---- 훈장과 추서
+  if (honorsSec.length) {
+    const say = '나라가 이 공을 어떻게 기렸는지 보겠습니다. ' + sayList(honorsSec);
+    const cues = ['훈장의 이름보다 “무엇을 기린 것인가”를 강조'];
+    if (honorPic) S('honors', 'image-side', '훈장과 추서', honorsSec.map((x) => toItem(x, 110)), hNotes(honorsSec), say, cues, { image: honorPic.image });
+    else S('honors', 'bullets', '훈장과 추서', honorsSec.map((x) => toItem(x, 140)), hNotes(honorsSec), say, cues);
+  }
+  // ---- 기억과 기념
+  if (memory.length) {
+    const say = `우리는 ${nameJ('을', '를')} 어떻게 기억하고 있을까요? ` + sayList(memory);
+    const cues = ['가까운 기념 시설·행사가 있으면 소개', '“우리가 기억해야 하는 이유는?” 묻기'];
+    const memMap = gen.map && hp.memorial && !memoryImg;
+    if (memMap) S('memory', 'map', '기억과 기념', memory.map((x) => toItem(x, 110)), hNotes(memory) + `\n위치도(개념): 기념 장소 — ${hp.place}`, say, cues, { image: pool.useGenerated(gen.map, 'generated-map') });
+    else if (memoryImg) S('memory', 'image-side', '기억과 기념', memory.map((x) => toItem(x, 110)), hNotes(memory), say, cues, { image: memoryImg.image });
+    else S('memory', 'bullets', '기억과 기념', memory.map((x) => toItem(x, 140)), hNotes(memory), say, cues);
+    if (gen.map && hp.place && hp.memorial && !memMap) placeSlide('place', '기념 장소');
+  } else if (gen.map && hp.place && hp.memorial) placeSlide('place', '기념 장소');
+  // ---- 리더십·정신 분석 · 교훈 · 배울 점 · 오늘의 나에게
+  const lead = heroList(secs['리더십·정신 분석']);
+  if (lead.length) S('leadership', 'lesson', '리더십·정신 분석', lead.map((x) => toItem(x, 130)), hNotes(lead),
+    `${name}의 리더십과 정신을 분석해 보겠습니다. ` + lead.map((x, i) => sayItem(x, (ORD[i] || (i + 1) + '번째') + ',')).join(' '),
+    ['항목마다 “우리 부대라면?” 한 번씩 묻기', '읽은 뒤 5초 멈추기']);
+  if (lessons.length) S('lesson', 'lesson', '정신전력 교훈', lessons.map((x) => toItem({ ...x, label: stripRefs(x.label), text: stripRefs(x.text) }, 130)), hNotes(lessons),
+    '오늘 교육의 핵심, 정신전력 교훈입니다. ' + lessons.map((x, i) => sayItem(x, (ORD[i] || (i + 1) + '번째') + ',')).join(' '),
+    ['교훈마다 우리 부대 생활에서 떠오르는 사례 하나씩 묻기', '교훈 문장을 함께 소리 내어 읽기']);
+  const learnH = heroList(secs['우리 군이 배울 점']);
+  if (learnH.length) S('learn', 'bullets', '우리 군이 배울 점', learnH.map((x) => toItem(x, learnH.length > 4 ? 110 : 130)), hNotes(learnH),
+    '우리 군이 배울 점을 정리해 보겠습니다. ' + sayList(learnH), ['오늘날 우리 부대 임무와 연결해 설명', '시대가 다르므로 그대로 옮길 수 없다는 점도 짚기']);
+  const pledge = heroList(secs['오늘의 나에게']);
+  if (pledge.length) S('pledge', 'objectives', '오늘의 나에게', pledge.map((x) => ({ ...(x.label ? { label: x.label } : {}), text: short(x.text, 150) })), hNotes(pledge),
+    '오늘 배운 것을 내 생활로 가져와 보겠습니다. ' + pledge.map((x, i) => `${ORD[i] || i + 1 + '번째'}, ${sayItem(x)}`).join(' '),
+    ['한 가지를 골라 오늘 바로 실천할 것을 정하게 하기', '1~2명에게 고른 것을 발표하게 하기']);
+  // ---- 사례 토의 · 토의 · 퀴즈 · (관련 전투) · 정리 · 출처
+  const rel = (Array.isArray(fm.related_battles) ? fm.related_battles : []).map((id) => battleIndex().get(String(id).trim())).filter(Boolean);
+  commonTail(ctx, S, knobs, {
+    beforeSummary: () => {
+      if (!rel.length) return;
+      S('related', 'person', '관련 전투', rel.map((b) => ({ label: b.title + ' (전투사 덱)', text: [[b.date.split(/\s*[~/]\s*/)[0], b.place.split(/[,，]/)[0]].filter(Boolean).join(' · '), short(b.oneLine, 110)].filter(Boolean).join(' — ') })),
+        '[관련 전투 — 전투사 덱으로 이어서 교육할 수 있음]\n' + rel.map((b) => `- ${b.title}: ${b.file} (덱 id: ${b.id})`).join('\n'),
+        `${name}${isKo ? (jong(lastHangul(name) || '가') > 0 ? '과' : '와') : '와'} 관련된 전투는 전투사 교육 자료로 따로 준비되어 있습니다. ` + rel.map((b) => speak(`${b.title}.`)).join(' ') + ' 더 깊이 공부하고 싶다면 이어서 보시기 바랍니다.',
+        ['교관 안내: 대시보드에서 해당 전투사 덱을 열 수 있음', '시간이 부족하면 건너뛰어도 됨']);
+    }
+  });
+  creditsSlide(S, slides, pool);
+  return slides;
+}
+
 // ------------------------------------------------------------------ 실행
 fs.mkdirSync(OUT, { recursive: true });
-const files = ['battles', 'films'].flatMap((d) => {
+const DIRS = { battles: 'battle', films: 'film', heroes: 'hero' };
+const files = Object.keys(DIRS).filter((d) => !KIND || DIRS[d] === KIND).flatMap((d) => {
   const dir = path.join(RESEARCH, d);
-  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => path.join(dir, f)) : [];
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md') && (d !== 'heroes' || isHeroFile(f))).sort().map((f) => path.join(dir, f)) : [];
 }).filter((f) => !FILTERS.length || FILTERS.some((x) => path.basename(f).includes(x)));
 
-const made = [], skipped = [], kept = [];
+/** 덱의 원본 지문: research 파일 + 그림 설명(<id>.json, 만든 시각 제외) + 그림 manifest(참조 포함) (+ 영웅: 관련 전투 파일) */
+function sourceHash(file, deck) {
+  const h = crypto.createHash('sha1');
+  h.update(fs.readFileSync(file));
+  const ids = [deck.id.replace(/^(film|battle|hero)-/, '')];
+  const gfile = (id) => path.join(SITE, 'img/generated', id + '.json');
+  for (const g of [gfile(deck.id), gfile(ids[0])]) if (fs.existsSync(g)) { try { const j = JSON.parse(fs.readFileSync(g, 'utf8')); delete j.generatedAt; h.update(JSON.stringify(j)); } catch { /* 무시 */ } }
+  const seenM = new Set();
+  const man = (id) => { if (seenM.has(id)) return; seenM.add(id); const m = path.join(SITE, 'img/research', id, 'manifest.json'); if (fs.existsSync(m)) { h.update(fs.readFileSync(m)); manifestRefs(path.dirname(m)).forEach(man); } };
+  man(ids[0]);
+  if (deck.kind === 'hero') for (const s of deck.slides) if (s.role === 'related') for (const b of battleIndex().values()) if (s.notes.includes(b.file)) h.update(b.src);
+  return h.digest('hex').slice(0, 16);
+}
+const stripVolatile = (d) => { const c = { ...d }; delete c.generatedAt; return JSON.stringify(c); };
+
+const made = [], skipped = [], kept = [], legacy = [], same = [];
 const seen = new Set();
 for (const f of files) {
   let res;
   try { res = buildDeck(f); } catch (e) { skipped.push({ rel: path.relative(ROOT, f), missing: ['파싱 오류: ' + e.message] }); continue; }
   if (res.skip) { skipped.push(res); continue; }
-  const deck = res.deck;
-  if (seen.has(deck.id)) deck.id = (deck.kind === 'film' ? 'film-' : 'battle-') + deck.id;
+  let deck = res.deck;
+  if (seen.has(deck.id)) deck.id = ({ film: 'film-', hero: 'hero-' }[deck.kind] || 'battle-') + deck.id;
   seen.add(deck.id);
+  // sourceHash는 source 바로 뒤에 둔다(읽기 쉽게)
+  const { id, source, ...restDeck } = deck;
+  deck = { id, source, sourceHash: sourceHash(f, deck), ...restDeck };
   const out = path.join(OUT, deck.id + '.json');
-  if (fs.existsSync(out) && !FORCE) {
-    try {
-      const old = JSON.parse(fs.readFileSync(out, 'utf8'));
-      if ((old.history && old.history.length) || old.version > 1 || (old.slides || []).some((s) => s.origin === 'instructor')) { kept.push(deck.id); continue; }
-    } catch { /* 깨진 파일은 덮어쓴다 */ }
+  if (fs.existsSync(out)) {
+    let old = null;
+    try { old = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { /* 깨진 파일은 덮어쓴다 */ }
+    if (old && !FORCE && ((old.history && old.history.length) || old.version > 1 || (old.slides || []).some((s) => s.origin === 'instructor'))) { kept.push(deck.id); continue; }
+    // sourceHash 없는 예전 덱(검증을 마친 전투·영화 덱)은 --update 때만 다시 만든다
+    if (old && !old.sourceHash && !UPDATE && !FORCE) { legacy.push(deck.id); continue; }
+    if (old && stripVolatile(old) === stripVolatile(deck)) { same.push(deck.id); continue; }
   }
   fs.writeFileSync(out, JSON.stringify(deck, null, 2) + '\n');
   made.push(`${deck.id} (${deck.slides.length}장, ${deck.slides.reduce((a, s) => a + s.script.minutes, 0)}분)`);
 }
-console.log(`덱 생성 ${made.length}개:\n  ` + made.join('\n  '));
+console.log(`덱 생성·갱신 ${made.length}개${made.length ? ':\n  ' + made.join('\n  ') : ''}`);
+if (same.length) console.log(`바뀐 내용 없음 ${same.length}개(그대로 둠)`);
+if (legacy.length) console.log(`예전 덱 그대로 둠 ${legacy.length}개(sourceHash 없음: 검증을 마친 덱 — research에서 다시 만들려면 --update): ${legacy.join(', ')}`);
 if (kept.length) console.log(`교관 수정본이라 건너뜀(--force로 덮어쓰기): ${kept.join(', ')}`);
 if (skipped.length) console.log(`미완성 자료 건너뜀 ${skipped.length}개:\n  ` + skipped.map((s) => `${s.rel} — 없음: ${s.missing.join(', ')}`).join('\n  '));

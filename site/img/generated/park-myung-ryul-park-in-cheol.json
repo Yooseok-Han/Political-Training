@@ -1,0 +1,65 @@
+{
+  "id": "park-myung-ryul-park-in-cheol",
+  "source": "research/heroes/k40-park-myung-ryul-park-in-cheol.md",
+  "sourceHash": "206f8842610b8b2e",
+  "generatedAt": "2026-11-27T12:56:25.148Z",
+  "map": {
+    "file": "img/generated/park-myung-ryul-park-in-cheol-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.5009,
+        "lon": 126.9733,
+        "label": ""
+      }
+    ],
+    "place": "서울 동작구 국립서울현충원",
+    "label": "서울 동작구 국립서울현충원",
+    "memorial": true,
+    "caption": "위치도(개념) — 기념 장소: 서울 동작구 국립서울현충원",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(서울 동작구 국립서울현충원(호국부자의 묘 소재) 지도상 대략값)"
+  },
+  "timeline": {
+    "file": "img/generated/park-myung-ryul-park-in-cheol-timeline.png",
+    "width": 1600,
+    "height": 596,
+    "items": [
+      {
+        "when": "1978",
+        "what": "아버지 박명렬, 공군사관학교 26기로 임관(정책브리핑 2021·국방부 2023)"
+      },
+      {
+        "when": "1984-03-14",
+        "what": "박명렬 소령, 팀스피릿 훈련 중 충북 청원에서 전투기 추락 사고로 순직"
+      },
+      {
+        "when": "2004",
+        "what": "아들 박인철, 공군사관학교 52기로 임관 — 아버지의 뒤를 이어 전투기 조종사의 길"
+      },
+      {
+        "when": "2007-07",
+        "what": "제20전투비행단 KF-16 조종사 박인철, 야간 요격 임무 중 순직(27세). 유해를 찾지 못해 유품을 안장"
+      },
+      {
+        "when": "2007",
+        "what": "국립서울현충원에 아버지와 함께 안장 — 현충원 최초의 부자 합장 '호국부자의 묘'"
+      },
+      {
+        "when": "2009-06-06",
+        "what": "제54회 현충일 추념식 — 남편과 아들을 바친 어머니 이준신 씨가 헌화·분향"
+      },
+      {
+        "when": "2023-07-05",
+        "what": "국방부·국방홍보원, AI로 박인철 소령을 가상 인간으로 복원해 정신전력교육 영상 공개"
+      },
+      {
+        "when": "2025-03-12",
+        "what": "공군사관학교 졸업·임관식 — '영원한 빛 추모비' 헌화, 박명렬·박인철 소령 유가족 위로"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}
