@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-portrait.jpg",
+    "title": "백선엽 소장(1950년대 초)",
+    "description": "미 국방부 자료 사진. 6·25전쟁 중 국군 지휘관 시절의 백선엽.",
+    "date": "1950",
+    "author": "U.S. Department of Defense",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maj._Gen._Paik_Sun_Yup.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-portrait.jpg",
+    "title": "백선엽 장군(1951)",
+    "description": "1951년 무렵의 백선엽. 이 해 정전회담 한국 측 대표와 군단장을 지냈다.",
+    "date": "1951",
+    "author": "저작자 불명 (Unknown author)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Generak_Baek_Seon-yeop.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "볼링앨리 전차전(1950.8.21)",
+    "description": "다부동 천평동 계곡('볼링앨리')에서 국군 제1사단과 미 제27연대가 북한군 전차·보병의 야간 공격을 막던 무렵의 전차전 장면. 미군 사진.",
+    "date": "1950-08-21",
+    "author": "U.S. Department of Defense",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tank_Action_in_the_Bowling_Alley.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "04-map.jpg",
+    "title": "대구 북방 전투 지도(1950년 9월)",
+    "description": "미 육군 지도. 북한군의 대구 공격과 다부동 일대 방어선을 보여 준다.",
+    "date": "1950",
+    "author": "U.S. Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battles_of_Taegu.jpg",
+    "kind": "map"
+  }
+]

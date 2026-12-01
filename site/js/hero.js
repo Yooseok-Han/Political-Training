@@ -51,6 +51,8 @@ function portraitHtml(h) {
   document.title = `${h.name} — 전쟁영웅 · 정신전력교육 자료실`;
   const link = linker(D);
   const s = Object.fromEntries(Object.entries(h.sections).map(([k, v]) => [k, link(v)]));
+  // 교관용 블록: 절 글에는 끝에 접힌 상자로 들어 있고, 따로 그리는 칸(요약·토의·퀴즈·출처)은 여기서 붙인다
+  const ins = Object.fromEntries(Object.entries(h.instructor || {}).map(([k, v]) => [k, link(v)]));
   const battles = h.relatedBattles.map((x) => D.byId.get(x)).filter(Boolean);
   const films = battles.flatMap((b) => (b.relatedFilms || []).map((f) => D.byId.get(f))).filter(Boolean);
   // 같은 전투의 다른 영웅
@@ -91,7 +93,7 @@ function portraitHtml(h) {
       </div>
       ${h.caution.map((c) => `<aside class="caution" role="note" aria-label="${esc(c.title)}"><p class="caution-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>${esc(c.title)}</p><p>${link(c.html)}</p></aside>`).join('')}
       ${portrait ? '' : coverHtml(h.cover)}
-      <div class="summary-box"><p class="label">한 줄 소개</p>${h.summaryHtml || `<p>${esc(h.summary)}</p>`}</div>
+      <div class="summary-box"><p class="label">한 줄 소개</p>${h.summaryHtml || `<p>${esc(h.summary)}</p>`}${ins.summary || ''}</div>
       ${h.notes.length ? `<div class="notice">${h.notes.map((n) => `<blockquote>${link(n)}</blockquote>`).join('')}</div>` : ''}
       ${h.honors.length ? `<div class="honor-chips" aria-label="훈장과 추서"><span class="lbl">훈장</span><ul>${h.honorsHtml.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : ''}
       <div class="actions">
@@ -133,15 +135,15 @@ function portraitHtml(h) {
 
         ${sec('discuss', 7, '토의', `
           ${s.cases ? `<h3 class="sub first">사례 토의</h3><div class="prose lesson-list cases">${s.cases}</div>` : ''}
-          ${h.discussion.length ? `<h3 class="sub">토의 질문</h3><ol class="discuss">${h.discussion.map((q) => `<li><span>${link(q)}</span></li>`).join('')}</ol>` : ''}`)}
+          ${h.discussion.length ? `<h3 class="sub">토의 질문</h3><ol class="discuss">${h.discussion.map((q) => `<li><span>${link(q)}</span></li>`).join('')}</ol>` : ''}${ins.discussion || ''}`)}
 
-        ${sec('quiz', 8, '확인 퀴즈', quizHtml(h.quiz))}
+        ${sec('quiz', 8, '확인 퀴즈', quizHtml(h.quiz) + (ins.quiz || ''))}
 
         ${battles.length ? sec('battles', '', '관련 전투', `<ul class="related-box">${battles.map((b) => `<li><a href="${itemHref(b)}"><b>${esc(b.title)}</b><span>${esc(b.scope)} 전투 · ${esc(b.dateLabel)} — ${esc(b.summary)}</span></a></li>`).join('')}
           ${films.map((f) => `<li><a href="${itemHref(f)}"><b>${esc(f.title)}</b><span>같은 전투를 다룬 ${esc(f.mediaType)} · ${esc(f.year)}</span></a></li>`).join('')}
           ${peers.map((x) => `<li><a href="${itemHref(x)}"><b>${esc(x.name)}</b><span>같은 전투의 영웅 · ${esc(x.rank)}</span></a></li>`).join('')}</ul>`) : ''}
 
-        ${sec('sources', '', '출처', `<div class="prose sources">${link(h.sources.html)}</div>
+        ${sec('sources', '', '출처', `<div class="prose sources">${link(h.sources.html)}${ins.sources || ''}</div>
           ${s.papers ? `<h3 class="sub">참고 논문</h3><div class="prose sources">${s.papers}</div>` : ''}
           ${h.cover ? `<p class="muted" style="font-size:14px">${h.cover.portrait ? '초상' : '사진'}: ${esc([h.cover.author, h.cover.license].filter(Boolean).join(' · ') || '표기 없음')}${h.cover.url ? ` · <a href="${esc(h.cover.url)}" target="_blank" rel="noopener">원본</a>` : ''}</p>` : ''}
           <p class="muted" style="font-size:14px">원 자료: <a href="${esc(h.file)}">${esc(h.file)}</a></p>`)}

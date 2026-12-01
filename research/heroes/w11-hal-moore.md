@@ -12,7 +12,7 @@ living: false
 related_battles: []
 honors: ["수훈십자훈장(1965 이아드랑 전투)", "동성훈장", "퍼플하트(본인은 반납하려 함)", "미 보병협회 성 모리스 훈장", "웨스트포인트 동문회 우수졸업생상"]
 coords: [13.57, 107.71]
-coords_source: "베트남 잘라이성 이아드랑 계곡 추퐁산 기슭 X-레이 착륙지대 지도상 근사값 [확인 필요: 정확한 좌표 대조]"
+coords_source: "베트남 잘라이성 이아드랑 계곡 추퐁산 기슭 X-레이 착륙지대 지도상 근사값 — 영문 위키 'Battle of Ia Drang' 좌표(13.583, 107.717)와 약 1.5km 이내, 추퐁산 기슭이라는 위치 설명(미 국방부 베트남전 50주년 기념사업 자료 등)과 부합"
 timeline:
   - {date: "1922-02-13", event: "미국 켄터키주 바즈타운에서 태어남"}
   - {date: "1939~1942", event: "17세에 워싱턴으로 가 상원 창고에서 일하며 야간 고교·대학, 끈질기게 웨스트포인트 추천을 얻어 냄"}
@@ -53,7 +53,7 @@ keywords: ["할 무어", "해럴드 무어", "Hal Moore", "위 워 솔저스", "
 - **이후**: 징병제 폐지를 앞두고 지원병 제도 실험을 맡았고, 1977년 중장으로 전역했다.
 
 ## 결정적 순간 (4~8단계: 날짜·장소·상황·행동·결과)
-1. **약속(1965년 8월, 포트베닝 출발 전)**: 그는 부하들에게 "모두 살아서 데려오겠다고는 약속할 수 없지만, 전투에 나가면 내가 가장 먼저 전장에 발을 딛고 가장 나중에 떠날 것이며 아무도 두고 오지 않겠다"는 취지로 말했다고 **전해진다**(무어·갤러웨이의 책 서문으로 널리 인용 [원문 대조 필요]).
+1. **약속(1965년 8월, 포트베닝 출발 전)**: 그는 부하들에게 "모두 살아서 데려오겠다고는 약속할 수 없지만, 전투에 나가면 내가 가장 먼저 전장에 발을 딛고 가장 나중에 떠날 것이며 아무도 두고 오지 않겠다"는 취지로 말했다고 **전해진다** [확인 필요: 이 문구는 영화 '위 워 솔저스'(2002) 출정 연설 대사로 널리 인용되며, 무어·갤러웨이 책(1992)에 그대로 실렸는지는 책 원문을 열람하지 못해 확인하지 못함].
 2. **공중강습(1965년 11월 14일 오전, X-레이 착륙지대)**: 헬기는 한 번에 일부 병력만 나를 수 있었다. 무어는 첫 헬기로 내렸다. 곧 붙잡은 포로에게서 산에 북베트남군 대병력이 있다는 사실을 알게 되었다.
 3. **포위**: 착륙지대 주변 숲에서 북베트남군이 몰려왔다. 한 소대는 고립되었고, 대대는 착륙지대를 둘러싼 원형 방어선을 쳤다.
 4. **모든 화력(11월 15일 새벽 등)**: 무어는 포병·항공 화력을 방어선 바로 앞까지 끌어들였다. 방어선이 무너질 위기에 '브로큰 애로'(가용한 모든 항공기를 지원으로 돌리라는 신호)가 발령되었다(research/films/13-we-were-soldiers.md).
@@ -62,13 +62,13 @@ keywords: ["할 무어", "해럴드 무어", "Hal Moore", "위 워 솔저스", "
 
 ## 함께한 사람들 (전우·부대)
 - **미 제1기병사단 제7기병연대 제1대대**: 무어의 대대.
-- **배질 플럼리 주임원사**: 대대 주임원사로 무어 곁을 지켰다[확인 필요].
-- **브루스 크랜들 소령·에드 프리먼 대위**: 포화 속에 헬기로 탄약을 나르고 부상자를 후송했다. 두 사람은 뒷날 명예훈장을 받았다(research/films/13-we-were-soldiers.md 참고 [확인 필요]).
+- **배질 플럼리 주임원사**: 1965년 제7기병연대 제1대대 주임원사로 무어 곁을 지켰다. 2012년 10월 10일 92세로 별세해 포트베닝 기지 묘지에 묻혔다(미 육군 'Ia Drang retired CSM dies at 92' — 검색 발췌, research/films/13-we-were-soldiers.md).
+- **브루스 크랜들 소령·에드 프리먼 대위**: 포화 속에 헬기로 탄약을 나르고 부상자를 후송했다. 두 사람은 뒷날 명예훈장을 받았다(프리먼 2001년, 크랜들 2007년 — research/films/13-we-were-soldiers.md, 검증 기록 research/verification/13-we-were-soldiers.md).
 - **조 갤러웨이**: 현장에 있던 종군기자. 무어와 함께 책을 썼다.
 - **노먼 슈워츠코프**: 웨스트포인트 시절 무어에게 배운 생도. 무어를 '나의 영웅 가운데 한 명'이라 했고, 뒷날 걸프전 연합군 사령관이 되었다.
 
 ## 남긴 말 (출처 있는 어록만)
-- "There is always one more thing you can do to increase your odds of success."(성공 확률을 높이기 위해 할 수 있는 일은 언제나 한 가지 더 있다) — 무어의 지휘 원칙으로 영문 위키백과가 인용(단서, [원문 대조 필요]).
+- "There is always one more thing you can do to increase your odds of success."(성공 확률을 높이기 위해 할 수 있는 일은 언제나 한 가지 더 있다) — 무어가 부하들에게 되풀이한 지휘 원칙(영문 위키백과, 스티븐 프레스필드의 무어 인터뷰·Law.com 2017 — 검색 발췌). 그의 책 『Hal Moore on Leadership』(2017)과 미 육군 기사는 같은 원칙을 "There is always one more thing you can do to influence any situation in your favor."(상황을 유리하게 바꾸기 위해 할 수 있는 일은 언제나 한 가지 더 있다)로 적어 표현이 조금씩 다르다.
 - 출발 전 부하들에게 한 약속(위 '결정적 순간' 1)은 책을 통해 전해지는 말이다.
 
 ## 훈장과 추서
@@ -77,10 +77,10 @@ keywords: ["할 무어", "해럴드 무어", "Hal Moore", "위 워 솔저스", "
 - 미 보병협회 '성 모리스 훈장', 웨스트포인트 동문회 '우수졸업생상'.
 
 ## 기억과 기념 (묘역·기념관·동상·함정명·부대명·기념일·유해발굴 등)
-- 포트베닝(현 포트무어) 주 묘지에 아내 줄리아 곁에 안장(2017-02-17).
+- 포트베닝(2023~2025년에는 '포트 무어') 주 묘지에 아내 줄리아 곁에 안장(2017-02-17).
 - 국립보병박물관(조지아주 콜럼버스)의 X-레이 착륙지대 실물 크기 디오라마(2009년 개관 때 본인 참석).
 - 책 『We Were Soldiers Once… and Young』(1992), 영화 '위 워 솔저스'(2002).
-- 2023년 미 육군은 포트베닝 기지 이름을 '포트 무어(Fort Moore)'로 바꾸며 할 무어와 아내 줄리아 부부를 기렸다[확인 필요: 이후 명칭 재변경 여부].
+- 2023년 미 육군은 포트베닝 기지 이름을 '포트 무어(Fort Moore)'로 바꾸며 할 무어와 아내 줄리아 부부를 기렸다. 그러나 2025년 3월 3일 헤그세스 국방장관의 지시로 기지 이름은 다시 '포트 베닝'이 되었고(이번에는 1차대전 수훈십자훈장 수훈자 프레드 G. 베닝 상병을 기림, 2025년 4월 16일 재명명식), 국방부는 무어 부부의 공적은 따로 기리도록 했다(미 육군 'Hegseth restores Fort Moore to Fort Benning in honor of WWI Soldier' — 검색 발췌).
 
 ## 리더십·정신 분석 (무엇이 그를 움직였나, 3~5개)
 1. **약속을 지키는 지휘관**: 처음 내리고 마지막에 떠난다는 말을 실제로 지켰다. 그 약속이 병사들의 신뢰가 되었다.
@@ -142,12 +142,16 @@ keywords: ["할 무어", "해럴드 무어", "Hal Moore", "위 워 솔저스", "
 
 ## 출처
 - 영어 위키백과, "Hal Moore"(생애, 6·25 참전, 이아드랑, 주한미군 제7사단장 시절, 어록, 훈장 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/Hal_Moore
-- Harold G. Moore & Joseph L. Galloway, *We Were Soldiers Once… and Young*, Random House, 1992 [원문 대조 필요]
-- 미 육군 군사사센터, Harold G. Moore & Jeff M. Tuten, *Building a Volunteer Army: The Fort Ord Contribution*, 1975 (무어의 지원병 제도 실험 기록, 위키 인용) [원문 대조 필요]
+- Harold G. Moore & Joseph L. Galloway, *We Were Soldiers Once… and Young*, Random House, 1992 (1992-10-20 양장 초판 — 서지는 출판사 목록·영문 위키로 확인, 본문은 열람하지 못해 이 자료에서 직접 인용하지 않음)
+- 미 육군성(Department of the Army), Harold G. Moore & Jeff M. Tuten, *Building a Volunteer Army: The Fort Ord Contribution*, Washington, D.C., 1975 ('Modern Volunteer Army' 총서 — 무어의 지원병 제도 실험 기록. 서지는 HathiTrust·대학 도서관 목록으로 확인, 미 정부간행물(GPO) 전자본은 접속 차단으로 본문 미열람): https://catalog.hathitrust.org/Record/000021810
+- 미 육군, "Hegseth restores Fort Moore to Fort Benning in honor of WWI Soldier"(2025-03 — 검색 발췌): https://www.army.mil/article/283521/hegseth_restores_fort_moore_to_fort_benning_in_honor_of_wwi_soldier
+- 미 육군, "Ia Drang retired CSM dies at 92"(2012, 플럼리 주임원사 — 검색 발췌): https://www.army.mil/article/88882/Ia_Drang_retired_CSM_dies_at_92
 - 본 저장소 영화 자료: research/films/13-we-were-soldiers.md (X-레이 전투 경과·피해 수치·출처)
 - 이미지: research/images/hal-moore/manifest.json (영화 자료 we-were-soldiers의 퍼블릭 도메인 사진을 함께 씀)
 
 ※ 작성 기준일 2026-11-27. 미 육군 공식 전사(이아드랑 작전 보고서) 원문은 직접 대조하지 못했다.
+
+> 검증 메모(2026-12-01): 미확인 표시 8건을 처리했다. 확정 5(좌표 근사값, 플럼리 주임원사, 크랜들·프리먼 명예훈장, 두 책의 서지), 정정 1(포트 무어 → 2025년 포트 베닝 재변경), 범위 1('한 가지 더' 원칙의 표현 차이), 확인 불가 1(출정 약속 문구의 책 수록 여부), 삭제 0. research/films/13-we-were-soldiers.md 와 일관되게 맞췄다. 상세 기록: research/verification/heroes-w11-hal-moore.md
 
 ## 해시태그
 #전쟁영웅 #베트남전 #육군 #리더십 #솔선수범 #전우애 #방어전 #수적열세극복 #6·25전쟁 #할무어 #이아드랑전투

@@ -125,7 +125,6 @@ keywords: ["강재구", "강재구 소령", "강재구 대위", "姜在求", "�
 - 대통령실 서면브리핑 「국가보훈부 승격 및 재외동포청 신설 서명식」(2023, 유족 초청): https://www.korea.kr/briefing/presidentView.do?newsId=148912357
 - 한국어 위키백과 「강재구」(출생일 7.26, 1965.10.8 육군장, 1966.5.12 태극무공훈장, 재구가, 영화 — 단서): https://ko.wikipedia.org/wiki/강재구
 
-
 > 검증 메모(2026-12-01, fact-verifier): 미확인 표시 2건 처리 — 확정 0, 정정 0, 범위 0, 확인 불가 1(강재구공원 좌표), 삭제 1(위키백과 단독의 '재구가' 가사·작사자). 상세: research/verification/heroes-k25-kang-jae-gu.md
 
 ## 해시태그

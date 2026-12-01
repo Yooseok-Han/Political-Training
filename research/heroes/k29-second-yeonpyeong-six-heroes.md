@@ -137,7 +137,6 @@ keywords: ["제2연평해전", "연평해전 6용사", "여섯 영웅", "참수�
 - 한국민족문화대백과사전 「연평해전」(부상자 수, 교전규칙 개정): https://encykorea.aks.ac.kr/Article/E0066633
 - 전투사 자료 `research/battles/22-second-yeonpyeong-naval-battle.md`
 
-
 > 검증 메모(2026-12-01, fact-verifier): 미확인 표시 3건 처리 — 확정 1(좌표 주석 — 교전 해역 서술은 정책브리핑 2012로 확인, 값은 섬 대표점임을 명시: 전투사 22 검증과 같은 처리), 정정 0, 범위 0, 확인 불가 1(윤영하 외 다섯 용사 훈격 — 윤영하 충무무공훈장은 국가보훈처 2021 원문으로 확정하고 출처를 백과사전·위키에서 바로잡음), 삭제 1(편집 방침 문장의 자리표시). 상세: research/verification/heroes-k29-second-yeonpyeong-six-heroes.md
 
 ## 해시태그

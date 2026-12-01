@@ -458,7 +458,7 @@ for (const file of files) {
   const fd = forcesData(table);
   if (fd) {
     const f = path.join(GEN_OUT, `${outId}-forces.png`);
-    const note = `출처: 연구 자료(${rel}) '양측 전력 비교' 표의 수치. 범위 막대는 출처마다 다른 값, 항목마다 축이 다름. [확인 필요] 칸·종류가 섞인 칸은 제외.`;
+    const note = `출처: 연구 자료(${rel}) '양측 전력 비교' 표의 수치. 범위 막대는 출처마다 다른 값, 항목마다 축이 다름. 확인되지 않은 칸·종류가 섞인 칸은 제외.`;
     const { svg } = forcesSvg({ data: fd, accent, note });
     const r = toPng(svg, f);
     meta.forces = { file: `img/generated/${outId}-forces.png`, width: r.width, height: r.height, sides: fd.sides,

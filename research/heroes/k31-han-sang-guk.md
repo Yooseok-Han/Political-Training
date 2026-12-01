@@ -121,7 +121,6 @@ keywords: ["한상국", "한상국 상사", "한상국 중사", "한상국 하�
 - 국방부 「제2연평해전 승전 24주년 기념행사 기념사」(2026): https://www.korea.kr/briefing/speechView.do?newsId=132038879
 - 전투사 자료 `research/battles/22-second-yeonpyeong-naval-battle.md`
 
-
 > 검증 메모(2026-12-01, fact-verifier): 미확인 표시 4건 처리 — 확정 1(좌표 주석 — 전투사 22와 같은 처리), 정정 0, 범위 0, 확인 불가 3(입대 연도·기수, 출생 연도, 무공훈장 훈격), 삭제 0. 상세: research/verification/heroes-k31-han-sang-guk.md
 
 ## 해시태그

@@ -406,6 +406,9 @@ export function stripTraces(s, opts = {}) {
   t = t.replace(/\s*\(((?:[^()]|\([^()]*\))*)\)/g, paren());
   // 출처 장: 괄호 밖 검증 메모 조각(" — 검색 요약으로만 확인", "; 원문 미대조")도 뗀다(따옴표 속 기사 제목은 그대로)
   if (!cites) t = t.replace(/\s*(?:[—–]|;)\s*[^—–;「」『』“”"]*?(?:검색\s*(?:요약|결과|발췌)|확인\s*필요|원문\s*미?대조|대조\s*필요|미열람|미대조|열람\s*불가)[^—–;「」『』“”"]*/g, '');
+  // 끝 괄호를 지우고 나니 남은 꼬리 구분표("정답 ① — (위키백과 인용)" → "정답 ①"). 원래부터 '—'로 끝난 글(빈 칸 표시)은 그대로
+  const src0 = String(s == null ? '' : s);
+  if (t !== src0 && !/[—–:]\s*[.。]?\s*$/.test(src0)) t = t.replace(/\s*[—–:]\s*([.。]?)\s*$/, '$1');
   return t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\(\s*\)/g, '').replace(/\s+([.,。!?;:])/g, '$1').replace(/([.。])\s*\1+/g, '$1').replace(/\s{2,}/g, ' ').trim();
 }
 /** 검증 흔적이 있는가 */
@@ -460,7 +463,7 @@ export function scrubTraces(s, opts = {}) {
     if (norm(t) === norm(sen)) { keep.push(sen); continue; }
     // 물음 문장(퀴즈·토의)은 괄호만 지우고 남긴다
     if (/\?$/.test(t.trim()) && /[가-힣]/.test(t)) { keep.push(t); continue; }
-    if (brokenSentence(t)) { dropped.push(sen); continue; }
+    if (brokenSentence(t) && !brokenSentence(sen)) { dropped.push(sen); continue; }
     keep.push(t);
   }
   return { text: keep.join(' ').replace(/\s{2,}/g, ' ').trim(), dropped };

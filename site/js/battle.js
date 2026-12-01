@@ -17,6 +17,8 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
   // 이 전투의 영웅: 영웅 파일 related_battles의 역참조(build-site-data가 battles.json heroes에 넣는다)
   const heroes = (b.heroes || []).map((hid) => D.byId.get(hid)).filter(Boolean);
   const s = b.sections;
+  // 교관용 블록(피교육생이 몰라도 되는 세부): 절 글(sections)에는 끝에 접힌 상자로 이미 들어 있고, 따로 그리는 칸은 여기서 붙인다
+  const ins = b.instructor || {};
   const steps = [
     ['intro', '도입', '오늘의 질문'],
     ['story', '전투 이야기', '전투 이야기'],
@@ -38,8 +40,8 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
         ${b.themes.length ? `<dt>주제</dt><dd>${b.themes.map(esc).join(' · ')}</dd>` : ''}
       </dl>
       ${coverHtml(b.cover)}
-      <div class="summary-box"><p class="label">한 줄 요약</p><p>${esc(b.summary)}</p></div>
-      ${b.notice ? `<div class="notice">${b.notice}</div>` : ''}
+      <div class="summary-box"><p class="label">한 줄 요약</p><p>${esc(b.summary)}</p>${ins.summary || ''}</div>
+      ${b.notice || ins.notice ? `<div class="notice">${b.notice}${ins.notice || ''}</div>` : ''}
       <div class="actions">
         ${likeButton(b.id)}
         ${deckButtons(b.id, D.decks, { small: true })}
@@ -67,16 +69,16 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
           <div class="prose lesson-list">${s.lessons}</div>
           ${s.learn ? `<h3 class="sub">우리 군이 배울 점</h3><div class="prose">${s.learn}</div>` : ''}`)}
 
-        ${sec('discuss', 4, '토의 질문', `<ol class="discuss">${b.discussion.map((q) => `<li><span>${q}</span></li>`).join('')}</ol>`)}
+        ${sec('discuss', 4, '토의 질문', `<ol class="discuss">${b.discussion.map((q) => `<li><span>${q}</span></li>`).join('')}</ol>${ins.discussion || ''}`)}
 
-        ${sec('quiz', 5, '확인 퀴즈', quizHtml(b.quiz))}
+        ${sec('quiz', 5, '확인 퀴즈', quizHtml(b.quiz) + (ins.quiz || ''))}
 
         ${heroes.length ? sec('heroes', '', '이 전투의 영웅', `<ul class="related-box hero-minis">${heroes.map(heroMini).join('')}</ul>
           <p class="muted" style="font-size:14px;margin-top:8px">인물 페이지에서 생애 연표·결정적 순간·남긴 말·교훈을 볼 수 있습니다. <a href="heroes.html">전쟁영웅 전체 보기</a></p>`) : ''}
 
         ${films.length ? sec('films', '', '관련 영화', `<ul class="related-box">${films.map((f) => `<li><a href="${itemHref(f)}"><b>${esc(f.title)}</b><span>${esc(f.mediaType)} · ${esc(f.year)} · ${esc(f.director)} — 사실과 각색 비교, 교육 활용 장면</span></a></li>`).join('')}</ul>`) : ''}
 
-        ${sec('sources', '', '출처', `<div class="prose sources">${b.sources.html}</div>
+        ${sec('sources', '', '출처', `<div class="prose sources">${b.sources.html}${ins.sources || ''}</div>
           ${s.papers ? `<h3 class="sub">참고 논문</h3><div class="prose sources">${s.papers}</div>` : ''}
           <p class="src-note muted" style="font-size:14px">원 자료: <a href="research/${esc(b.file.replace(/^research\//, ''))}">${esc(b.file)}</a></p>`)}
 

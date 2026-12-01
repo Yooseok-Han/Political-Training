@@ -10,7 +10,7 @@ born: 1918-01-21
 died: 2011-01-02
 living: false
 related_battles: [normandy]
-honors: ["수훈십자훈장(1944-06-06 브레쿠르 장원 공격, 오마 브래들리 중장 수여)", "동성훈장", "퍼플하트", "프랑스 무공십자훈장 [확인 필요]"]
+honors: ["수훈십자훈장(1944-06-06 브레쿠르 장원 공격, 오마 브래들리 중장 수여)", "동성훈장", "퍼플하트", "프랑스 무공십자훈장(제101공수사단 부대 표창에 따른 푸라제르 착용) [확인 필요: 개인 수훈 여부 자료 엇갈림 — 영문 위키 현 판 훈장란은 수훈십자·동성·퍼플하트만 적고, TracesOfWar는 사단 소속으로 프랑스·벨기에 무공십자훈장 푸라제르를 달았다고 설명]"]
 coords: [49.3915, -1.2135]
 coords_source: "프랑스 노르망디 생트마리뒤몽 부근 '리처드 D. 윈터스 리더십 기념비' 좌표 — 영문 위키백과(단서). 브레쿠르 장원은 이곳에서 가깝다."
 timeline:
@@ -138,13 +138,15 @@ keywords: ["리처드 윈터스", "딕 윈터스", "Richard Winters", "Dick Wint
 
 ## 출처
 - 영어 위키백과, "Richard Winters"(생애, 브레쿠르 공격 병력, 수훈십자훈장 공적서 전문, 1944-10-05 교전, 전후·한국전 소집, 기념비 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/Richard_Winters
-- Richard D. Winters & Cole C. Kingseed, *Beyond Band of Brothers: The War Memoirs of Major Dick Winters*, Berkley Caliber, 2006 [원문 대조 필요]
-- Stephen E. Ambrose, *Band of Brothers*, Simon & Schuster, 1992 [원문 대조 필요]
+- Richard D. Winters & Cole C. Kingseed, *Beyond Band of Brothers: The War Memoirs of Major Dick Winters*, Berkley Caliber, 2006 (ISBN 978-0-425-20813-7 — 서지는 Publishers Weekly·펭귄랜덤하우스 목록으로 확인, 본문은 열람하지 못해 이 자료에서 직접 인용하지 않음)
+- Stephen E. Ambrose, *Band of Brothers: E Company, 506th Regiment, 101st Airborne from Normandy to Hitler's Eagle's Nest*, Simon & Schuster, 1992 (출간 연도는 위 회고록 출판사 소개 "Stephen Ambrose in his 1992 epic Band of Brothers"와 research/films/17-band-of-brothers.md('같은 이름의 책(1992)')로 확인, 본문은 열람하지 못해 이 자료에서 직접 인용하지 않음 — 명예훈장 추천 서술은 영문 위키가 이 책 85쪽을 인용)
 - 미 육군유산교육센터(USAHEC) 사진 설명(윈터스 유품 기증, 2004 — 이미지 manifest)
 - 본 저장소 자료: research/battles/50-normandy.md, research/films/17-band-of-brothers.md
 - 이미지: research/images/richard-winters/manifest.json
 
 ※ 작성 기준일 2026-11-27. 미 육군 공식 공적서와 미국 국립2차대전박물관 원문은 직접 열람하지 못했다. 브레쿠르 공격 병력 수는 회고록(13명)과 공적서(사병 7명)가 다르다.
+
+> 검증 메모(2026-12-01): 미확인 표시 3건을 처리했다. 확정 2(두 책의 서지), 정정 0, 범위 0, 확인 불가 1(프랑스 무공십자훈장 개인 수훈 여부), 삭제 0. research/films/17-band-of-brothers.md 는 수정하지 않았다. 상세 기록: research/verification/heroes-w10-richard-winters.md
 
 ## 해시태그
 #전쟁영웅 #2차세계대전 #육군 #리더십 #솔선수범 #전우애 #수적열세극복 #공격전 #노르망디상륙작전 #윈터스 #이지중대

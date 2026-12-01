@@ -132,7 +132,6 @@ keywords: ["짜빈동", "짜빈동 전투", "차빈동", "짜빈둥", "제11중�
 - 전투사 자료 `research/battles/30-tra-binh-dong-battle.md`(병력·피해 수치 정리, 정경진 부고 보도 단서)
 - 오마이뉴스 정경진 부고(2015, 검색 요약으로만 확인): https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002849713
 
-
 > 검증 메모(2026-12-01, fact-verifier): 미확인 표시 5건 처리 — 확정 0, 정정 0, 범위 0, 확인 불가 4(기지 좌표 — 전투사 검증과 같은 사유 유지, 정경진 안장 기록, 제1대대 제1중대 제3소대 증원, ANGLICO 연락반), 삭제 1(신원배 소위 경력 자리표시). 해병대 2012-02-15 보도자료 첨부 hwp 원문(증원·ANGLICO 언급 없음, "적시적절한 지원 화력의 운용"만 있음)과 전투사 30 검증 기록(2026-11-24)에 맞췄다. 상세: research/verification/heroes-k23-tra-binh-dong-11th-company.md
 
 ## 참고 논문

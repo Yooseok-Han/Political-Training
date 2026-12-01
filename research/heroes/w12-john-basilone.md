@@ -66,18 +66,18 @@ keywords: ["존 바실론", "John Basilone", "마닐라 존", "Manila John", "�
 - **내시 필립스 일병**: 과달카날에서 사흘 밤낮 쉬지 않고 싸운 바실론을 증언했다.
 
 ## 남긴 말 (출처 있는 어록만)
-- 이오지마에서 테이텀에게: "You're staying here come hell or high water! I'm going back to get more Marines, and we're going to fight our way across this island!"(무슨 일이 있어도 여기 있어라! 내가 해병들을 더 데려와 이 섬을 싸워서 건너가겠다!) — 테이텀의 증언을 영문 위키백과가 인용(단서, [원문 대조 필요]).
+- 이오지마에서 테이텀에게: "You're staying here come hell or high water! I'm going back to get more Marines, and we're going to fight our way across this island!"(무슨 일이 있어도 여기 있어라! 내가 해병들을 더 데려와 이 섬을 싸워서 건너가겠다!) — 테이텀의 증언을 영문 위키백과가 인용(단서) [확인 필요: 1차 출처인 척 테이텀 회고록 『Red Blood, Black Sand』(Berkley Caliber, 2012) 원문을 열람하지 못해 문구 미대조].
 - 테이텀의 회고: "존 바실론이 죽을 수 있다면 나머지 우리는 어떻게 될까 다들 생각했다. 우리는 영웅을, 아내는 남편을, 부모는 아들을, 미국은 최고의 영웅을 잃었다"(같은 자료, 요약 번역).
 
 ## 훈장과 추서
 - 미국 명예훈장(1942년 10월 24~25일 과달카날 공적, 1943년 5월 21일 수여).
 - 해군십자훈장(1945년 2월 19일 이오지마 공적, 추서). 두 훈장은 현재 미 국립해병대박물관에 전시되어 있다.
 - 퍼플하트.
-- 2차대전에서 명예훈장과 해군십자훈장을 모두 받은 유일한 해병대 사병(영문 위키 — 단서, [확인 필요]).
+- 2차대전에서 명예훈장과 해군십자훈장을 모두 받은 유일한 해병대 사병(미 알링턴 국립묘지 'John Basilone' 안내, 영문 위키 — 검색 발췌). 미 해병대 본부 기사는 이를 '명예훈장·해군십자훈장·퍼플하트를 모두 받은 미국 역사상 유일한 인물'로 더 넓게 적지만, 교육에서는 '2차대전 해병대 사병 가운데 유일'로 말하는 것이 안전하다.
 
 ## 기억과 기념 (묘역·기념관·동상·함정명·부대명·기념일·유해발굴 등)
 - **묘역**: 이오지마 임시 묘지에서 1948년 알링턴 국립묘지(12구역 384번)로 이장.
-- **함정명**: 구축함 USS Basilone(DD-824, 1945년 명명 — 아내가 대모), 이지스 구축함 USS John Basilone(DDG-122)[확인 필요: 취역 여부].
+- **함정명**: 구축함 USS Basilone(DD-824, 1945년 명명 — 아내가 대모), 이지스 구축함 USS John Basilone(DDG-122, 2024년 11월 9일 뉴욕에서 취역 — 바실론 이름을 딴 두 번째 함정, 모항 노퍽; 미 해군 보도자료 'Navy to Commission Future USS John Basilone'·미 대서양함대 'A Living Legacy' — 검색 발췌).
 - **고향**: 뉴저지 래리턴의 동상과 '바실론 대로', 해마다 열리는 바실론 퍼레이드. 뉴저지 턴파이크의 '바실론 기념교'(1951).
 - **해병대**: 캠프 펜들턴의 '바실론 로드' 등 기지 시설 이름.
 
@@ -142,11 +142,15 @@ keywords: ["존 바실론", "John Basilone", "마닐라 존", "Manila John", "�
 - 미 해군 역사유산사령부(NHHC), 사진 NH 103377 설명(USS Basilone 명명식, 1945-12-21 — 이미지 manifest)
 - 미 해병대 기록보관소(콴티코) 사진 설명(1943년 9월 해병대 본부 방문 — 이미지 manifest)
 - 영어 위키백과, "John Basilone"(생애, 과달카날·이오지마 경과, 명예훈장·해군십자훈장 공적서 전문, 테이텀 증언, 기념 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/John_Basilone
-- Hugh Ambrose, *The Pacific*, NAL Caliber, 2010 (전사 경위 재조사, 위키 인용) [원문 대조 필요]
+- Hugh Ambrose, *The Pacific*, NAL Caliber, New York, 2010 (2010-03-02 출간 — 서지는 도서관 목록·출판사 자료로 확인. 바실론 지인과 아내 레나의 친구들을 새로 인터뷰한 책이라는 서평(미 해군연구소 『Naval History』 2010년 4월호 — 검색 발췌). 본문은 열람하지 못해 이 자료에서 직접 인용하지 않음)
+- 미 해군, "Navy to Commission Future USS John Basilone"(2024 — 검색 발췌): https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/3959281/navy-to-commission-future-uss-john-basilone/
+- 알링턴 국립묘지, "John Basilone"(명예훈장 수훈자 안내 — 검색 발췌): https://arlingtoncemetery.mil/Explore/Notable-Graves/Medal-of-Honor-Recipients/World-War-II-MoH-recipients/John-Basilone
 - 본 저장소 자료: research/battles/51-iwo-jima.md, research/films/18-the-pacific.md
 - 이미지: research/images/john-basilone/manifest.json
 
 ※ 작성 기준일 2026-11-27. 미 해병대 역사부·명예훈장협회 원문은 직접 열람하지 못해 공적서 인용문으로 대조했다.
+
+> 검증 메모(2026-12-01): 미확인 표시 4건을 처리했다. 확정 2('유일한 해병대 사병' 서술, 휴 앰브로스 책 서지), 정정 1(DDG-122 취역 — 2024년 11월 9일), 범위 0, 확인 불가 1(이오지마 테이텀 증언 문구 — 회고록 원문 미열람), 삭제 0. research/films/18-the-pacific.md 와 맞췄다. 상세 기록: research/verification/heroes-w12-john-basilone.md
 
 ## 해시태그
 #전쟁영웅 #2차세계대전 #해병대 #상륙작전 #방어전 #용기 #희생정신 #임무완수 #바실론 #과달카날 #이오지마전투

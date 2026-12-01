@@ -133,7 +133,6 @@ keywords: ["천안함", "천안함 46용사", "46용사", "천안함 피격", "P
 - 정책브리핑 「윤 대통령 “어떠한 도발에도 즉각적이고 압도적으로 대응해야”」(2024.3.22 — '신천안함'): https://www.korea.kr/news/policyNewsView.do?newsId=148927360
 - 전투사 자료 `research/battles/23-cheonan-sinking.md`(구조·인양·조사 경과, 합조단 결론, 함 제원)
 
-
 > 검증 메모(2026-12-01, fact-verifier): 미확인 표시 2건 처리 — 확정 2(46용사 화랑무공훈장 추서 — frontmatter·훈장 절), 정정 0, 범위 0, 확인 불가 0, 삭제 0. 전투사 23 검증 기록(2026-11-26)과 같은 근거(정책브리핑 2010-04-30)로 맞췄다. 상세: research/verification/heroes-k33-cheonan-46-heroes.md
 
 ## 해시태그
