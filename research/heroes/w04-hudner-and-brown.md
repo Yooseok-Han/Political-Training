@@ -64,13 +64,13 @@ keywords: ["토머스 허드너", "토마스 허드너", "Thomas Hudner", "제�
 - **미 제1해병사단**: 이들이 지원하던 장진호의 지상군.
 
 ## 남긴 말 (출처 있는 어록만)
-- 브라운: "Tell Daisy I love her."(데이지에게 사랑한다고 전해 줘) — 허드너가 전한 마지막 말(영문 위키백과, 허드너 공식 전기 『Devotion』(2015) 인용 [원문 대조 필요]).
+- 브라운: "Tell Daisy how much I love her."(데이지에게 내가 얼마나 사랑하는지 전해 줘) — 허드너가 전한 마지막 말(미 해군 역사유산사령부 'Thomas Hudner' 인물 소개 — 검색 발췌). 허드너의 회고·보도에 따라 "Just tell Daisy how much I love her", "Tell Daisy I love her"(영문 위키백과)처럼 표현이 조금씩 다르다.
 - 레이테호 함내 신문은 브라운을 "기독교인 군인이자 신사, 함께 배를 탄 동료이자 친구… 그의 용기와 믿음은 모두가 볼 수 있도록 등대처럼 빛났다"고 추모했다(영문 위키 — 단서).
 
 ## 훈장과 추서
 - **허드너**: 미국 명예훈장. 1951년 4월 13일 트루먼 대통령이 수여했고, 6·25전쟁 중 처음으로 수여된 명예훈장이다(미 해군 역사센터, 브리태니커 — 검색 요약 확인). 장진호 전투 관련 명예훈장 수훈자 11명 가운데 한 명이다.
 - **브라운**: 수훈비행십자훈장, 퍼플하트, 항공훈장(추서).
-- 두 사람 모두 국가보훈부 '이달의 6·25전쟁영웅' 선정 여부는 확인하지 못했다[확인 필요].
+- 두 사람 모두 국가보훈부 '이달의 6·25전쟁영웅'에는 선정되지 않았다(2011년~2025년 선정현황 원문과 2026년 1~11월 공적자료 게시 목록 대조, 2026-12-01 기준).
 
 ## 기억과 기념 (묘역·기념관·동상·함정명·부대명·기념일·유해발굴 등)
 - **함정명**: 호위함 USS Jesse L. Brown(FF-1089, 1973년 취역 — 미국에서 흑인 이름을 딴 세 번째 함정), 이지스 구축함 USS Thomas Hudner(DDG-116, 2017년 진수식에 허드너 본인 참석, 2018년 12월 1일 취역).
@@ -142,10 +142,13 @@ keywords: ["토머스 허드너", "토마스 허드너", "Thomas Hudner", "제�
 - 미 해군 공보, "Retired Capt. Thomas J. Hudner Jr., Korean War Medal of Honor recipient, passes away"(검색 요약): https://www.navy.mil/Press-Office/News-Stories/Article/2253580/retired-capt-thomas-j-hudner-jr-korean-war-medal-of-honor-recipient-passes-away/
 - 브리태니커, "Thomas Hudner"(6·25전쟁 첫 명예훈장 수훈자 — 검색 요약): https://www.britannica.com/biography/Thomas-Hudner
 - 영어 위키백과, "Thomas J. Hudner Jr."·"Jesse L. Brown"(출격 시각, 추락 좌표, 구출 경과, 명예훈장 공적서 전문, 마지막 말 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/Thomas_J._Hudner_Jr. , https://en.wikipedia.org/wiki/Jesse_L._Brown
-- Adam Makos, *Devotion: An Epic Story of Heroism, Friendship, and Sacrifice*, Ballantine Books, 2015 (허드너 공식 전기) [원문 대조 필요]
+- Adam Makos, *Devotion: An Epic Story of Heroism, Friendship, and Sacrifice*, Ballantine Books, 2015 (ISBN 978-0-8041-7658-3; 허드너 인터뷰 등을 바탕으로 한 논픽션 — 서지는 출판사·Publishers Weekly 자료로 확인, 본문은 열람하지 못해 이 자료에서 직접 인용하지 않음)
+- 국가보훈부, "이달의 6·25전쟁영웅 선정현황(~2025년)"(첨부 HWPX 원문, 2026-12-01 열람): https://www.mpva.go.kr/mpva/selectBbsNttView.do?key=227&bbsNo=83&nttNo=266597
 - 이미지: research/images/hudner-and-brown/manifest.json
 
 ※ 작성 기준일 2026-11-26. 미 해군 원문 페이지 직접 열람이 막혀 검색 요약과 공적서 인용문으로 교차 확인했다.
+
+> 검증 메모(2026-12-01): 미확인 표시 3건을 처리했다. 확정 1(이달의 6·25전쟁영웅 미선정 확인), 정정 1(『Devotion』 서지·성격 — '공식 전기' 표현 정정), 범위 1(브라운의 마지막 말 표현 차이), 확인 불가 0, 삭제 0. 상세 기록: research/verification/heroes-w04-hudner-and-brown.md
 
 ## 해시태그
 #전쟁영웅 #유엔군 #6·25전쟁 #해군 #전우애 #용기 #희생정신 #연합작전 #장진호전투 #허드너 #제시브라운

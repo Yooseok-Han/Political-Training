@@ -12,7 +12,7 @@ living: false
 related_battles: []
 honors: ["미 해군십자훈장(1950-11-02~03 수동 전투)", "은성훈장(1950-12 폭스 고지 구출)", "퍼플하트 2회", "해군·해병대 표창(V)"]
 coords: [40.44, 127.17]
-coords_source: "함경남도 장진호 남서쪽 덕동 고개(폭스 고지) 일대 지도상 근사값 [확인 필요: 정확한 좌표 대조]"
+coords_source: "함경남도 장진호 남서쪽 덕동 고개(폭스 고지) 일대 지도상 근사값 [확인 필요: 덕동 고개 공식 좌표 미확인 — 영문 위키 장진호 전투 좌표(하갈우리 일대 40.37, 127.26)와 유담리~하갈우리 도로 사이라는 위치로만 대략 대조]"
 timeline:
   - {date: "1926-01-21", event: "미국 샌프란시스코의 중국계 이민 가정에서 장남으로 태어나 새크라멘토에서 성장"}
   - {date: "1944", event: "광산공학 전공 대학생으로 18세에 해병대 입대, 일본어 교관으로 근무"}
@@ -64,16 +64,16 @@ keywords: ["커트 리", "커트 추엔 리", "추엔 리", "Kurt Lee", "Chew-Ee
 - **조 오언 등 소대원**: 리가 명예훈장을 받았어야 한다고 증언했다.
 
 ## 남긴 말 (출처 있는 어록만)
-- 참전 동기: 중국계에 대한 "약하고, 순하고, 비굴하다는 생각을 깨고 싶었다(wanted to dispel the notion about the Chinese being weak, meek, and obsequious)" — 영문 위키백과가 인용한 본인 회고(단서, [원문 대조 필요]).
+- 참전 동기: 중국계에 대한 "약하고, 순하고, 비굴하다는 생각을 깨고 싶었다" — 2010년 『로스앤젤레스 타임스』 인터뷰(토니 페리 기자, 2010-05-31)에서 한 말. 영문 표현은 영문 위키백과가 "weak, meek, and obsequious", 이 인터뷰를 재인용한 보도(검색 발췌)가 "meek, bland and obsequious"로 적어 조금씩 다르다.
 - 비판에 대한 답: 자신의 공격적인 태도는 "무지를 깨기 위한 교육 도구"라고 했다(같은 자료).
 
 ## 훈장과 추서
 - 해군십자훈장(미 해군·해병대 두 번째 무공훈장, 1950년 11월 2~3일 공적), 은성훈장(폭스 고지 구출), 퍼플하트, 해군·해병대 표창(V).
 - 동료들은 그가 명예훈장을 받아야 했다고 증언했으나, 추천을 올릴 중대장이 곧 전사해 이루어지지 않았다고 한다(스미스소니언 채널 다큐 관련 보도 — 단서).
-- 국가보훈부 '이달의 6·25전쟁영웅' 선정 여부는 확인하지 못했다[확인 필요].
+- 국가보훈부 '이달의 6·25전쟁영웅'에는 선정되지 않았다(2011년~2025년 선정현황 원문과 2026년 1~11월 게시 목록 대조, 2026-12-01 기준).
 
 ## 기억과 기념 (묘역·기념관·동상·함정명·부대명·기념일·유해발굴 등)
-- 알링턴 국립묘지 안장(2014)[확인 필요].
+- 알링턴 국립묘지 안장(2014). 2014년 3월 3일 별세 뒤 같은 해 9월 알링턴 국립묘지에서 워싱턴 해병대 병영 의장대가 참여한 장례가 치러졌다(미 해병대 공식 사진 설명 '140930-M-NN141-149' — 검색 발췌, 알링턴 묘지 안장자 검색(ANC Explorer) 인용 영문 위키).
 - 2000년 캘리포니아 군사박물관이 리 삼형제의 공적을 전시했다.
 - 2015년 캠프 펜들턴은 아시아·태평양계 문화유산의 달에 그를 '해병대의 영웅'으로 기렸다(캠프 펜들턴 보도자료).
 - 다큐멘터리 '흔치 않은 용기: 장진호 돌파'(스미스소니언 채널, 2010), 미 의회도서관 참전용사 구술 기록.
@@ -140,10 +140,15 @@ keywords: ["커트 리", "커트 추엔 리", "추엔 리", "Kurt Lee", "Chew-Ee
 - 미 의회도서관 참전용사 역사 프로젝트, Kurt Chew-Een Lee 구술 기록: https://www.loc.gov/item/afc2001001.80441/
 - Military Times, "The Marine officer who saved 8,000 lives at the Frozen Chosin"(2024-04-30, 검색 요약): https://www.militarytimes.com/off-duty/military-culture/2024/04/30/the-marine-officer-who-saved-8000-lives-at-the-frozen-chosin/
 - VOA, "Remembering the First Chinese-American Marine"(2014, 검색 요약): https://www.voanews.com/amp/remembering-the-first-chinese-american-marine/1901147.html
+- 미 해병대, 사진 "Marines from Marine Barracks Washington participated in the funeral for Major Kurt Chew-Een Lee … at Arlington National Cemetery"(2014-09-30 — 검색 발췌): https://www.marines.mil/Photos/igphoto/2000946542/
+- Los Angeles Times, Tony Perry, "A tale of Korean War heroism"(2010-05-31 — 참전 동기 발언의 1차 보도, 영문 위키 각주로 확인, 원문 미열람): https://www.latimes.com/archives/la-xpm-2010-may-31-la-et-chosin-20100531-story.html
+- 국가보훈부, "이달의 6·25전쟁영웅 선정현황(~2025년)"(첨부 HWPX 원문): https://www.mpva.go.kr/mpva/selectBbsNttView.do?key=227&bbsNo=83&nttNo=266597
 - 영어 위키백과, "Kurt Chew-Een Lee"(생애, 수동·폭스 고지 경과, 해군십자훈장 공적서, 어록 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/Kurt_Chew-Een_Lee
 - 이미지: research/images/kurt-chew-een-lee/manifest.json
 
 ※ 작성 기준일 2026-11-26. 해군십자훈장 공적서 원문과 미 해병대 공간사(장진호 작전)는 직접 대조하지 못했다.
+
+> 검증 메모(2026-12-01): 미확인 표시 4건을 처리했다. 확정 2(이달의 6·25전쟁영웅 미선정, 알링턴 안장), 정정 0, 범위 1(참전 동기 발언의 영문 표현 차이 — 1차 보도 특정), 확인 불가 1(덕동 고개 정확한 좌표), 삭제 0. 상세 기록: research/verification/heroes-w05-kurt-chew-een-lee.md
 
 ## 해시태그
 #전쟁영웅 #유엔군 #6·25전쟁 #해병대 #리더십 #솔선수범 #용기 #전우애 #고지전 #장진호전투 #커트리

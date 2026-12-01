@@ -10,7 +10,7 @@ born: 1916-04-20
 died: 1951-05-23
 living: false
 related_battles: []
-honors: ["미국 명예훈장(2013-04-11, 수훈십자훈장 격상)", "미국 공로훈장(Legion of Merit, 추서)", "동성훈장(V 무공 표지)", "전쟁포로 훈장", "대한민국 태극무공훈장(2021-07-27)"]
+honors: ["미국 명예훈장(2013-04-11, 수훈십자훈장 격상)", "미국 공로훈장(Legion of Merit, 추서)", "동성훈장(V 무공 표지)", "전쟁포로 훈장", "대한민국 태극무공훈장(2021-07-27)", "국가보훈처 2023년 5월 이달의 6·25전쟁영웅"]
 coords: [39.9722, 125.8033]
 coords_source: "평안북도 운산 전투지 — 영문 위키백과 'Battle of Unsan' 좌표(단서). 숨진 곳은 압록강 가 벽동 제5포로수용소."
 timeline:
@@ -65,14 +65,14 @@ keywords: ["에밀 카폰", "카폰 신부", "카폰 군종신부", "Emil Kapaun
 - **동료 포로들**: 개신교·유대교·이슬람교 신자까지 종교와 상관없이 그의 돌봄을 받았다. 이들의 증언이 명예훈장 추서 운동의 바탕이 되었다.
 
 ## 남긴 말 (출처 있는 어록만)
-- 수용소 '병원'으로 끌려가며 동료들에게 슬퍼하지 말라고, "늘 가고 싶던 곳으로 간다, 그곳에 가면 여러분을 위해 기도하겠다"는 취지로 말했다고 **전해진다**(동료 포로 증언, 미 국방부 매체 DVIDS 'Beacon of Hope' 기사 — 검색 요약 [원문 대조 필요]).
+- 수용소 '병원'으로 끌려가며 동료들에게 슬퍼하지 말라고, "늘 가고 싶던 곳으로 간다, 그곳에 가면 여러분을 위해 기도하겠다"는 취지로 말했다고 **전해진다**. 함께 갇혀 있던 마이크 다우(Mike Dowe)가 전한 마지막 말로, 영문으로는 "I'm going where I always wanted to go. And when I get there, I'll be saying a prayer for all of you."로 널리 인용된다(동료 포로 증언 — 미 국방부 매체 DVIDS 'Beacon of Hope' 2021-10-01, 가톨릭 매체 NC Register·EWTN 보도, 검색 발췌. 표현은 보도마다 조금씩 다르다).
 - 그 밖의 직접 어록은 1차 출처로 확인하지 못했다.
 
 ## 훈장과 추서
 - 미국 명예훈장: 1951년 수여한 수훈십자훈장을 2013년 4월 11일 격상. 오바마 대통령이 조카에게 전달(미 육군 누리집 공적서 — 검색 요약 확인).
 - 공로훈장(Legion of Merit, 포로 기간 공적, 추서), 동성훈장(V), 전쟁포로 훈장.
 - 대한민국 태극무공훈장: 2021년 7월 27일 유엔군 참전의 날 행사에서 조카 레이먼드 카폰이 대리 수령(자유아시아방송 2021-07-26 보도 등).
-- 국가보훈부 '이달의 6·25전쟁영웅' 선정 여부는 확인하지 못했다[확인 필요].
+- 국가보훈처 '2023년 5월의 6·25전쟁영웅'(공적자료 원문: 포로수용소에서 "적군과 아군 할 것 없이" 부상자를 간호, 상훈 Medal of Honor 2013.4.11.·태극무공훈장 2021.7.27.).
 
 ## 기억과 기념 (묘역·기념관·동상·함정명·부대명·기념일·유해발굴 등)
 - **유해 귀환**: 1954년 북한이 돌려보낸 신원 미상 유해와 함께 하와이 국립태평양기념묘지에 묻혀 있다가, 2021년 3월 DNA 분석으로 신원이 확인되었다. 2021년 9월 22일 하와이 한·미 유해 상호 인수식에서 봉송된 유해 가운데 하나였고, 같은 달 고향 위치토 대성당에 안장되었다(자유아시아방송 2021-09 보도).
@@ -140,7 +140,8 @@ keywords: ["에밀 카폰", "카폰 신부", "카폰 군종신부", "Emil Kapaun
 ## 출처
 - 미 육군, "Medal of Honor Citation for Chaplain (Capt.) Emil J. Kapaun"(2013 — 직접 열람이 막혀 검색 요약으로 확인, 공적서 전문은 영문 위키 인용문으로 대조): https://www.army.mil/article/100859
 - 미 육군, "Medal of Honor Narrative: Chaplain (Capt.) Emil J. Kapaun"(검색 요약): https://www.army.mil/article/100778
-- 미 국방부 매체 DVIDS, "Beacon of Hope: US Soldier deploys, returns home... 71 years later"(마지막 말 관련 — 검색 요약): https://www.dvidshub.net/news/406574/beacon-hope-us-soldier-deploys-returns-home-71-years-later
+- 국가보훈처, "2023년 5월의 6·25전쟁영웅 에밀 조세프 카폰 미국 군종 신부 공적자료"(첨부 HWP 원문, 2026-12-01 열람): https://www.mpva.go.kr/mpva/selectBbsNttView.do?key=227&bbsNo=83&nttNo=248607
+- 미 국방부 매체 DVIDS, "Beacon of Hope: US Soldier deploys, returns home... 71 years later"(2021-10-01, 제1기병사단 캐럴린 하트 하사 — 동료 포로 다우의 증언, 검색 발췌): https://www.dvidshub.net/news/406574/beacon-hope-us-soldier-deploys-returns-home-71-years-later
 - 자유아시아방송(RFA), "'한국전 예수' 카폰 신부, 한국 태극무공훈장 추서"(2021-07-26): https://rfa.org/korean/in_focus/ne-jd-07262021082015.html
 - 자유아시아방송, "6.25 종군 카폰 신부, 고향서 영원한 안식"(2021-09-29, 하와이 한·미 유해 상호 인수식): https://rfa.org/korean/news_indepth/koreanwar-09292021213439.html
 - 자유아시아방송, "'한국전 예수' 카폰 미 군종 신부 '가경자' 선포"(2025-02-26): https://rfa.org/korean/in_focus/human_rights_defector/pope-declares-korean-war-kapaun-venerable-02262025140147.html
@@ -148,6 +149,8 @@ keywords: ["에밀 카폰", "카폰 신부", "카폰 군종신부", "Emil Kapaun
 - 이미지: research/images/emil-kapaun/manifest.json
 
 ※ 작성 기준일 2026-11-26. 미 육군 원문 페이지 직접 열람이 막혀 검색 요약과 공적서 인용문으로 교차 확인했다.
+
+> 검증 메모(2026-12-01): 미확인 표시 2건을 처리했다. 확정 1(마지막 말 — 동료 포로 증언 출처), 정정 1(이달의 6·25전쟁영웅 2023년 5월 선정 확인), 범위 0, 확인 불가 0, 삭제 0. 상세 기록: research/verification/heroes-w03-emil-kapaun.md
 
 ## 해시태그
 #전쟁영웅 #유엔군 #6·25전쟁 #육군 #희생정신 #전우애 #인내 #책임감 #호국영웅 #카폰신부 #군종 #전쟁포로
