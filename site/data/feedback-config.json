@@ -2,12 +2,12 @@
   "_comment": "좋아요·1:1 문의 저장 서비스 설정. 사용법: docs/FIREBASE_SETUP.md. 아래 firebase 값은 웹 앱 설정(공개돼도 되는 값)이다. 비워 두면 좋아요는 이 브라우저 안에서만 동작하고, 문의는 inquiryFallback 안내로 대신한다.",
   "provider": "firebase",
   "firebase": {
-    "apiKey": "",
-    "authDomain": "",
-    "projectId": "",
-    "storageBucket": "",
-    "messagingSenderId": "",
-    "appId": ""
+    "apiKey": "AIzaSyBdwE7gBpYPGer9DPCnNkJm-TZvYMor_UE",
+    "authDomain": "political-training.firebaseapp.com",
+    "projectId": "political-training",
+    "storageBucket": "political-training.firebasestorage.app",
+    "messagingSenderId": "264161823183",
+    "appId": "1:264161823183:web:a1549da64ff16d1242eaba"
   },
   "sdkVersion": "10.14.1",
   "inquiryFallback": {
