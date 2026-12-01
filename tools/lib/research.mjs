@@ -369,52 +369,62 @@ export function stripInstructor(src) {
 const TRACE_WORDS = /확인\s*필요|대조\s*필요|원문\s*대조|미열람|미확인|미대조|검증\s*필요|검색\s*(?:요약|결과|발췌)|(?:^|[\s,·—–(])단서(?:$|[\s,·)])/;
 const TRACE_BRACKET = /\s*\[[^\[\]]*(?:확인\s*필요|대조\s*필요|원문\s*대조|미열람|미확인|미대조|검증\s*필요)[^\[\]]*\](?!\()/g;
 // 어디에 있든 출처로 보는 괄호(출처 이름이 분명한 말)
-const CITE_STRONG = /백과|위키|wiki|브리핑|보도|신문|국방일보|연합뉴스|공훈록|공훈전자사료관|홈페이지|재인용|요약|발췌|기사(?![가-힣])|Encyclopedia|Britannica|\.org\b|\.com\b|\.kr\b|https?:|Herodotus\s+\d|Livius/i;
+const CITE_STRONG = /백과|위키|wiki|브리핑|보도|신문|국방일보|연합뉴스|공훈록|공훈전자사료관|홈페이지|누리집|사이트|열람|서지|참고문헌|첨부|재인용|인용|요약|발췌|기사(?![가-힣])|Encyclopedia|Britannica|\.org\b|\.com\b|\.kr\b|https?:|Herodotus\s+\d|Livius/i;
 // 문장 끝에 올 때만 출처로 보는 괄호(기관 이름 + 연도·보도자료 등): "(국가보훈부)", "(해군, 백과사전)", "(국가보훈부 선정현황)"
 const ORG = '(?:국가보훈부|국가보훈처|보훈처|국방부|해군|육군|공군|해병대|합참|합동참모본부|특전사|전쟁기념관|국사편찬위원회|군사편찬연구소|국방부 군사편찬연구소|국가기록원|국립서울현충원|국립대전현충원|현충원|경찰청|해양경찰청|감사원|합조단|행정안전부|문화재청|국가유산청|독립기념관|국립중앙박물관|국가보훈부 선정현황|해군본부|육군본부|공군본부|해병대사령부|미 국방부|미 육군|미 해군|미 공군|IWM|CWGC|NARA|US Army|US Navy|DVIDS|Medal of Honor citation)';
-const CITE_ORG = new RegExp('^\\s*' + ORG + '(?:\\s*(?:선정현황|공식\\s*(?:자료|발표|사이트)?|발표|자료|보도자료|기록|공적\\s*자료|공적조서|누리집|제공|\\d{4}(?:[-.]\\d{1,2}(?:[-.]\\d{1,2})?)?|등))*(?:\\s*[,，·/]\\s*' + ORG + '(?:\\s*(?:선정현황|공식\\s*자료|발표|자료|보도자료|\\d{4}(?:[-.]\\d{1,2}(?:[-.]\\d{1,2})?)?|등))*)*\\s*$');
+const ORG_RE = new RegExp('^\\s*' + ORG + '(.*)$');
+/** 기관 이름으로 시작하는 출처 표기: "(국가보훈부)", "(국가보훈부, 2023)", "(국가보훈부 '히어로드' 춘천전투)". "(해군 제2함대)"처럼 설명이면 아니다 */
+function orgCite(t) {
+  const m = ORG_RE.exec(t);
+  if (!m) return false;
+  const rest = m[1].trim();
+  if (!rest) return true;
+  return rest.length <= 60 && /['‘’"“”「」『』]|\d{4}|자료|발표|페이지|공식|선정|공적|기록|제공|안내문|등$/.test(rest);
+}
 /** 괄호 안 글이 검증 흔적·출처 표기인가(atEnd: 문장·칸 끝에 붙은 괄호인가) */
 export function isTraceParen(inner, atEnd) {
   const t = String(inner).trim();
   if (!t) return true;
   if (/^(?:현|지금의|오늘날의|당시)\s/.test(t)) return false;           // "(현 국가보훈부)" 같은 이름 풀이는 남긴다
   if (TRACE_WORDS.test(t) || CITE_STRONG.test(t)) return true;
-  return !!atEnd && CITE_ORG.test(t);
+  return !!atEnd && orgCite(t);
 }
 /** 글 하나에서 검증 흔적을 지운다(문장은 그대로 둔다). cites: false면 출처 괄호는 남긴다('출처' 장) */
 export function stripTraces(s, opts = {}) {
   const cites = opts.cites !== false;
   let t = String(s == null ? '' : s).replace(/`(\[[^\]`]*\])`/g, '$1');
   t = t.replace(TRACE_BRACKET, ' ');   // 빈칸으로("출생지는 [확인 필요]이다" → "출생지는 이다": 깨진 문장으로 알아보게)
-  // 괄호: 안쪽부터(중첩 괄호 대비 몇 번 되풀이)
-  for (let k = 0; k < 3; k++) {
-    const before = t;
-    t = t.replace(/\s*\(([^()]*)\)/g, (m, inner, at, all) => {
-      const after = all.slice(at + m.length);
-      const atEnd = /^\s*(?:$|[.。!?,，;；:/|]|[—–]\s)/.test(after);
-      if (TRACE_WORDS.test(inner)) return '';
-      if (!cites) return m;
-      return isTraceParen(inner, atEnd) ? '' : m;
-    });
-    if (t === before) break;
-  }
-  return t.replace(/\(\s*\)/g, '').replace(/\s+([.,。!?;:])/g, '$1').replace(/([.。])\s*\1+/g, '$1').replace(/\s{2,}/g, ' ').trim();
+  const paren = (re) => (m, inner, at, all) => {
+    const after = all.slice(at + m.length);
+    const atEnd = /^\s*(?:$|[.。!?,，;；:/|]|[—–]\s)/.test(after);
+    if (TRACE_WORDS.test(inner)) return '';
+    if (!cites) return m;
+    return isTraceParen(inner, atEnd) ? '' : m;
+  };
+  // 괄호: 안쪽부터(몇 번 되풀이), 그다음 한 겹 중첩 괄호 전체("(…(영국 27·스페인 15)…; 검색 결과 발췌)")
+  for (let k = 0; k < 3; k++) { const before = t; t = t.replace(/\s*\(([^()]*)\)/g, paren()); if (t === before) break; }
+  t = t.replace(/\s*\(((?:[^()]|\([^()]*\))*)\)/g, paren());
+  // 출처 장: 괄호 밖 검증 메모 조각(" — 검색 요약으로만 확인", "; 원문 미대조")도 뗀다(따옴표 속 기사 제목은 그대로)
+  if (!cites) t = t.replace(/\s*(?:[—–]|;)\s*[^—–;「」『』“”"]*?(?:검색\s*(?:요약|결과|발췌)|확인\s*필요|원문\s*미?대조|대조\s*필요|미열람|미대조|열람\s*불가)[^—–;「」『』“”"]*/g, '');
+  return t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\(\s*\)/g, '').replace(/\s+([.,。!?;:])/g, '$1').replace(/([.。])\s*\1+/g, '$1').replace(/\s{2,}/g, ' ').trim();
 }
 /** 검증 흔적이 있는가 */
 export function hasTrace(s) {
   const norm = (x) => String(x).replace(/\s{2,}/g, ' ').replace(/\s+([.,。!?;:])/g, '$1').trim();
   return norm(stripTraces(s)) !== norm(s);
 }
-/** 따옴표 안은 끊지 않고 문장으로 나눈다 */
+/** 따옴표·괄호 안은 끊지 않고 문장으로 나눈다 */
 export function splitSentencesKo(s) {
-  const out = []; let cur = '', dq = 0;
+  const out = []; let cur = '', dq = 0, depth = 0;
   const chars = [...String(s)];
   for (let i = 0; i < chars.length; i++) {
     const ch = chars[i]; cur += ch;
     if (ch === '"') dq ^= 1;
     if (ch === '“') dq = 1;
     if (ch === '”') dq = 0;
-    if (!dq && /[.?!。]/.test(ch) && (i + 1 >= chars.length || /\s/.test(chars[i + 1])) && /[가-힣A-Za-z0-9)\]"”'’]/.test(chars[i - 1] || '')) { out.push(cur.trim()); cur = ''; }
+    if (/[(\[（]/.test(ch)) depth++;
+    if (/[)\]）]/.test(ch) && depth > 0) depth--;
+    if (!dq && !depth && /[.?!。]/.test(ch) && (i + 1 >= chars.length || /\s/.test(chars[i + 1])) && /[가-힣A-Za-z0-9)\]"”'’]/.test(chars[i - 1] || '')) { out.push(cur.trim()); cur = ''; }
   }
   if (cur.trim()) out.push(cur.trim());
   return out.filter(Boolean);
@@ -442,9 +452,11 @@ export function scrubTraces(s, opts = {}) {
   if (!src.trim()) return { text: src.trim(), dropped: [] };
   const dropped = [];
   const keep = [];
+  const norm = (x) => x.replace(/\s+/g, ' ').replace(/\s+([.,。!?;:])/g, '$1').trim();
   for (const sen of splitSentencesKo(src)) {
     const t = stripTraces(sen, opts);
-    const norm = (x) => x.replace(/\s+/g, ' ').replace(/\s+([.,。!?;:])/g, '$1').trim();
+    // 괄호 밖에도 검증 메모가 든 문장("…로 적는다는 검색 요약이 있어 …")은 통째로 뺀다(출처 장은 조각만 뗐다)
+    if (opts.cites !== false && BARE_TRACE.test(unquoted(t))) { dropped.push(sen); continue; }
     if (norm(t) === norm(sen)) { keep.push(sen); continue; }
     // 물음 문장(퀴즈·토의)은 괄호만 지우고 남긴다
     if (/\?$/.test(t.trim()) && /[가-힣]/.test(t)) { keep.push(t); continue; }
@@ -453,6 +465,9 @@ export function scrubTraces(s, opts = {}) {
   }
   return { text: keep.join(' ').replace(/\s{2,}/g, ' ').trim(), dropped };
 }
+/** 괄호 밖에 남은 검증 메모 말(따옴표 속 인용·기사 제목은 빼고 본다) */
+const BARE_TRACE = /검색\s*(?:요약|결과|발췌)|확인\s*필요|원문\s*미?대조|대조\s*필요|미열람|미대조/;
+const unquoted = (t) => String(t).replace(/「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"/g, ' ');
 
 // ---------------------------------------------------------------- 전쟁영웅(research/heroes/) 도우미
 /** research/heroes/ 의 인물 파일(k01-…, w01-…)만. EXCLUDED.md 같은 검토 메모는 뺀다 */
