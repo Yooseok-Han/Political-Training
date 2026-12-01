@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'static site: install skipped'",
+  "buildCommand": "echo 'static site: build skipped (generated files are committed)'",
+  "outputDirectory": "site"
+}

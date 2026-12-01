@@ -146,6 +146,10 @@ npx serve site        # http://localhost:3000
 - 그림이 있는 장(사진+캡션·사진+본문·위치도·도표)은 [슬라이드 글] 탭의 '그림' 칸에서 이 자료의 그림을 고르거나 캡션·짧은 출처를 고칠 수 있고, 표 장은 '표' 칸(한 줄에 한 행, `|`로 칸 구분)에서 고칩니다. 브라우저에서 PPTX를 내려받을 때 그림도 함께 들어갑니다.
 - 편집기는 원 자료를 `site/research/…`(배포본) → `../research/…`(저장소 루트로 연 경우) 순서로 읽습니다.
 
+## Vercel 배포
+
+저장소 루트의 `vercel.json`이 설치·빌드를 건너뛰고 `site/` 폴더를 그대로 배포하도록 설정한다. Vercel에서 이 저장소를 Import할 때 Root Directory는 비워 두고(저장소 루트), Framework Preset은 Other로 두면 된다. main에 반영될 때마다 자동으로 다시 배포된다. 자료를 고친 뒤에는 `npm run build`로 생성물을 만들어 함께 커밋해야 배포본에 반영된다.
+
 ## GitHub Pages 배포
 
 `site/` 폴더만 배포합니다. 생성물(`site/data/*.json`, `site/research/`, `site/slides/`)도 커밋해야 합니다.
