@@ -1,13 +1,10 @@
 name: Deploy site to GitHub Pages
 
-# main에 push되면 site/ 폴더를 GitHub Pages로 배포한다.
-# 생성물(site/data, site/research, site/img, site/slides)은 저장소에 커밋된 것을 그대로 올린다.
+# 사이트는 Vercel(https://political-training.vercel.app)로 배포한다.
+# GitHub Pages는 꺼져 있으므로 push 때 자동 실행하지 않는다(실패 알림 방지).
+# Pages를 쓰게 되면 Settings → Pages → Source를 GitHub Actions로 켠 뒤
+# Actions 탭에서 이 워크플로를 수동으로 실행(Run workflow)한다.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
