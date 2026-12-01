@@ -385,7 +385,7 @@ export function isTraceParen(inner, atEnd) {
 export function stripTraces(s, opts = {}) {
   const cites = opts.cites !== false;
   let t = String(s == null ? '' : s).replace(/`(\[[^\]`]*\])`/g, '$1');
-  t = t.replace(TRACE_BRACKET, '');
+  t = t.replace(TRACE_BRACKET, ' ');   // 빈칸으로("출생지는 [확인 필요]이다" → "출생지는 이다": 깨진 문장으로 알아보게)
   // 괄호: 안쪽부터(중첩 괄호 대비 몇 번 되풀이)
   for (let k = 0; k < 3; k++) {
     const before = t;
