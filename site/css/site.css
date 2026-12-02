@@ -489,7 +489,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   }
   .badge { border: 1px solid #999; }
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.55; }
-  .site-header, .site-footer, .toc, .actions, .card-actions, .search, .filters, .popular, .no-print, .theme-btn, .like-note, .quiz button, dialog { display: none !important; }
+  .site-header, .site-footer, .toc, .actions, .card-actions, .search, .filters, .popular, .no-print, .theme-btn, .like-note, .quiz button, dialog, .instructor-detail:not([open]) { display: none !important; }
   .container { max-width: none; padding: 0; }
   .detail-layout { display: block; margin: 0; }
   .flow-sec { margin-top: 18pt; break-inside: auto; }
