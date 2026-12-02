@@ -52,7 +52,7 @@ keywords: ["아비그도르 카할라니", "카할라니", "Avigdor Kahalani", "
 1. **기습(1973년 10월 6일 14시)**: 시리아 항공기 공습과 50분간의 포격 뒤 시리아 3개 보병사단이 정전선(퍼플 라인)을 넘었다. 카할라니의 대대는 북부 헤르모니트~부스터 능선 사이를 맡았다.
 2. **밤의 전차전(10월 6~8일)**: 시리아 기갑부대가 밤마다 공격해 왔다. 이스라엘 전차병들은 대전차호를 메우러 오는 공병 차량을 먼저 쏘며 버텼다. 계곡에는 부서진 시리아 전차가 쌓였고, 뒷날 이곳은 '눈물의 계곡'으로 불렸다.
 3. **최대 고비(10월 9일)**: 시리아 공화국수비대 기갑여단이 새로 투입되었다. 포격 속에 제7기갑여단 전차들이 탱크 램프에서 물러났고, 남은 전차는 7대, 일부는 포탄이 한두 발뿐이었다(전투 자료).
-4. **"다시 올라간다"**: 카할라니는 무전으로 흩어진 전차들을 불러 모아 다시 램프로 올라가 쏘게 했다. 물러서려는 전차장들에게 그는 "여기 겁쟁이가 있나?"라고 다그쳤다고 회고했다(Ynetnews 인터뷰 제목 — 전투 자료 출처, [원문 대조 필요]).
+4. **"다시 올라간다"**: 카할라니는 무전으로 흩어진 전차들을 불러 모아 다시 램프로 올라가 쏘게 했다. 물러서려는 전차장들에게 그는 "여기 겁쟁이가 있나?"라고 다그치고, 함께할 사람은 따라오라고 했다고 회고했다(Ynetnews 인터뷰 "'Do I see cowards here?': Yom Kippur War hero recounts surmounting overwhelming odds" — 검색 발췌). 다큐멘터리 '오즈 77'을 옮긴 기사(Hidabroot)는 "우리 대대에 겁쟁이가 보이는가?"로 적어 표현이 조금 다르다.
 5. **증원과 반전**: 요시 벤하난 중령이 수리한 전차와 남은 승무원으로 만든 임시 부대 13대, 무너진 바라크 여단의 남은 전차 11대가 합류했다. 그때 시리아군 행렬이 돌아서기 시작했다.
 6. **결과**: 시리아군은 퇴각했고 10월 10일 정전선 밖으로 밀려났다. 사단장 에이탄은 무전으로 "너희가 이스라엘 국민을 구했다"고 했고, 여단장 벤갈은 카할라니에게 "당신이 이스라엘 국민의 진정한 구원자"라고 말했다고 전한다(전투 자료). 카할라니는 이스라엘 최고 무공훈장인 용맹훈장을 받았다.
 
@@ -64,7 +64,7 @@ keywords: ["아비그도르 카할라니", "카할라니", "Avigdor Kahalani", "
 - **라파엘 에이탄 사단장**: "30분만 더 버티라"며 증원을 보냈다.
 
 ## 남긴 말 (출처 있는 어록만)
-- "여기 겁쟁이가 있나?(Do I see cowards here?)" — 10월 9일 물러서려던 전차장들에게 한 말로 본인이 회고(Ynetnews 인터뷰 제목, 전투 자료 출처 [원문 대조 필요]).
+- "여기 겁쟁이가 있나?(Do I see cowards here?)" — 10월 9일 물러서려던 전차장들에게 한 말로 본인이 회고(Ynetnews 인터뷰 제목·본문 — 검색 발췌, research/battles/53-golan-heights-1973.md 출처와 같음). 다른 기사에는 "우리 대대에 겁쟁이가 보이는가?"로 실려 표현이 조금씩 다르다.
 - 회고록 제목: 『용기의 고지(The Heights of Courage: A Tank Leader's War on the Golan)』(1975).
 
 ## 훈장과 추서
@@ -72,9 +72,9 @@ keywords: ["아비그도르 카할라니", "카할라니", "Avigdor Kahalani", "
 - 수훈장(Medal of Distinguished Service): 1967년 6일 전쟁 공적.
 
 ## 기억과 기념 (묘역·기념관·동상·함정명·부대명·기념일·유해발굴 등)
-- 골란고원 '눈물의 계곡' 오즈 77 기념지(제7기갑여단 기념비)[확인 필요].
+- 골란고원 '눈물의 계곡' 오즈 77 기념비: 헤르모니트 화산 기슭, 계곡이 내려다보이는 곳(엘롬 키부츠 인근)에 제77전차대대 전사자를 기리는 기념비와 전차 포탑 조형물이 있다. '오즈(용기)'의 히브리 글자 수값이 77이어서 붙은 이름이다(research/battles/53-golan-heights-1973.md — 골란 관광 안내 'The Oz 77 Memorial in the Valley of Tears', 미 육군 『Armor』 2019년 가을호).
 - 2023년 건국 75주년 헤르츨산 성화 점화자로 선정되었다.
-- 제7기갑여단과 '눈물의 계곡' 전투는 이스라엘군 기갑병과 교육의 대표 사례로 쓰인다[확인 필요].
+- '눈물의 계곡' 전투는 외국 군 교육에서도 소부대 리더십 사례로 다뤄진다. 미 육군 기갑 전문지 『Armor』는 2019년 가을호에 '전투 분석: 오즈 77의 영웅담(Battle Analysis: The Saga of OZ 77)'을 실었고, 미 육군 지휘참모대학 논문(McCulloch)은 골란고원 이스라엘군 소부대 지휘의 결정성을 분석했다(DTIC — 검색 발췌). 이스라엘군 기갑병과 교육과정에서 쓰이는지는 공식 자료로 확인하지 못해 단정하지 않는다.
 
 ## 리더십·정신 분석 (무엇이 그를 움직였나, 3~5개)
 1. **위기에 앞으로**: 모두가 물러설 때 다시 고지로 올라갔다. 지휘관의 한마디와 행동이 부대의 방향을 바꿨다.
@@ -138,11 +138,14 @@ keywords: ["아비그도르 카할라니", "카할라니", "Avigdor Kahalani", "
 - Ynetnews, "'Do I see cowards here?': Yom Kippur War hero recounts…"(카할라니 인터뷰 — 전투 자료 재인용): https://ynetnews.com/magazine/article/s10gftit3
 - The Times of Israel 블로그, "Oz 77: Honouring Kahalani fifty years after the Yom Kippur War"(전투 자료 재인용): https://blogs.timesofisrael.com/oz-77-honouring-kahalani-fifty-years-after-the-yom-kippur-war/
 - 영어 위키백과, "Avigdor Kahalani"(생애·군 경력·공직 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/Avigdor_Kahalani
-- 이스라엘 국회(크네세트) 의원 소개 페이지(위키 외부 링크 — 직접 열람 불가) [원문 대조 필요]
-- Avigdor Kahalani, *The Heights of Courage: A Tank Leader's War on the Golan*, 1975(영문판 1984) [원문 대조 필요]
+- 이스라엘민주주의연구소(IDI), '제3의 길(Third Way)' 정당 소개(1996년 창당, 그해 선거 4석, 카할라니 국내치안장관 — 검색 발췌; 크네세트 의원 소개 페이지는 찾지 못해 대신 씀): https://en.idi.org.il/israeli-elections-and-parties/parties/third-way
+- 미 육군 『Armor』 2019년 가을호, "Battle Analysis: The Saga of OZ 77"(전투 자료 재인용): https://www.benning.army.mil/armor/earmor/content/issues/2019/Fall/4Kichen19.pdf
+- Avigdor Kahalani, *The Heights of Courage: A Tank Leader's War on the Golan*, 1975(영문판 1984) [확인 필요: 서적 원문 미열람(세션에서 열람 가능한 전자본 없음) — research/battles/53-golan-heights-1973.md 와 같은 처리. 이 문서의 카할라니 관련 서술은 Ynetnews 인터뷰·영문 위키·『Armor』로만 대조함]
 - 이미지: research/images/avigdor-kahalani/manifest.json (전투 자료 golan-heights-1973의 이미지를 함께 씀. 본인 사진은 이스라엘군 기관지 '바마하네'가 공개 라이선스로 배포한 1973년 사진)
 
 ※ 작성 기준일 2026-11-27. 생존 인물이므로 공개된 군 공적만 다루고, 정치 활동은 경력 사실 외에 다루지 않았다. 이스라엘군 공식 기록 원문은 직접 대조하지 못했다.
+
+> 검증 메모(2026-12-02): 미확인 표시 6건을 처리했다. 확정 1(오즈 77 기념비 — 전투 자료와 일치), 정정 2(교육 사례 서술을 확인된 범위로 고침, 크네세트 페이지 대신 IDI 자료로 출처 교체), 범위 2("겁쟁이" 발언 2곳 — 표현 차이), 확인 불가 1(회고록 원문), 삭제 0. 논란 언급과 생존 인물 관련 원칙(공개된 군 공적만 다룸)은 그대로 유지했다. 상세 기록: research/verification/heroes-w15-avigdor-kahalani.md
 
 ## 해시태그
 #전쟁영웅 #냉전 #육군 #방어전 #수적열세극복 #필사즉생 #리더십 #기습 #준비태세 #카할라니 #눈물의계곡

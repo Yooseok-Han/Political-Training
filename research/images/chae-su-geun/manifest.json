@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "예천 회룡포를 휘감아 흐르는 내성천",
+    "description": "경북 예천군 회룡포를 감싸 흐르는 내성천. 2023년 7월 채수근 상병이 실종자를 수색하다 순직한 곳은 같은 내성천의 보문교 일대(상류 쪽)로, 이 사진은 사고 현장이 아니라 하천 환경을 보여 주는 참고 사진이다(평상시 모습, 촬영일 미상).",
+    "date": "미상",
+    "author": "ko.wikipedia 사용자 Salamander03의 아버지(Salamander03's father)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hoeryongpo.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "국립대전현충원",
+    "description": "채수근 상병이 2023년 7월 22일 안장된 국립대전현충원 전경(2006년 촬영). 묘역 자체를 찍은 사진은 아니다.",
+    "date": "2006-05-22",
+    "author": "dokaspar (Panoramio)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery_-_panoramio_-_dokaspar.jpg",
+    "kind": "memorial"
+  }
+]

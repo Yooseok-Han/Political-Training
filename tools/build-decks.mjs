@@ -712,7 +712,8 @@ function finalizeDeck(slides, meta, step) {
   });
   return {
     deck: {
-      id: meta.fm.id, source: meta.rel, kind: meta.kind, scope: meta.scope || '', title: meta.title, subtitle: meta.subtitle, tags: meta.tags, branch: meta.branch,
+      // 제목·부제(표지에 그려진다)도 검증 흔적을 뗀다: "기원전 480년 9월 [확인 필요: …]" → "기원전 480년 9월"
+      id: meta.fm.id, source: meta.rel, kind: meta.kind, scope: meta.scope || '', title: stripTraces(meta.title), subtitle: stripTraces(meta.subtitle || ''), tags: meta.tags, branch: meta.branch,
       ...(meta.living ? { living: true } : {}),
       version: 1, generatedAt: new Date().toISOString(),
       deckPrompts: PRESETS.deckPrompts.map((p) => ({ ...p })),
