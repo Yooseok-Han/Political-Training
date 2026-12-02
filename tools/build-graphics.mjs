@@ -27,7 +27,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
-import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs, isExcluded, isHeroFile, heroPlace, shortPlaceLabel } from './lib/research.mjs';
+import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs, isExcluded, isHeroFile, heroPlace, shortPlaceLabel, stripTraces } from './lib/research.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -236,8 +236,9 @@ function timelineSvg({ items, accent, note }) {
   const CITE = /\s*\([^()]*(?:백과|사전|실록|일기|논문|자료|기사|「|『|'|항목|기준|따름|참고|재인용|출처)[^()]*\)/g;
   const blocks = list.map((it, i) => {
     const w = slot;
-    const whenL = wrap(clean(it.when), whenSize, w, 2);
-    const whatL = wrap(clean(it.what).replace(CITE, '').trim(), whatSize, w, 4);
+    // 연표 그림은 슬라이드에 그대로 보이므로 검증 흔적([확인 필요]·(단서)·출처 괄호)을 뗀다
+    const whenL = wrap(stripTraces(clean(it.when)), whenSize, w, 2);
+    const whatL = wrap(stripTraces(clean(it.what)).replace(CITE, '').trim(), whatSize, w, 4);
     return { up: i % 2 === 0, whenL, whatL, h: whenL.length * whenSize * 1.25 + 8 + whatL.length * whatSize * 1.3 };
   });
   const maxUp = Math.max(0, ...blocks.filter((b) => b.up).map((b) => b.h));
