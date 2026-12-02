@@ -12,7 +12,7 @@ living: false
 related_battles: []
 honors: ["해군·해병대 훈장(Navy and Marine Corps Medal, 1966-03-23 공적 — 비전투 인명 구조 최고 훈장)", "국방장관 공공봉사 공로상(2000-10)", "함정명: 화물 보급함 USNS Carl Brashear(T-AKE-7)"]
 coords: [37.25, -1.80]
-coords_source: "스페인 알메리아주 팔로마레스 앞바다(1966년 수소폭탄 인양 해역) 지도상 근사값 [확인 필요]"
+coords_source: "스페인 알메리아주 팔로마레스 — 영문 위키 '1966 Palomares B-52 crash' 사고 지점 좌표(37.249, -1.797)를 쓴 근사값. 수소폭탄은 이 앞바다 수심 약 780~910m(자료마다 다름 — 브루킹스 869m, 우즈홀 해양연구소 약 910m)에서 인양되었고 정확한 인양 지점 좌표는 공개 자료에서 찾지 못함"
 timeline:
   - {date: "1931-01-19", event: "미국 켄터키주 토니빌의 소작농 가정에서 16남매 중 여섯째로 태어남"}
   - {date: "1948-02-25", event: "해군 입대(트루먼 대통령의 군 인종 통합 명령 넉 달 전)"}
@@ -66,7 +66,7 @@ keywords: ["칼 브래셔", "Carl Brashear", "해군 잠수사", "마스터 다�
 - **하버 클리어런스 2부대·잠수학교**: 그의 복귀 훈련을 지원한 부대.
 
 ## 남긴 말 (출처 있는 어록만)
-- "It's not a sin to get knocked down; it's a sin to stay down."(넘어지는 것은 죄가 아니다. 넘어진 채 일어나지 않는 것이 죄다) — 그의 좌우명으로 영문 위키백과 인용(단서, [원문 대조 필요]).
+- "It's not a sin to get knocked down; it's a sin to stay down."(넘어지는 것은 죄가 아니다. 넘어진 채 일어나지 않는 것이 죄다) — 그가 늘 하던 말로 아들 필립 브래셔(미 육군 준위) 등이 전한다(미 해군 'A Legacy of Honor', DVIDS 기사 제목 'It's not a sin to get knocked down; it's a sin to stay down' — 검색 발췌, 영문 위키백과). 처음 말한 문헌·녹취는 특정하지 못했다.
 - "I ain't going to let nobody steal my dream."(아무도 내 꿈을 훔쳐 가게 두지 않겠다) — 같은 자료.
 
 ## 훈장과 추서
@@ -142,12 +142,16 @@ keywords: ["칼 브래셔", "Carl Brashear", "해군 잠수사", "마스터 다�
 - 미 해군 역사유산사령부(NHHC), "Carl Brashear"(선구자 인물 소개 — 1968년 재자격, 1979년 전역; 직접 열람 불가, 검색 요약): https://history.navy.mil/browse-by-topic/people/trailblazers/Carl-Brashear.html
 - 미 해군 역사유산사령부 온라인 도서관, 『Diving in the U.S. Navy: A Brief History』 "Master Chief Boatswain's Mate Carl Maxie Brashear"(검색 요약): https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/d/diving-in-the-u-s-navy-a-brief-history/master-chief-boatswains-mate-car-maxie-brashear.html
 - 미 해군 국립잠수박물관(Naval Undersea Museum), "Catastrophe Strikes (1966–1968)"(검색 요약): https://navalunderseamuseum.org/brashear-injury
-- 미 해군연구소(USNI), Paul Stillwell, *The Reminiscences of Master Chief Boatswain's Mate Carl Brashear*(구술 회고록, 1998) [원문 대조 필요]: https://www.usni.org/heritage/brashear
+- 미 해군연구소(USNI), Paul Stillwell, *The Reminiscences of Master Chief Boatswain's Mate Carl Brashear*(구술 회고록, Annapolis, 1998 — 1989~1990년 두 차례 인터뷰. 서지는 미 해군부 도서관 목록·USNI 소개로 확인, 녹취 본문은 열람하지 못해 이 자료에서 직접 인용하지 않음): https://www.usni.org/heritage/brashear
+- 미 해군, "A Legacy of Honor"(아들 필립 브래셔가 전한 좌우명 — 검색 발췌): https://www.navy.mil/Press-Office/News-Stories/Article/3151707/a-legacy-of-honor/
+- 브루킹스연구소, "The Palomares Broken Arrow, January 1966"(수심 869m 인양 — 검색 발췌): https://www.brookings.edu/the-palomares-broken-arrow-january-1966/
 - 켄터키주 인권위원회 명예의 전당, "Carl Brashear"(검색 결과로 존재 확인): https://kchr.ky.gov/Hall-of-Fame/Pages/Carl-Brashear.aspx
 - 영어 위키백과, "Carl Brashear"(생애, 잠수학교의 차별, 팔로마레스 사고, 해군·해병대 훈장 공적서, 기념 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/Carl_Brashear
 - 이미지: research/images/carl-brashear/manifest.json
 
 ※ 작성 기준일 2026-11-27. 부상 날짜는 공적서 기준 1966년 3월 23일로 썼다(일부 자료는 폭탄 사고일인 1월 17일과 혼동). '흑인 최초 마스터 다이버'에는 이견이 있다.
+
+> 검증 메모(2026-12-02): 미확인 표시 3건을 처리했다. 확정 3(좌표 기준과 인양 수심 범위, 좌우명의 전승 경로, USNI 구술 회고록 서지), 정정 0, 범위 0, 확인 불가 0, 삭제 0. 참고: USNI 구술 회고 소개는 부상일을 3월 25일로 적어 공적서(3월 23일)와 다르다(본문 기준은 그대로 둠). 상세 기록: research/verification/heroes-w18-carl-brashear.md
 
 ## 해시태그
 #전쟁영웅 #냉전 #해군 #인내 #책임감 #전우애 #임무완수 #군인정신 #칼브래셔 #해군잠수사 #재활복귀
