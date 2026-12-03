@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="t d">
+<title id="t">퀴즈 아이콘</title>
+<desc id="d">원 안의 물음표 — 퀴즈 장 구분 아이콘</desc>
+
+<circle cx="540" cy="540" r="390" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M 410 430 C 410 330, 480 280, 545 280 C 625 280, 680 335, 680 410 C 680 500, 545 515, 545 610 L 545 640" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="545" cy="770" r="44" fill="#2A5BA8"/>
+</svg>

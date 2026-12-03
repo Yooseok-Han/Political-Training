@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="t d">
+<title id="t">토의 아이콘</title>
+<desc id="d">주고받는 두 말풍선 — 토의 장 구분 아이콘</desc>
+
+<path d="M 220 140 H 560 A 100 100 0 0 1 660 240 V 360 A 100 100 0 0 1 560 460 H 270 L 120 570 V 240 A 100 100 0 0 1 220 140 Z" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M 520 560 H 860 A 100 100 0 0 1 960 660 V 990 L 810 880 H 520 A 100 100 0 0 1 420 780 V 660 A 100 100 0 0 1 520 560 Z" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="575" cy="720" r="40" fill="#2A5BA8"/><circle cx="690" cy="720" r="40" fill="#2A5BA8"/><circle cx="805" cy="720" r="40" fill="#2A5BA8"/>
+</svg>

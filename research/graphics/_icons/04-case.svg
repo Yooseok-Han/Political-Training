@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="t d">
+<title id="t">사례 토의 아이콘</title>
+<desc id="d">기록판과 말풍선 — 사례 토의 장 구분 아이콘</desc>
+
+<defs><mask id="cut2" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1080"><rect width="1080" height="1080" fill="#fff"/><path d="M 650 560 H 870 A 80 80 0 0 1 950 640 V 920 L 820 820 H 650 A 80 80 0 0 1 570 740 V 640 A 80 80 0 0 1 650 560 Z" fill="#000" stroke="#000" stroke-width="166.4" stroke-linejoin="round"/></mask></defs><g mask="url(#cut2)"><rect x="170" y="190" width="560" height="760" rx="70" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><rect x="330" y="130" width="240" height="120" rx="40" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M 300 420 H 600 M 300 560 H 600 M 300 700 H 440" fill="none" stroke="#2A5BA8" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M 650 560 H 870 A 80 80 0 0 1 950 640 V 920 L 820 820 H 650 A 80 80 0 0 1 570 740 V 640 A 80 80 0 0 1 650 560 Z" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="675" cy="690" r="30" fill="#2A5BA8"/><circle cx="760" cy="690" r="30" fill="#2A5BA8"/><circle cx="845" cy="690" r="30" fill="#2A5BA8"/>
+</svg>

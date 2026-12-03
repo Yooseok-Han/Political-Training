@@ -1,0 +1,36 @@
+[
+  {
+    "file": "01-case-command-succession.png",
+    "source_svg": "01-case-command-succession.svg",
+    "title": "사례 토의 1 — 훈련 중 지휘관 역할자 '전사' 판정",
+    "description": "가상 상황 그림. 진지 훈련 중 지휘관 역할자가 통제관에게 '전사' 판정을 받자 아무도 지휘하지 않아 대원들이 우왕좌왕하는 장면(얼굴 없는 픽토그램 인물). 실제 교전 장면이 아니다.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "illustration",
+    "slot": "case-1",
+    "basis": [
+      "research/heroes/k29-second-yeonpyeong-six-heroes.md '사례 토의' 1"
+    ],
+    "generated": true
+  },
+  {
+    "file": "02-case-holiday-readiness.png",
+    "source_svg": "02-case-holiday-readiness.svg",
+    "title": "사례 토의 2 — 축제·명절 기간의 느슨한 부대 분위기",
+    "description": "가상 상황 그림. 축제·명절 기간 생활관에서 장병들이 느긋하게 쉬는 동안 창밖으로 밤바다와 경계 초소가 보이는 장면(얼굴 없는 픽토그램 인물). 실제 교전 장면이 아니다.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "illustration",
+    "slot": "case-2",
+    "basis": [
+      "research/heroes/k29-second-yeonpyeong-six-heroes.md '사례 토의' 2"
+    ],
+    "generated": true
+  }
+]
