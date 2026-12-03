@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-wake-fany-portrait-1945.jpg",
+    "title": "낸시 웨이크 초상(1945, 응급간호의용대 군복)",
+    "description": "1945년 스튜디오 초상. 영국 육군 군복인 응급간호의용대(FANY) 군복 차림이다. 호주 전쟁기념관 소장 P00885.001(저작권 만료, 퍼블릭 도메인).",
+    "date": "1945",
+    "author": "Unknown (Australian War Memorial P00885.001)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nancy_Wake_(1945).jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-wake-medals-awm-2022.jpg",
+    "title": "호주 전쟁기념관에 전시된 낸시 웨이크의 훈장",
+    "description": "캔버라 호주 전쟁기념관 2차대전 전시실의 낸시 웨이크 훈장 일체(조지 메달, 레지옹 도뇌르, 무공십자훈장, 미국 자유훈장 등). 2022년 1월 촬영(CC BY-SA 4.0).",
+    "date": "2022-01-26",
+    "author": "Nick-D",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nancy_Wake%27s_medals_at_the_AWM_January_2022.jpg",
+    "kind": "artifact"
+  },
+  {
+    "file": "03-wake-sydney-1951.jpg",
+    "title": "시드니의 낸시 웨이크(1951)",
+    "description": "전쟁 뒤 호주로 돌아온 낸시 웨이크, 1951년 4월 시드니. 오스트레일리아 콘솔리데이티드 프레스 아카이브, 뉴사우스웨일스 주립도서관 소장(ON 388/Box 080/Item 166, 퍼블릭 도메인, 잘라낸 판).",
+    "date": "1951-04",
+    "author": "Unknown (Australian Consolidated Press Archive, State Library of New South Wales)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nancy_Wake_1951_SLNSW_FL18933588_(cropped).jpg",
+    "kind": "photo"
+  }
+]

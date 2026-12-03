@@ -1,0 +1,53 @@
+{
+  "id": "lee-seung-bok",
+  "source": "research/heroes/k46-lee-seung-bok.md",
+  "sourceHash": "9822d949adfab007",
+  "generatedAt": "2026-12-03T11:16:31.251Z",
+  "map": {
+    "file": "img/generated/lee-seung-bok-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.6721,
+        "lon": 128.4628,
+        "label": ""
+      }
+    ],
+    "place": "이승복기념관",
+    "label": "이승복기념관",
+    "memorial": true,
+    "caption": "위치도(개념) — 기념 장소: 이승복기념관",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(이승복기념관(강원특별자치도 평창군 용평면 운두령로 500-11) — 영어 위키백과 'Lee Seung-bok' Memorials 절의 좌표(37°40′19.69″N 128°27′46.05″E). 피살 현장인 옛 집터는 기념관에서 약 5km 떨어져 있다(보도))"
+  },
+  "timeline": {
+    "file": "img/generated/lee-seung-bok-timeline.png",
+    "width": 1600,
+    "height": 624,
+    "items": [
+      {
+        "when": "1968-10-30~11-02",
+        "what": "북한 124군부대 무장공비 120명, 울진·삼척 해안으로 침투(한국민족문화대백과사전)"
+      },
+      {
+        "when": "1968-11-03",
+        "what": "경북·강원 일부 지역에 을종사태 선포, 군·경·향토예비군 소탕작전(백과사전)"
+      },
+      {
+        "when": "1968-12-09 밤",
+        "what": "북으로 달아나던 무장공비가 계방산 기슭 집에 침입 — 이승복(만 9세)과 어머니·남동생·여동생 피살, 아버지와 형 부상(위키백과, 백과사전)"
+      },
+      {
+        "when": "1968-12 말",
+        "what": "58일간의 소탕작전 종료 — 공비 111명 사살·5명 생포. 군경·예비군 33명 전사, 민간인 16명 피살(백과사전)"
+      },
+      {
+        "when": "1982-10-26",
+        "what": "평창에 이승복기념관 개관(보도)"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

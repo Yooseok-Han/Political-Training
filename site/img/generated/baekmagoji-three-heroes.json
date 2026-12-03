@@ -1,8 +1,8 @@
 {
   "id": "baekmagoji-three-heroes",
   "source": "research/heroes/k08-baekmagoji-three-heroes.md",
-  "sourceHash": "1bdd26862fd851bb",
-  "generatedAt": "2026-11-27T12:56:00.977Z",
+  "sourceHash": "31c8552e9328c814",
+  "generatedAt": "2026-12-03T11:16:08.810Z",
   "map": {
     "file": "img/generated/baekmagoji-three-heroes-map.png",
     "width": 1500,
@@ -24,32 +24,8 @@
   "timeline": {
     "file": "img/generated/baekmagoji-three-heroes-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 588,
     "items": [
-      {
-        "when": "1924-11-10",
-        "what": "안영권, 전라북도 김제군 금산면에서 출생"
-      },
-      {
-        "when": "1928-10-04",
-        "what": "오규봉, 충청남도 천안군 성환읍에서 출생, 성환초등학교 졸업"
-      },
-      {
-        "when": "1930-11-23",
-        "what": "강승우, 남제주군 성산읍에서 출생. 뒤에 일본 오사카 흥국산업학교 졸업"
-      },
-      {
-        "when": "1951-08",
-        "what": "강승우, 갑종 7기로 소위 임관"
-      },
-      {
-        "when": "1952-02-27",
-        "what": "안영권 입대"
-      },
-      {
-        "when": "1952-04-11",
-        "what": "오규봉, 제9사단 제30연대 1대대 1중대 소총병으로 참전"
-      },
       {
         "when": "1952-10-06",
         "what": "중공군 제38군의 '10월 공세'로 백마고지(395고지) 전투 시작"

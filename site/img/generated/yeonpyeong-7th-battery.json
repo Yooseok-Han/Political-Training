@@ -1,8 +1,8 @@
 {
   "id": "yeonpyeong-7th-battery",
   "source": "research/heroes/k35-yeonpyeong-7th-battery.md",
-  "sourceHash": "8d2b638efaf58f21",
-  "generatedAt": "2026-11-27T12:56:20.959Z",
+  "sourceHash": "90c80ea683e37c9e",
+  "generatedAt": "2026-12-03T11:16:25.052Z",
   "map": {
     "file": "img/generated/yeonpyeong-7th-battery-map.png",
     "width": 1500,
@@ -61,10 +61,6 @@
       {
         "when": "2010-12-14",
         "what": "국방부, 포7중대장·포반장·장병 전투 수기 공개"
-      },
-      {
-        "when": "2012-11-24",
-        "what": "연평도 포격전 기념관 개관 — 임준영 상병 불탄 철모 조형물·참전 장병 명판 전시"
       },
       {
         "when": "2021-04",

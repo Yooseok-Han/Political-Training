@@ -1,8 +1,8 @@
 {
   "id": "second-yeonpyeong-six-heroes",
   "source": "research/heroes/k29-second-yeonpyeong-six-heroes.md",
-  "sourceHash": "c2ea5b242d94ebea",
-  "generatedAt": "2026-11-27T12:56:15.813Z",
+  "sourceHash": "d59cbe4c732893cb",
+  "generatedAt": "2026-12-03T11:16:21.121Z",
   "map": {
     "file": "img/generated/second-yeonpyeong-six-heroes-map.png",
     "width": 1500,
@@ -19,20 +19,16 @@
     "memorial": false,
     "caption": "위치도(개념) — 대표 행적지: 연평도",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
-    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(연평도(섬 기준) 좌표 — research/battles/22와 같음. 교전 해역은 연평도 서쪽 약 7마일 NLL 인근 해상(정책브리핑 2012) [정확한 좌표 확인 필요])"
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(연평도(섬 기준) 좌표 — research/battles/22와 같음. 교전 해역은 연평도 서쪽 약 7마일 NLL 인근 해상(정책브리핑 2012). 좌표값은 섬 대표점이며, 교전 지점 좌표는 공개 자료에 없음)"
   },
   "timeline": {
     "file": "img/generated/second-yeonpyeong-six-heroes-timeline.png",
     "width": 1600,
-    "height": 617,
+    "height": 587,
     "items": [
       {
         "when": "1999-06-15",
         "what": "제1연평해전 — 해군, 북한 함정 10척 격퇴"
-      },
-      {
-        "when": "2002-06-29 09:46",
-        "what": "북한 경비정 2척 남하 기동 시작"
       },
       {
         "when": "2002-06-29 09:54",
@@ -69,10 +65,6 @@
       {
         "when": "2016-03-25",
         "what": "제1회 서해수호의 날 — 제2연평해전·천안함·연평도 포격전 55용사 추모"
-      },
-      {
-        "when": "2026-06-29",
-        "what": "국방부, 제2연평해전 승전 24주년 기념행사(여섯 영웅 이름 호명)"
       }
     ],
     "caption": "생애 연표",

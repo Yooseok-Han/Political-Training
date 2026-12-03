@@ -1,8 +1,8 @@
 {
   "id": "ralph-monclar",
   "source": "research/heroes/w01-ralph-monclar.md",
-  "sourceHash": "0859e9b2862aaeff",
-  "generatedAt": "2026-11-27T12:56:25.820Z",
+  "sourceHash": "d12c60d72832171a",
+  "generatedAt": "2026-12-03T11:16:32.808Z",
   "map": {
     "file": "img/generated/ralph-monclar-map.png",
     "width": 1500,
@@ -24,23 +24,11 @@
   "timeline": {
     "file": "img/generated/ralph-monclar-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 528,
     "items": [
-      {
-        "when": "1892-02-07",
-        "what": "헝가리 부다페스트에서 태어남(프랑스인)"
-      },
-      {
-        "when": "1912",
-        "what": "생시르 육군사관학교 입교, 1914년 소위 임관"
-      },
       {
         "when": "1914~1918",
         "what": "1차대전 제60보병연대 참전. 7차례 부상, 표창 11회, 대위로 종전"
-      },
-      {
-        "when": "1924-03-01",
-        "what": "프랑스 외인부대에 들어가 모로코·인도차이나 등에서 복무"
       },
       {
         "when": "1940-05~06",
@@ -49,14 +37,6 @@
       {
         "when": "1940-06-21",
         "what": "런던의 자유프랑스군에 합류, 고향 지명을 딴 '몽클라르'라는 이름을 씀"
-      },
-      {
-        "when": "1941",
-        "what": "에리트레아 케렌·마사와 전투 참가"
-      },
-      {
-        "when": "1943-06-01",
-        "what": "해방훈장 동반자(Compagnon de la Libération) 지명"
       },
       {
         "when": "1950",
@@ -73,14 +53,6 @@
       {
         "when": "1951-02-13~15",
         "what": "지평리 전투에서 미 제23연대와 함께 원형 방어로 중공군 공세 저지"
-      },
-      {
-        "when": "1962",
-        "what": "파리 앵발리드(국립 상이군인 시설) 총독 취임"
-      },
-      {
-        "when": "1964-06-03",
-        "what": "파리 발드그라스 육군병원에서 별세, 앵발리드에 안장"
       },
       {
         "when": "2026-05",

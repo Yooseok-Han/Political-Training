@@ -1,8 +1,8 @@
 {
   "id": "baekmagoji",
   "source": "research/battles/12-baekmagoji.md",
-  "sourceHash": "acdf4be968669f7f",
-  "generatedAt": "2026-11-27T17:57:40.411Z",
+  "sourceHash": "77f291ab9c8eb648",
+  "generatedAt": "2026-12-03T11:15:37.265Z",
   "map": {
     "file": "img/generated/baekmagoji-map.png",
     "width": 1500,
@@ -67,26 +67,5 @@
     ],
     "caption": "연표",
     "credit": "연구 자료 timeline 기준(생성 도표)"
-  },
-  "forces": {
-    "file": "img/generated/baekmagoji-forces.png",
-    "width": 1600,
-    "height": 356,
-    "sides": [
-      "국군 제9사단",
-      "중공군 제38군"
-    ],
-    "metrics": [
-      {
-        "name": "피해",
-        "unit": "명",
-        "values": [
-          "사상 3,500여 명(백과사전) / 3,422명: 전사 505·부상 2,562·실종 391(영문 위키, 한국 국방부 전사 인용)",
-          "1만여 명(백과사전), 1만 3천여 명 격멸(같은 항목), 1만 4,332명(한국 측, 영문 위키), 6,700명(중국 측 주장)"
-        ]
-      }
-    ],
-    "caption": "양측 전력 비교(막대 도표)",
-    "credit": "연구 자료 '양측 전력 비교' 표 기준(생성 도표)"
   }
 }

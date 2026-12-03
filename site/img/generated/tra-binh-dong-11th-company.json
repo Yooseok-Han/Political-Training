@@ -1,8 +1,8 @@
 {
   "id": "tra-binh-dong-11th-company",
   "source": "research/heroes/k23-tra-binh-dong-11th-company.md",
-  "sourceHash": "751c8cf161ed457a",
-  "generatedAt": "2026-11-27T12:56:10.726Z",
+  "sourceHash": "9ddba5da43338339",
+  "generatedAt": "2026-12-03T11:16:17.641Z",
   "map": {
     "file": "img/generated/tra-binh-dong-11th-company-map.png",
     "width": 1500,
@@ -24,16 +24,8 @@
   "timeline": {
     "file": "img/generated/tra-binh-dong-11th-company-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 562,
     "items": [
-      {
-        "when": "1965-09-20",
-        "what": "해병 제2여단(청룡부대) 창설"
-      },
-      {
-        "when": "1965-10-09",
-        "what": "청룡부대 캄란만 상륙"
-      },
       {
         "when": "1966-08-18",
         "what": "청룡부대 추라이 지역 작전 개시(’66.8.18~’67.12.21)"
@@ -61,14 +53,6 @@
       {
         "when": "1967",
         "what": "중대장 정경진 대위·제1소대장 신원배 소위 태극무공훈장, 참전 장병 1계급 특진·대통령 부대표창"
-      },
-      {
-        "when": "2012-02-15",
-        "what": "해병대, 제45주년 전승 기념행사(국립서울현충원 짜빈동 전투 전사자 묘역 참배·전쟁기념관 행사)"
-      },
-      {
-        "when": "2015",
-        "what": "정경진 예비역 중령 별세, 국립대전현충원 안장(언론 부고 기준)"
       }
     ],
     "caption": "생애 연표",

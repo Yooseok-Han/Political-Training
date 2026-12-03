@@ -1,8 +1,8 @@
 {
   "id": "normandy",
   "source": "research/battles/50-normandy.md",
-  "sourceHash": "efec890fd1fc979c",
-  "generatedAt": "2026-11-27T17:57:56.400Z",
+  "sourceHash": "aa176a8a250c54a6",
+  "generatedAt": "2026-12-03T11:15:59.905Z",
   "map": {
     "file": "img/generated/normandy-map.png",
     "width": 1500,

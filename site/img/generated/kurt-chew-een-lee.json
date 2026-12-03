@@ -1,8 +1,8 @@
 {
   "id": "kurt-chew-een-lee",
   "source": "research/heroes/w05-kurt-chew-een-lee.md",
-  "sourceHash": "4efa1e6bd6b2ad2b",
-  "generatedAt": "2026-11-27T12:56:29.181Z",
+  "sourceHash": "c0e9601fa26b8533",
+  "generatedAt": "2026-12-03T11:16:35.040Z",
   "map": {
     "file": "img/generated/kurt-chew-een-lee-map.png",
     "width": 1500,
@@ -19,20 +19,16 @@
     "memorial": false,
     "caption": "위치도(개념) — 대표 행적지: 함경남도 장진호 남서쪽 덕동 고개(폭스 고지)",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
-    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(함경남도 장진호 남서쪽 덕동 고개(폭스 고지) 일대 지도상 근사값 [확인 필요: 정확한 좌표 대조])"
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(함경남도 장진호 남서쪽 덕동 고개(폭스 고지) 일대 지도상 근사값 [확인 필요: 덕동 고개 공식 좌표 미확인 — 영문 위키 장진호 전투 좌표(하갈우리 일대 40.37, 127.26)와 유담리~하갈우리 도로 사이라는 위치로만 대략 대조])"
   },
   "timeline": {
     "file": "img/generated/kurt-chew-een-lee-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 562,
     "items": [
       {
         "when": "1926-01-21",
         "what": "미국 샌프란시스코의 중국계 이민 가정에서 장남으로 태어나 새크라멘토에서 성장"
-      },
-      {
-        "when": "1944",
-        "what": "광산공학 전공 대학생으로 18세에 해병대 입대, 일본어 교관으로 근무"
       },
       {
         "when": "1946",
@@ -61,26 +57,6 @@
       {
         "when": "1950-12-08",
         "what": "중공군 기관총에 중상, 한국 복무 마침"
-      },
-      {
-        "when": "1962~1965",
-        "what": "해병대 기초학교 소대전술 교관단장(훗날 사령관 찰스 크룰랙 등 교육)"
-      },
-      {
-        "when": "1965~1966",
-        "what": "베트남전 제3해병사단 전투정보장교"
-      },
-      {
-        "when": "1968",
-        "what": "소령으로 전역"
-      },
-      {
-        "when": "2010-05-31",
-        "what": "스미스소니언 채널 다큐 '흔치 않은 용기: 장진호 돌파' 방영"
-      },
-      {
-        "when": "2014-03-03",
-        "what": "88세로 별세, 알링턴 국립묘지 안장"
       }
     ],
     "caption": "생애 연표",

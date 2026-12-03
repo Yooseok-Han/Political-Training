@@ -1,8 +1,8 @@
 {
   "id": "cannae",
   "source": "research/battles/43-cannae.md",
-  "sourceHash": "94466a82e08f855e",
-  "generatedAt": "2026-11-27T17:57:51.581Z",
+  "sourceHash": "5b3575e090dde13d",
+  "generatedAt": "2026-12-03T11:15:52.977Z",
   "map": {
     "file": "img/generated/cannae-map.png",
     "width": 1500,

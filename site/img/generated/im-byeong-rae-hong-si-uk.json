@@ -1,8 +1,8 @@
 {
   "id": "im-byeong-rae-hong-si-uk",
   "source": "research/heroes/k05-im-byeong-rae-hong-si-uk.md",
-  "sourceHash": "b49851ef4f1ac2cf",
-  "generatedAt": "2026-11-27T12:55:59.099Z",
+  "sourceHash": "317b4e93dcd9a0f8",
+  "generatedAt": "2026-12-03T11:16:07.194Z",
   "map": {
     "file": "img/generated/im-byeong-rae-hong-si-uk-map.png",
     "width": 1500,
@@ -14,34 +14,18 @@
         "label": ""
       }
     ],
-    "place": "인천 옹진군 영흥도(영흥면)",
-    "label": "인천 옹진군 영흥도(영흥면)",
+    "place": "인천 옹진군 영흥도(영흥면) 섬 중심",
+    "label": "영흥도(영흥면) 섬 중심",
     "memorial": false,
-    "caption": "위치도(개념) — 대표 행적지: 인천 옹진군 영흥도(영흥면)",
+    "caption": "위치도(개념) — 대표 행적지: 인천 옹진군 영흥도(영흥면) 섬 중심",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
     "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(추정 — 한국민족문화대백과사전 「임병래」·「홍시욱」의 '영흥도'를 지도에서 맞춘 섬 중심 대표값)"
   },
   "timeline": {
     "file": "img/generated/im-byeong-rae-hong-si-uk-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 557,
     "items": [
-      {
-        "when": "1922-01-17",
-        "what": "임병래 출생(보훈처 보도자료는 평안남도 용강, 백과사전은 부산 중앙동으로 적음)"
-      },
-      {
-        "when": "1929-05-27",
-        "what": "홍시욱 출생"
-      },
-      {
-        "when": "1941",
-        "what": "임병래, 평양 숭인상업학교 졸업"
-      },
-      {
-        "when": "1948-06-01",
-        "what": "홍시욱, 해군 신병 제10기로 입대"
-      },
       {
         "when": "1950-04-20",
         "what": "임병래, 해군 중위 임관. 해군정보국 창설 요원으로 활동"
@@ -51,8 +35,8 @@
         "what": "해군 정보국장 함명수 소령 지휘 아래 독신자 17명으로 3개 첩보팀 편성(임병래 팀장). 작전명 'X-RAY'"
       },
       {
-        "when": "1950-08-17~22",
-        "what": "첩보대가 인천 앞바다 영흥도에 잠입(함명수 회고 8월 17일, 백과사전 8월 22일)"
+        "when": "1950-08-13~22",
+        "what": "첩보대가 인천 앞바다 영흥도에 잠입(해군 2012 작전 투입 8월 13일, 함명수 회고 8월 17일, 백과사전 상륙 8월 22일)"
       },
       {
         "when": "1950-08~09",

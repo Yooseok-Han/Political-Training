@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-portrait.jpg",
+    "title": "심일 소령 초상",
+    "description": "6·25전쟁 개전 당시 제6사단 제7연대 대전차포중대 소대장이던 심일(사후 소령 추서). 1951년 이전 촬영.",
+    "date": "1951년 이전",
+    "author": "저작자 불명 (Unknown author)",
+    "license": "PD-South Korea",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sim_Il.jpg",
+    "kind": "portrait"
+  },
+  {
+    "file": "02-memorial.jpg",
+    "title": "육군 102보충대 앞 심일 소령 동상(2014)",
+    "description": "강원도의 육군 102보충대 앞에 있던 심일 소령 동상. 공적 논란과 별개로 오랫동안 육군이 기려 온 모습을 보여 준다(2014.3.5 촬영).",
+    "date": "2014-03-05",
+    "author": "Lesmilitaribulsse",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bronze_Sculpture_of_Major_Simil_in_Front_of_the_ROKA_102nd_Replacement_Battalion.jpg",
+    "kind": "memorial"
+  },
+  {
+    "file": "03-map.jpg",
+    "title": "제6사단 방어계획 요도 제1(6사단 작전명령 제42호)",
+    "description": "개전 당시 춘천 정면을 맡은 국군 제6사단의 방어계획 요도. 심일 소대가 싸운 춘천 북방 전선의 배치를 보여 준다.",
+    "date": "1950",
+    "author": "국방부 육군본부",
+    "license": "PD-South Korea",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C6%EC%82%AC%EB%8B%A8%EC%96%B4%EA%B3%84%ED%9A%8D%EC%9A%94%EB%8F%84_%EC%A0%9C1_%286%EC%82%AC%EB%8B%A8_%EC%9E%91%EC%A0%84%EB%AA%85%EB%A0%B9_%EC%A0%9C42%ED%98%B8%29.jpg",
+    "kind": "map"
+  }
+]

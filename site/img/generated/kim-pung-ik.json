@@ -1,8 +1,8 @@
 {
   "id": "kim-pung-ik",
   "source": "research/heroes/k01-kim-pung-ik.md",
-  "sourceHash": "13e07d4a9882b8b7",
-  "generatedAt": "2026-11-27T12:55:55.650Z",
+  "sourceHash": "ceb32c611273d6bb",
+  "generatedAt": "2026-12-03T11:16:04.627Z",
   "map": {
     "file": "img/generated/kim-pung-ik-map.png",
     "width": 1500,
@@ -24,24 +24,8 @@
   "timeline": {
     "file": "img/generated/kim-pung-ik-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 596,
     "items": [
-      {
-        "when": "1921",
-        "what": "김풍익, 충청남도 예산군 신암면 종경리에서 출생"
-      },
-      {
-        "when": "1922-10-06",
-        "what": "장세풍 출생"
-      },
-      {
-        "when": "1940",
-        "what": "장세풍, 평양 숭인상업학교 졸업"
-      },
-      {
-        "when": "1948-04-06",
-        "what": "장세풍, 조선경비사관학교 제5기 졸업·육군 소위 임관"
-      },
       {
         "when": "1950-06-25",
         "what": "북한 남침. 포천 함락 뒤 육군본부가 제2사단과 서울 지역 부대(수도경비사령부·포병학교 등)를 의정부 방면에 투입"

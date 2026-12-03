@@ -1,0 +1,53 @@
+{
+  "id": "lee-jong-myung",
+  "source": "research/heroes/k45-lee-jong-myung.md",
+  "sourceHash": "20046b8d6142f3f2",
+  "generatedAt": "2026-12-03T11:16:30.686Z",
+  "map": {
+    "file": "img/generated/lee-jong-myung-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.92,
+        "lon": 126.7,
+        "label": ""
+      }
+    ],
+    "place": "경기 파주시 비무장지대",
+    "label": "경기 파주시 비무장지대",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 경기 파주시 비무장지대",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주시 비무장지대(당시 육군 제1보병사단 지역) 지도상 근사값. 사고 지점의 정확한 위치는 공개 자료로 확인하지 못함 [확인 필요: 2000년 합동조사단 보고서 비공개 — 보도 인용 문구 외 원문 미확인])"
+  },
+  "timeline": {
+    "file": "img/generated/lee-jong-myung-timeline.png",
+    "width": 1600,
+    "height": 551,
+    "items": [
+      {
+        "when": "1997-03",
+        "what": "육군 제1보병사단 수색대대장 부임(보도)"
+      },
+      {
+        "when": "2000-06-27",
+        "what": "파주 인근 DMZ에서 후임 대대장과 인수인계 중 지뢰 폭발 사고 — 후임 대대장·중대장 부상, 본인도 지뢰를 밟아 두 다리를 잃음(육군 발표·보도)"
+      },
+      {
+        "when": "2000",
+        "what": "보국훈장 삼일장(훈장 종류는 뉴데일리 2015·주간경향 2026 보도 — 검색 요약, 연도는 위키백과)"
+      },
+      {
+        "when": "2002",
+        "what": "약 2년 반 치료 뒤 군 복귀, 육군대학 교관. 같은 해 육군 '참군인' 선정(보도)"
+      },
+      {
+        "when": "2015-09-24",
+        "what": "육군참모총장 주관 전역식에서 전역(37년 복무, 보도)"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

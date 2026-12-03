@@ -1,8 +1,8 @@
 {
   "id": "gangneung-1996-fallen",
   "source": "research/heroes/k28-gangneung-1996-fallen.md",
-  "sourceHash": "226295d64d9680b5",
-  "generatedAt": "2026-11-27T12:56:14.858Z",
+  "sourceHash": "96d2f996135a7519",
+  "generatedAt": "2026-12-03T11:16:20.591Z",
   "map": {
     "file": "img/generated/gangneung-1996-fallen-map.png",
     "width": 1500,
@@ -19,12 +19,12 @@
     "memorial": false,
     "caption": "위치도(개념) — 대표 행적지: 강원 인제군 북면 용대리 연화동",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
-    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(강원 인제군 북면 용대리 연화동(연화동전투 안보공원·전적비) 지도상 대략값 [확인 필요]. 잠수함 좌초지는 강릉시 강동면 안인진리(통일공원))"
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(강원 인제군 북면 용대리 연화동(연화동전투 안보공원·전적비) 지도상 대략값 [확인 필요: 위치는 백과사전으로 확인, 좌표를 적은 공식 자료 없음]. 잠수함 좌초지는 강릉시 강동면 안인진리(통일공원))"
   },
   "timeline": {
     "file": "img/generated/gangneung-1996-fallen-timeline.png",
     "width": 1600,
-    "height": 617,
+    "height": 557,
     "items": [
       {
         "when": "1996-09-13",
@@ -61,10 +61,6 @@
       {
         "when": "1996-11-05",
         "what": "49일간의 소탕작전 종료(연인원 200만 명 투입)"
-      },
-      {
-        "when": "1996-11-07",
-        "what": "전사자 합동영결식, 국군수도병원에서 1군사령부장으로 거행(예정, 국정홍보처)"
       },
       {
         "when": "1996-12-29",

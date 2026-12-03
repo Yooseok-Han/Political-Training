@@ -1,8 +1,8 @@
 {
   "id": "cheongsanri",
   "source": "research/battles/07-cheongsanri.md",
-  "sourceHash": "93f95770df994406",
-  "generatedAt": "2026-11-27T17:57:37.801Z",
+  "sourceHash": "e9a0f7cf30d97569",
+  "generatedAt": "2026-12-03T11:15:34.195Z",
   "map": {
     "file": "img/generated/cheongsanri-map.png",
     "width": 1500,
@@ -83,7 +83,7 @@
   "forces": {
     "file": "img/generated/cheongsanri-forces.png",
     "width": 1600,
-    "height": 542,
+    "height": 356,
     "sides": [
       "독립군",
       "일본군"
@@ -95,14 +95,6 @@
         "values": [
           "북로군정서 약 1,600명(사관연성소 졸업생 298명 포함) + 홍범도 부대 약 1,400명(백과사전) / 북로군정서 2,500여 명(서울신문 1990)",
           "어랑촌에만 약 5,000명(서울신문) — 간도 출병 전체 규모는 위 '참전 세력과 지휘관' 표 참조"
-        ]
-      },
-      {
-        "name": "피해",
-        "unit": "명",
-        "values": [
-          "전사 100여 명(백과사전)",
-          "1,200여 명 사살(백과사전), 1,257명(임정 군무부), 600여 명 살상(장세윤 2021 종합), 일본군 자체 기록 최소 74명 이상"
         ]
       }
     ],

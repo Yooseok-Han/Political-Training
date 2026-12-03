@@ -1,0 +1,57 @@
+{
+  "id": "paik-sun-yup",
+  "source": "research/heroes/k42-paik-sun-yup.md",
+  "sourceHash": "a915b2ead5b056a9",
+  "generatedAt": "2026-12-03T11:16:29.138Z",
+  "map": {
+    "file": "img/generated/paik-sun-yup-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 36.066,
+        "lon": 128.543,
+        "label": ""
+      }
+    ],
+    "place": "경북 칠곡군 가산면 다부리",
+    "label": "경북 칠곡군 가산면 다부리",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 경북 칠곡군 가산면 다부리",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경북 칠곡군 가산면 다부리 일대 지도상 근사값 — research/battles/09-dabudong.md와 같음)"
+  },
+  "timeline": {
+    "file": "img/generated/paik-sun-yup-timeline.png",
+    "width": 1600,
+    "height": 551,
+    "items": [
+      {
+        "when": "1943-02~1945-08",
+        "what": "만주국군 간도특설대 장교로 복무(백과사전 '간도특설대에서 일본군 장교로 근무', 기간은 친일인명사전 인용 보도)"
+      },
+      {
+        "when": "1950-04",
+        "what": "국군 제1사단장 부임(위키백과)"
+      },
+      {
+        "when": "1950-08",
+        "what": "다부동 전투 — 북한군 3개 사단 공세를 25일간 저지하며 대구 사수(백과사전)"
+      },
+      {
+        "when": "1953-01-31",
+        "what": "국군 최초의 대장 진급(백과사전 '32세에 최초의 대장', 일자는 위키백과)"
+      },
+      {
+        "when": "2013-08-29",
+        "what": "주한 미 육군, 명예 미8군사령관으로 위촉(위키백과)"
+      },
+      {
+        "when": "2020-07-15",
+        "what": "7월 10일 별세 후 육군장으로 국립대전현충원 장군 제2묘역 안장(백과사전). 같은 날 안장 반대 집회"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

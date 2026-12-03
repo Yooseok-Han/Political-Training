@@ -1,8 +1,8 @@
 {
   "id": "dosolsan-battle",
   "source": "research/battles/29-dosolsan-battle.md",
-  "sourceHash": "fcde809c956221ac",
-  "generatedAt": "2026-11-27T17:57:47.809Z",
+  "sourceHash": "4791a80f681cac01",
+  "generatedAt": "2026-12-03T11:15:48.432Z",
   "map": {
     "file": "img/generated/dosolsan-battle-map.png",
     "width": 1500,
@@ -55,26 +55,5 @@
     ],
     "caption": "연표",
     "credit": "연구 자료 timeline 기준(생성 도표)"
-  },
-  "forces": {
-    "file": "img/generated/dosolsan-battle-forces.png",
-    "width": 1600,
-    "height": 356,
-    "sides": [
-      "한국 해병대",
-      "북한군"
-    ],
-    "metrics": [
-      {
-        "name": "피해",
-        "unit": "명",
-        "values": [
-          "사상자 700여 명(백과사전) / 전사 123명(쿠키뉴스)",
-          "사살 2,263명·생포 44명(백과사전) / 사망 약 3,200명(쿠키뉴스)"
-        ]
-      }
-    ],
-    "caption": "양측 전력 비교(막대 도표)",
-    "credit": "연구 자료 '양측 전력 비교' 표 기준(생성 도표)"
   }
 }

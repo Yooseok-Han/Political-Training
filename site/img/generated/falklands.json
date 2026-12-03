@@ -1,8 +1,8 @@
 {
   "id": "falklands",
   "source": "research/battles/54-falklands.md",
-  "sourceHash": "7b2d3e6bdcbb439d",
-  "generatedAt": "2026-11-27T17:57:58.431Z",
+  "sourceHash": "4ab831207b075a04",
+  "generatedAt": "2026-12-03T11:16:02.208Z",
   "map": {
     "file": "img/generated/falklands-map.png",
     "width": 1500,

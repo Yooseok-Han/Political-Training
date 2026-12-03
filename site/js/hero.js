@@ -91,7 +91,7 @@ function portraitHtml(h) {
         </div>
         ${portrait}
       </div>
-      ${h.caution.map((c) => `<aside class="caution" role="note" aria-label="${esc(c.title)}"><p class="caution-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>${esc(c.title)}</p><p>${link(c.html)}</p></aside>`).join('')}
+      ${h.caution.map((c) => `<aside class="caution" role="note" aria-label="${esc(c.title)}"><p class="caution-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>${esc(c.title)}</p>${c.block ? `<div class="caution-body">${link(c.html)}</div>` : `<p>${link(c.html)}</p>`}</aside>`).join('')}
       ${portrait ? '' : coverHtml(h.cover)}
       <div class="summary-box"><p class="label">한 줄 소개</p>${h.summaryHtml || `<p>${esc(h.summary)}</p>`}${ins.summary || ''}</div>
       ${h.notes.length ? `<div class="notice">${h.notes.map((n) => `<blockquote>${link(n)}</blockquote>`).join('')}</div>` : ''}

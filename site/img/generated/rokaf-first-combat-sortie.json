@@ -1,8 +1,8 @@
 {
   "id": "rokaf-first-combat-sortie",
   "source": "research/battles/26-rokaf-first-combat-sortie.md",
-  "sourceHash": "058afba1c4ba22f4",
-  "generatedAt": "2026-11-27T17:57:46.488Z",
+  "sourceHash": "e2f164f719045d1e",
+  "generatedAt": "2026-12-03T11:15:45.838Z",
   "map": {
     "file": "img/generated/rokaf-first-combat-sortie-map.png",
     "width": 1500,

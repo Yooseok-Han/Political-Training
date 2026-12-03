@@ -1,16 +1,16 @@
 {
   "id": "noor-inayat-khan",
   "source": "research/heroes/w17-noor-inayat-khan.md",
-  "sourceHash": "94fa897e0d90fe2e",
-  "generatedAt": "2026-11-27T12:56:39.297Z",
+  "sourceHash": "e65cd4ace7607336",
+  "generatedAt": "2026-12-03T11:16:41.966Z",
   "map": {
     "file": "img/generated/noor-inayat-khan-map.png",
     "width": 1500,
     "height": 1100,
     "coords": [
       {
-        "lat": 48.8722,
-        "lon": 2.286,
+        "lat": 48.8726,
+        "lon": 2.2782,
         "label": ""
       }
     ],
@@ -19,29 +19,13 @@
     "memorial": false,
     "caption": "위치도(개념) — 대표 행적지: 프랑스 파리 16구 포슈 대로 84번지",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
-    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 파리 16구 포슈 대로 84번지(나치 친위대 정보부 본부, 체포 후 심문 장소) 지도상 근사값 [확인 필요])"
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 파리 16구 포슈 대로 84번지(나치 친위대 정보부 본부, 체포 후 심문 장소) — 영문 위키 '84 Avenue Foch' 문서 좌표(48.8726, 2.2782). 기존 값 [48.8722, 2.2860]은 포슈 대로 개선문 쪽으로 약 600m 치우쳐 있어 바꿈)"
   },
   "timeline": {
     "file": "img/generated/noor-inayat-khan-timeline.png",
     "width": 1600,
     "height": 557,
     "items": [
-      {
-        "when": "1914-01-01",
-        "what": "러시아 모스크바에서 인도계 수피 음악가 아버지와 미국인 어머니 사이에 태어남(인도 마이소르 왕 티푸 술탄의 후손)"
-      },
-      {
-        "when": "1920",
-        "what": "가족이 프랑스 파리 근교 쉬렌으로 이주"
-      },
-      {
-        "when": "1927",
-        "what": "13세에 아버지를 여의고 동생들을 돌봄"
-      },
-      {
-        "when": "1930년대",
-        "what": "소르본에서 아동심리, 파리 음악원에서 음악 공부, 동화 작가로 활동(1939 『자타카 이야기 스무 편』)"
-      },
       {
         "when": "1940-06-22",
         "what": "프랑스 함락 뒤 가족과 영국으로 피란"
@@ -77,14 +61,6 @@
       {
         "when": "1949-04-05",
         "what": "조지 십자훈장 추서(런던 관보)"
-      },
-      {
-        "when": "2012-11-08",
-        "what": "런던 고든 광장 흉상 제막(앤 공주)"
-      },
-      {
-        "when": "2020-08",
-        "what": "런던 옛 집에 잉글리시 헤리티지 블루 플라크 설치"
       }
     ],
     "caption": "생애 연표",

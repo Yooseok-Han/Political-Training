@@ -1,8 +1,8 @@
 {
   "id": "baekdusan-crew",
   "source": "research/heroes/k04-baekdusan-crew.md",
-  "sourceHash": "29875aee74bf7414",
-  "generatedAt": "2026-11-27T12:55:58.458Z",
+  "sourceHash": "009f3043798f0544",
+  "generatedAt": "2026-12-03T11:16:06.303Z",
   "map": {
     "file": "img/generated/baekdusan-crew-map.png",
     "width": 1500,
@@ -24,24 +24,8 @@
   "timeline": {
     "file": "img/generated/baekdusan-crew-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 527,
     "items": [
-      {
-        "when": "1929-01-29",
-        "what": "김창학, 경기도 평택군 팽성면 노양리에서 출생"
-      },
-      {
-        "when": "1929-06-24",
-        "what": "전병익, 충청북도 음성에서 출생"
-      },
-      {
-        "when": "1947-07",
-        "what": "전병익, 해군 입대"
-      },
-      {
-        "when": "1948-06",
-        "what": "김창학, 해군 신병 제10기로 입대"
-      },
       {
         "when": "1949-10-17",
         "what": "해군 장병·가족 성금과 정부 지원금으로 해군 최초의 전투함(PC-701) 구매"
@@ -69,10 +53,6 @@
       {
         "when": "1952",
         "what": "전병익·김창학에게 을지무공훈장 추서(김창학 1952-12-10)"
-      },
-      {
-        "when": "1959-07-01",
-        "what": "백두산함 퇴역"
       },
       {
         "when": "1988-12",

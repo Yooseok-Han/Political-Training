@@ -1,8 +1,8 @@
 {
   "id": "desmond-doss",
   "source": "research/heroes/w09-desmond-doss.md",
-  "sourceHash": "2a244d3c8781d02d",
-  "generatedAt": "2026-11-27T12:56:32.318Z",
+  "sourceHash": "839b12050a56c689",
+  "generatedAt": "2026-12-03T11:16:37.308Z",
   "map": {
     "file": "img/generated/desmond-doss-map.png",
     "width": 1500,
@@ -19,24 +19,16 @@
     "memorial": false,
     "caption": "위치도(개념) — 대표 행적지: 일본 오키나와현 우라소에시 마에다 절벽",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
-    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(일본 오키나와현 우라소에시 마에다 절벽('핵소 고지') 일대 지도상 근사값 [확인 필요: 정확한 좌표 대조])"
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(일본 오키나와현 우라소에시 마에다 절벽('핵소 고지') 일대 지도상 근사값 — 우라소에시 안내('핵소 고지는 우라소에성 터 구릉')와 Pacific Wrecks 마에다 마을 좌표(26°14′24″N 127°44′8″E)로 약 1km 이내 대조)"
   },
   "timeline": {
     "file": "img/generated/desmond-doss-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 596,
     "items": [
-      {
-        "when": "1919-02-07",
-        "what": "미국 버지니아주 린치버그의 목수 가정에서 태어남, 제칠일안식일예수재림교 신앙 속에 성장"
-      },
       {
         "when": "1942-04-01",
         "what": "조선소 근무로 징집 연기를 받을 수 있었지만 거절하고 입대, '무기를 들지 않는' 의무병을 택함"
-      },
-      {
-        "when": "1942-08-17",
-        "what": "도로시 슈트와 결혼"
       },
       {
         "when": "1942~1944",
@@ -61,22 +53,6 @@
       {
         "when": "1945-10-12",
         "what": "백악관에서 트루먼 대통령에게 명예훈장 받음"
-      },
-      {
-        "when": "1946",
-        "what": "레이테에서 얻은 결핵 진단, 5년 반 치료로 폐 하나와 갈비뼈 5개를 잃음"
-      },
-      {
-        "when": "1951-08",
-        "what": "장애 90% 판정을 받고 퇴원, 조지아의 작은 농장에서 가족을 꾸림"
-      },
-      {
-        "when": "2004",
-        "what": "다큐멘터리 '양심적 병역거부자' 공개"
-      },
-      {
-        "when": "2006-03-23",
-        "what": "앨라배마 자택에서 별세, 테네시주 채터누가 국립묘지 안장"
       },
       {
         "when": "2016",

@@ -1,8 +1,8 @@
 {
   "id": "salsu",
   "source": "research/battles/01-salsu.md",
-  "sourceHash": "2cff74d6ec78af3e",
-  "generatedAt": "2026-11-27T17:57:34.510Z",
+  "sourceHash": "e62316be38902b83",
+  "generatedAt": "2026-12-03T11:15:28.236Z",
   "map": {
     "file": "img/generated/salsu-map.png",
     "width": 1500,

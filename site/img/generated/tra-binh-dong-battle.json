@@ -1,8 +1,8 @@
 {
   "id": "tra-binh-dong-battle",
   "source": "research/battles/30-tra-binh-dong-battle.md",
-  "sourceHash": "eef789759cc873eb",
-  "generatedAt": "2026-11-27T17:57:48.263Z",
+  "sourceHash": "59a5aa1bce72a034",
+  "generatedAt": "2026-12-03T11:15:49.199Z",
   "map": {
     "file": "img/generated/tra-binh-dong-battle-map.png",
     "width": 1500,
@@ -22,7 +22,7 @@
   "timeline": {
     "file": "img/generated/tra-binh-dong-battle-timeline.png",
     "width": 1600,
-    "height": 498,
+    "height": 527,
     "items": [
       {
         "when": "1964-08",

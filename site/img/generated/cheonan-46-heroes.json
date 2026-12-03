@@ -1,8 +1,8 @@
 {
   "id": "cheonan-46-heroes",
   "source": "research/heroes/k33-cheonan-46-heroes.md",
-  "sourceHash": "96148ec2229414d7",
-  "generatedAt": "2026-11-27T12:56:19.371Z",
+  "sourceHash": "8e255750726f7f8a",
+  "generatedAt": "2026-12-03T11:16:23.803Z",
   "map": {
     "file": "img/generated/cheonan-46-heroes-map.png",
     "width": 1500,
@@ -24,7 +24,7 @@
   "timeline": {
     "file": "img/generated/cheonan-46-heroes-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 527,
     "items": [
       {
         "when": "1988",
@@ -59,20 +59,12 @@
         "what": "민평기 상사 어머니가 유족보상금을 무기 구입에 헌납 — 2함대 초계함에 K6 기관총('3·26 기관총') 장착"
       },
       {
-        "when": "2014-03-12",
-        "what": "임재엽 상사 흉상(천안함 선체 77.2g 포함) 모교 충남기계공고에 제막 — 46용사 첫 흉상"
-      },
-      {
         "when": "2016-03-25",
         "what": "제1회 서해수호의 날(매년 3월 넷째 금요일)"
       },
       {
         "when": "2023-05",
         "what": "신형 호위함(FFG-826)이 '천안함' 이름을 이어 취역(정부 기념사: '신천안함')"
-      },
-      {
-        "when": "2026-03-27",
-        "what": "제11회 서해수호의 날, 국립대전현충원에서 55영웅 호명"
       }
     ],
     "caption": "생애 연표",

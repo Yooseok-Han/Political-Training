@@ -1,8 +1,8 @@
 {
   "id": "thermopylae",
   "source": "research/battles/41-thermopylae.md",
-  "sourceHash": "0c779d64141b7528",
-  "generatedAt": "2026-11-27T17:57:50.514Z",
+  "sourceHash": "b4e7e75c93e622ee",
+  "generatedAt": "2026-12-03T11:15:51.872Z",
   "map": {
     "file": "img/generated/thermopylae-map.png",
     "width": 1500,

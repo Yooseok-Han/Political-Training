@@ -1,0 +1,24 @@
+[
+  {
+    "file": "01-map.jpg",
+    "title": "서해 북방한계선(NLL)과 연평도 일대",
+    "description": "미국 정부가 작성한 서해 해역도. 북방한계선(Northern Limit Line), 연평도(Yŏnp'yŏng-do), 북측 옹진반도·해주 일대가 표시되어 있다. 2020년 이대준 주무관은 연평도 남쪽 소연평도 인근에서 실종되어 북측 강령군 등산곶 인근 해상에서 피격되었다(국방부 2020-09-24 발표 기준). 퍼블릭 도메인(research/images/first-yeonpyeong-naval-battle/01-map.jpg와 같은 파일).",
+    "date": "미상",
+    "author": "US Government",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:12nm_hypothetical_Territorial_Sea_compared_with_Northern_Limit_Line,_North_Korea.jpg",
+    "kind": "map"
+  },
+  {
+    "file": "02-map.jpg",
+    "title": "연평도와 북방한계선, 북측 강령반도의 거리",
+    "description": "2010년 연평도 포격전 상황도(포격 방향 화살표 포함)이지만, 연평도와 북방한계선(NLL), 북측 강령반도 끝(개머리)이 얼마나 가까운지 보여 주는 참고 지도로 쓴다. 2020년 피격 해역인 등산곶은 강령반도(황해남도 강령군) 연안이다. 화살표는 2010년 사건 내용이며 2020년 사건과 무관하다(research/images/yeonpyeong-island-shelling/05-map.jpg와 같은 파일).",
+    "date": "2010-11-24",
+    "author": "base map: © OpenStreetMap contributors, CC-BY-SA; derivative work: Prioryman",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yeonpyeong_shelling.png",
+    "kind": "map"
+  }
+]

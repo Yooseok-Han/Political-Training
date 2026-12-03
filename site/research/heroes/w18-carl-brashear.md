@@ -12,23 +12,23 @@ living: false
 related_battles: []
 honors: ["해군·해병대 훈장(Navy and Marine Corps Medal, 1966-03-23 공적 — 비전투 인명 구조 최고 훈장)", "국방장관 공공봉사 공로상(2000-10)", "함정명: 화물 보급함 USNS Carl Brashear(T-AKE-7)"]
 coords: [37.25, -1.80]
-coords_source: "스페인 알메리아주 팔로마레스 앞바다(1966년 수소폭탄 인양 해역) 지도상 근사값 [확인 필요]"
+coords_source: "스페인 알메리아주 팔로마레스 — 영문 위키 '1966 Palomares B-52 crash' 사고 지점 좌표(37.249, -1.797)를 쓴 근사값. 수소폭탄은 이 앞바다 수심 약 780~910m(자료마다 다름 — 브루킹스 869m, 우즈홀 해양연구소 약 910m)에서 인양되었고 정확한 인양 지점 좌표는 공개 자료에서 찾지 못함"
 timeline:
-  - {date: "1931-01-19", event: "미국 켄터키주 토니빌의 소작농 가정에서 16남매 중 여섯째로 태어남"}
+  - {date: "1931-01-19", event: "미국 켄터키주 토니빌의 소작농 가정에서 16남매 중 여섯째로 태어남", instructor: true}
   - {date: "1948-02-25", event: "해군 입대(트루먼 대통령의 군 인종 통합 명령 넉 달 전)"}
   - {date: "1954", event: "해군 잠수·구난학교 졸업 — 흑인으로 처음 이 학교를 마친 잠수사(17명 중 16등)"}
-  - {date: "1950년대", event: "침몰한 바지선의 탄약 1만 6천여 발 인양, 추락 항공기·시신 수습 등 구난 잠수"}
-  - {date: "1959", event: "상사(Chief Petty Officer) 진급, 괌에서 3년간 폭파 잠수"}
+  - {date: "1950년대", event: "침몰한 바지선의 탄약 1만 6천여 발 인양, 추락 항공기·시신 수습 등 구난 잠수", instructor: true}
+  - {date: "1959", event: "상사(Chief Petty Officer) 진급, 괌에서 3년간 폭파 잠수", instructor: true}
   - {date: "1966-01~03", event: "스페인 팔로마레스 상공 B-52 공중 충돌로 바다에 떨어진 수소폭탄 수색·인양에 구난함 호이스트호 승조원으로 참가"}
   - {date: "1966-03-23", event: "인양 작업 중 끊어진 줄에 휩쓸릴 뻔한 동료를 밀쳐 구하고 자신은 왼쪽 다리에 중상"}
   - {date: "1966-05", event: "감염과 괴사로 왼쪽 무릎 아래 절단"}
   - {date: "1967~1968", event: "의족을 차고 잠수 복귀 훈련, 1968년 미 해군 최초로 절단 장애를 딛고 잠수사 재자격 취득"}
   - {date: "1970", event: "흑인 최초(로 알려진) 미 해군 마스터 다이버 자격 취득"}
-  - {date: "1971", event: "갑판 주임상사(Master Chief Boatswain's Mate) 진급"}
-  - {date: "1979-04-01", event: "31년 복무 후 주임상사·마스터 다이버로 전역"}
+  - {date: "1971", event: "갑판 주임상사(Master Chief Boatswain's Mate) 진급", instructor: true}
+  - {date: "1979-04-01", event: "31년 복무 후 주임상사·마스터 다이버로 전역", instructor: true}
   - {date: "2000", event: "영화 '멘 오브 아너(Men of Honor)' 개봉, 국방장관 공로상 수상"}
-  - {date: "2006-07-25", event: "포츠머스 해군병원에서 별세"}
-  - {date: "2008-09-18", event: "화물 보급함 USNS Carl Brashear(T-AKE-7) 명명"}
+  - {date: "2006-07-25", event: "포츠머스 해군병원에서 별세", instructor: true}
+  - {date: "2008-09-18", event: "화물 보급함 USNS Carl Brashear(T-AKE-7) 명명", instructor: true}
 tags: ["#전쟁영웅", "#냉전", "#해군", "#인내", "#책임감", "#전우애", "#임무완수", "#군인정신", "#칼브래셔", "#해군잠수사", "#재활복귀"]
 keywords: ["칼 브래셔", "Carl Brashear", "해군 잠수사", "마스터 다이버", "Master Diver", "멘 오브 아너", "Men of Honor", "흑인 잠수사", "인종차별 극복", "의족", "다리 절단", "재활", "복귀", "팔로마레스", "수소폭탄 인양", "USS Hoist", "구난", "심해 잠수", "부사관", "주임상사"]
 ---
@@ -44,12 +44,19 @@ keywords: ["칼 브래셔", "Carl Brashear", "해군 잠수사", "마스터 다�
 - 잠수·구난은 전시와 평시 모두 해군 작전의 기반이다. 우리 해군 해난구조전대(SSU)의 천안함 수색 같은 임무와 맞닿아 있다(research/battles/23-cheonan-sinking.md 참고).
 
 ## 생애 (성장·입대·주요 경력)
+<!-- 교관용 -->
 - **성장**: 1931년 켄터키의 가난한 소작농 집안에서 16남매 중 여섯째로 태어났다. 초등학교만 마쳤다.
+<!-- /교관용 -->
 - **입대(1948)**: 17세에 해군에 들어갔다. 처음엔 취사병 보직을 받았지만 잠수사를 꿈꿨다.
 - **잠수학교(1954)**: 뉴저지 베이온의 해군 잠수·구난학교에 흑인 최초로 입교했다. 침상에서 "오늘 너를 익사시키겠다"는 쪽지를 발견할 만큼 적대와 인종차별을 겪었지만, 한 선임 하사관의 격려를 받으며 끝까지 버텨 졸업했다(영문 위키 — 단서).
+<!-- 교관용 -->
 - **구난 잠수사**: 침몰한 바지선의 탄약 1만 6천여 발 인양, 추락기 인양, 시신 수습, 폭파 잠수 등 위험한 임무를 맡았다. 1959년 상사가 되었다.
+<!-- /교관용 -->
 - **팔로마레스(1966)**: 수소폭탄 인양 작전 중 동료를 구하다 다리를 잃었다.
-- **복귀와 전역**: 1968년 다시 잠수사 자격을 얻었고, 1970년 마스터 다이버가 되어 1979년까지 복무했다. 전역 뒤에도 해군 기지 민간 직원으로 1993년까지 일했다.
+- **복귀와 전역**: 1968년 다시 잠수사 자격을 얻었고, 1970년 마스터 다이버가 되어 1979년까지 복무했다.
+<!-- 교관용 -->
+- 전역 뒤에도 해군 기지 민간 직원으로 1993년까지 일했다.
+<!-- /교관용 -->
 
 ## 결정적 순간 (4~8단계: 날짜·장소·상황·행동·결과)
 1. **수소폭탄 인양(1966년 1~3월, 팔로마레스 앞바다)**: 구난함 호이스트호 승조원으로 바다에 빠진 수소폭탄 수색·인양에 참가했다. 폭탄은 두 달 반 만에 회수되었다.
@@ -66,18 +73,25 @@ keywords: ["칼 브래셔", "Carl Brashear", "해군 잠수사", "마스터 다�
 - **하버 클리어런스 2부대·잠수학교**: 그의 복귀 훈련을 지원한 부대.
 
 ## 남긴 말 (출처 있는 어록만)
-- "It's not a sin to get knocked down; it's a sin to stay down."(넘어지는 것은 죄가 아니다. 넘어진 채 일어나지 않는 것이 죄다) — 그의 좌우명으로 영문 위키백과 인용(단서, [원문 대조 필요]).
+- "It's not a sin to get knocked down; it's a sin to stay down."(넘어지는 것은 죄가 아니다. 넘어진 채 일어나지 않는 것이 죄다) — 그가 늘 하던 말로 아들 필립 브래셔(미 육군 준위) 등이 전한다(미 해군 'A Legacy of Honor', DVIDS 기사 제목 'It's not a sin to get knocked down; it's a sin to stay down' — 검색 발췌, 영문 위키백과).
+<!-- 교관용 -->
+- 처음 말한 문헌·녹취는 특정하지 못했다.
+<!-- /교관용 -->
 - "I ain't going to let nobody steal my dream."(아무도 내 꿈을 훔쳐 가게 두지 않겠다) — 같은 자료.
 
 ## 훈장과 추서
 - 해군·해병대 훈장(Navy and Marine Corps Medal): 미 해군·해병대에서 비전투 상황의 인명 구조에 주는 최고 훈장, 1966년 3월 23일 공적.
+<!-- 교관용 -->
 - 국방장관 공공봉사 공로상(2000년 10월, 윌리엄 코언 장관 수여): 군·민간 합쳐 42년 봉사.
 - 국가보훈부·국내 서훈은 해당 없음.
+<!-- /교관용 -->
 
 ## 기억과 기념 (묘역·기념관·동상·함정명·부대명·기념일·유해발굴 등)
+<!-- 교관용 -->
 - **함정명**: 미 해군 화물 보급함 USNS Carl Brashear(T-AKE-7, 2008년 명명).
 - **전시**: 버지니아 노퍽 노티커스 해양박물관 '다이빙을 꿈꾸다: 마스터 다이버 칼 브래셔의 삶'(2009~).
 - **시설명**: 리틀크리크 해군기지 부사관 회관 '칼 브래셔 센터'(2009), 켄터키 '칼 M. 브래셔 래드클리프 보훈센터'(2017), 고향 부근 '브래셔 기념교'(2018).
+<!-- /교관용 -->
 - **영화**: '멘 오브 아너'(2000, 쿠바 구딩 주니어 주연).
 - **묘역**: 버지니아 노퍽 우드론 메모리얼 가든.
 
@@ -142,12 +156,16 @@ keywords: ["칼 브래셔", "Carl Brashear", "해군 잠수사", "마스터 다�
 - 미 해군 역사유산사령부(NHHC), "Carl Brashear"(선구자 인물 소개 — 1968년 재자격, 1979년 전역; 직접 열람 불가, 검색 요약): https://history.navy.mil/browse-by-topic/people/trailblazers/Carl-Brashear.html
 - 미 해군 역사유산사령부 온라인 도서관, 『Diving in the U.S. Navy: A Brief History』 "Master Chief Boatswain's Mate Carl Maxie Brashear"(검색 요약): https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/d/diving-in-the-u-s-navy-a-brief-history/master-chief-boatswains-mate-car-maxie-brashear.html
 - 미 해군 국립잠수박물관(Naval Undersea Museum), "Catastrophe Strikes (1966–1968)"(검색 요약): https://navalunderseamuseum.org/brashear-injury
-- 미 해군연구소(USNI), Paul Stillwell, *The Reminiscences of Master Chief Boatswain's Mate Carl Brashear*(구술 회고록, 1998) [원문 대조 필요]: https://www.usni.org/heritage/brashear
+- 미 해군연구소(USNI), Paul Stillwell, *The Reminiscences of Master Chief Boatswain's Mate Carl Brashear*(구술 회고록, Annapolis, 1998 — 1989~1990년 두 차례 인터뷰. 서지는 미 해군부 도서관 목록·USNI 소개로 확인, 녹취 본문은 열람하지 못해 이 자료에서 직접 인용하지 않음): https://www.usni.org/heritage/brashear
+- 미 해군, "A Legacy of Honor"(아들 필립 브래셔가 전한 좌우명 — 검색 발췌): https://www.navy.mil/Press-Office/News-Stories/Article/3151707/a-legacy-of-honor/
+- 브루킹스연구소, "The Palomares Broken Arrow, January 1966"(수심 869m 인양 — 검색 발췌): https://www.brookings.edu/the-palomares-broken-arrow-january-1966/
 - 켄터키주 인권위원회 명예의 전당, "Carl Brashear"(검색 결과로 존재 확인): https://kchr.ky.gov/Hall-of-Fame/Pages/Carl-Brashear.aspx
 - 영어 위키백과, "Carl Brashear"(생애, 잠수학교의 차별, 팔로마레스 사고, 해군·해병대 훈장 공적서, 기념 — 단서로만 사용, 2026-11-24 API 열람): https://en.wikipedia.org/wiki/Carl_Brashear
 - 이미지: research/images/carl-brashear/manifest.json
 
 ※ 작성 기준일 2026-11-27. 부상 날짜는 공적서 기준 1966년 3월 23일로 썼다(일부 자료는 폭탄 사고일인 1월 17일과 혼동). '흑인 최초 마스터 다이버'에는 이견이 있다.
+
+> 검증 메모(2026-12-02): 미확인 표시 3건을 처리했다. 확정 3(좌표 기준과 인양 수심 범위, 좌우명의 전승 경로, USNI 구술 회고록 서지), 정정 0, 범위 0, 확인 불가 0, 삭제 0. 참고: USNI 구술 회고 소개는 부상일을 3월 25일로 적어 공적서(3월 23일)와 다르다(본문 기준은 그대로 둠). 상세 기록: research/verification/heroes-w18-carl-brashear.md
 
 ## 해시태그
 #전쟁영웅 #냉전 #해군 #인내 #책임감 #전우애 #임무완수 #군인정신 #칼브래셔 #해군잠수사 #재활복귀

@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01-photo.jpg",
+    "title": "철수 중의 대전역 광장(1950년 7월)",
+    "description": "미군이 대전에서 철수하던 1950년 7월 19~21일 무렵의 대전역 광장. 뒤편으로 연기가 오른다. 김재현 기관사 일행이 기관차를 몰고 들어간 곳이 이 대전역이다.",
+    "date": "1950-07-19~21",
+    "author": "U.S. Military",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:US_Retreat_from_Taejon.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "02-photo.jpg",
+    "title": "대전에서 열차를 내리는 미 지상군(1950년 7월 초)",
+    "description": "한국에 처음 도착한 미 지상군 부대가 대전에서 열차를 내리는 장면(미 국립문서기록관리청 자료). 개전 초 철도가 병력·보급 수송의 핵심이었음을 보여 준다.",
+    "date": "1950-07",
+    "author": "U.S. Army",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Task_Force_Smith.jpg",
+    "kind": "photo"
+  },
+  {
+    "file": "03-photo.jpg",
+    "title": "대전 시내에서 격파된 북한군 T-34 전차(1950.7.20)",
+    "description": "대전 전투 마지막 날인 7월 20일 대전 시내에서 격파된 북한군 T-34/85 전차. 원 설명은 딘 소장이 직접 지휘한 대전차 공격의 결과로 쓴다. 미군 기록상 기관차가 대전역에 들어간 날(국가보훈처 자료는 7월 19일로 씀)의 시가지 상황을 보여 준다.",
+    "date": "1950-07-20",
+    "author": "USAMHI (U.S. Army Military History Institute)",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:General_Dean%27s_Kill!.jpg",
+    "kind": "photo"
+  }
+]
