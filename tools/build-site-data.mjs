@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readManifest, manifestRefs, shortLicense, isRelated, imageSize, captionText, extraFrontmatter, parseTimeline, splitInstructor, INSTRUCTOR_MARK } from './lib/research.mjs';
+import { readManifest, manifestRefs, shortLicense, isRelated, imageSize, captionText, extraFrontmatter, parseTimeline, splitInstructor, normalizeHeadings, INSTRUCTOR_MARK } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --research=<폴더> --data=<폴더>: 시험용(기본: 저장소 research/ → site/data/). --data를 주면 site/ 에는 아무것도 쓰지 않는다
@@ -91,7 +91,7 @@ function splitSections(body) {
   const instr = {};
   for (const b of blocks) (instr[b.sec || '_intro'] = instr[b.sec || '_intro'] || []).push(b);
   Object.defineProperty(out, 'instr', { value: instr, enumerable: false });
-  Object.defineProperty(out, 'raw', { value: cut(String(body).split(/\r?\n/).filter((l) => !INSTRUCTOR_MARK.test(l) || l.replace(INSTRUCTOR_MARK, '').trim()).map((l) => l.replace(new RegExp(INSTRUCTOR_MARK.source, 'g'), '')).join('\n')), enumerable: false });
+  Object.defineProperty(out, 'raw', { value: cut(normalizeHeadings(body).split(/\r?\n/).filter((l) => !INSTRUCTOR_MARK.test(l) || l.replace(INSTRUCTOR_MARK, '').trim()).map((l) => l.replace(new RegExp(INSTRUCTOR_MARK.source, 'g'), '')).join('\n')), enumerable: false });
   return out;
 }
 

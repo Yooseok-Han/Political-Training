@@ -311,7 +311,12 @@ const secKey = (h) => h.trim().replace(/\s*\(.*\)\s*$/, '').trim();
  *  - 닫는 표시 없이 다음 '## 절'이 나오면 블록을 거기서 닫는다(unclosed: true).
  * 빈 줄을 새로 넣지 않는다(표 행을 감싼 경우 표가 끊기지 않게).
  */
+/** 절 제목 별칭: 희생 사례 영웅 파일의 '사건 경위'는 '결정적 순간'과 같은 절로 다룬다(화면 제목은 괄호 안 원래 이름이 남는다). */
+export function normalizeHeadings(body) {
+  return String(body).replace(/^##\s+사건 경위\s*$/gm, '## 결정적 순간 (사건 경위)');
+}
 export function splitInstructor(body) {
+  body = normalizeHeadings(body);
   const out = [];
   const blocks = [];
   let sec = '', sub = '', cur = null, lastText = '';
