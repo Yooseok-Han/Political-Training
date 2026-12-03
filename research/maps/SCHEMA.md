@@ -11,6 +11,7 @@
   "tier_note": "미 육군 군사사센터(CMH) 작전도를 한국어로 다시 그림. 부대 위치는 원본 지도 판독 근사값",
   "title": "다부동 전투 작전 경과도",
   "bbox": [35.95, 128.35, 36.25, 128.75],    // [남, 서, 북, 동] — 지도에 그릴 범위
+  "land_threshold": 1,                       // (선택) 이 고도(m)보다 높으면 육지로 그린다. 기본 1 — 얕은 바다·해협의 0~2m 잡음을 피함
   "places": [                                // 지형 이름(고지·강·마을·해협). 지도에 글자로 찍는다
     { "name": "유학산", "coord": [36.07, 128.47], "kind": "peak", "ele": 839, "source": "s1" },
     { "name": "낙동강", "kind": "river", "path": [[36.2, 128.38], [36.1, 128.39]], "source": "s2" }
@@ -24,6 +25,7 @@
       "title": "8월 초 — 낙동강 방어선 형성",
       "when": "1950-08-01~11",
       "caption": "국군 제1사단이 낙동강 동안으로 물러나 방어선을 폈다.",   // 한두 문장, 피교육생용
+      "bbox": [36.0, 128.4, 36.15, 128.6],   // (선택) 이 단계만 확대해 그릴 범위. 없으면 파일의 bbox
       "units": [
         { "id": "rok1", "side": "friendly", "label": "국군 1사단", "echelon": "division", "type": "infantry",
           "coord": [36.08, 128.48], "source": "s1" }
@@ -32,8 +34,8 @@
         // type: infantry | armor | artillery | mechanized | airborne | marine | naval | air | engineer | hq | militia
       ],
       "moves": [
-        { "unit": "nk13", "side": "enemy", "kind": "attack", "path": [[36.2, 128.4], [36.1, 128.5]], "source": "s1" }
-        // kind: attack | advance | withdraw | landing | naval | air | flank
+        { "unit": "nk13", "side": "enemy", "kind": "attack", "path": [[36.2, 128.4], [36.1, 128.5]], "label": "(선택) 화살표 글자", "source": "s1" }
+        // kind: attack | advance | withdraw | landing | naval | air | flank | current(조류·해류 — unit 없이 side neutral)
       ],
       "lines": [
         { "label": "낙동강 방어선", "side": "friendly", "style": "front", "path": [[36.3, 128.4], [35.9, 128.4]], "source": "s1" }
