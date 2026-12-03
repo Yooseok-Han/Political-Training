@@ -321,7 +321,27 @@ const secKey = (h) => h.trim().replace(/\s*\(.*\)\s*$/, '').trim();
  */
 /** 절 제목 별칭: 희생 사례 영웅 파일의 '사건 경위'는 '결정적 순간'과 같은 절로 다룬다(화면 제목은 괄호 안 원래 이름이 남는다). */
 export function normalizeHeadings(body) {
-  return String(body).replace(/^##\s+사건 경위\s*$/gm, '## 결정적 순간 (사건 경위)');
+  return movePreamble(String(body).replace(/^##\s+사건 경위\s*$/gm, '## 결정적 순간 (사건 경위)'));
+}
+/**
+ * 제목(# …)과 '## 한 줄 소개' 사이에 놓인 인용 상자('교육 전 참고' 등)를 '한 줄 소개' 절 끝으로 옮긴다.
+ * 빌드 도구는 안내 상자를 '한 줄 소개' 절 안의 인용문으로 읽기 때문이다. 인용문(>)과 빈 줄만 있을 때만 옮긴다.
+ */
+function movePreamble(s) {
+  const lines = s.split(/\r?\n/);
+  const h1 = lines.findIndex((l) => /^#\s/.test(l));
+  const h2 = lines.findIndex((l) => /^##\s/.test(l));
+  if (h1 < 0 || h2 < 0 || h2 < h1 || !/^##\s+한 줄 (?:소개|요약)\s*$/.test(lines[h2])) return s;
+  const pre = lines.slice(h1 + 1, h2);
+  if (!pre.some((l) => /^\s*>/.test(l)) || pre.some((l) => l.trim() && !/^\s*>/.test(l))) return s;
+  let end = lines.findIndex((l, i) => i > h2 && /^##?\s/.test(l));
+  if (end < 0) end = lines.length;
+  const sec = lines.slice(h2 + 1, end);
+  while (sec.length && !sec[sec.length - 1].trim()) sec.pop();
+  const box = pre.slice();
+  while (box.length && !box[0].trim()) box.shift();
+  while (box.length && !box[box.length - 1].trim()) box.pop();
+  return [...lines.slice(0, h1 + 1), '', lines[h2], ...sec, '', ...box, '', ...lines.slice(end)].join('\n');
 }
 export function splitInstructor(body) {
   body = normalizeHeadings(body);
@@ -400,6 +420,8 @@ export function isTraceParen(inner, atEnd) {
   if (!t) return true;
   if (/^(?:현|지금의|오늘날의|당시)\s/.test(t)) return false;           // "(현 국가보훈부)" 같은 이름 풀이는 남긴다
   if (TRACE_WORDS.test(t) || CITE_STRONG.test(t)) return true;
+  // 자료 묶음 안의 상호 출처 표기: "(전투사 자료)", "(같은 자료)", "(전투사 자료, → k32)", "(본 자료 31번 참조)"
+  if (/^(?:전투사|전투|같은|본|이)\s*자료(?:\s*출처)?(?:$|\s*[,·]|\s+[kw]?\d+번?\s*참조$)/.test(t)) return true;
   return !!atEnd && orgCite(t);
 }
 /** 글 하나에서 검증 흔적을 지운다(문장은 그대로 둔다). cites: false면 출처 괄호는 남긴다('출처' 장) */

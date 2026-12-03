@@ -28,7 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { parseTable, imageSize, readManifest, manifestRefs, shortLicense, isRelated, captionText, isHeroFile, extraFrontmatter, heroPlace, splitInstructor, scrubTraces, stripTraces, hasTrace, isTraceParen } from './lib/research.mjs';
+import { parseTable, imageSize, readManifest, manifestRefs, shortLicense, isRelated, captionText, isHeroFile, extraFrontmatter, heroPlace, splitInstructor, normalizeHeadings, scrubTraces, stripTraces, hasTrace, isTraceParen } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --research=<폴더> --out=<폴더>: 시험용(기본: 저장소 research/ → site/data/decks/)
@@ -407,7 +407,7 @@ function buildDeck(file) {
   const secs = parseSections(body);
   const scope = fm && fm.scope;
   // 필수 절 점검은 교관용 블록까지 포함한 원문으로 한다(절 전체를 교관용으로 돌려도 자료는 완성된 것)
-  const missing = checkComplete(fm, parseSections(rawBody), kind, scope);
+  const missing = checkComplete(fm, parseSections(normalizeHeadings(rawBody)), kind, scope);
   if (missing.length) return { skip: true, rel, missing };
   DROPPED = [];
   const instrCtx = { instr, secOrder: Object.keys(secs) };
@@ -652,7 +652,7 @@ function scrubSlide(sl) {
   const fixShort = (v) => (typeof v === 'string' ? stripTraces(v, { cites }) : v);
   if (sl.role !== 'briefing') {
     sl.title = fixShort(sl.title);
-    if (Array.isArray(sl.body)) {
+    if (Array.isArray(sl.body) && sl.body.length) {
       sl.body = sl.body.map((it) => {
         if (!it || typeof it !== 'object') return it;
         const o = { ...it };
@@ -975,7 +975,9 @@ function commonTail(ctx, S, knobs, extra) {
     `오늘 교육을 정리하겠습니다. ${speak(oneLine)}` + (q1 ? ` 처음에 드린 질문을 다시 떠올려 보십시오. ${speak(q1)} 교육을 듣고 생각이 어떻게 바뀌었는지 한두 사람이 말해 주십시오.` : ''),
     ['학습 목표를 다시 짚고 확인', '교훈 한 가지를 함께 소리 내어 다짐하기']);
   const srcItems = [...sources, ...papers.map((p) => p.slide)];
-  const srcParts = srcItems.length > 14 && knobs.sources2 ? chunk(srcItems, 2) : [srcItems];
+  // 출처가 아주 길면(가장 작은 글자로도 넘침) 장 수와 상관없이 둘로 나눈다
+  const srcChars = srcItems.reduce((n, x) => n + JSON.stringify(x).length, 0);
+  const srcParts = srcItems.length > 14 && (knobs.sources2 || srcChars > 3000) ? chunk(srcItems, 2) : [srcItems];
   srcParts.forEach((part, pi) => {
     S('sources', 'sources', (papers.length ? '출처와 참고 논문' : '출처') + (srcParts.length > 1 ? ` (${pi + 1}/${srcParts.length})` : ''), part,
       pi === srcParts.length - 1 ? (sourceNote ? sourceNote + '\n' : '') + (papers.length ? '[참고 논문]\n' + papers.map((p) => p.note).join('\n') + (paperNote ? '\n' + paperNote : '') + '\n' : '') + (hasCheck ? CHECK_NOTE + '\n' : '') + `원본 자료: ${rel}` : '출처 목록(이어짐)',
@@ -1752,16 +1754,25 @@ function heroSlides(ctx, knobs, { name, many, gen, hp, extra }) {
   for (const l of (secs['한 줄 소개'] || { lines: [] }).lines) { if (/^\s*>/.test(l)) bq.push(l.replace(/^\s*>\s?/, '')); else if (bq.length && bq[bq.length - 1] !== '') bq.push(''); }
   const blocks = bq.join('\n').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   for (const b of blocks) {
-    let t = b.replace(/\s+/g, ' ');
+    // 굵은 머리말("**확인된 사실** …")은 refToTitle()이 굵은 표시를 지우기 전에 떼어 둔다
+    const bm = b.match(/^\*\*([^*]+?)\*\*\s*[:：]?\s*([\s\S]*)$/);
+    let t = (bm ? bm[2] : b).replace(/\n\s*[-*]\s+/g, ' · ').replace(/^\s*[-*]\s+/, '').replace(/\s+/g, ' ');
     // (→ k29) 같은 상호 참조는 덱 이름으로
     t = t.replace(/\(→\s*([kw]\d+)\)/g, (m, num) => { const h = [...heroIndex().values()].find((x) => x.num === num); return h ? `('${h.title}' 덱)` : ''; });
-    t = refToTitle(t);
-    const lm = t.match(/^\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/) || t.match(/^(교육 (?:전 참고|시 유의)[^:：]*)[:：]\s*(.*)$/);
+    t = refToTitle(t.replace(/\s*\(`?research\/heroes\/EXCLUDED\.md`?(?:,\s*[^)]*)?\)/g, ''));
+    if (bm) { briefing.push({ label: clean(bm[1]).replace(/[:：]$/, ''), text: t }); continue; }
+    const lm = t.match(/^(교육 (?:전 참고|시 유의)[^:：]*)[:：]\s*(.*)$/);
     briefing.push(lm ? { label: clean(lm[1]).replace(/[:：]$/, ''), text: clean(lm[2]) } : { label: '자료 안내', text: clean(t) });
   }
+  // 머리말만 있는 상자 제목("교육 전 참고 — …")은 다음 항목과 합치지 않고 제목 항목으로 둔다
+  for (const b of briefing) if (!b.text && /교육\s*(?:전\s*참고|시\s*유의)/.test(b.label)) { b.text = '아래 사실과 쟁점을 확인하고 교육 범위와 표현을 정해 두십시오.'; }
   if (living) briefing.push({ label: '생존 인물', text: '공개된 공적 행적만 다룬다. 교육 중 가족·건강·근황 등 사생활을 묻거나 덧붙이지 않는다.' });
   if (briefing.length) {
-    S('briefing', 'bullets', '교관 참고 — 발표 전 확인(발표용 아님)', briefing, '[교관 참고 — 발표용 아님, 슬라이드 쇼에서 숨김]\n' + briefing.map((b) => `- ${b.label ? b.label + ': ' : ''}${b.text}`).join('\n'),
+    // 긴 안내 상자는 장 안에 다 들어가지 않으므로 각 항목의 첫 문장만 싣고, 전문은 발표자 노트(아래)와 사이트 상자에 둔다
+    const total = briefing.reduce((n, b) => n + (b.label || '').length + b.text.length, 0);
+    const firstSentence = (x) => { const m = x.match(/^(.{20,110}?(?:다|요|음)\.)(?=\s|$)/); const f = m ? m[1] : x.length > 90 ? x.slice(0, 88).replace(/\s+\S*$/, '') + '…' : x; return f.length < x.length && !/…$/.test(f) ? f + ' …' : f; };
+    const shown = total > 520 ? [...briefing.map((b) => ({ ...b, text: firstSentence(b.text) })), { label: '전문', text: '발표자 노트와 사이트의 「교육 전 참고」 상자에 있다.' }] : briefing;
+    S('briefing', 'bullets', '교관 참고 — 발표 전 확인(발표용 아님)', shown, '[교관 참고 — 발표용 아님, 슬라이드 쇼에서 숨김]\n' + briefing.map((b) => `- ${b.label ? b.label + ': ' : ''}${b.text}`).join('\n'),
       '이 장은 교관 참고용이라 교육 중에는 띄우지 않습니다(슬라이드 쇼에서 숨김). 교육 전에 다음 내용을 확인해 두십시오. ' + briefing.map((b) => speak((b.label ? b.label + ': ' : '') + b.text)).join(' '),
       ['교관 참고용 장: 발표하지 않음(PPTX에서 숨김 처리)', '교육 범위와 표현을 미리 정해 두기']);
   }

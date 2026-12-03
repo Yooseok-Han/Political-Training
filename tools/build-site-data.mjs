@@ -446,10 +446,18 @@ function splitIntro(lines) {
   const other = [];
   for (const n of notes) {
     const s = n.join(' ').trim();
-    (/교육\s*전\s*참고|교육\s*시\s*유의/.test(s) ? caution : other).push(s);
+    (/교육\s*전\s*참고|교육\s*시\s*유의/.test(s) ? caution : other).push(/교육\s*전\s*참고|교육\s*시\s*유의/.test(s) ? n : s);
   }
   // 상자 제목은 원문의 앞머리("교육 전 참고 — …:", "교육 시 유의:")를 그대로 쓴다
-  const cautionOut = caution.map((s) => {
+  const cautionOut = caution.map((n) => {
+    const s = n.join(' ').trim();
+    // 여러 문단·목록으로 된 상자: 첫 줄의 굵은 제목을 상자 제목으로, 나머지는 문단·목록 그대로
+    if (n.some((l) => !l.trim()) || n.some((l) => /^\s*[-*]\s/.test(l))) {
+      const f = n.findIndex((l) => l.trim());
+      const tm = n[f].trim().match(/^\*\*\s*(교육\s*(?:전\s*참고|시\s*유의)[^*]*?)\s*[:：]?\s*\*\*\s*[:：]?\s*(.*)$/);
+      const rest = tm ? [...(tm[2] ? [tm[2]] : []), ...n.slice(f + 1)] : n;
+      return { title: tm ? tm[1].trim() : '교육 전 참고', html: blocks(rest), block: true };
+    }
     const m = s.match(/^\**\s*(교육\s*(?:전\s*참고|시\s*유의)[^:：*]*?)\s*\**\s*[:：]\s*\**\s*(.*)$/);
     return m ? { title: m[1].trim(), html: inline(m[2].trim()) } : { title: '교육 전 참고', html: inline(s) };
   });
