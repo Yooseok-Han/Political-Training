@@ -148,7 +148,10 @@ function makeLayout(bbox) {
     const HEAD = 86;
     L = { kind: 'wide', head: { x: 0, y: 0, w: W, h: HEAD }, map: { x: 0, y: HEAD, w: W, h: mapH0 - HEAD } };
   }
-  // 그림 칸 비율에 맞춰 범위를 넓힌다(지정 범위는 모두 들어간다)
+  return fitLayout(L, X0, X1, Y0, Y1);
+}
+/** 그림 칸 비율에 맞춰 범위(메르카토르 0~1)를 넓히고(지정 범위는 모두 들어간다) 투영을 붙인다 */
+function fitLayout(L, X0, X1, Y0, Y1) {
   const t = L.map.w / L.map.h;
   const cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
   let hw = (X1 - X0) / 2, hh = (Y1 - Y0) / 2;
@@ -159,11 +162,44 @@ function makeLayout(bbox) {
   L.proj = (c) => [L.map.x + (mxOf(c[1]) - L.X0) / (L.X1 - L.X0) * L.map.w, L.map.y + (myOf(c[0]) - L.Y0) / (L.Y1 - L.Y0) * L.map.h];
   return L;
 }
+/**
+ * 단계 확대: 한 단계의 부대·화살표·선·지역·표시가 전체 범위의 좁은 곳(가로·세로 모두 절반 이하)에 몰려 있으면
+ * 그 단계만 그 둘레를 확대해 그린다(최대 5배, 화면 배치는 전체 지도와 같게). 단계에 "zoom": false 이면 확대하지 않고,
+ * "bbox": [남, 서, 북, 동] 이 있으면 그 범위로 그린다. 확대하지 않으면 null.
+ */
+function stageView(stage, L0) {
+  if (stage.zoom === false) return null;
+  const like = { kind: L0.kind, map: L0.map, panel: L0.panel, head: L0.head };
+  if (Array.isArray(stage.bbox) && stage.bbox.length === 4 && stage.bbox[0] < stage.bbox[2] && stage.bbox[1] < stage.bbox[3]) {
+    const [S, Wl, N, E] = stage.bbox;
+    return fitLayout({ ...like }, mxOf(Wl), mxOf(E), myOf(N), myOf(S));
+  }
+  const pts = [];
+  for (const u of stage.units || []) if (u.coord) pts.push(u.coord);
+  for (const m of stage.moves || []) for (const c of m.path || []) pts.push(c);
+  for (const l of stage.lines || []) for (const c of l.path || []) pts.push(c);
+  for (const a of stage.areas || []) for (const c of a.polygon || []) pts.push(c);
+  for (const k of stage.marks || []) if (k.coord) pts.push(k.coord);
+  const ok = pts.filter((c) => Array.isArray(c) && Number.isFinite(+c[0]) && Number.isFinite(+c[1]));
+  if (ok.length < 2) return null;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const c of ok) { const x = mxOf(+c[1]), y = myOf(+c[0]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const gx = L0.X1 - L0.X0, gy = L0.Y1 - L0.Y0;
+  // 라벨 놓을 자리: 요소 범위의 35%(전체의 6% 이상)씩 둘레에 더한다
+  const px = Math.max((x1 - x0) * 0.35, gx * 0.06), py = Math.max((y1 - y0) * 0.35, gy * 0.06);
+  x0 -= px; x1 += px; y0 -= py; y1 += py;
+  const sc = Math.max((x1 - x0) / gx, (y1 - y0) / gy);
+  if (sc > 0.5) return null;
+  const k = Math.max(sc, 0.2);
+  const hw = gx * k / 2, hh = gy * k / 2;
+  const cx = Math.max(L0.X0 + hw, Math.min(L0.X1 - hw, (x0 + x1) / 2)), cy = Math.max(L0.Y0 + hh, Math.min(L0.Y1 - hh, (y0 + y1) / 2));
+  return fitLayout({ ...like }, cx - hw, cx + hw, cy - hh, cy + hh);
+}
 
 // ------------------------------------------------------------------ 고도 타일(Terrarium)
-function chooseZoom(L) {
+function chooseZoom(L, maxZ = 13) {
   let z = 6;
-  for (; z < 13; z++) if ((L.X1 - L.X0) * 256 * 2 ** z >= L.map.w * 0.8) break;
+  for (; z < maxZ; z++) if ((L.X1 - L.X0) * 256 * 2 ** z >= L.map.w * 0.8) break;
   // 타일이 너무 많으면 줌을 낮춘다(160장 이하)
   while (z > 5) {
     const n = (Math.floor(L.X1 * 2 ** z) - Math.floor(L.X0 * 2 ** z) + 1) * (Math.floor(L.Y1 * 2 ** z) - Math.floor(L.Y0 * 2 ** z) + 1);
@@ -251,6 +287,26 @@ function terrainRaster(E0, L) {
   const w = L.map.w, h = L.map.h;
   // 해안 근처 바다는 자료에 따라 0m 언저리(−1~+1m) 잡음만 있고 수심이 없다 → 살짝 흐린 격자에서 SEA_LEVEL 이하를 바다로
   const E = blur(E0, w, h, 1);
+  // 지도 가장자리에 닿지 않는 작은 '바다'(해발 1m 이하 논·간척지가 섬처럼 찍힌 잡티)는 육지로 돌린다
+  {
+    const minPx = Math.max(80, Math.min(w * h * 0.004, (600 / Math.max(1, L.mPerPx)) ** 2));
+    const seen = new Uint8Array(w * h), stack = new Int32Array(w * h);
+    for (let i0 = 0; i0 < w * h; i0++) {
+      if (seen[i0] || !(E[i0] - SEA_LEVEL <= 0)) continue;
+      let sp = 0, n = 0, edge = false;
+      const comp = [];
+      stack[sp++] = i0; seen[i0] = 1;
+      while (sp) {
+        const i = stack[--sp]; comp.push(i); n++;
+        const x = i % w, y = (i - x) / w;
+        if (x === 0 || y === 0 || x === w - 1 || y === h - 1) edge = true;
+        for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1]) {
+          if (j >= 0 && !seen[j] && E[j] - SEA_LEVEL <= 0) { seen[j] = 1; stack[sp++] = j; }
+        }
+      }
+      if (!edge && n < minPx) for (const i of comp) E[i] = SEA_LEVEL + 2;
+    }
+  }
   const r = Math.max(1, Math.min(4, Math.round(55 / Math.max(1, L.mPerPx))));
   const S = blur(E0, w, h, r + 1);
   let maxE = 1, minE = 0;
@@ -479,7 +535,8 @@ function sideName(units, side) {
     const tk = String(u.label || '').trim().split(/\s+/);
     if (!tk[0]) continue;
     let n = null;
-    if (/^(수군|해군|육군|공군|해병대|수병|공수부대)$/.test(tk[1] || '') && tk[0].length <= 5) n = tk[0] + ' ' + tk[1];
+    const t1 = (tk[1] || '').replace(/\(.*$/, '');
+    if (/^(수군|해군|육군|공군|해병대|수병|공수부대)$/.test(t1) && tk[0].length <= 5) n = tk[0] + ' ' + t1;
     else if (/군$/.test(tk[0]) && tk[0].length >= 2) n = tk[0];
     else if (NATION[tk[0]]) n = NATION[tk[0]];
     if (n && !names.includes(n)) names.push(n);
@@ -497,7 +554,7 @@ function footerText(data, stageSources) {
   return { lead: '작전 경과도(근사)', rest: list.length ? ' — 원본: ' + list.join(' · ') : '' };
 }
 
-function renderStage(data, stage, si, L, terrain, ctx) {
+function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   const tier = String(data.tier || 'B').toUpperCase();
   const grid = new CostGrid();
   const warn = ctx.warn;
@@ -515,6 +572,7 @@ function renderStage(data, stage, si, L, terrain, ctx) {
   else bg += `<rect x="${map.x}" y="${map.y}" width="${map.w}" height="${map.h}" fill="#DCE9F4"/><path d="${terrain.landD || ''}" fill="#EEF0E5" stroke="#6E8DAA" stroke-width="1.5"/>`;
 
   const layers = { area: '', river: '', line: '', move: '', mark: '', place: '', unit: '', label: '' };
+  const fixed = [];   // 부대 부호가 덮지 않게 피할 표시·지명 기호 [x, y, r]
   const labels = [];
   const usedSources = new Set();
   const used = { sides: new Set(), moves: new Set(), lines: new Set(), area: false };
@@ -548,7 +606,8 @@ function renderStage(data, stage, si, L, terrain, ctx) {
       const s = k === 'peak' ? 11 : 9;
       layers.place += `<path d="M${f1(p[0])} ${f1(p[1] - s)} L${f1(p[0] + s * 1.05)} ${f1(p[1] + s * 0.75)} L${f1(p[0] - s * 1.05)} ${f1(p[1] + s * 0.75)} Z" fill="${k === 'peak' ? '#5E4F3F' : '#FFFFFF'}" stroke="${k === 'peak' ? '#FFFFFF' : '#5E4F3F'}" stroke-width="${k === 'peak' ? 2.5 : 3}" stroke-linejoin="round"/>`;
       grid.disc(p[0], p[1], s + 2, WT.marker);
-      labels.push({ text: pl.name, sub: pl.ele != null && pl.ele !== '' ? String(pl.ele) + 'm' : '', size: 23, weight: 700, color: '#3F352B', at: p, r: s + 5, prio: 60 });
+      fixed.push([p[0], p[1], s + 1]);
+      labels.push({ text: pl.name, sub: pl.ele != null && pl.ele !== '' ? String(pl.ele) + 'm' : '', size: 24, weight: 700, color: '#3F352B', at: p, r: s + 5, prio: 60 });
     } else if (k === 'sea' || k === 'strait') {
       labels.push({ text: pl.name, size: k === 'sea' ? 26 : 23, weight: 700, color: C.waterText, at: p, r: 0, prio: 20, center: true, spacing: k === 'sea' ? 4 : 1 });
     } else if (k === 'island') {
@@ -560,7 +619,8 @@ function renderStage(data, stage, si, L, terrain, ctx) {
     } else {
       layers.place += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7.5" fill="#3A3F45" stroke="#FFFFFF" stroke-width="3"/>`;
       grid.disc(p[0], p[1], 9, WT.marker);
-      labels.push({ text: pl.name, size: 22, weight: 600, color: C.ink, at: p, r: 10, prio: 55 });
+      fixed.push([p[0], p[1], 8]);
+      labels.push({ text: pl.name, size: 23, weight: 600, color: C.ink, at: p, r: 10, prio: 55 });
     }
   }
 
@@ -573,7 +633,7 @@ function renderStage(data, stage, si, L, terrain, ctx) {
     const col = a.side === 'friendly' ? C.friendly : a.side === 'enemy' ? C.enemy : C.area;
     layers.area += `<path d="${dOf(pts)} Z" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="3.5" stroke-dasharray="12 7" stroke-linejoin="round"/>`;
     const cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
-    if (a.label) labels.push({ text: a.label, size: 22, weight: 700, color: col === C.area ? '#6B4600' : col, at: [cx, cy], r: 0, prio: 45, center: true, area: pts });
+    if (a.label) labels.push({ text: a.label, size: 23, weight: 700, color: col === C.area ? '#6B4600' : col, at: [cx, cy], r: 0, prio: 45, center: true, area: pts });
   }
 
   // --- 선(전선·방어선·목표선·경계)
@@ -609,7 +669,7 @@ function renderStage(data, stage, si, L, terrain, ctx) {
       }
     }
     grid.polyline(sm, style === 'defense' ? 32 : 14, WT.line);
-    if (ln.label) labels.push({ text: ln.label, size: 21, weight: 700, color: col, line: sm, prio: 70, lineW: style === 'defense' ? 32 : 14 });
+    if (ln.label) labels.push({ text: ln.label, size: 23, weight: 700, color: col, line: sm, prio: 70, lineW: style === 'defense' ? 32 : 14 });
   }
 
   // --- 기동 화살표
@@ -628,6 +688,8 @@ function renderStage(data, stage, si, L, terrain, ctx) {
     layers.move += a.svg;
     grid.polyline(sm, (MOVE_STYLE[kind].w || 10) + 10, WT.arrow);
     if (a.head) grid.polyline([a.head[1], a.head[0], a.head[2]], 10, WT.arrow);
+    // 화살표 이름(형식 밖의 선택 항목): 자리가 없으면 그리지 않는다
+    if (mv.label && a.svg) labels.push({ text: mv.label, size: 20, weight: 700, color: side === 'neutral' ? C.ink2 : SIDE_COLOR[side], line: sm, prio: 15, lineW: (MOVE_STYLE[kind].w || 10) + 10, optional: true });
   }
 
   // --- 표시(폭격·화력·침몰 …)
@@ -638,8 +700,9 @@ function renderStage(data, stage, si, L, terrain, ctx) {
     if (!inMap(p)) { warn(`${data.id} ${stage.n}단계: 표시 '${mk.label}'가 지도 범위 밖`); continue; }
     const g = markGlyph(mk.kind || 'event', p[0], p[1]);
     layers.mark += g.svg;
+    fixed.push([p[0], p[1], g.r + 2]);
     grid.disc(p[0], p[1], g.r + 2, WT.symbol);
-    if (mk.label) labels.push({ text: mk.label, size: 22, weight: 700, color: '#2F3A48', at: p, r: g.r + 4, prio: 65 });
+    if (mk.label) labels.push({ text: mk.label, size: 23, weight: 700, color: '#2F3A48', at: p, r: g.r + 4, prio: 65 });
   }
 
   // --- 부대 부호: 겹치면 조금씩 밀어내고(최대 80px) 실제 위치에서 지시선
@@ -670,6 +733,11 @@ function renderStage(data, stage, si, L, terrain, ctx) {
         else { const s = (A.y <= B.y ? -1 : 1) * oy / 2; A.y += s; B.y -= s; }
       }
     }
+    // 표시·지명 기호와 겹치면 부대 쪽만 비킨다
+    for (const U of units) for (const [fx, fy, fr] of fixed) {
+      const ox = U.sym.w / 2 + fr + 4 - Math.abs(U.x - fx), oy = U.sym.h / 2 + fr + 4 - Math.abs(U.y - fy);
+      if (ox > 0 && oy > 0) { moved = true; if (ox < oy) U.x += (U.x >= fx ? 1 : -1) * ox; else U.y += (U.y >= fy ? 1 : -1) * oy; }
+    }
     for (const U of units) { const dx = U.x - U.p[0], dy = U.y - U.p[1], d = Math.hypot(dx, dy); if (d > 80) { U.x = U.p[0] + dx / d * 80; U.y = U.p[1] + dy / d * 80; } }
     if (!moved) break;
   }
@@ -682,7 +750,66 @@ function renderStage(data, stage, si, L, terrain, ctx) {
     layers.unit += U.sym.svg.replace('<svg ', `<svg x="${f1(x0)}" y="${f1(y0)}" `);
     grid.rect(x0, y0, U.sym.w, U.sym.h, WT.symbol);
     U.box = { x: x0, y: y0, w: U.sym.w, h: U.sym.h };
-    if (U.u.label) labels.push({ text: U.u.label, size: 25, weight: 800, color: col, at: [U.x, U.y], box: U.box, r: Math.max(U.sym.w, U.sym.h) / 2 + 3, prio: 100 });
+    if (U.u.label) labels.push({ text: U.u.label, size: 27, weight: 800, color: col, at: [U.x, U.y], box: U.box, r: Math.max(U.sym.w, U.sym.h) / 2 + 3, prio: 100 });
+  }
+
+  // --- 범례(이 단계에 나온 것만)
+  const friendlyName = ctx.sides.friendly, enemyName = ctx.sides.enemy;
+  const legend = [];
+  if (used.sides.has('friendly')) legend.push({ kind: 'side', side: 'friendly', text: '아군' + (friendlyName ? ` — ${friendlyName}` : '') });
+  if (used.sides.has('enemy')) legend.push({ kind: 'side', side: 'enemy', text: '적군' + (enemyName ? ` — ${enemyName}` : '') });
+  if (used.sides.has('neutral')) legend.push({ kind: 'side', side: 'neutral', text: '중립·기타' });
+  for (const k of ['attack', 'flank', 'advance', 'naval', 'landing', 'withdraw', 'air']) if (used.moves.has(k)) legend.push({ kind: 'move', move: k, text: MOVE_STYLE[k].name });
+  const LINE_NAME = { front: '전선', defense: '방어선', objective: '목표선', boundary: '경계' };
+  for (const k of ['front', 'defense', 'objective', 'boundary']) if (used.lines.has(k)) legend.push({ kind: 'line', style: k, text: LINE_NAME[k] });
+  if (used.area) legend.push({ kind: 'area', text: '주요 지역' });
+
+
+  // 확대한 단계: 전체 범위 안에서 이 그림이 어디인지 보여 주는 작은 위치 지도(가장 덜 겹치는 귀퉁이)
+  let locator = '';
+  const taken = new Set();
+  if (view.zoomed && view.L0) {
+    const L0 = view.L0;
+    const lw = L.kind === 'panel' ? 230 : 250, lh = Math.round(lw * L0.map.h / L0.map.w), top = 26;
+    const bw = lw + 12, bh = lh + top + 8;
+    const corners = [['TR', map.x + map.w - bw - 14, map.y + 14, 0], ['TL', map.x + 14, map.y + 14, 20], ['BR', map.x + map.w - bw - 14, map.y + map.h - bh - 14, 30], ['BL', map.x + 14, map.y + map.h - bh - 14, 40]];
+    let best = null;
+    for (const [k, x, y, pen] of corners) { const c = grid.cost(x, y, bw, bh) + pen; if (!best || c < best.c) best = { k, x, y, c }; }
+    taken.add(best.k);
+    if (best.c > WT.symbol) ctx.info(`${data.id} ${stage.n}단계: 위치 지도(${best.k})가 지도 요소 일부를 가림`);
+    grid.rect(best.x - 4, best.y - 4, bw + 8, bh + 8, WT.hard);
+    const ix = best.x + 6, iy = best.y + top, sc = lw / L0.map.w;
+    const rx = (L.X0 - L0.X0) / (L0.X1 - L0.X0) * lw, ry = (L.Y0 - L0.Y0) / (L0.Y1 - L0.Y0) * lh;
+    const rw = Math.max(8, (L.X1 - L.X0) / (L0.X1 - L0.X0) * lw), rh = Math.max(6, (L.Y1 - L.Y0) / (L0.Y1 - L0.Y0) * lh);
+    defs += `<clipPath id="locclip"><rect x="${ix}" y="${iy}" width="${lw}" height="${lh}"/></clipPath>`;
+    const t0 = view.terrain0 || {};
+    const base0 = t0.href ? `<image x="${L0.map.x}" y="${L0.map.y}" width="${L0.map.w}" height="${L0.map.h}" href="${t0.href}" preserveAspectRatio="none"/>`
+      : `<rect x="${L0.map.x}" y="${L0.map.y}" width="${L0.map.w}" height="${L0.map.h}" fill="#DCE9F4"/><path d="${t0.landD || ''}" fill="#EEF0E5"/>`;
+    locator = `<g><rect x="${f1(best.x)}" y="${f1(best.y)}" width="${bw}" height="${bh}" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="${C.line}" stroke-width="2"/>` +
+      `<text x="${f1(best.x + 8)}" y="${f1(best.y + 20)}" font-size="16" font-weight="800" fill="${C.ink2}">확대 위치(전체 범위)</text>` +
+      `<g clip-path="url(#locclip)"><g transform="translate(${f1(ix)} ${f1(iy)}) scale(${sc.toFixed(5)}) translate(${-L0.map.x} ${-L0.map.y})">${base0}</g></g>` +
+      `<rect x="${ix}" y="${iy}" width="${lw}" height="${lh}" fill="none" stroke="${C.ink3}" stroke-width="1"/>` +
+      `<rect x="${f1(ix + rx)}" y="${f1(iy + ry)}" width="${f1(rw)}" height="${f1(rh)}" fill="${ctx.accent}" fill-opacity="0.12" stroke="${ctx.accent}" stroke-width="3"/></g>`;
+  }
+
+  // 가로 배치: 범례 상자는 지도 네 귀퉁이 가운데 그려진 요소와 가장 덜 겹치는 곳에, 방위표는 그 반대쪽 위 귀퉁이에(둘 다 라벨이 피해 가게)
+  let legendBox = null, northAt = null;
+  if (L.kind === 'wide') {
+    if (legend.length || tier === 'A') {
+      const cols = legend.length > 4 ? 2 : 1;
+      const colW = legend.length ? Math.max(...legend.map((it) => 90 + em(it.text) * 21)) + 24 : 260;
+      const rows = Math.ceil(legend.length / cols);
+      const bw = Math.max(legend.length ? colW * cols + 24 : 0, tier === 'A' ? 290 : 0), bh = (legend.length ? 44 + rows * 36 : 10) + (tier === 'A' ? 46 : 0);
+      const corners = [['BL', map.x + 16, map.y + map.h - bh - 16, 0], ['BR', map.x + map.w - bw - 16, map.y + map.h - bh - 16, 50], ['TL', map.x + 16, map.y + 16, 80], ['TR', map.x + map.w - bw - 16, map.y + 16, 120]];
+      let best = null;
+      for (const [k, x, y, pen] of corners) { if (taken.has(k)) continue; const c = grid.cost(x, y, bw, bh) + pen; if (!best || c < best.c) best = { k, x, y, c }; }
+      taken.add(best.k);
+      legendBox = { x: best.x, y: best.y, w: bw, h: bh, cols, rows, colW, corner: best.k };
+      if (best.c > WT.symbol) ctx.info(`${data.id} ${stage.n}단계: 범례 상자(${best.k})가 지도 요소 일부를 가림`);
+      grid.rect(best.x - 4, best.y - 4, bw + 8, bh + 8, WT.hard);
+    }
+    northAt = !taken.has('TR') ? [map.x + map.w - 46, map.y + 46] : !taken.has('TL') ? [map.x + 46, map.y + 46] : !taken.has('BR') ? [map.x + map.w - 46, map.y + map.h - 46] : [map.x + 46, map.y + map.h - 46];
+    grid.rect(northAt[0] - 34, northAt[1] - 34, 68, 68, WT.hard);
   }
 
   // --- 라벨 배치(우선순위 높은 것부터, 비용이 가장 작은 자리)
@@ -724,6 +851,7 @@ function renderStage(data, stage, si, L, terrain, ctx) {
       if (!best || cost < best.cost) best = { ...c, cost };
     }
     if (!best) continue;
+    if (lb.optional && best.cost >= WT.marker) continue;
     if (best.cost >= WT.label) ctx.info(`${data.id} ${stage.n}단계: 라벨 '${lb.text}' 자리가 좁아 다른 요소와 겹칠 수 있음`);
     grid.rect(best.x - 3, best.y - 2, tw + 6, th + 4, WT.label);
     placed.push({ lb, x: best.x, y: best.y, tw, th, ring: best.ring || 0 });
@@ -740,22 +868,13 @@ function renderStage(data, stage, si, L, terrain, ctx) {
     layers.label += `<text x="${f1(x)}" y="${f1(base)}" font-size="${lb.size}" font-weight="${lb.weight}" fill="${lb.color}"${sp} stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${esc(lb.text)}${sub}</text>`;
   }
 
-  // --- 범례·방위표·축척·제목
-  const friendlyName = ctx.sides.friendly, enemyName = ctx.sides.enemy;
-  const legend = [];
-  if (used.sides.has('friendly')) legend.push({ kind: 'side', side: 'friendly', text: '아군' + (friendlyName ? ` — ${friendlyName}` : '') });
-  if (used.sides.has('enemy')) legend.push({ kind: 'side', side: 'enemy', text: '적군' + (enemyName ? ` — ${enemyName}` : '') });
-  for (const k of ['attack', 'flank', 'advance', 'naval', 'landing', 'withdraw', 'air']) if (used.moves.has(k)) legend.push({ kind: 'move', move: k, text: MOVE_STYLE[k].name });
-  const LINE_NAME = { front: '전선', defense: '방어선', objective: '목표선', boundary: '경계' };
-  for (const k of ['front', 'defense', 'objective', 'boundary']) if (used.lines.has(k)) legend.push({ kind: 'line', style: k, text: LINE_NAME[k] });
-  if (used.area) legend.push({ kind: 'area', text: '주요 지역' });
-
+  // --- 방위표·축척·제목
   const legendItem = (it, x, y) => {
     let s = '';
     const fs = 21;
     if (it.kind === 'side') {
-      const col = it.side === 'friendly' ? C.friendly : C.enemy, soft = it.side === 'friendly' ? C.friendlySoft : C.enemySoft;
-      s += it.side === 'friendly' ? `<rect x="${x}" y="${y - 12}" width="34" height="24" fill="${soft}" stroke="${col}" stroke-width="3"/>` : `<path d="M${x + 17} ${y - 15} L${x + 32} ${y} L${x + 17} ${y + 15} L${x + 2} ${y} Z" fill="${soft}" stroke="${col}" stroke-width="3"/>`;
+      const col = SIDE_COLOR[it.side] || C.neutral, soft = it.side === 'friendly' ? C.friendlySoft : it.side === 'enemy' ? C.enemySoft : C.neutralSoft;
+      s += it.side !== 'enemy' ? `<rect x="${x}" y="${y - 12}" width="34" height="24" fill="${soft}" stroke="${col}" stroke-width="3"/>` : `<path d="M${x + 17} ${y - 15} L${x + 32} ${y} L${x + 17} ${y + 15} L${x + 2} ${y} Z" fill="${soft}" stroke="${col}" stroke-width="3"/>`;
       s += `<rect x="${x + 44}" y="${y - 4}" width="34" height="9" fill="${col}"/>`;
       s += `<text x="${x + 90}" y="${y + 8}" font-size="${fs}" font-weight="700" fill="${C.ink}">${esc(it.text)}</text>`;
     } else if (it.kind === 'move') {
@@ -792,7 +911,7 @@ function renderStage(data, stage, si, L, terrain, ctx) {
   };
 
   const nStages = data.stages.length;
-  const kicker = `${TIER_LABEL[tier] || TIER_LABEL.B} · ${si + 1} / ${nStages}단계`;
+  const kicker = `${TIER_LABEL[tier] || TIER_LABEL.B} · ${si + 1} / ${nStages}단계${view.zoomed ? ' · 확대' : ''}`;
   let chrome = '';
   const accent = ctx.accent;
   if (L.kind === 'panel') {
@@ -827,19 +946,16 @@ function renderStage(data, stage, si, L, terrain, ctx) {
     const whenW = stage.when ? em(stage.when) * 24 + 40 : 0;
     chrome += `<text x="30" y="74" font-size="31" font-weight="800" fill="${C.ink}">${esc(clip(stage.title || '', 31, W - 60 - whenW))}</text>`;
     if (stage.when) chrome += `<text x="${W - 30}" y="74" font-size="24" font-weight="600" fill="${C.ink2}" text-anchor="end">${esc(stage.when)}</text>`;
-    // 범례 상자(지도 왼쪽 아래)
-    if (legend.length) {
-      const cols = legend.length > 4 ? 2 : 1;
-      const colW = Math.max(...legend.map((it) => 90 + em(it.text) * 21)) + 24;
-      const rows = Math.ceil(legend.length / cols);
-      const bw = colW * cols + 24, bh = 44 + rows * 36 + (tier === 'A' ? 44 : 0);
-      const bx = map.x + 16, byy = map.y + map.h - bh - 16;
-      chrome += `<rect x="${bx}" y="${byy}" width="${f1(bw)}" height="${bh}" rx="8" fill="#FFFFFF" fill-opacity="0.92" stroke="${C.line}" stroke-width="2"/>`;
-      chrome += `<text x="${bx + 14}" y="${byy + 30}" font-size="19" font-weight="800" fill="${C.ink2}">범례</text>`;
-      legend.forEach((it, i) => { chrome += legendItem(it, bx + 14 + Math.floor(i / rows) * colW, byy + 60 + (i % rows) * 36); });
+    if (legendBox) {
+      const { x: bx, y: byy, w: bw, h: bh, rows, colW } = legendBox;
+      chrome += `<rect x="${f1(bx)}" y="${f1(byy)}" width="${f1(bw)}" height="${bh}" rx="8" fill="#FFFFFF" fill-opacity="0.93" stroke="${C.line}" stroke-width="2"/>`;
+      if (legend.length) {
+        chrome += `<text x="${f1(bx + 14)}" y="${f1(byy + 30)}" font-size="19" font-weight="800" fill="${C.ink2}">범례</text>`;
+        legend.forEach((it, i) => { chrome += legendItem(it, bx + 14 + Math.floor(i / rows) * colW, byy + 60 + (i % rows) * 36); });
+      }
       if (tier === 'A') chrome += scaleBar(bx + 14, byy + bh - 44, Math.min(260, bw - 28));
-    } else if (tier === 'A') chrome += `<rect x="${map.x + 16}" y="${map.y + map.h - 70}" width="260" height="54" rx="8" fill="#FFFFFF" fill-opacity="0.92"/>` + scaleBar(map.x + 30, map.y + map.h - 60, 230);
-    chrome += northArrow(map.x + map.w - 46, map.y + 46);
+    }
+    chrome += northArrow(northAt[0], northAt[1]);
   }
   // 아래 출처 띠
   const ft = footerText(data, usedSources);
@@ -855,7 +971,7 @@ function renderStage(data, stage, si, L, terrain, ctx) {
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${FONT}"><defs>${defs}</defs>` +
     `<rect width="${W}" height="${H}" fill="#FFFFFF"/><g clip-path="url(#mapclip)">${bg}${layers.area}${layers.river}${layers.line}${layers.move}${layers.mark}${layers.place}${layers.unit}${layers.label}</g>` +
-    `<rect x="${map.x}" y="${map.y}" width="${map.w}" height="${map.h}" fill="none" stroke="${C.line}" stroke-width="2"/>${chrome}</svg>`;
+    `<rect x="${map.x}" y="${map.y}" width="${map.w}" height="${map.h}" fill="none" stroke="${C.line}" stroke-width="2"/>${locator}${chrome}</svg>`;
   const count = (stage.units || []).length + (stage.moves || []).length + (stage.lines || []).length + (stage.areas || []).length + (stage.marks || []).length;
   return { svg, usedSources, footer: ft.lead + ft.rest, count };
 }
