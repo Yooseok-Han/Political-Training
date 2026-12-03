@@ -93,11 +93,19 @@ export function parseCoords(v) {
 }
 
 /** timeline 값 → [{when, what}] */
-export function parseTimeline(v) {
+/** 연표 항목 가운데 피교육생에게 불필요한 개인 신상 등은 `instructor: true`(또는 `교관용: true`)로 표시한다.
+ *  기본값은 그런 항목을 빼고 돌려준다(슬라이드 연표 그림·대본·사이트 연표). opts.includeInstructor면 표시와 함께 모두 돌려준다. */
+const isInstructorEntry = (x) => x && typeof x === 'object' && !Array.isArray(x) && (x.instructor === true || x['교관용'] === true || x.instructor === 'true');
+export function parseTimeline(v, opts = {}) {
   if (!Array.isArray(v)) return [];
+  if (!opts.includeInstructor) v = v.filter((x) => !isInstructorEntry(x));
   return v.map((x) => {
     if (x == null) return null;
     if (typeof x === 'object' && !Array.isArray(x)) {
+      if (isInstructorEntry(x)) {
+        const r = parseTimeline([{ ...x, instructor: undefined, '교관용': undefined }])[0];
+        return r ? { ...r, instructor: true } : null;
+      }
       const when = x.time ?? x.date ?? x.when ?? x.at ?? x.시각 ?? x.날짜 ?? x.datetime;
       const what = x.event ?? x.label ?? x.text ?? x.what ?? x.desc ?? x.description ?? x.내용 ?? x.사건 ?? x.title;
       if (when != null && what != null) return { when: String(when).trim(), what: String(what).trim() };
