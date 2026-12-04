@@ -1,0 +1,21 @@
+[
+  {
+    "file": "01-quote-naega-gayahanda.png",
+    "source_svg": "01-quote-naega-gayahanda.svg",
+    "title": "한주호 준위 인용 카드 — \"아들 같은 장병들을 구하기 위해서 내가 가야한다\"",
+    "description": "\"아들 같은 장병들을 구하기 위해서 내가 가야한다\" — 2010년 3월 천안함 실종 장병 구조 임무에 스스로 나선 한주호 준위의 말로, 해군이 보도자료 「UDT 영웅 한주호 준위, 동상으로 부활」(2011.3.30)에서 소개한 문장. 인물 얼굴은 그리지 않았다.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "card",
+    "slot": "quote",
+    "basis": [
+      "research/heroes/k32-han-ju-ho.md '남긴 말' 1",
+      "research/heroes/k32-han-ju-ho.md '결정적 순간' 2",
+      "research/heroes/k32-han-ju-ho.md '출처' 해군 보도자료(2011.3.30)"
+    ],
+    "generated": true
+  }
+]

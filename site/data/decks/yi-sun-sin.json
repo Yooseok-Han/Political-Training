@@ -1,7 +1,7 @@
 {
   "id": "yi-sun-sin",
   "source": "research/heroes/k17-yi-sun-sin.md",
-  "sourceHash": "a381fee91dbdb647",
+  "sourceHash": "d8fe742ada1ed002",
   "kind": "hero",
   "scope": "국내",
   "title": "이순신",
@@ -24,7 +24,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.227Z",
+  "generatedAt": "2026-12-04T01:48:10.538Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -657,17 +657,9 @@
     },
     {
       "role": "quote",
-      "layout": "quote",
+      "layout": "image-side",
       "title": "남긴 말",
       "body": [
-        {
-          "text": "반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다",
-          "label": ""
-        },
-        {
-          "label": "원문",
-          "text": "必死則生 必生則死"
-        },
         {
           "label": "조카 이분이 지은 「행록」에 장계 내용으로 실려 전한다.",
           "text": "“신에게는 아직 전선 12척이 있습니다”"
@@ -677,8 +669,17 @@
           "text": "“싸움이 바야흐로 급하니 내가 죽었다는 말을 삼가라.”"
         }
       ],
-      "notes": "[남긴 말 — 출처가 붙은 직접 인용만 장에 실음]\n- \"必死則生 必生則死(반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다)\" — 명량해전 전날인 1597년 9월 15일, 장수들을 모아 병법을 인용하며 당부한 말. 『난중일기』 정유년 9월 15일 조에 실려 있다(전투사 myeongnyang-naval-battle의 『이충무공전서』 원문 대조).\n- \"今臣戰船 尙有十二(신에게는 아직 전선 12척이 있습니다)\" — 조카 이분이 지은 「행록」에 장계 내용으로 실려 전한다.\n- \"싸움이 바야흐로 급하니 내가 죽었다는 말을 삼가라.\" — 노량해전에서 전사하며 남긴 말(한국민족문화대백과사전 「이순신」).\n[절 전체(장에 싣지 않은 간접 인용·미확인 포함)]\n- \"必死則生 必生則死(반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다)\" — 명량해전 전날인 1597년 9월 15일, 장수들을 모아 병법을 인용하며 당부한 말. 『난중일기』 정유년 9월 15일 조에 실려 있다(전투사 myeongnyang-naval-battle의 『이충무공전서』 원문 대조).\n- \"今臣戰船 尙有十二(신에게는 아직 전선 12척이 있습니다)\" — 조카 이분이 지은 「행록」에 장계 내용으로 실려 전한다.\n- \"싸움이 바야흐로 급하니 내가 죽었다는 말을 삼가라.\" — 노량해전에서 전사하며 남긴 말(한국민족문화대백과사전 「이순신」).\n\n[교관 참고]\n- 출처가 확인된 말만 싣는다.\n- 장계 원본은 『이충무공전서』 장계편에 없다(전투사 myeongnyang-naval-battle).",
+      "notes": "[남긴 말 — 출처가 붙은 직접 인용만 장에 실음]\n- \"必死則生 必生則死(반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다)\" — 명량해전 전날인 1597년 9월 15일, 장수들을 모아 병법을 인용하며 당부한 말. 『난중일기』 정유년 9월 15일 조에 실려 있다(전투사 myeongnyang-naval-battle의 『이충무공전서』 원문 대조).\n- \"今臣戰船 尙有十二(신에게는 아직 전선 12척이 있습니다)\" — 조카 이분이 지은 「행록」에 장계 내용으로 실려 전한다.\n- \"싸움이 바야흐로 급하니 내가 죽었다는 말을 삼가라.\" — 노량해전에서 전사하며 남긴 말(한국민족문화대백과사전 「이순신」).\n[절 전체(장에 싣지 않은 간접 인용·미확인 포함)]\n- \"必死則生 必生則死(반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다)\" — 명량해전 전날인 1597년 9월 15일, 장수들을 모아 병법을 인용하며 당부한 말. 『난중일기』 정유년 9월 15일 조에 실려 있다(전투사 myeongnyang-naval-battle의 『이충무공전서』 원문 대조).\n- \"今臣戰船 尙有十二(신에게는 아직 전선 12척이 있습니다)\" — 조카 이분이 지은 「행록」에 장계 내용으로 실려 전한다.\n- \"싸움이 바야흐로 급하니 내가 죽었다는 말을 삼가라.\" — 노량해전에서 전사하며 남긴 말(한국민족문화대백과사전 「이순신」).\n[그래픽 — 인용 카드] 이순신 인용 카드 — 必死則生 必生則死(필사즉생 필생즉사): \"必死則生 必生則死(반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다)\" — 명량해전 전날인 1597년 9월 15일, 이순신이 장수들을 모아 병법을 인용하며 당부한 말. 출처: 『난중일기』 정유년 9월 15일 조(『이충무공전서』 권8). 인물 얼굴은 그리지 않았다. (정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0)\n\n[교관 참고]\n- 출처가 확인된 말만 싣는다.\n- 장계 원본은 『이충무공전서』 장계편에 없다(전투사 myeongnyang-naval-battle).",
       "origin": "research",
+      "image": {
+        "src": "img/graphics/yi-sun-sin/01-quote-pilsajeuksaeng.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "\"必死則生 必生則死(반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다)\" — 명량해전 전날인 1597년 9월 15일, 이순신이 장수들을 모아 병법을 인용하며 당부한 말. 출처: 『난중일기』 정유년 9월 15일 조(『이충무공전서』 권8). 인물 얼굴은 그리지 않았다.",
+        "caption": "이순신 인용 카드 — 必死則生 必生則死(필사즉생 필생즉사)",
+        "credit": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0",
+        "kind": "graphic"
+      },
       "script": {
         "text": "기록으로 남은 말을 함께 읽어 보겠습니다. “반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다.” 조카 이분이 지은 「행록」에 장계 내용으로 실려 전합니다. “신에게는 아직 전선 12척이 있습니다.” “싸움이 바야흐로 급하니 내가 죽었다는 말을 삼가라.”",
         "minutes": 1,
@@ -1436,14 +1437,18 @@
           "text": "원본: Northern view of Gwaneumpo at Yiraksa · RYU Cheol (Ryuch) · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG"
         },
         {
+          "label": "이순신 인용 카드 — 必死則生 必生則死(필사즉생 필생즉사)",
+          "text": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)"
+        },
+        {
           "label": "2025년 4월 진해에서 열린 이순신 탄신 480주년 행사.",
           "text": "원본: Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215) · U.S. Navy photo by Petty Officer 3rd Class Esmer… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 충민사에 있던 이순신 초상(1929년 조선일보 게재).: 원본: Yi Sun-sin, Chungminsa, The Chosun Ilbo 1929 · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_Chungminsa,_The_Chosun_Ilbo_1929.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 조선 수군의 주력 전선 판옥선 모형.: 원본: Panokseon2 · Nikola tesla · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Panokseon2.jpg\n- 안중식, 「한산충무」(1918).: 원본: 한산충무 (閑山忠武) · An Chungsik (안중식) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:한산충무_(閑山忠武).jpg\n- 위치도(개념) — 대표 행적지: 명량(울돌목): 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「명량해전」의 좌표(영문 위키백과 「Battle of Myeongnyang」·「Myeongnyang Strait」))\n- 이순신이 전사한 노량 관음포 부근 이락사(남해) 일대 풍경.: 원본: Northern view of Gwaneumpo at Yiraksa · RYU Cheol (Ryuch) · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG\n- 2025년 4월 진해에서 열린 이순신 탄신 480주년 행사.: 원본: Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215) · U.S. Navy photo by Petty Officer 3rd Class Esmer… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 충민사에 있던 이순신 초상(1929년 조선일보 게재).: 원본: Yi Sun-sin, Chungminsa, The Chosun Ilbo 1929 · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_Chungminsa,_The_Chosun_Ilbo_1929.jpg\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 조선 수군의 주력 전선 판옥선 모형.: 원본: Panokseon2 · Nikola tesla · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Panokseon2.jpg\n- 안중식, 「한산충무」(1918).: 원본: 한산충무 (閑山忠武) · An Chungsik (안중식) · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:한산충무_(閑山忠武).jpg\n- 위치도(개념) — 대표 행적지: 명량(울돌목): 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 「명량해전」의 좌표(영문 위키백과 「Battle of Myeongnyang」·「Myeongnyang Strait」))\n- 이순신이 전사한 노량 관음포 부근 이락사(남해) 일대 풍경.: 원본: Northern view of Gwaneumpo at Yiraksa · RYU Cheol (Ryuch) · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG\n- 이순신 인용 카드 — 必死則生 必生則死(필사즉생 필생즉사): 정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)\n- 2025년 4월 진해에서 열린 이순신 탄신 480주년 행사.: 원본: Detail Chinhae - Admiral Yi Sun-sin 480th Birthday (9102215) · U.S. Navy photo by Petty Officer 3rd Class Esmer… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102215).jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.\n개념도·상황 그림·인용 카드는 자료 제작팀이 연구 자료의 사실로 그린 자체 제작 그래픽이다(research/graphics/<id>/manifest.json의 basis).",
       "origin": "research",
       "script": {
-        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",
+        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다. 개념도와 상황 그림은 자료 제작팀이 직접 그렸습니다.",
         "minutes": 0.5,
         "cues": [
           "교관 참고용 장: 읽지 않고 넘어가도 됨"

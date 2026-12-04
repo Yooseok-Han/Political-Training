@@ -11,6 +11,9 @@
 - 발표 내용 점검: 슬라이드 본문(제목·항목·표·캡션)과 대본(글·진행 신호·연결 멘트)에 '확인 필요'·'검색 요약'·'교관용'
   문자열이 없는지 본다(검증 흔적·교관용 블록이 피교육생 화면·대본으로 새지 않게). 교관 참고 장(role briefing, 발표용 아님)은
   빼고, 출처·이미지 출처 장은 따옴표 속 기사·자료 제목(「…」 『…』 “…” "…")을 빼고 본다. PPTX 장의 글도 같은 기준으로 본다.
+- 전술지도·그래픽 점검: 지도 장(img/maps/…)은 단계 그림이 maps.json에 있고 파일이 있으며, PPTX 그림 폭 5in 이상·비율 유지,
+  그림 아래 출처(등급·근거·Mapzen 바탕 고도)와 노트의 [전술지도] 블록이 있고, 이미지 출처 장에 지도·바탕 고도 출처가 있는지 본다.
+  그래픽 장(img/graphics/…)은 파일과 출처 표기가 있는지 본다.
 사용: python3 tools/check-slides.py [id ...] [--decks=<덱 JSON 폴더>] [--slides=<PPTX 폴더>]
      (--decks·--slides는 시험용: 기본 site/data/decks, site/slides)
 """
@@ -131,6 +134,68 @@ def excluded_images():
             if isinstance(m, dict) and m.get("file") and str(m.get("exclude")).lower() == "true":
                 out.add(f"img/research/{man.parent.name}/{m['file']}")
     return out
+SITE = ROOT / "site"
+MIN_MAP_W_IN = 5.0  # 지도 그림 최소 폭(인치) — 이보다 작으면 단계 지도 글자를 읽기 어렵다
+
+
+def check_maps(stem, deck, prs, problems):
+    """전술지도(img/maps/<id>/stage-n.png)·그래픽(img/graphics/…) 장 점검"""
+    slides = deck.get("slides") or []
+    map_slides, meta_cache = [], {}
+    for i, (sd, s) in enumerate(zip(slides, prs.slides), 1):
+        img = sd.get("image") or {}
+        src = img.get("src") or ""
+        if not src.startswith(("img/maps/", "img/graphics/")):
+            continue
+        if not (SITE / src).exists():
+            problems.append(f"{stem} #{i}: 그림 파일 없음 {src}")
+            continue
+        if not (img.get("credit") or "").strip():
+            problems.append(f"{stem} #{i}: 그림 출처 표기 없음 {src}")
+        if src.startswith("img/graphics/"):
+            continue
+        map_slides.append(i)
+        mid = src.split("/")[2]
+        if mid not in meta_cache:
+            mj = SITE / "img" / "maps" / mid / "maps.json"
+            meta_cache[mid] = json.loads(mj.read_text(encoding="utf-8")) if mj.exists() else None
+        meta = meta_cache[mid]
+        if not meta:
+            problems.append(f"{stem} #{i}: maps.json 없음 (img/maps/{mid}/maps.json)")
+            continue
+        if not any(st.get("file") == src for st in meta.get("stages") or []):
+            problems.append(f"{stem} #{i}: maps.json에 없는 단계 그림 {src}")
+        if "Mapzen" not in img["credit"] or meta.get("tierLabel", "") not in img["credit"]:
+            problems.append(f"{stem} #{i}: 지도 출처에 등급·바탕 고도(Mapzen) 표기 없음")
+        notes = sd.get("notes") or ""
+        if "[전술지도]" not in notes or "Mapzen" not in notes:
+            problems.append(f"{stem} #{i}: 노트에 [전술지도] 출처·근사 안내 없음")
+        pics = [sh for sh in s.shapes if sh.shape_type == 13]
+        if pics:
+            pic = max(pics, key=lambda p: p.width)
+            w_in, h_in = pic.width / 914400, pic.height / 914400
+            if w_in < MIN_MAP_W_IN:
+                problems.append(f"{stem} #{i}: 지도 그림 폭 {w_in:.2f}in < {MIN_MAP_W_IN}in (읽기 어려움)")
+            try:
+                from PIL import Image
+                with Image.open(SITE / src) as im:
+                    ratio = im.width / im.height
+                if abs((w_in / h_in) / ratio - 1) > 0.02:
+                    problems.append(f"{stem} #{i}: 지도 그림 비율 바뀜 {w_in:.2f}×{h_in:.2f}in")
+            except Exception:
+                pass
+        ptext = " ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame)
+        if "Mapzen" not in ptext:
+            problems.append(f"{stem} #{i}: PPTX 지도 장에 출처(바탕 고도) 글 없음")
+    if map_slides:
+        credits = " ".join(json.dumps(sd.get("body") or [], ensure_ascii=False) for sd in slides if sd.get("role") == "credits")
+        if "Mapzen Terrain Tiles" not in credits:
+            problems.append(f"{stem}: 이미지 출처 장에 전술지도 바탕 고도(Mapzen Terrain Tiles) 없음")
+        for meta in meta_cache.values():
+            if meta and meta.get("title") and meta["title"] not in credits:
+                problems.append(f"{stem}: 이미지 출처 장에 지도 «{meta['title']}» 없음")
+
+
 LINE_FACTOR = 1.2 * 1.1  # 글꼴 기본 줄 높이 × PPTX 줄 간격 배수(1.1)
 
 _font_cache = {}
@@ -238,6 +303,7 @@ def main():
         # 발표 내용: 슬라이드 본문·대본에 검증 흔적·교관용 표시가 없어야 한다
         if deck:
             check_presented(f.stem, deck, prs, problems)
+            check_maps(f.stem, deck, prs, problems)
         # 그림 장: 덱 JSON에 그림이 있는 장은 PPTX에도 그림(사진 도형)이 있어야 한다
         if deck:
             raw = json.dumps(deck, ensure_ascii=False)
@@ -276,7 +342,7 @@ def main():
         for p in problems:
             print("  -", p)
         sys.exit(1)
-    print("문제 없음: 장 수 일치, 모든 장에 노트·대본, 글 넘침 없음, 그림 포함·크기 정상, 글꼴 지정·대체(맑은 고딕) 정상, 본문·대본에 검증 흔적·교관용 표시 없음")
+    print("문제 없음: 장 수 일치, 모든 장에 노트·대본, 글 넘침 없음, 그림 포함·크기 정상, 전술지도·그래픽 출처·크기 정상, 글꼴 지정·대체(맑은 고딕) 정상, 본문·대본에 검증 흔적·교관용 표시 없음")
 
 
 if __name__ == "__main__":

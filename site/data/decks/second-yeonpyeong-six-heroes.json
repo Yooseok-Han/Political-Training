@@ -1,7 +1,7 @@
 {
   "id": "second-yeonpyeong-six-heroes",
   "source": "research/heroes/k29-second-yeonpyeong-six-heroes.md",
-  "sourceHash": "92cc9718cc1ee687",
+  "sourceHash": "d06d331dc6c37daa",
   "kind": "hero",
   "scope": "국내",
   "title": "제2연평해전 6용사",
@@ -24,7 +24,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:26:42.485Z",
+  "generatedAt": "2026-12-04T01:48:10.735Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -943,8 +943,17 @@
           "text": "357호 부정장의 사례처럼 지휘를 이어받는 절차를 어떻게 정하고 연습해야 하는가?"
         }
       ],
-      "notes": "- 상황: 해상(또는 진지) 훈련 중 지휘관 역할자가 '전사' 판정을 받았다. 아무도 지휘하지 않아 대원들이 우왕좌왕한다. / 질문: 357호 부정장의 사례처럼 지휘를 이어받는 절차를 어떻게 정하고 연습해야 하는가?",
+      "notes": "- 상황: 해상(또는 진지) 훈련 중 지휘관 역할자가 '전사' 판정을 받았다. 아무도 지휘하지 않아 대원들이 우왕좌왕한다. / 질문: 357호 부정장의 사례처럼 지휘를 이어받는 절차를 어떻게 정하고 연습해야 하는가?\n[그래픽 — 가상 상황 그림] 사례 토의 1 — 훈련 중 지휘관 역할자 '전사' 판정: 가상 상황 그림. 진지 훈련 중 지휘관 역할자가 통제관에게 '전사' 판정을 받자 아무도 지휘하지 않아 대원들이 우왕좌왕하는 장면(얼굴 없는 픽토그램 인물). 실제 교전 장면이 아니다. (정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0)",
       "origin": "research",
+      "image": {
+        "src": "img/graphics/second-yeonpyeong-six-heroes/01-case-command-succession.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "가상 상황 그림. 진지 훈련 중 지휘관 역할자가 통제관에게 '전사' 판정을 받자 아무도 지휘하지 않아 대원들이 우왕좌왕하는 장면(얼굴 없는 픽토그램 인물). 실제 교전 장면이 아니다.",
+        "caption": "가상 상황 그림 — 훈련 중 지휘관 역할자 '전사' 판정",
+        "credit": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0",
+        "kind": "graphic"
+      },
       "script": {
         "text": "분임 토의 과제 1입니다. 상황을 먼저 보겠습니다. 해상(또는 진지) 훈련 중 지휘관 역할자가 '전사' 판정을 받았습니다. 아무도 지휘하지 않아 대원들이 우왕좌왕합니다. 첫 번째 질문입니다. 357호 부정장의 사례처럼 지휘를 이어받는 절차를 어떻게 정하고 연습해야 할까요? 조별로 5분 동안 이야기를 나누고 결론을 한 문장으로 정리해 주십시오.",
         "minutes": 4,
@@ -988,8 +997,17 @@
           "text": "월드컵 기간에 일어난 제2연평해전을 생각하며, 경계 태세를 유지하기 위해 무엇을 해야 하는가?"
         }
       ],
-      "notes": "- 상황: 축제·명절 기간이라 부대 분위기가 느슨하다. / 질문: 월드컵 기간에 일어난 제2연평해전을 생각하며, 경계 태세를 유지하기 위해 무엇을 해야 하는가?",
+      "notes": "- 상황: 축제·명절 기간이라 부대 분위기가 느슨하다. / 질문: 월드컵 기간에 일어난 제2연평해전을 생각하며, 경계 태세를 유지하기 위해 무엇을 해야 하는가?\n[그래픽 — 가상 상황 그림] 사례 토의 2 — 축제·명절 기간의 느슨한 부대 분위기: 가상 상황 그림. 축제·명절 기간 생활관에서 장병들이 느긋하게 쉬는 동안 창밖으로 밤바다와 경계 초소가 보이는 장면(얼굴 없는 픽토그램 인물). 실제 교전 장면이 아니다. (정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0)",
       "origin": "research",
+      "image": {
+        "src": "img/graphics/second-yeonpyeong-six-heroes/02-case-holiday-readiness.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "가상 상황 그림. 축제·명절 기간 생활관에서 장병들이 느긋하게 쉬는 동안 창밖으로 밤바다와 경계 초소가 보이는 장면(얼굴 없는 픽토그램 인물). 실제 교전 장면이 아니다.",
+        "caption": "가상 상황 그림 — 축제·명절 기간의 느슨한 부대 분위기",
+        "credit": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0",
+        "kind": "graphic"
+      },
       "script": {
         "text": "분임 토의 과제 2입니다. 상황을 먼저 보겠습니다. 축제·명절 기간이라 부대 분위기가 느슨합니다. 첫 번째 질문입니다. 월드컵 기간에 일어난 제2연평해전을 생각하며, 경계 태세를 유지하기 위해 무엇을 해야 할까요? 조별로 5분 동안 이야기를 나누고 결론을 한 문장으로 정리해 주십시오.",
         "minutes": 4,
@@ -1385,12 +1403,20 @@
         {
           "label": "제2연평해전 당시 피격 상태를 재현해 전쟁기념관에 전시한 참수리급 고속정.",
           "text": "원본: 전쟁기념관의 참수리 357호 재현 고속정(2011) · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:PKM_357_at_the_War_Memorial_of_Korea,_23_March_2011.jpg"
+        },
+        {
+          "label": "가상 상황 그림 — 훈련 중 지휘관 역할자 '전사' 판정",
+          "text": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)"
+        },
+        {
+          "label": "가상 상황 그림 — 축제·명절 기간의 느슨한 부대 분위기",
+          "text": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 연평도: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(연평도(섬 기준) 좌표 — 「제2연평해전」 전투사 자료와 같음. 교전 해역은 연평도 서쪽 약 7마일 NLL 인근 해상(정책브리핑 2012). 좌표값은 섬 대표점이며, 교전 지점 좌표는 공개 자료에 없음)\n- 미국 정부 지도.: 원본: 서해 북방한계선(NLL)과 북한 주장 해상경계 비교도 · US Government · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:12nm_hypothetical_Territorial_Sea_compared_with_Northern_Limit_Line,_North_Korea.jpg\n- 전쟁기념관에 전시된 357호 재현 고속정의 함수 부분.: 원본: 참수리 357호 재현정 함수부 · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:PKM_357_bow_section.jpg\n- 제2연평해전 당시 피격 상태를 재현해 전쟁기념관에 전시한 참수리급 고속정.: 원본: 전쟁기념관의 참수리 357호 재현 고속정(2011) · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:PKM_357_at_the_War_Memorial_of_Korea,_23_March_2011.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 연평도: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(연평도(섬 기준) 좌표 — 「제2연평해전」 전투사 자료와 같음. 교전 해역은 연평도 서쪽 약 7마일 NLL 인근 해상(정책브리핑 2012). 좌표값은 섬 대표점이며, 교전 지점 좌표는 공개 자료에 없음)\n- 미국 정부 지도.: 원본: 서해 북방한계선(NLL)과 북한 주장 해상경계 비교도 · US Government · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:12nm_hypothetical_Territorial_Sea_compared_with_Northern_Limit_Line,_North_Korea.jpg\n- 전쟁기념관에 전시된 357호 재현 고속정의 함수 부분.: 원본: 참수리 357호 재현정 함수부 · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:PKM_357_bow_section.jpg\n- 제2연평해전 당시 피격 상태를 재현해 전쟁기념관에 전시한 참수리급 고속정.: 원본: 전쟁기념관의 참수리 357호 재현 고속정(2011) · Mztourist · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:PKM_357_at_the_War_Memorial_of_Korea,_23_March_2011.jpg\n- 가상 상황 그림 — 훈련 중 지휘관 역할자 '전사' 판정: 정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)\n- 가상 상황 그림 — 축제·명절 기간의 느슨한 부대 분위기: 정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.\n개념도·상황 그림·인용 카드는 자료 제작팀이 연구 자료의 사실로 그린 자체 제작 그래픽이다(research/graphics/<id>/manifest.json의 basis).",
       "origin": "research",
       "script": {
-        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",
+        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다. 개념도와 상황 그림은 자료 제작팀이 직접 그렸습니다.",
         "minutes": 0.5,
         "cues": [
           "교관 참고용 장: 읽지 않고 넘어가도 됨"

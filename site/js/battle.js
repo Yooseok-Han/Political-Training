@@ -62,6 +62,7 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
           ${s.background ? `<h3 class="sub">배경</h3><div class="prose">${s.background}</div>` : ''}
           ${s.forces ? `<h3 class="sub">참전 세력과 지휘관</h3><div class="prose">${s.forces}</div>` : ''}
           ${s.development ? `<h3 class="sub">전개</h3><div class="prose">${s.development}</div>` : ''}
+          ${b.maps ? '<div id="mapViewer" class="map-viewer-slot"></div>' : ''}
           ${s.result ? `<h3 class="sub">결과와 의의</h3><div class="prose">${s.result}</div>` : ''}
           ${s.people ? `<h3 class="sub">인물 이야기</h3><div class="prose">${s.people}</div>` : ''}`)}
 
@@ -86,9 +87,71 @@ import { quizHtml, wireQuiz, tocHtml, sec, titleClass, coverHtml } from './detai
       </article>
     </div>`;
 
+  if (b.maps) mapViewer($('#mapViewer'), b.maps);
   wireQuiz(view);
   wireLikes();
   await loadLikes([b.id]);
   likeNote($('#likeNote'));
   $('#inqBtn').addEventListener('click', () => openInquiry(b.id, b.title));
 })();
+
+/**
+ * 단계별 전술지도 보기(npm run maps가 만든 img/maps/<id>/maps.json): 이전·다음 단계, 단계 제목·시각·설명, 출처와 근사 안내.
+ * maps.json이 없으면(지도를 아직 그리지 않음) 아무것도 보이지 않는다.
+ */
+async function mapViewer(slot, url) {
+  if (!slot) return;
+  let m;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    m = await r.json();
+  } catch { slot.remove(); return; }
+  const stages = (m.stages || []).filter((st) => st.file);
+  if (!stages.length) { slot.remove(); return; }
+  let i = 0;
+  const base = m.base || {};
+  slot.innerHTML = `
+    <figure class="map-viewer" aria-roledescription="단계별 지도" aria-label="${esc(m.title || '전술지도')}">
+      <div class="map-viewer-head">
+        <h3 class="sub">${esc(m.title || '단계별 전술지도')}</h3>
+        <span class="badge">${esc(m.tierLabel || '')}</span>
+      </div>
+      <div class="map-frame"><img alt="" width="1600" height="900" decoding="async"></div>
+      <div class="map-nav" role="group" aria-label="지도 단계 넘기기">
+        <button type="button" class="btn sm" data-dir="-1" aria-label="이전 단계">‹ 이전</button>
+        <span class="map-count" aria-live="polite"></span>
+        <button type="button" class="btn sm" data-dir="1" aria-label="다음 단계">다음 ›</button>
+      </div>
+      <ol class="map-dots">${stages.map((st, k) => `<li><button type="button" data-go="${k}" aria-label="${k + 1}단계: ${esc(st.title)}">${k + 1}</button></li>`).join('')}</ol>
+      <figcaption>
+        <p class="map-stage"><b class="map-title"></b> <span class="map-when muted"></span></p>
+        <p class="map-cap"></p>
+        <p class="map-open-p"><a class="map-open" target="_blank" rel="noopener">지도 크게 보기(새 창)</a></p>
+        <p class="map-src"></p>
+      </figcaption>
+    </figure>`;
+  const img = slot.querySelector('img');
+  const show = (k) => {
+    i = (k + stages.length) % stages.length;
+    const st = stages[i];
+    img.src = st.file;
+    slot.querySelector('.map-open').href = st.file;
+    img.alt = `${m.title || ''} ${st.n}단계 — ${st.title}. ${st.caption || ''}`;
+    slot.querySelector('.map-count').textContent = `${i + 1} / ${stages.length}단계${st.zoom ? ' · 확대' : ''}`;
+    slot.querySelector('.map-title').textContent = st.title || '';
+    slot.querySelector('.map-when').textContent = st.when || '';
+    slot.querySelector('.map-cap').textContent = st.caption || '';
+    const used = (m.sources || []).filter((x) => (st.sources || []).includes(x.id));
+    const src = (used.length ? used : m.sources || []).map((x) => (x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title))).join(' · ');
+    slot.querySelector('.map-src').innerHTML = `<b>${esc(m.tierLabel || '')}</b>${m.tier === 'C' ? ' — 전해지는 전개 · 근거: ' : ' — 원본: '}${src}` +
+      `<br>${esc(m.approximation || m.tierNote || '부대 위치·화살표는 근사이며 정확한 경로가 아닙니다.')}` +
+      `<br>${esc(base.credit || '')}${base.url ? ` (<a href="${esc(base.url)}" target="_blank" rel="noopener">AWS Open Data</a>)` : ''}`;
+    slot.querySelectorAll('.map-dots button').forEach((b2, k2) => b2.setAttribute('aria-current', k2 === i ? 'step' : 'false'));
+  };
+  slot.querySelectorAll('[data-dir]').forEach((btn) => btn.addEventListener('click', () => show(i + Number(btn.dataset.dir))));
+  slot.querySelectorAll('[data-go]').forEach((btn) => btn.addEventListener('click', () => show(Number(btn.dataset.go))));
+  slot.querySelector('.map-frame').tabIndex = 0;
+  slot.querySelector('.map-frame').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  show(0);
+}

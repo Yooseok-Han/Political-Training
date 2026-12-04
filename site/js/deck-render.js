@@ -111,6 +111,11 @@
    *   src: site/ 기준 상대 경로(예: img/research/<id>/01.jpg, img/generated/<id>-map.png).
    *   width·height: 원본 픽셀 크기(비율 유지 배치에 쓴다). 없으면 4:3으로 본다. */
   var IMAGE_LAYOUTS = ['image-full', 'image-side', 'map', 'chart'];
+  /* 글 위주 장에 그림이 붙으면(그래픽 slot: 사례 토의 상황 그림·교훈·퀴즈·토의 등) 오른쪽 칸에 그림을 두고 글은 남은 폭에 맞춘다 */
+  var ASIDE_LAYOUTS = ['case', 'lesson', 'quiz', 'discussion'];
+  var ASIDE_W = 4.5;
+  /* 전술지도·자체 제작 가로 그림(16:9)은 image-side에서 그림 칸을 넓힌다(지도 글자가 읽히게) */
+  function wideSide(img) { return !!img && (img.kind === 'tactical-map' || img.kind === 'graphic') && (+img.width || 4) / (+img.height || 3) >= 1.5; }
 
   function branchKey(deck) {
     var b = (deck && deck.branch) || [];
@@ -587,7 +592,7 @@
 
     'image-side': function (deck, slide, idx, total, th, out) {
       master(deck, slide, idx, total, th, out);
-      sideLayout(slide, th, out, { imageLeft: false, imageW: 5.9 });
+      sideLayout(slide, th, out, { imageLeft: false, imageW: wideSide(slide.image) ? 7.3 : 5.9 });
     },
 
     map: function (deck, slide, idx, total, th, out) {
@@ -716,7 +721,16 @@
     var th = theme(deck);
     var out = [];
     var fn = LAYOUT_FNS[slide.layout] || LAYOUT_FNS.bullets;
-    fn(deck, slide, idx, total == null ? (deck.slides || []).length : total, th, out);
+    var n = total == null ? (deck.slides || []).length : total;
+    if (ASIDE_LAYOUTS.indexOf(slide.layout) >= 0 && slide.image && slide.image.src) {
+      // 글 칸을 왼쪽으로 줄여 그리고, 오른쪽에 그림(위쪽 맞춤)
+      var full = CONTENT, gap = 0.3;
+      CONTENT = { x: full.x, y: full.y, w: full.w - ASIDE_W - gap, h: full.h };
+      try { fn(deck, slide, idx, n, th, out); } finally { CONTENT = full; }
+      imageBlock(slide.image, { x: full.x + full.w - ASIDE_W, y: full.y, w: ASIDE_W, h: full.h - 0.32 }, th, out, { credH: 0.32, alignTop: true, align: 'left' });
+      return out;
+    }
+    fn(deck, slide, idx, n, th, out);
     return out;
   }
 
@@ -979,7 +993,7 @@
   }
 
   return {
-    W: W, H: H, IMAGE_LAYOUTS: IMAGE_LAYOUTS, FONT: FONT, FONT_DISPLAY: FONT_DISPLAY, FONT_FALLBACK: FONT_FALLBACK, writePptx: writePptx, fixPptxFonts: fixPptxFonts, fixFontXml: fixFontXml, LAYOUTS: LAYOUTS, BRANCH_COLORS: BRANCH_COLORS,
+    W: W, H: H, IMAGE_LAYOUTS: IMAGE_LAYOUTS, ASIDE_LAYOUTS: ASIDE_LAYOUTS, FONT: FONT, FONT_DISPLAY: FONT_DISPLAY, FONT_FALLBACK: FONT_FALLBACK, writePptx: writePptx, fixPptxFonts: fixPptxFonts, fixFontXml: fixFontXml, LAYOUTS: LAYOUTS, BRANCH_COLORS: BRANCH_COLORS,
     theme: theme, layoutSlide: layoutSlide, renderPptx: renderPptx, renderSlideHtml: renderSlideHtml,
     ensureStyles: ensureStyles, css: CSS, configureFromVars: configureFromVars, configureFromCss: configureFromCss, parseCssVars: parseCssVars,
     design: function () { return { font: FONT, fontDisplay: FONT_DISPLAY, fontFallback: FONT_FALLBACK, cssFont: CSS_FONT, cssDisplay: CSS_DISPLAY, branch: Object.assign({}, BRANCH_COLORS), base: Object.assign({}, BASE) }; }, notesText: notesText, scriptMarkdown: scriptMarkdown, scriptText: scriptText,

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "01-hagikjin-yuin.png",
+    "source_svg": "01-hagikjin-yuin.svg",
+    "title": "한산도 해전 학익진 개념도 ① 유인",
+    "description": "좁고 암초가 많은 견내량의 일본 수군(73척)을 판옥선 5~6척이 공격한 뒤 한산섬 쪽 넓은 바다로 물러나 끌어내는 단계. 지형과 배 기호의 수·위치는 단순화한 개념도.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "diagram",
+    "slot": "stage",
+    "basis": [
+      "research/battles/17-hansando-naval-battle.md '상세 전개' 4·5·6",
+      "research/battles/17-hansando-naval-battle.md '전개' 2",
+      "research/battles/17-hansando-naval-battle.md '지형과 기상' 견내량·한산섬 앞바다",
+      "research/battles/17-hansando-naval-battle.md '결정적 순간 분석' 2·3"
+    ],
+    "generated": true
+  },
+  {
+    "file": "02-hagikjin-powi.png",
+    "source_svg": "02-hagikjin-powi.svg",
+    "title": "한산도 해전 학익진 개념도 ② 반전·학익진 포위",
+    "description": "넓은 바다에 이른 조선 연합 수군(55척)이 돌아서 학의 날개처럼 반원으로 펼쳐 일본 수군을 감싸는 단계. 지형과 배 기호의 수·위치는 단순화한 개념도.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "diagram",
+    "slot": "stage",
+    "basis": [
+      "research/battles/17-hansando-naval-battle.md '상세 전개' 7",
+      "research/battles/17-hansando-naval-battle.md '전개' 3",
+      "research/battles/17-hansando-naval-battle.md '주요 무기와 장비' 학익진",
+      "research/battles/17-hansando-naval-battle.md '결정적 순간 분석' 3·5",
+      "research/battles/17-hansando-naval-battle.md '참전 세력과 지휘관'"
+    ],
+    "generated": true
+  },
+  {
+    "file": "03-hagikjin-pogyeok.png",
+    "source_svg": "03-hagikjin-pogyeok.svg",
+    "title": "한산도 해전 학익진 개념도 ③ 집중 포격",
+    "description": "학익진으로 감싼 조선 수군이 지자·현자총통 등 총통 화력을 한곳에 모아 일본 수군을 격파하는 단계(47척 분파·12척 나포, 와키자카는 소수의 배로 탈출). 지형과 배 기호의 수·위치는 단순화한 개념도.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "diagram",
+    "slot": "stage",
+    "basis": [
+      "research/battles/17-hansando-naval-battle.md '상세 전개' 7·8",
+      "research/battles/17-hansando-naval-battle.md '주요 무기와 장비' 총통",
+      "research/battles/17-hansando-naval-battle.md '결정적 순간 분석' 4"
+    ],
+    "generated": true
+  }
+]

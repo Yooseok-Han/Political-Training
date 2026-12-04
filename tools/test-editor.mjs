@@ -6,7 +6,8 @@
  * CDN(jsdelivr)의 PptxGenJS·Anthropic SDK는 로컬 node_modules 파일로 바꿔 끼운다(오프라인 점검).
  * 점검: 렌더링, 직접 편집(글·대본), 추천 프롬프트 추가·수정·삭제·내 프롬프트, 되돌리기, 장 추가·이동·삭제,
  *       Claude 수정안 적용/취소/거절, PPTX·JSON 내보내기, 대본 페이지(인쇄용·.md/.txt), 360px 폭 가로 스크롤,
- *       전쟁영웅 덱(덱 메타·표지 초상·교관 참고 장·대본 페이지).
+ *       전쟁영웅 덱(덱 메타·표지 초상·교관 참고 장·대본 페이지),
+ *       전술지도 덱(지도 장·노트·이미지 출처, 전투 상세 페이지 단계별 지도 이전·다음·360px)과 그래픽 slot 장(있을 때만).
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -350,6 +351,82 @@ if (HERO_ID) {
     assert((await sp.locator('#meta').textContent()).includes('전쟁영웅'), '대본 페이지 메타에 전쟁영웅 없음');
     await hp.screenshot({ path: path.join(OUTDIR, '05-hero-editor.png') });
     await hp.close(); await sp.close();
+  });
+}
+
+// 전술지도 덱(npm run maps의 site/img/maps/<id>/maps.json이 있는 전투 덱): 편집기 지도 장, 이미지 출처, 전투 상세 페이지 단계별 지도(360px 포함)
+const mapIds = fs.existsSync(path.join(ROOT, 'site/img/maps')) ? fs.readdirSync(path.join(ROOT, 'site/img/maps'))
+  .filter((d) => fs.existsSync(path.join(ROOT, 'site/img/maps', d, 'maps.json')) && fs.existsSync(path.join(ROOT, 'site/data/decks', d + '.json'))) : [];
+const MAP_ID = mapIds.includes(DECK_ID) ? DECK_ID : mapIds[0];
+if (MAP_ID) {
+  const mdeck = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/decks', MAP_ID + '.json'), 'utf8'));
+  const mmeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/img/maps', MAP_ID, 'maps.json'), 'utf8'));
+  await check(`전술지도 덱(${MAP_ID}): 지도 장 미리보기·그림 칸·노트·이미지 출처`, async () => {
+    const idx = mdeck.slides.map((s, i) => (s.image && /^img\/maps\//.test(s.image.src) ? i : -1)).filter((i) => i >= 0);
+    assert(idx.length, '지도 장 없음(npm run decks를 다시 실행)');
+    for (const i of idx) {
+      const sl = mdeck.slides[i];
+      assert(sl.role === 'stage' && /^image-(side|full)$/.test(sl.layout), `${i + 1}번 장: 상세 전개 장·image-side/full 아님`);
+      assert(fs.existsSync(path.join(ROOT, 'site', sl.image.src)), `${i + 1}번 장: 지도 파일 없음 ${sl.image.src}`);
+      assert(/\[전술지도\]/.test(sl.notes) && /Mapzen/.test(sl.notes), `${i + 1}번 장: 노트에 지도 출처·바탕 고도 없음`);
+      assert(sl.image.credit && sl.image.alt, `${i + 1}번 장: 그림 출처·설명 없음`);
+    }
+    assert(idx.some((i) => mdeck.slides[i].script.text.includes(mmeta.legendSentence)), '대본에 지도 읽기 문장 없음');
+    const cr = mdeck.slides.filter((s) => s.role === 'credits').map((s) => JSON.stringify(s.body)).join(' ');
+    assert(/Mapzen Terrain Tiles/.test(cr) && cr.includes(mmeta.title), '이미지 출처 장에 지도·바탕 고도 출처 없음');
+    const mp = await ctx.newPage();
+    mp.on('pageerror', (e) => pageErrors.push('map editor: ' + e.message));
+    await mp.goto(`${BASE}editor.html?id=${MAP_ID}`);
+    await mp.waitForFunction((n) => document.querySelectorAll('#thumbs li').length === n, mdeck.slides.length, { timeout: 10000 });
+    await mp.click('#tab-content');
+    await mp.click(`#thumbs button[data-i="${idx[0]}"]`);
+    await mp.waitForFunction((src) => { const im = document.querySelector('#preview img.dr-img'); return im && im.getAttribute('src').endsWith(src) && im.complete && im.naturalWidth === 1600; }, mdeck.slides[idx[0]].image.src, { timeout: 10000 });
+    assert(await mp.locator('#preview .dr-text.dr-over').count() === 0, '지도 장 미리보기 넘침');
+    assert((await mp.inputValue('#fImageSrc')) === mdeck.slides[idx[0]].image.src, '그림 경로 칸 값 다름');
+    await mp.waitForFunction((n) => [...document.querySelectorAll('#fImagePick option')].filter((o) => o.textContent.startsWith('전술지도:')).length === n, mmeta.stages.length, { timeout: 10000 });
+    await mp.screenshot({ path: path.join(OUTDIR, '06-map-slide.png') });
+    await mp.close();
+  });
+  await check(`전투 상세(${MAP_ID}): 단계별 전술지도 이전·다음·출처, 360px 가로 스크롤 없음`, async () => {
+    const n = mmeta.stages.length;
+    for (const width of [1400, 360]) {
+      const bp = await browser.newPage({ viewport: { width, height: 900 } });
+      bp.on('pageerror', (e) => pageErrors.push(`battle ${width}px: ` + e.message));
+      await bp.goto(`${BASE}battle.html?id=${MAP_ID}`);
+      await bp.waitForFunction(() => { const im = document.querySelector('.map-viewer img'); return im && im.complete && im.naturalWidth > 0; }, null, { timeout: 10000 });
+      assert((await bp.locator('.map-count').textContent()).startsWith(`1 / ${n}`), '첫 단계 표시 아님');
+      await bp.click('.map-nav [data-dir="1"]');
+      assert((await bp.locator('.map-count').textContent()).startsWith(`2 / ${n}`), '다음 단계로 안 넘어감');
+      assert((await bp.locator('.map-viewer img').getAttribute('src')) === mmeta.stages[1].file, '2단계 그림 아님');
+      assert((await bp.locator('.map-title').textContent()) === mmeta.stages[1].title, '2단계 제목 아님');
+      assert((await bp.locator('.map-open').getAttribute('href')) === mmeta.stages[1].file, "'지도 크게 보기' 링크가 2단계 그림 아님");
+      await bp.click('.map-nav [data-dir="-1"]');
+      await bp.click('.map-nav [data-dir="-1"]');
+      assert((await bp.locator('.map-count').textContent()).startsWith(`${n} / ${n}`), '이전 단계(처음에서 마지막으로) 안 됨');
+      const src = await bp.locator('.map-src').textContent();
+      assert(src.includes(mmeta.tierLabel) && src.includes('Mapzen'), '출처·등급·바탕 고도 안내 없음');
+      const over = await bp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert(over <= 0, `${width}px 가로 넘침 ${over}px`);
+      if (width === 360) { await bp.locator('.map-viewer').scrollIntoViewIfNeeded(); await bp.screenshot({ path: path.join(OUTDIR, '07-battle-map-360.png') }); }
+      await bp.close();
+    }
+  });
+}
+// 그래픽 slot(사례 토의 그림 등 글 위주 장 오른쪽 그림)이 있는 덱: 미리보기에 그림, 넘침 없음
+const gfxDeck = fs.readdirSync(path.join(ROOT, 'site/data/decks')).filter((f) => f.endsWith('.json') && f !== 'index.json')
+  .map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/decks', f), 'utf8')))
+  .find((d) => (d.slides || []).some((s) => /^(case|lesson|quiz|discussion)$/.test(s.layout) && s.image && /^img\/graphics\//.test(s.image.src)));
+if (gfxDeck) {
+  await check(`그래픽 덱(${gfxDeck.id}): 글 위주 장 오른쪽 그림 미리보기·넘침 없음`, async () => {
+    const gi = gfxDeck.slides.findIndex((s) => /^(case|lesson|quiz|discussion)$/.test(s.layout) && s.image && /^img\/graphics\//.test(s.image.src));
+    const gp = await ctx.newPage();
+    gp.on('pageerror', (e) => pageErrors.push('graphics editor: ' + e.message));
+    await gp.goto(`${BASE}editor.html?id=${gfxDeck.id}`);
+    await gp.waitForFunction((n) => document.querySelectorAll('#thumbs li').length === n, gfxDeck.slides.length, { timeout: 10000 });
+    await gp.click(`#thumbs button[data-i="${gi}"]`);
+    await gp.waitForFunction((src) => { const im = document.querySelector('#preview img.dr-img'); return im && im.getAttribute('src').endsWith(src) && im.complete && im.naturalWidth > 0; }, gfxDeck.slides[gi].image.src, { timeout: 10000 });
+    assert(await gp.locator('#preview .dr-text.dr-over').count() === 0, '그래픽 장 미리보기 넘침');
+    await gp.close();
   });
 }
 

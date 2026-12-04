@@ -45,7 +45,9 @@
     };
     el.src = img.src;
   }
-  /** 이 덱에서 고를 수 있는 그림: site/img/research/<id>/manifest.json + site/img/generated/<id>.json */
+  /** 이 덱에서 고를 수 있는 그림: site/img/research/<id>/manifest.json + site/img/generated/<id>.json
+   *  + 전술지도 단계 그림(site/img/maps/<id>/maps.json) + 자체 제작 그래픽(site/img/graphics/<id>/manifest.json, 아이콘 제외)
+   *  지도·그래픽의 캡션·출처 줄은 tools/build-decks.mjs(mapImage·loadGraphics)와 같은 꼴로 만든다. */
   function loadImageChoices(id) {
     state.imageChoices = [];
     function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
@@ -60,7 +62,8 @@
         return Promise.all(refs).then(function (more) { return own.concat.apply(own, more); });
       });
     }
-    return Promise.all([man(rid, 1), get('img/generated/' + encodeURIComponent(id) + '.json')]).then(function (res) {
+    var enc = encodeURIComponent(id);
+    return Promise.all([man(rid, 1), get('img/generated/' + enc + '.json'), get('img/maps/' + enc + '/maps.json'), get('img/graphics/' + enc + '/manifest.json')]).then(function (res) {
       var list = [];
       (res[0] || []).forEach(function (m) {
         if (!m || !m.file) return;
@@ -73,6 +76,32 @@
       [['map', '위치도'], ['timeline', '연표'], ['forces', '전력 막대 도표']].forEach(function (k) {
         var x = g[k[0]]; if (!x) return;
         list.push({ label: '생성 그림: ' + k[1], image: { src: x.file, width: x.width, height: x.height, caption: x.caption, credit: x.credit, alt: x.caption, kind: 'generated-' + k[0] } });
+      });
+      var mp = res[2];
+      if (mp && Array.isArray(mp.stages)) {
+        var short = function (t) { var x = String(t || '').replace(/\s*[(（][^)）]*[)）]?/g, '').replace(/\s+/g, ' ').trim(); return x.length > 34 ? x.slice(0, 33).replace(/[\s,·]+$/, '') + '…' : x; };
+        mp.stages.forEach(function (st) {
+          if (!st || !st.file) return;
+          var used = (mp.sources || []).filter(function (x) { return (st.sources || []).indexOf(x.id) >= 0; });
+          if (!used.length) used = mp.sources || [];
+          var by = used.length ? short(used[0].title) + (used.length > 1 ? ' 외 ' + (used.length - 1) + '건' : '') : '';
+          list.push({ label: '전술지도: ' + st.n + '단계 — ' + String(st.title || '').slice(0, 50), image: {
+            src: st.file, width: st.width, height: st.height,
+            alt: mp.title + ' ' + st.n + '단계 — ' + st.title + '. ' + (st.caption || ''),
+            caption: st.title ? mp.tierLabel + ' ' + st.n + '단계 — ' + st.title : mp.tierLabel,
+            credit: [mp.tierLabel + '(자료로 그림)', by && (mp.tier === 'C' ? '근거: ' : '원본: ') + by, '고도: Mapzen Terrain Tiles'].filter(Boolean).join(' · '),
+            kind: 'tactical-map' } });
+        });
+      }
+      (Array.isArray(res[3]) ? res[3] : []).forEach(function (m) {
+        if (!m || !m.file || m.kind === 'icon') return;
+        var file = String(m.file).split('/').pop();
+        var title = String(m.title || file);
+        var cap = m.kind === 'illustration' ? '가상 상황 그림 — ' + title.replace(/^사례 토의\s*\d+\s*[—–:-]\s*/, '') : title;
+        list.push({ label: '그래픽: ' + title.slice(0, 60), image: {
+          src: 'img/graphics/' + id + '/' + file, caption: cap.slice(0, 80),
+          credit: [String(m.author || '').split('\n')[0].trim(), String(m.license || '').split('\n')[0].trim()].filter(Boolean).join(' · '),
+          alt: String(m.description || title), kind: 'graphic' } });
       });
       state.imageChoices = list;
       return list;

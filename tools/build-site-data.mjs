@@ -6,7 +6,7 @@
  *   research/films/*.md   → site/data/films.json
  *   research/heroes/*.md  → site/data/heroes.json (전쟁영웅. 전투 데이터에는 역참조 heroes 목록을 더한다)
  *   research/TAGS.md      → site/data/synonyms.json (표준 태그 분류 + 연관어 사전, #전쟁영웅 연관어 포함)
- *   research/**           → site/research/** (원본 글 사본: site/ 폴더만 배포해도 편집기가 원본을 읽도록. images/ 는 빼고 — 그림은 npm run graphics가 site/img/research/ 로 복사.
+ *   research/**           → site/research/** (원본 글 사본: site/ 폴더만 배포해도 편집기가 원본을 읽도록. images/·graphics/ 는 빼고 — 그림은 npm run graphics가 site/img/research/·site/img/graphics/ 로 복사.
  *                           heroes/EXCLUDED.md(제외 인물 검토 메모)는 교육 자료가 아니므로 사본에서 뺀다)
  *
  * 규칙
@@ -338,7 +338,9 @@ function buildBattle(file) {
     instructor: instructorOf(sec, { summary: '한 줄 요약', notice: '_intro', discussion: '토의 질문', quiz: '퀴즈', sources: '출처' }),
     text: plain([raw['배경'], raw['전개'], raw['결과와 의의'], raw['인물 이야기'], raw['정신전력 교훈'], raw['우리 군이 배울 점']].flat().filter(Boolean).join(' ')),
     relatedFilms: [],
-    cover: coverImage(id)
+    cover: coverImage(id),
+    // 전술지도(research/maps/<id>.json이 있으면): 상세 페이지가 npm run maps의 출력 maps.json을 읽어 단계별 지도를 보여 준다
+    ...(fs.existsSync(path.join(RESEARCH, 'maps', id + '.json')) ? { maps: `img/maps/${id}/maps.json` } : {})
   };
   return out;
 }
@@ -592,10 +594,12 @@ function copyResearch() {
   const dest = path.join(SITE, 'research');
   fs.rmSync(dest, { recursive: true, force: true });
   // research/images 는 tools/build-graphics.mjs가 site/img/research/ 로 따로 복사한다(크기를 줄여서). 여기서는 글 자료만.
-  const images = path.join(RESEARCH, 'images');
+  // research/graphics(자체 제작 그래픽 PNG·SVG)도 build-graphics가 site/img/graphics/ 로 PNG만 복사하므로 빼고, research/maps 는 지도 데이터(JSON)만 싣는다.
+  const images = path.join(RESEARCH, 'images'), graphics = path.join(RESEARCH, 'graphics');
+  const under = (p, d) => p === d || p.startsWith(d + path.sep);
   // heroes/EXCLUDED.md: 인물 파일로 만들지 않은 사람과 사유(편집 검토 메모) — 교육 자료가 아니므로 배포본에 싣지 않는다
   const excluded = path.join(RESEARCH, 'heroes', 'EXCLUDED.md');
-  fs.cpSync(RESEARCH, dest, { recursive: true, filter: (p) => !path.basename(p).startsWith('.') && p !== images && !p.startsWith(images + path.sep) && p !== excluded });
+  fs.cpSync(RESEARCH, dest, { recursive: true, filter: (p) => !path.basename(p).startsWith('.') && !under(p, images) && !under(p, graphics) && p !== excluded });
   return dest;
 }
 

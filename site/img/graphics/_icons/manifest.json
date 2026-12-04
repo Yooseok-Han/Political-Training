@@ -1,0 +1,62 @@
+[
+  {
+    "file": "01-quiz.png",
+    "source_svg": "01-quiz.svg",
+    "title": "퀴즈 아이콘",
+    "description": "원 안의 물음표 — 퀴즈 장 구분 아이콘. 단순 선 아이콘, 사이트 강조색(#2A5BA8), 투명 바탕.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "icon",
+    "slot": "quiz",
+    "basis": [],
+    "generated": true
+  },
+  {
+    "file": "02-discussion.png",
+    "source_svg": "02-discussion.svg",
+    "title": "토의 아이콘",
+    "description": "주고받는 두 말풍선 — 토의 장 구분 아이콘. 단순 선 아이콘, 사이트 강조색(#2A5BA8), 투명 바탕.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "icon",
+    "slot": "discussion",
+    "basis": [],
+    "generated": true
+  },
+  {
+    "file": "03-lesson.png",
+    "source_svg": "03-lesson.svg",
+    "title": "교훈 아이콘",
+    "description": "펼친 책 — 교훈 장 구분 아이콘. 단순 선 아이콘, 사이트 강조색(#2A5BA8), 투명 바탕.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "icon",
+    "slot": "lesson",
+    "basis": [],
+    "generated": true
+  },
+  {
+    "file": "04-case.png",
+    "source_svg": "04-case.svg",
+    "title": "사례 토의 아이콘",
+    "description": "기록판과 말풍선 — 사례 토의 장 구분 아이콘. 단순 선 아이콘, 사이트 강조색(#2A5BA8), 투명 바탕.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "icon",
+    "slot": "case",
+    "basis": [],
+    "generated": true
+  }
+]

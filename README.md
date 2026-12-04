@@ -115,12 +115,13 @@ npx serve site        # http://localhost:3000
    - 학술 논문은 `## 참고 논문` 절에 적습니다(슬라이드 마지막 '출처와 참고 논문' 장에 서지가 들어갑니다).
    - **확장판(28~32장)**: 심화 절(`## 시대 배경`, `## 전략적 상황`, `## 양측 전력 비교`(표), `## 지형과 기상`, `## 주요 무기와 장비`, `## 상세 전개`, `## 결정적 순간 분석`, `## 인물 열전`, `## 전후 영향`, `## 기억과 기념`, `## 오늘의 의미`, `## 사례 토의` / 영화: `## 제작 배경`, `## 실제 역사 상세`, `## 실존 인물과 극중 인물`(표), `## 장면별 교육 활용`, `## 사실과 각색 상세`, `## 군별 활용 포인트`) 가운데 3개 이상이 있으면 확장판으로 만듭니다. 없는 절은 장을 만들지 않고, 32장을 넘으면 막대 도표·인용 장·두 번째 장부터 빼고 상세 전개를 두 단계씩 묶습니다(최소 6장).
    - frontmatter `coords: [위도, 경도]` → 위치도(개념), `timeline:`(목록, `"1597-09-16 06:00: 내용"` 또는 `{time, event}`) → 연표, `## 양측 전력 비교` 표의 병력·함선 수치 → 막대 도표(출처마다 다른 값은 범위 막대, `[확인 필요]` 칸·종류가 섞인 칸은 뺌). 사진은 `research/images/<id>/manifest.json`의 종류(kind)·이름으로 전개·인물·무기·기념 장에 배치하고, 장 아래 짧은 출처(저작자·라이선스)와 마지막 '이미지 출처' 장(제목·저작자·라이선스·원본 주소)을 붙입니다. AI가 상상으로 그린 그림은 쓰지 않습니다. manifest 항목에 `"exclude": true`(저작권 불명·저해상도·부적절)를 달면 사이트 복사·슬라이드·이미지 출처·편집기 그림 목록 어디에도 쓰지 않고(`check-slides.py`가 확인), `"related": true`(사건 현장이 아닌 같은 시기·부대·장비 사진)를 달면 캡션 앞에 '관련 사진:'을 붙여 manifest 설명을 그대로 씁니다. 전개 장 사진은 촬영 날짜(manifest `date`·설명)가 맞는 단계에 놓고, 날짜가 동떨어진 사진은 전개 장에 넣지 않습니다. 전투·영화 상세 페이지 상단에는 manifest 첫 비제외 그림을 출처와 함께 보여 줍니다.
-2. **`npm run build`** — 아래 다섯 단계를 차례로 실행합니다(data → graphics → decks → slides → index).
+2. **`npm run build`** — 아래 여섯 단계를 차례로 실행합니다(data → graphics → maps → decks → slides → index).
    1. `npm run data` — 사이트 데이터(전투·영화·전쟁영웅)·연관어 사전 생성, `site/research/` 사본 갱신(그림 제외). 빠진 절·잘못된 연결(영화 `related_battle`, 영웅 `related_battles`·`→ kNN`)은 경고로 알려 줍니다.
-   2. `npm run graphics` — 그림 복사·위치도·연표·막대 도표 생성(덱보다 먼저: 덱이 그림 크기·설명을 읽음).
-   3. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성(전투사·영화·전쟁영웅). 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`. 덱에 `sourceHash`가 있으면 research·그림이 바뀔 때 다시 만들고, `sourceHash`가 없는 예전 덱(검증을 마친 전투·영화 덱)과 그 그림은 그대로 둡니다 — research를 고친 뒤 다시 만들려면 `node tools/build-graphics.mjs --update <번호>`와 `node tools/build-decks.mjs --update <번호>`. `npm run slides`는 내용이 바뀐 PPTX만 새로 씁니다.
-   4. `npm run slides` — PPTX 생성(그림 포함, 30MB 넘으면 실패 표시), `data/decks/index.json` 갱신.
-   5. `npm run index` — `research/INDEX.md`(번호·전투명·구분·군별·시대·날짜·주제 태그·[확인 필요] 수·참고 논문 수, 영화 표) 갱신.
+   2. `npm run graphics` — 그림 복사·위치도·연표·막대 도표 생성, `research/graphics/<id>/`의 자체 제작 그래픽(PNG·manifest)을 `site/img/graphics/`로 복사(덱보다 먼저: 덱이 그림 크기·설명을 읽음).
+   3. `npm run maps` — `research/maps/<id>.json`으로 단계별 전술지도 그림 생성(아래 '전술지도' 참고, 덱보다 먼저).
+   4. `npm run decks` — 슬라이드 덱(JSON)과 장별 발표 대본 생성(전투사·영화·전쟁영웅). 교관이 편집기에서 고친 덱(`history`가 있거나 `origin: instructor`인 장)은 덮어쓰지 않습니다. 일부러 다시 만들려면 `node tools/build-decks.mjs --force <번호>`. 덱에 `sourceHash`가 있으면 research·그림이 바뀔 때 다시 만들고, `sourceHash`가 없는 예전 덱(검증을 마친 전투·영화 덱)과 그 그림은 그대로 둡니다 — research를 고친 뒤 다시 만들려면 `node tools/build-graphics.mjs --update <번호>`와 `node tools/build-decks.mjs --update <번호>`. `npm run slides`는 내용이 바뀐 PPTX만 새로 씁니다.
+   5. `npm run slides` — PPTX 생성(그림 포함, 30MB 넘으면 실패 표시), `data/decks/index.json` 갱신.
+   6. `npm run index` — `research/INDEX.md`(번호·전투명·구분·군별·시대·날짜·주제 태그·[확인 필요] 수·참고 논문 수, 영화 표) 갱신.
 3. `npm run check:slides`와 `npm run test:editor`로 점검하고, 로컬에서 확인한 뒤 커밋·배포합니다.
 
 ### 교육장 PC에 글꼴 설치
@@ -130,6 +131,27 @@ npx serve site        # http://localhost:3000
 ### Claude Code로 슬라이드 고치기
 
 저장소에서 Claude Code에 "명량 슬라이드 5번을 ○○로 바꿔줘"처럼 요청하면 해당 덱 JSON(`site/data/decks/<id>.json`)을 research 자료의 사실만으로 고치고(교관이 준 내용은 `origin: instructor`, 바꾸기 전 내용은 `history`에 기록), `npm run slides`로 PPTX를 다시 만듭니다.
+
+## 전술지도(단계별 작전 경과도)
+
+전투의 '상세 전개'를 단계별 지도 그림으로 보여 줍니다. 지도 데이터는 사람이(또는 지도 제작 에이전트가) 출처를 달아 적고, 그림은 코드가 그립니다. AI가 상상으로 그린 그림은 쓰지 않습니다.
+
+- **데이터 형식**: `research/maps/<전투 id>.json` 하나에 전투 하나 — 형식과 원칙은 **`research/maps/SCHEMA.md`**. 좌표는 모두 `[위도, 경도]`, 모든 부대·화살표·선·표시에 `source`(파일의 `sources` id)를 답니다. 단계(`stages`)마다 `steps`로 전투 자료 `## 상세 전개`의 번호를 이어 둡니다.
+  - 선택 항목: 최상위 `land_threshold`(이 고도(m)보다 높으면 육지, 기본 1), 단계별 `bbox`(그 단계만 확대 — 귀퉁이에 '확대 위치' 작은 지도가 붙고, 범위 밖으로 나가는 화살표는 가장자리에서 잘라 화살촉으로 그림), `moves[].label`(화살표 글자), `moves[].kind: "current"` 또는 unit 없는 `side: "neutral"`+`kind: "naval"`(회색 물결 조류 화살표).
+- **등급**: A — 퍼블릭 도메인 원본 작전도를 따라 그림(축척 막대 표시) · B — 공식 서술의 상대 위치만(축척 없음) · C — 전해지는 진형·지형 설명으로 그린 개념도. 지도 아래에 등급 문구(작전 경과도(근사)/개념도)와 근거 자료, 바탕 고도 출처가 찍힙니다.
+- **바탕 지형**: AWS Open Data의 Mapzen Terrain Tiles(Terrarium 형식, SRTM 등 퍼블릭 도메인 자료 기반 — https://registry.opendata.aws/terrain-tiles/ , 자료별 출처 표기: https://github.com/tilezen/joerd/blob/master/docs/attribution.md)로 음영기복·옅은 등고선·해안선을 그립니다. 받은 타일은 `research/maps/.cache/`에 캐시하고 저장소에는 넣지 않습니다(.gitignore). 망이 막혀 타일을 못 받으면 Natural Earth 해안선으로 대신 그리고 경고합니다.
+- **명령**:
+  ```bash
+  npm run maps                                   # research/maps/*.json 전부 → site/img/maps/<id>/stage-<n>.png(1600×900) + maps.json
+  node tools/build-maps.mjs dabudong             # id에 글자가 들어간 것만
+  node tools/build-maps.mjs --update             # 지도 데이터·코드가 같아도 다시 그리기(PNG는 바이트가 다를 때만 씀)
+  node tools/build-maps.mjs --offline            # 고도 타일을 내려받지 않고 캐시만 사용
+  node tools/build-maps.mjs --maps=<폴더> --out=<폴더>   # 시험용 데이터·출력 폴더(시험 데이터는 저장소에 넣지 않음)
+  ```
+  지도 데이터를 고친 뒤에는 `npm run maps && npm run decks && npm run slides`. 글자가 겹치면 콘솔에 '좁음' 경고가, 단계 요소가 지도 일부에만 몰려 있으면 단계 `bbox` 제안이 나옵니다.
+- **덱 연결**(`npm run decks`): 확장판 전투 덱의 '상세 전개' 장 가운데 `steps`가 겹치는 장에 단계 지도를 넣습니다(본문이 짧으면 그림 위주 image-full, 길면 image-side). 그 장에 있던 사진은 날짜가 없으면 빈 단계 장으로 옮기고, 아니면 빼서 이미지 출처 장과 맞춥니다. 첫 지도 장 대본에 범례 읽기 한 문장과 근사 안내가, 노트에 `[전술지도]` 블록(근거 자료·라이선스·근사 설명·바탕 고도)이 붙고, '이미지 출처' 장에 지도 근거 자료와 바탕 고도 출처가 들어갑니다. 지도·그래픽이 없는 덱은 바뀌지 않습니다.
+- **자체 제작 그래픽**(`research/graphics/<id>/manifest.json`): `slot`에 따라 상세 전개 장(`stage`, `basis`의 단계 번호), 도입(`intro`), 사례 토의(`case-N`), 교훈·퀴즈·토의(`lesson`/`quiz`/`discussion`, 글 오른쪽에 그림), 인용(`quote`)에 넣습니다. 아이콘(`_icons`)은 쓰지 않습니다.
+- **사이트**: 전투 상세 페이지 '전개' 절에 단계별 지도 보기(이전·다음, 단계 제목·시각·설명·근거·근사 안내·바탕 고도 출처)가 붙습니다(`site/data/battles.json`의 `maps`).
 
 ## 좋아요·1:1 문의 (Firebase)
 
@@ -162,5 +184,6 @@ npx serve site        # http://localhost:3000
 ## 점검
 
 - `npm run test:editor` — 편집기·대본 페이지 점검(Playwright, 전역 설치).
-- `npm run check:slides` — PPTX 장 수·발표 대본 노트·글 넘침(fonts/의 실제 글꼴 폭으로 계산)·글꼴 지정과 맑은 고딕 대체 지정 점검.
+- `npm run check:slides` — PPTX 장 수·발표 대본 노트·글 넘침(fonts/의 실제 글꼴 폭으로 계산)·글꼴 지정과 맑은 고딕 대체 지정, 전술지도 장(그림 폭·비율·출처·노트·이미지 출처 장)과 그래픽 장 출처 점검.
+- `npm run test:editor`는 전술지도 덱이 있으면 편집기 지도 장 미리보기와 전투 상세 페이지의 단계별 지도(이전·다음, 360px 가로 스크롤 없음)도 봅니다.
 - 웹폰트는 jsDelivr(`pretendard-gov@1.3.9`, `@fontsource/black-han-sans@5.3.0`)에서 버전을 고정해 불러옵니다. 막힌 망에서는 시스템 글꼴(맑은 고딕 등)로 대체됩니다.

@@ -12,9 +12,13 @@
  * 출력: site/img/maps/<id>/stage-<n>.png (1600×900, 16:9) + site/img/maps/<id>/maps.json(단계별 파일·제목·caption·steps·출처·tier·근사 설명)
  *
  * 바탕 지형: AWS 공개 고도 타일(Mapzen Terrain Tiles, Terrarium 형식: 고도 = R*256 + G + B/256 − 32768 m)을
- *   bbox에 맞는 줌으로 받아 research/maps/.cache/ 에 캐시(저장소에 넣지 않음)하고, 0m 기준 육지·바다, 음영기복, 옅은 등고선을 그린다.
+ *   bbox에 맞는 줌(최대 13, 단계 확대는 14)으로 받아 research/maps/.cache/ 에 캐시(저장소에 넣지 않음)하고,
+ *   land_threshold(선택, 기본 1m)보다 높은 곳을 육지로(낮은 땅의 작은 '바다' 조각은 지움), 음영기복, 옅은 등고선을 그린다.
  *   타일을 못 받으면(막힌 망) Natural Earth(world-atlas) 해안선으로 대신 그리고 경고한다(다음 실행 때 다시 시도).
- * 그 위에 단계별 places(지명·고지·강)·areas·lines(전선·방어선)·moves(기동 화살표: 아군 청색·적군 적색)·
+ * 단계에 bbox(선택)가 있으면 그 범위만 확대해 그리고 귀퉁이에 '확대 위치(전체 범위)' 작은 지도를 넣는다.
+ *   범위 밖으로 나가는 화살표는 가장자리에서 잘라 가장자리 화살촉으로 그린다.
+ * 그 위에 단계별 places(지명·고지·강)·areas·lines(전선·방어선)·moves(기동 화살표: 아군 청색·적군 적색, label 선택,
+ *   kind "current" 또는 unit 없는 neutral·naval은 회색 물결 조류 화살표)·
  *   units(milsymbol로 간소화한 부대 부호 + 한국어 라벨)·marks를 그리고, 범례·축척(등급 A만)·방위표·단계 제목·시각,
  *   아래에 "작전 경과도(근사) — 원본: …"(등급 A·B) 또는 "개념도 — 전해지는 전개"(등급 C)와 바탕 자료 출처를 적는다.
  * 라벨은 격자 비용(다른 글자·부호·화살표·선과 겹치는 정도)이 가장 작은 자리에 놓는다.
@@ -448,7 +452,7 @@ class CostGrid {
     return s;
   }
 }
-const WT = { hard: 2000, label: 1500, symbol: 400, marker: 250, arrow: 60, line: 22, river: 6 };
+const WT = { hard: 2000, label: 1500, symbol: 400, marker: 250, arrow: 60, line: 45, river: 14 };
 
 // ------------------------------------------------------------------ 곡선·화살표
 function quad(a, c, b, n) { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); } return out; }
@@ -660,14 +664,18 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     if (pl.path && pl.path.length >= 2) {
       const pts = pl.path.map(P);
       const sm = pts.length > 2 ? catmull(pts, 10) : pts;
+      // 확대한 단계 등에서 지도 칸에 전혀 들지 않는 강·도로는 그리지 않는다(글자는 칸 안에 든 구간에만)
+      if (!sm.some((q) => inMap(q, -30))) continue;
+      const vis = insideRun(sm, (q) => inMap(q, 16));
+      const lab = vis && pathLen(vis.pts) > 80 ? vis.pts : null;
       if (pl.kind === 'river') {
         layers.river += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${dOf(sm)}" fill="none" stroke="${C.water}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
         grid.polyline(sm, 8, WT.river);
-        labels.push({ text: pl.name, size: 23, weight: 600, color: C.waterText, line: sm, prio: 30 });
+        if (lab) labels.push({ text: pl.name, size: 23, weight: 600, color: C.waterText, line: lab, prio: 30, rotate: true, lineW: 10 });
       } else {
         layers.river += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${dOf(sm)}" fill="none" stroke="#857A6A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pl.kind === 'road' ? '14 6' : ''}"/>`;
         grid.polyline(sm, 8, WT.river);
-        labels.push({ text: pl.name, size: 21, weight: 500, color: '#5C5346', line: sm, prio: 25 });
+        if (lab) labels.push({ text: pl.name, size: 21, weight: 500, color: '#5C5346', line: lab, prio: 25, rotate: true, lineW: 10 });
       }
       continue;
     }
@@ -701,8 +709,10 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   for (const a of stage.areas || []) {
     if (!a.polygon || a.polygon.length < 3) continue;
     srcOk(a, `지역 '${a.label || ''}'`);
-    used.area = true;
     const pts = a.polygon.map(P);
+    const ax0 = Math.min(...pts.map((q) => q[0])), ax1 = Math.max(...pts.map((q) => q[0])), ay0 = Math.min(...pts.map((q) => q[1])), ay1 = Math.max(...pts.map((q) => q[1]));
+    if (ax1 < map.x || ax0 > map.x + map.w || ay1 < map.y || ay0 > map.y + map.h) continue;
+    used.area = true;
     const col = a.side === 'friendly' ? C.friendly : a.side === 'enemy' ? C.enemy : C.area;
     layers.area += `<path d="${dOf(pts)} Z" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="3.5" stroke-dasharray="12 7" stroke-linejoin="round"/>`;
     const cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
@@ -716,9 +726,10 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     if (!ln.path || ln.path.length < 2) continue;
     srcOk(ln, `선 '${ln.label || ''}'`);
     const style = ln.style || 'front';
-    used.lines.add(style);
     const pts = ln.path.map(P);
     const sm = pts.length > 2 ? catmull(pts, 10) : pts;
+    if (!sm.some((q) => inMap(q, -20))) continue;
+    used.lines.add(style);
     const col = style === 'boundary' ? '#3A3F45' : SIDE_COLOR[ln.side] || C.neutral;
     if (style === 'boundary') {
       layers.line += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.8"/><path d="${dOf(sm)}" fill="none" stroke="${col}" stroke-width="3.5" stroke-dasharray="16 6 3 6"/>`;
@@ -743,7 +754,7 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     }
     grid.polyline(sm, style === 'defense' ? 32 : 14, WT.line);
     const lrun = insideRun(sm, (q) => inMap(q, 20));
-    if (ln.label && lrun && pathLen(lrun.pts) > 30) labels.push({ text: ln.label, size: 23, weight: 700, color: col, line: lrun.pts, prio: 70, lineW: style === 'defense' ? 32 : 14 });
+    if (ln.label && lrun && pathLen(lrun.pts) > 30) labels.push({ text: ln.label, size: 23, weight: 700, color: col, line: lrun.pts, prio: 70, lineW: style === 'defense' ? 32 : 14, rotate: true });
   }
 
   // --- 기동 화살표
@@ -959,8 +970,9 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     if (!best) continue;
     if (lb.optional && best.cost >= WT.symbol) continue;
     if (best.cost >= WT.label) ctx.info(`${data.id} ${stage.n}단계: 라벨 '${lb.text}' 자리가 좁아 다른 요소와 겹칠 수 있음`);
-    if (best.rot) grid.polyline([best.rot.p0, best.rot.p1], th + 4, WT.label);
-    else grid.rect(best.x - 3, best.y - 2, tw + 6, th + 4, WT.label);
+    // 글자끼리 붙지 않게 둘레 여백까지 차지한다
+    if (best.rot) grid.polyline([best.rot.p0, best.rot.p1], th + 10, WT.label);
+    else grid.rect(best.x - 8, best.y - 5, tw + 16, th + 10, WT.label);
     placed.push({ lb, x: best.x, y: best.y, tw, th, ring: best.ring || 0, rot: best.rot });
   }
   for (const { lb, x, y, tw, th, ring, rot } of placed) {

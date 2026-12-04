@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T11:29:39.774Z",
+ "generatedAt": "2026-12-04T01:51:18.212Z",
  "eraOrder": [
   "전근대",
   "고대",
@@ -3235,6 +3235,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:%EB%AA%85%EB%9F%89_%ED%95%B4%EC%A0%84%EC%9D%98_%EC%A0%84%EA%B0%9C%EB%8F%84.jpg",
     "kind": "map"
    },
+   "maps": "img/maps/myeongnyang-naval-battle/maps.json",
    "heroes": [
     "yi-sun-sin"
    ]
@@ -6487,6 +6488,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
     "kind": "photo"
    },
+   "maps": "img/maps/normandy/maps.json",
    "heroes": [
     "richard-winters",
     "noor-inayat-khan",

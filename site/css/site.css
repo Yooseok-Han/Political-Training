@@ -513,3 +513,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 @media (min-width: 768px) { .quiz .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .search-box input:focus-visible { box-shadow: none; }
+
+/* 단계별 전술지도(전투 상세 '전투 이야기'): 지도 그림 + 이전·다음 + 단계 설명·출처. 360px에서도 가로 스크롤 없음 */
+.map-viewer { margin: var(--space-5) 0 var(--space-6); padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); max-width: 100%; box-sizing: border-box; }
+.map-viewer-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+.map-viewer-head .sub { margin: 0; }
+.map-frame { border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; background: #fff; }
+.map-frame:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.map-frame img { display: block; width: 100%; height: auto; }
+.map-open-p { margin: 0.25rem 0 0.5rem; font-size: 0.9rem; }
+@media print { .map-open-p { display: none; } }
+.map-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-3); }
+.map-count { font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; color: var(--color-text-secondary); text-align: center; min-width: 0; }
+.map-dots { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.map-dots button { min-width: 34px; min-height: 34px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text-secondary); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.map-dots button[aria-current="step"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); font-weight: var(--weight-bold); }
+.map-viewer figcaption { margin-top: var(--space-3); }
+.map-viewer figcaption p { margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+.map-stage b { font-size: var(--text-lg); }
+.map-cap { line-height: var(--leading-body); }
+.map-src { font-size: var(--text-sm); color: var(--color-text-tertiary); line-height: 1.55; }
+@media (max-width: 640px) { .map-viewer { padding: var(--space-3); } }
+@media print { .map-nav, .map-dots { display: none; } }

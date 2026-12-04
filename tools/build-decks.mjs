@@ -28,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { parseTable, imageSize, readManifest, manifestRefs, shortLicense, isRelated, captionText, isHeroFile, extraFrontmatter, heroPlace, splitInstructor, normalizeHeadings, scrubTraces, stripTraces, hasTrace, isTraceParen } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -897,6 +898,122 @@ function loadGenerated(id) {
 }
 const genImage = (g, kind) => ({ src: g.file, width: g.width, height: g.height, alt: g.caption, caption: g.caption, credit: g.credit, kind });
 
+// ---------- 전술지도·그래픽
+// 전술지도: npm run maps → site/img/maps/<id>/maps.json(단계별 그림·steps·출처·등급). 전투 덱의 상세 전개 장 중 단계 번호(steps)가 겹치는 장에 넣는다.
+// 그래픽: npm run graphics → site/img/graphics/<id>/manifest.json(slot: stage | case-1 | case-2 | intro | quote | lesson | quiz | discussion).
+// 둘 다 없는 자료의 덱은 이 코드가 아무것도 바꾸지 않는다.
+const RENDER = createRequire(import.meta.url)('../site/js/deck-render.js');
+function loadMaps(id) {
+  const f = path.join(SITE, 'img/maps', id, 'maps.json');
+  if (!fs.existsSync(f)) return null;
+  try {
+    const m = JSON.parse(fs.readFileSync(f, 'utf8'));
+    m.stages = (m.stages || []).filter((st) => st.file && fs.existsSync(path.join(SITE, st.file)));
+    return m.stages.length ? m : null;
+  } catch { return null; }
+}
+const shortTitle = (t, n = 34) => { const x = clean(String(t || '')).replace(/\s*[(（][^)）]*[)）]?/g, '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n - 1).replace(/[\s,·]+$/, '') + '…' : x; };
+const mapSources = (m, st) => { const u = (m.sources || []).filter((x) => (st.sources || []).includes(x.id)); return u.length ? u : m.sources || []; };
+/** 지도 단계 → slide.image(설명 = 지도 caption, 출처 줄 = 등급·근거·바탕 고도) */
+function mapImage(m, st) {
+  const used = mapSources(m, st);
+  const by = used.length ? shortTitle(used[0].title) + (used.length > 1 ? ` 외 ${used.length - 1}건` : '') : '';
+  return {
+    src: st.file, width: st.width, height: st.height,
+    alt: stripTraces(`${m.title} ${st.n}단계 — ${st.title}. ${st.caption}`),
+    caption: stripTraces(st.title ? `${m.tierLabel} ${st.n}단계 — ${st.title}` : m.tierLabel),
+    credit: [`${m.tierLabel}(자료로 그림)`, by && (m.tier === 'C' ? '근거: ' : '원본: ') + by, '고도: Mapzen Terrain Tiles'].filter(Boolean).join(' · '),
+    kind: 'tactical-map'
+  };
+}
+function mapNotes(m, st) {
+  return [
+    `[전술지도] ${m.tierLabel}(${m.tier}등급) ${st.n}/${m.stages.length}단계 — ${st.title}${st.when ? ` (${st.when})` : ''}${st.zoom ? ' · 확대 범위' : ''}`,
+    st.caption && `지도 설명: ${st.caption}`,
+    `근거: ${mapSources(m, st).map((x) => `${x.title}${x.license ? ` (${x.license})` : ''}`).join(' / ')}`,
+    m.approximation ? `근사: ${m.approximation}` : m.tierNote ? `등급 설명: ${m.tierNote}` : '',
+    `바탕 ${((m.base && m.base.credit) || '고도: Mapzen Terrain Tiles').replace(/^고도:\s*/, '고도: ')}${m.base && m.base.contourInterval ? ` · 등고선 ${m.base.contourInterval}m 간격` : ''}`
+  ].filter(Boolean).join('\n');
+}
+/** basis의 "'상세 전개' 4·5·6" → [4, 5, 6] */
+function basisSteps(basis) {
+  const out = new Set();
+  for (const b of Array.isArray(basis) ? basis : []) {
+    const m = String(b).match(/상세 전개['’]?\s*([\d·,\s~\-–]+)/);
+    if (!m) continue;
+    for (const part of m[1].split(/[·,\s]+/).filter(Boolean)) {
+      const r = part.split(/[~\-–]/).map(Number);
+      if (r.length === 2 && r.every(Number.isFinite)) for (let k = r[0]; k <= r[1]; k++) out.add(k);
+      else if (Number.isFinite(r[0])) out.add(r[0]);
+    }
+  }
+  return [...out].sort((a, b) => a - b);
+}
+const GFX_KIND = { diagram: '개념도', illustration: '가상 상황 그림', card: '인용 카드', icon: '아이콘' };
+function loadGraphics(id) {
+  const dir = path.join(SITE, 'img/graphics', id);
+  let man;
+  try { man = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')); } catch { return []; }
+  return (Array.isArray(man) ? man : []).map((m) => {
+    const file = m && m.file ? path.basename(m.file) : '';
+    const dim = file && fs.existsSync(path.join(dir, file)) ? imageSize(path.join(dir, file)) : null;
+    if (!dim || m.kind === 'icon') return null;
+    const title = clean(m.title || file);
+    const kind = String(m.kind || 'diagram');
+    let cap = kind === 'illustration' ? '가상 상황 그림 — ' + title.replace(/^사례 토의\s*\d+\s*[—–:-]\s*/, '') : title;
+    if (cap.length > 80) cap = cap.slice(0, 78).replace(/\s+\S*$/, '') + '…';
+    const author = clean(m.author || '');
+    return {
+      slot: String(m.slot || ''), kind, title, desc: clean(m.description || ''), author, license: shortLicense(m.license), steps: basisSteps(m.basis),
+      image: { src: `img/graphics/${id}/${file}`, width: dim.width, height: dim.height, alt: clean(m.description || title), caption: cap, credit: [author, shortLicense(m.license)].filter(Boolean).join(' · '), kind: 'graphic' }
+    };
+  }).filter(Boolean);
+}
+/** 글을 견주기 위해 띄어쓰기·문장부호를 뺀다 */
+const squash = (t) => String(t || '').replace(/[\s.,·:;!?'"“”‘’()（）「」『』—–\-]/g, '');
+/** 지도 장 본문이 image-full 아래 설명 줄(최대 18pt → 13pt 이상)에 들어가면 true */
+function fitsUnderImage(body) {
+  const ps = body.map((it, i) => ({ runs: [{ text: (it.label ? it.label + '  ' : '') + (it.text || '') }], spaceBefore: i ? 4 : 0 }));
+  if (!ps.length) return true;
+  const capH = Math.min(1.1, 0.42 + 0.3 * (ps.length - 1));
+  const f = RENDER.fitSize(ps, RENDER.W - 1.2, capH, 18, 10);
+  return !f.overflow && f.size >= 13;
+}
+/**
+ * 그래픽 slot을 장에 넣는다(상세 전개 stage는 expandedBattle에서 넣고, 자리가 없던 개념도는 '결정적 순간 분석' 장에).
+ *  intro → 도입 질문 장을 image-side로 · quote → 같은 글을 담은 '남긴 말'·'결정적 장면' 장(카드가 인용문을 대신함)
+ *  case-1·case-2 → n번째 사례 토의 장 · lesson·quiz·discussion → 그 장(장 모양은 그대로, deck-render가 오른쪽에 그림)
+ * 넣지 못한 그림은 GFX_UNUSED에 적어 보고한다.
+ */
+const GFX_UNUSED = [];
+function applyGraphicSlots(deckId, slides, gfx, leftover) {
+  const free = (sl) => sl && !(sl.image && sl.image.src);
+  const addNote = (sl, g) => { sl.notes = (sl.notes ? sl.notes + '\n' : '') + `[그래픽 — ${GFX_KIND[g.kind] || g.kind}] ${g.title}${g.desc ? ': ' + g.desc : ''} (${g.image.credit})`; };
+  for (const g of gfx) {
+    if (g.slot === 'stage' && !leftover.includes(g)) continue;
+    let sl = null;
+    if (g.slot === 'stage') sl = slides.find((x) => x.role === 'decisive' && x.layout === 'lesson' && free(x));
+    else if (g.slot === 'intro') sl = slides.find((x) => x.role === 'intro' && free(x));
+    else if (/^case-\d+$/.test(g.slot)) sl = slides.filter((x) => x.role === 'case')[+g.slot.slice(5) - 1];
+    else if (/^(lesson|quiz|discussion)$/.test(g.slot)) sl = slides.find((x) => x.role === g.slot && free(x));
+    else if (g.slot === 'quote') {
+      const card = squash(g.title + ' ' + g.desc);
+      sl = slides.find((x) => /^(quote|decisive-quote)$/.test(x.role) && free(x) && (x.body || [])[0] && squash(x.body[0].text).length >= 6 && card.includes(squash(x.body[0].text)));
+    }
+    if (!free(sl)) { GFX_UNUSED.push(`${deckId}: ${g.image.src} (slot ${g.slot || '없음'})`); continue; }
+    if (g.slot === 'intro') sl.layout = 'image-side';
+    if (g.slot === 'quote') {
+      // 카드가 인용문(과 원문)을 담고 있으므로 장 글에서는 뺀다. 남는 글(다른 인용 등)이 있으면 옆에, 없으면 카드를 크게
+      const card = squash(g.title + ' ' + g.desc);
+      const rest = (sl.body || []).slice(1).filter((it) => !(it.label === '원문' && card.includes(squash(it.text))));
+      sl.body = rest;
+      sl.layout = rest.length ? 'image-side' : 'image-full';
+    }
+    sl.image = { ...g.image };
+    addNote(sl, g);
+  }
+}
+
 // ---------- 확장판 만들기
 function buildExpanded(ctx) {
   // 장 수가 넘치면 선택 장부터 줄인다
@@ -986,17 +1103,35 @@ function commonTail(ctx, S, knobs, extra) {
   });
 }
 
-/** 장에 실제로 쓴 그림(장 순서) → '이미지 출처' 장 */
-function creditsSlide(S, slides, pool) {
+/** 장에 실제로 쓴 그림(장 순서) → '이미지 출처' 장. extra: { maps, gfx } (전술지도·그래픽이 있는 자료만) */
+function creditsSlide(S, slides, pool, extra = {}) {
   const info = new Map(pool.all.map((x) => [x.image.src, x]));
   const gen = new Map(pool.used.filter((u) => u.generated).map((u) => [u.image.src, u]));
+  const gfx = new Map((extra.gfx || []).map((g) => [g.image.src, g]));
+  const m = extra.maps;
   const seen = new Set();
   const items = [];
   const decode = (u) => { try { return decodeURI(u); } catch { return u; } };
+  const mapSlides = m ? slides.filter((sl) => sl.image && m.stages.some((st) => st.file === sl.image.src)) : [];
+  let mapSrcs = [];
   for (const sl of slides) {
     const src = sl.image && sl.image.src;
     if (!src || seen.has(src)) continue;
     seen.add(src);
+    // 전술지도: 단계 그림을 한 줄로 묶고, 근거 자료와 바탕 고도 자료를 따로 적는다
+    if (mapSlides.includes(sl)) {
+      if (!mapSrcs.length) {
+        const used = new Set(mapSlides.flatMap((x) => (m.stages.find((st) => st.file === x.image.src) || {}).sources || []));
+        mapSrcs = (m.sources || []).filter((x) => used.has(x.id));
+        if (!mapSrcs.length) mapSrcs = m.sources || [];
+        const list = mapSrcs.slice(0, 5).map((x) => shortTitle(x.title, 40) + (x.license ? `(${shortLicense(x.license)})` : '')).join('; ') + (mapSrcs.length > 5 ? ` 외 ${mapSrcs.length - 5}건(전체는 노트)` : '');
+        items.push({ label: `${stripTraces(m.title)} — 단계 지도 ${mapSlides.length}장(${m.tierLabel})`, text: `research/maps 지도 데이터로 코드가 그림 · ${m.tier === 'C' ? '근거' : '원본'}: ${stripTraces(list)}` });
+        items.push({ label: '전술지도 바탕 고도', text: `Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · ${(m.base && m.base.url) || 'https://registry.opendata.aws/terrain-tiles/'}` });
+      }
+      continue;
+    }
+    const gx = gfx.get(src);
+    if (gx) { items.push({ label: gx.image.caption, text: [gx.author, gx.license, '자체 제작 그래픽(SVG)'].filter(Boolean).join(' · ') }); continue; }
     const g = gen.get(src);
     // 좌표 근거에 적힌 research 경로는 자료 이름으로 바꿔 쓴다
     if (g) { items.push({ label: g.image.caption, text: refToTitle(g.credit) }); continue; }
@@ -1006,9 +1141,14 @@ function creditsSlide(S, slides, pool) {
   }
   if (!items.length) return;
   const parts = items.length > 10 ? chunk(items, 2) : [items];
+  // 전술지도·그래픽을 쓴 덱만 설명을 더한다(그 밖의 덱은 예전과 같은 글)
+  const usedGfx = slides.some((sl) => sl.image && gfx.has(sl.image.src));
+  const more = (mapSlides.length ? `\n전술지도: ${m.tierLabel}(${m.tier}등급) — ${m.tierNote || m.approximation || ''}\n[전술지도 근거 전체]\n` + mapSrcs.map((x) => `- ${x.title}${x.license ? ` · ${x.license}` : ''}${x.url ? ` · ${x.url}` : ''}`).join('\n') + `\n바탕 ${((m.base && m.base.credit) || '').replace(/^고도:\s*/, '고도: ')} · ${(m.base && m.base.attribution) || ''}` : '') +
+    (usedGfx ? '\n개념도·상황 그림·인용 카드는 자료 제작팀이 연구 자료의 사실로 그린 자체 제작 그래픽이다(research/graphics/<id>/manifest.json의 basis).' : '');
+  const sayMore = (mapSlides.length ? ' 전술지도는 기록을 바탕으로 그린 근사 그림입니다.' : '') + (usedGfx ? ' 개념도와 상황 그림은 자료 제작팀이 직접 그렸습니다.' : '');
   parts.forEach((part, i) => S('credits', 'credits', '이미지 출처' + (parts.length > 1 ? ` (${i + 1}/${parts.length})` : ''), part,
-    '이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n' + part.map((x) => `- ${x.label}: ${x.text}`).join('\n') + '\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.',
-    i === 0 ? '오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.' : '그림 출처가 이어집니다.',
+    '이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n' + part.map((x) => `- ${x.label}: ${x.text}`).join('\n') + '\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.' + (i === parts.length - 1 ? more : ''),
+    i === 0 ? '오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.' + sayMore : '그림 출처가 이어집니다.',
     ['교관 참고용 장: 읽지 않고 넘어가도 됨']));
 }
 
@@ -1074,6 +1214,9 @@ function expandedBattle(ctx, knobs) {
   const S = makeS(slides);
   const gen = loadGenerated(fm.id);
   const pool = imagePool(loadImages(fm.id));
+  const maps = loadMaps(fm.id);
+  const gfx = loadGraphics(fm.id);
+  const gfxLeft = [];
   const steps = entriesOf(secs['상세 전개']).length ? entriesOf(secs['상세 전개']) : entriesOf(secs['전개']);
   const persons = entriesOf(secs['인물 열전']).length ? entriesOf(secs['인물 열전']) : entriesOf(secs['인물 이야기']);
   const decisive = itemsOf(secs['결정적 순간 분석']);
@@ -1203,6 +1346,33 @@ function expandedBattle(ctx, knobs) {
     });
     const empty = stageImgs.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0);
     free.forEach((p, i) => { if (empty.length) stageImgs[empty[Math.min(empty.length - 1, Math.round(i * empty.length / free.length))]] = p; });
+    // 전술지도 단계(steps)·개념도(그래픽 slot stage, basis의 '상세 전개' 번호)는 단계 번호가 가장 많이 겹치는 장에 넣는다(지도 먼저).
+    // 자리를 내준 사진: 날짜 없는 사진은 그림 없는 단계로 옮기고, 날짜가 있거나 빈 단계가 없으면 돌려놓는다.
+    const over = groups.map(() => null);
+    const stageGfx = gfx.filter((x) => x.slot === 'stage');
+    if (maps || stageGfx.length) {
+      const ranges = [];
+      groups.reduce((o, g) => { ranges.push([o + 1, o + g.length]); return o + g.length; }, 0);
+      // 지도는 겹치는 단계 수가 큰 짝부터, 개념도는 그림 번호 순서대로(①→②→③ 차례가 장 순서와 같게)
+      const assign = (cands, make, miss, inOrder) => {
+        const pairs = [];
+        cands.forEach((c, ci) => ranges.forEach(([lo2, hi2], gi) => { const k = c.steps.filter((x) => x >= lo2 && x <= hi2).length; if (k) pairs.push([k, ci, gi]); }));
+        pairs.sort((x, y) => (inOrder ? x[1] - y[1] : 0) || y[0] - x[0] || x[1] - y[1] || x[2] - y[2]);
+        const done = new Set();
+        for (const [, ci, gi] of pairs) if (!done.has(ci) && !over[gi]) { over[gi] = make(cands[ci]); done.add(ci); }
+        cands.forEach((c, ci) => { if (!done.has(ci)) miss(c); });
+      };
+      if (maps) assign(maps.stages.map((st) => ({ st, steps: (st.steps || []).map(Number) })), (c) => ({ map: c.st }), () => {});
+      assign(stageGfx, (c) => ({ gfx: c }), (c) => gfxLeft.push(c), true);
+      over.forEach((x, i) => {
+        if (!x || !stageImgs[i]) return;
+        const p = stageImgs[i];
+        stageImgs[i] = null;
+        const to = imageDayKey(p) == null ? groups.map((_, k) => k).filter((k) => !over[k] && !stageImgs[k]).sort((u, v) => Math.abs(u - i) - Math.abs(v - i))[0] : undefined;
+        if (to != null) stageImgs[to] = p; else pool.giveBack(p);
+      });
+    }
+    let mapSaid = false;
     let n = 0;
     groups.forEach((g, gi) => {
       const a = n + 1; n += g.length;
@@ -1210,8 +1380,28 @@ function expandedBattle(ctx, knobs) {
       const body = g.length === 1
         ? [g[0].text ? { text: short(g[0].text, 170) } : null, ...(g[0].fields || []).map((f) => ({ ...(f.label ? { label: f.label } : {}), text: short(f.text, 140) }))].filter(Boolean)
         : g.map((e, k) => ({ label: `${a + k}. ${stripStep(e.label) || '단계'}`, text: short(e.text || (e.fields || []).map((f) => f.text).find(Boolean) || '', 120) }));
-      const say = (gi === 0 ? '이제 전투를 단계별로 자세히 보겠습니다. ' : '') + g.map((e, k) => sayEntry(e, (ORD[a - 1 + k] || (a + k) + '번째') + ' 단계,')).join(' ');
+      const sayIntro = gi === 0 ? '이제 전투를 단계별로 자세히 보겠습니다. ' : '';
+      const sayBody = g.map((e, k) => sayEntry(e, (ORD[a - 1 + k] || (a + k) + '번째') + ' 단계,')).join(' ');
+      const say = sayIntro + sayBody;
       const cues = gi === 0 ? ['단계 번호를 말하며 연표와 연결', '중간에 “여기서 가장 중요한 순간은?” 묻기'] : ['이 단계의 의미를 한 문장으로 정리'];
+      const ov = over[gi];
+      if (ov) {
+        const bd = body.length ? body : [{ text: '' }];
+        const layout = fitsUnderImage(bd) ? 'image-full' : 'image-side';
+        if (ov.map) {
+          const st = ov.map;
+          // 지도 읽기 한 문장(첫 지도 장): 색과 등급(근사·개념도)
+          const lead = !mapSaid ? `지도를 보겠습니다. ${maps.legendSentence} ${maps.tier === 'C' ? '전해지는 기록을 바탕으로 그린 개념도라서 위치와 화살표는 대략적인 것입니다.' : '부대 위치와 화살표는 원본 작전도를 옮긴 근사입니다.'} `
+            : st.zoom ? '이번 지도는 싸움이 벌어진 곳을 확대한 것입니다. ' : '';
+          const mcues = !mapSaid ? ['지도에서 청색(아군)·적색(적군) 화살표를 손으로 따라가며 설명', maps.tier === 'C' ? '개념도: 위치·경로는 전해지는 서술에 따른 근사임을 안내' : '작전 경과도(근사): 원본 작전도를 옮긴 근사임을 안내'] : ['지도에서 이 단계의 화살표를 따라가며 설명'];
+          mapSaid = true;
+          S('stage', layout, head, bd, notesOf(g) + '\n' + mapNotes(maps, st), sayIntro + lead + sayBody, [...cues, ...mcues], { image: mapImage(maps, st) });
+        } else {
+          const gx = ov.gfx;
+          S('stage', layout, head, bd, notesOf(g) + `\n[그래픽 — 개념도] ${gx.title}${gx.desc ? ': ' + gx.desc : ''} (${gx.image.credit})`, say, [...cues, '개념도: 배 기호의 수·위치는 단순화한 그림임을 안내'], { image: { ...gx.image } });
+        }
+        return;
+      }
       const img = stageImgs[gi];
       if (img) S('stage', g.length === 1 && img.kind === 'map' && body.length <= 1 ? 'image-full' : 'image-side', head, body.length ? body : [{ text: '' }], notesOf(g), say, cues, { image: img.image });
       else if (g.length === 1) {
@@ -1290,7 +1480,8 @@ function expandedBattle(ctx, knobs) {
   if (today.length) S('today', 'bullets', '오늘의 의미', today.map((x) => slideItem(x, 140)), notesOf(today), '이 전투가 오늘 우리에게 주는 의미를 생각해 보겠습니다. ' + sayEntries(today), ['과장하지 말고 자료 범위 안에서 연결', '“오늘 우리 부대에 적용한다면?” 묻기']);
 
   commonTail(ctx, S, knobs);
-  creditsSlide(S, slides, pool);
+  if (gfx.length) applyGraphicSlots(fm.id, slides, gfx, gfxLeft);
+  creditsSlide(S, slides, pool, maps || gfx.length ? { maps, gfx } : {});
   return slides;
 }
 
@@ -1398,7 +1589,10 @@ function expandedFilm(ctx, knobs) {
   commonTail(ctx, S, knobs, {
     beforeSummary: () => { if (tips.length) S('tips', 'bullets', '교육 진행 팁', tips.map((x) => toItem(x, 120)), fullNotes(tips), '교관 참고용 진행 안내입니다. ' + sayList(tips), ['교관 참고용 장: 교육 중에는 건너뛰어도 됨']); }
   });
-  creditsSlide(S, slides, pool);
+  // 그래픽(같은 id의 전투 자료가 있으면 그 전투 덱 몫이라 쓰지 않는다)
+  const gfxF = battleIndex().has(fm.id) ? [] : loadGraphics(fm.id);
+  if (gfxF.length) applyGraphicSlots(fm.id, slides, gfxF, []);
+  creditsSlide(S, slides, pool, gfxF.length ? { gfx: gfxF } : {});
   return slides;
 }
 
@@ -1927,7 +2121,9 @@ function heroSlides(ctx, knobs, { name, many, gen, hp, extra }) {
         ['교관 안내: 대시보드에서 해당 전투사 덱을 열 수 있음', '시간이 부족하면 건너뛰어도 됨']);
     }
   });
-  creditsSlide(S, slides, pool);
+  const gfxH = loadGraphics(fm.id);
+  if (gfxH.length) applyGraphicSlots(fm.id, slides, gfxH, []);
+  creditsSlide(S, slides, pool, gfxH.length ? { gfx: gfxH } : {});
   return slides;
 }
 
@@ -1949,6 +2145,11 @@ function sourceHash(file, deck) {
   const seenM = new Set();
   const man = (id) => { if (seenM.has(id)) return; seenM.add(id); const m = path.join(SITE, 'img/research', id, 'manifest.json'); if (fs.existsSync(m)) { h.update(fs.readFileSync(m)); manifestRefs(path.dirname(m)).forEach(man); } };
   man(ids[0]);
+  // 전술지도(maps.json, 만든 시각 제외)·그래픽 manifest: 있는 자료만(없는 덱의 지문은 예전과 같다)
+  const mj = path.join(SITE, 'img/maps', ids[0], 'maps.json');
+  if (deck.kind === 'battle' && fs.existsSync(mj)) { try { const j = JSON.parse(fs.readFileSync(mj, 'utf8')); delete j.generatedAt; h.update('maps:' + JSON.stringify(j)); } catch { /* 무시 */ } }
+  const gm = path.join(SITE, 'img/graphics', ids[0], 'manifest.json');
+  if (fs.existsSync(gm) && (deck.kind !== 'film' || !battleIndex().has(ids[0]))) h.update('graphics:' + fs.readFileSync(gm));
   if (deck.kind === 'hero') for (const s of deck.slides) if (s.role === 'related') for (const b of battleIndex().values()) if (s.notes.includes(b.file)) h.update(b.src);
   return h.digest('hex').slice(0, 16);
 }
@@ -1982,4 +2183,5 @@ console.log(`덱 생성·갱신 ${made.length}개${made.length ? ':\n  ' + made.
 if (same.length) console.log(`바뀐 내용 없음 ${same.length}개(그대로 둠)`);
 if (legacy.length) console.log(`예전 덱 그대로 둠 ${legacy.length}개(sourceHash 없음: 검증을 마친 덱 — research에서 다시 만들려면 --update): ${legacy.join(', ')}`);
 if (kept.length) console.log(`교관 수정본이라 건너뜀(--force로 덮어쓰기): ${kept.join(', ')}`);
+if (GFX_UNUSED.length) console.log(`넣을 장을 찾지 못한 그래픽 ${GFX_UNUSED.length}개:\n  ` + GFX_UNUSED.join('\n  '));
 if (skipped.length) console.log(`미완성 자료 건너뜀 ${skipped.length}개:\n  ` + skipped.map((s) => `${s.rel} — 없음: ${s.missing.join(', ')}`).join('\n  '));

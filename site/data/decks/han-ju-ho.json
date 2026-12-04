@@ -1,7 +1,7 @@
 {
   "id": "han-ju-ho",
   "source": "research/heroes/k32-han-ju-ho.md",
-  "sourceHash": "b4dcdc57b53f3a95",
+  "sourceHash": "37886bf7c0f84a65",
   "kind": "hero",
   "scope": "국내",
   "title": "한주호",
@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.525Z",
+  "generatedAt": "2026-12-04T01:48:10.767Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -541,16 +541,20 @@
     },
     {
       "role": "quote",
-      "layout": "quote",
+      "layout": "image-full",
       "title": "남긴 말 (1/2)",
-      "body": [
-        {
-          "text": "아들 같은 장병들을 구하기 위해서 내가 가야한다",
-          "label": ""
-        }
-      ],
-      "notes": "[남긴 말 — 출처가 붙은 직접 인용만 장에 실음]\n- \"아들 같은 장병들을 구하기 위해서 내가 가야한다\" — 해군이 동상 제막 보도자료에서 그의 말로 소개한 문장(해군 보도자료 2011.3.30).\n\n[교관 참고]\n- 녹취 등 1차 기록은 확인하지 못했으므로 '해군이 전하는 말'로 인용한다.",
+      "body": [],
+      "notes": "[남긴 말 — 출처가 붙은 직접 인용만 장에 실음]\n- \"아들 같은 장병들을 구하기 위해서 내가 가야한다\" — 해군이 동상 제막 보도자료에서 그의 말로 소개한 문장(해군 보도자료 2011.3.30).\n[그래픽 — 인용 카드] 한주호 준위 인용 카드 — \"아들 같은 장병들을 구하기 위해서 내가 가야한다\": \"아들 같은 장병들을 구하기 위해서 내가 가야한다\" — 2010년 3월 천안함 실종 장병 구조 임무에 스스로 나선 한주호 준위의 말로, 해군이 보도자료 「UDT 영웅 한주호 준위, 동상으로 부활」(2011.3.30)에서 소개한 문장. 인물 얼굴은 그리지 않았다. (정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0)\n\n[교관 참고]\n- 녹취 등 1차 기록은 확인하지 못했으므로 '해군이 전하는 말'로 인용한다.",
       "origin": "research",
+      "image": {
+        "src": "img/graphics/han-ju-ho/01-quote-naega-gayahanda.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "\"아들 같은 장병들을 구하기 위해서 내가 가야한다\" — 2010년 3월 천안함 실종 장병 구조 임무에 스스로 나선 한주호 준위의 말로, 해군이 보도자료 「UDT 영웅 한주호 준위, 동상으로 부활」(2011.3.30)에서 소개한 문장. 인물 얼굴은 그리지 않았다.",
+        "caption": "한주호 준위 인용 카드 — \"아들 같은 장병들을 구하기 위해서 내가 가야한다\"",
+        "credit": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0",
+        "kind": "graphic"
+      },
       "script": {
         "text": "기록으로 남은 말을 함께 읽어 보겠습니다. “아들 같은 장병들을 구하기 위해서 내가 가야한다.”",
         "minutes": 1,
@@ -1274,14 +1278,18 @@
           "text": "원본: 천안함 구조 해역의 미 해군 구조함 살보함(2010.4.9) · U.S. Navy photo by Mass Communication Specialist… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:US_Navy_100409-N-9123L-002_Dive_tenders_recover_divers_aboard_the_Military_Sealift_Command_rescue_and_salvage_ship_USNS_Salvor_(T-ARS_52).jpg"
         },
         {
+          "label": "한주호 준위 인용 카드 — \"아들 같은 장병들을 구하기 위해서 내가 가야한다\"",
+          "text": "정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)"
+        },
+        {
           "label": "국립대전현충원에 안장된 한주호 준위(2010년 5월 촬영).",
           "text": "원본: 국립대전현충원 한주호 준위 묘소(2010) · Jmk2765 · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:대한민국_해군_UDT_한주호_준위.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 백령도 서남방 천안함 피격·탐색 해역: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(백령도 서남방 천안함 피격·탐색 해역 — 「천안함 피격사건」 전투사 자료와 같은 좌표(위키백과 기준). 동상은 경남 창원시 진해구 진해루 앞)\n- 백령도 인근 천안함 인양·수색 현장에서 고무보트로 이동하는 폭발물처리 요원(미 해군 사진).: 원본: 천안함 인양·수색 현장(2010.4.14) · Mass Communication Specialist 2nd Class Byron C.… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:ROKS_Cheonan_salvage_and_recovery_site,_toward_island.jpg\n- 2010년 4월 9일 천안함 구조·인양 해역에서 미 해군 구조함 살보(Salvor)함 위로 한국 해난구조대 잠수사를 끌어올리는 모습(미…: 원본: 천안함 구조 해역의 미 해군 구조함 살보함(2010.4.9) · U.S. Navy photo by Mass Communication Specialist… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:US_Navy_100409-N-9123L-002_Dive_tenders_recover_divers_aboard_the_Military_Sealift_Command_rescue_and_salvage_ship_USNS_Salvor_(T-ARS_52).jpg\n- 국립대전현충원에 안장된 한주호 준위(2010년 5월 촬영).: 원본: 국립대전현충원 한주호 준위 묘소(2010) · Jmk2765 · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:대한민국_해군_UDT_한주호_준위.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 생애 연표: 연구 자료 timeline 기준(생성 도표)\n- 위치도(개념) — 대표 행적지: 백령도 서남방 천안함 피격·탐색 해역: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(백령도 서남방 천안함 피격·탐색 해역 — 「천안함 피격사건」 전투사 자료와 같은 좌표(위키백과 기준). 동상은 경남 창원시 진해구 진해루 앞)\n- 백령도 인근 천안함 인양·수색 현장에서 고무보트로 이동하는 폭발물처리 요원(미 해군 사진).: 원본: 천안함 인양·수색 현장(2010.4.14) · Mass Communication Specialist 2nd Class Byron C.… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:ROKS_Cheonan_salvage_and_recovery_site,_toward_island.jpg\n- 2010년 4월 9일 천안함 구조·인양 해역에서 미 해군 구조함 살보(Salvor)함 위로 한국 해난구조대 잠수사를 끌어올리는 모습(미…: 원본: 천안함 구조 해역의 미 해군 구조함 살보함(2010.4.9) · U.S. Navy photo by Mass Communication Specialist… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:US_Navy_100409-N-9123L-002_Dive_tenders_recover_divers_aboard_the_Military_Sealift_Command_rescue_and_salvage_ship_USNS_Salvor_(T-ARS_52).jpg\n- 한주호 준위 인용 카드 — \"아들 같은 장병들을 구하기 위해서 내가 가야한다\": 정신전력교육 자료 제작팀(자체 제작) · CC BY 4.0 · 자체 제작 그래픽(SVG)\n- 국립대전현충원에 안장된 한주호 준위(2010년 5월 촬영).: 원본: 국립대전현충원 한주호 준위 묘소(2010) · Jmk2765 · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:대한민국_해군_UDT_한주호_준위.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.\n개념도·상황 그림·인용 카드는 자료 제작팀이 연구 자료의 사실로 그린 자체 제작 그래픽이다(research/graphics/<id>/manifest.json의 basis).",
       "origin": "research",
       "script": {
-        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",
+        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다. 개념도와 상황 그림은 자료 제작팀이 직접 그렸습니다.",
         "minutes": 0.5,
         "cues": [
           "교관 참고용 장: 읽지 않고 넘어가도 됨"
