@@ -39,18 +39,18 @@
       "caption": "아이젠하워의 결행 명령에 따라 다섯 상륙부대가 영국 남부를 떠나 센만으로 향했다. 6일 0시 16분 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 점령해 첫 전투를 이겼다.",
       "bbox": [49.12, -1.45, 49.62, -0.05],
       "units": [
-        { "id": "br6ab", "side": "friendly", "label": "영 제6공수사단", "echelon": "division", "type": "airborne", "coord": [49.236, -0.241], "source": "s1" },
+        { "id": "br6ab", "side": "friendly", "label": "영국 제6공수사단", "echelon": "division", "type": "airborne", "coord": [49.236, -0.241], "source": "s1" },
         { "id": "g709", "side": "enemy", "label": "독일 제709보병사단", "echelon": "division", "type": "infantry", "coord": [49.50, -1.36], "source": "s4" },
         { "id": "g352", "side": "enemy", "label": "독일 제352보병사단", "echelon": "division", "type": "infantry", "coord": [49.28, -0.88], "source": "s4" },
         { "id": "g716", "side": "enemy", "label": "독일 제716보병사단", "echelon": "division", "type": "infantry", "coord": [49.27, -0.45], "source": "s4" },
         { "id": "g21pz", "side": "enemy", "label": "독일 제21기갑사단", "echelon": "division", "type": "armor", "coord": [49.14, -0.31], "source": "s4" }
       ],
       "moves": [
-        { "unit": "force_u", "side": "friendly", "kind": "naval", "label": "U부대(유타)", "path": [[49.62, -1.02], [49.52, -1.08], [49.46, -1.13]], "source": "s2" },
-        { "unit": "force_o", "side": "friendly", "kind": "naval", "label": "O부대(오마하)", "path": [[49.62, -0.88], [49.50, -0.88], [49.42, -0.87]], "source": "s2" },
-        { "unit": "force_g", "side": "friendly", "kind": "naval", "label": "G부대(골드)", "path": [[49.62, -0.64], [49.48, -0.59], [49.39, -0.57]], "source": "s2" },
-        { "unit": "force_j", "side": "friendly", "kind": "naval", "label": "J부대(주노)", "path": [[49.62, -0.50], [49.48, -0.46], [49.38, -0.44]], "source": "s2" },
-        { "unit": "force_s", "side": "friendly", "kind": "naval", "label": "S부대(소드)", "path": [[49.62, -0.36], [49.47, -0.33], [49.35, -0.30]], "source": "s2" },
+        { "side": "friendly", "kind": "naval", "label": "U부대(유타)", "path": [[49.62, -1.02], [49.52, -1.08], [49.46, -1.13]], "source": "s2" },
+        { "side": "friendly", "kind": "naval", "label": "O부대(오마하)", "path": [[49.62, -0.88], [49.50, -0.88], [49.42, -0.87]], "source": "s2" },
+        { "side": "friendly", "kind": "naval", "label": "G부대(골드)", "path": [[49.62, -0.64], [49.48, -0.59], [49.39, -0.57]], "source": "s2" },
+        { "side": "friendly", "kind": "naval", "label": "J부대(주노)", "path": [[49.62, -0.50], [49.48, -0.46], [49.38, -0.44]], "source": "s2" },
+        { "side": "friendly", "kind": "naval", "label": "S부대(소드)", "path": [[49.62, -0.36], [49.47, -0.33], [49.35, -0.30]], "source": "s2" },
         { "unit": "br6ab", "side": "friendly", "kind": "air", "label": "글라이더·낙하산 강하", "path": [[49.50, -0.12], [49.33, -0.20], [49.245, -0.245]], "source": "s2" }
       ],
       "lines": [],
@@ -100,7 +100,7 @@
       "units": [
         { "id": "us29_116", "side": "friendly", "label": "미 제29사단 116연대", "echelon": "regiment", "type": "infantry", "coord": [49.375, -0.893], "source": "s6" },
         { "id": "us1_16", "side": "friendly", "label": "미 제1사단 16연대", "echelon": "regiment", "type": "infantry", "coord": [49.367, -0.852], "source": "s6" },
-        { "id": "rn2", "side": "friendly", "label": "제2레인저대대", "echelon": "battalion", "type": "infantry", "coord": [49.394, -0.989], "source": "s8" },
+        { "id": "rn2", "side": "friendly", "label": "미 제2레인저대대", "echelon": "battalion", "type": "infantry", "coord": [49.394, -0.989], "source": "s8" },
         { "id": "g352", "side": "enemy", "label": "독일 제352보병사단", "echelon": "division", "type": "infantry", "coord": [49.345, -0.88], "source": "s6" }
       ],
       "moves": [
@@ -128,10 +128,10 @@
       "units": [
         { "id": "us29", "side": "friendly", "label": "미 제29보병사단", "echelon": "division", "type": "infantry", "coord": [49.368, -0.905], "source": "s6" },
         { "id": "us1", "side": "friendly", "label": "미 제1보병사단", "echelon": "division", "type": "infantry", "coord": [49.35, -0.855], "source": "s6" },
-        { "id": "br50", "side": "friendly", "label": "영 제50보병사단", "echelon": "division", "type": "infantry", "coord": [49.31, -0.58], "source": "s1" },
+        { "id": "br50", "side": "friendly", "label": "영국 제50보병사단", "echelon": "division", "type": "infantry", "coord": [49.31, -0.58], "source": "s1" },
         { "id": "cdn3", "side": "friendly", "label": "캐나다 제3보병사단", "echelon": "division", "type": "infantry", "coord": [49.30, -0.44], "source": "s1" },
-        { "id": "br3", "side": "friendly", "label": "영 제3보병사단", "echelon": "division", "type": "infantry", "coord": [49.27, -0.32], "source": "s1" },
-        { "id": "br6ab", "side": "friendly", "label": "영 제6공수사단", "echelon": "division", "type": "airborne", "coord": [49.23, -0.24], "source": "s1" }
+        { "id": "br3", "side": "friendly", "label": "영국 제3보병사단", "echelon": "division", "type": "infantry", "coord": [49.27, -0.32], "source": "s1" },
+        { "id": "br6ab", "side": "friendly", "label": "영국 제6공수사단", "echelon": "division", "type": "airborne", "coord": [49.23, -0.24], "source": "s1" }
       ],
       "moves": [
         { "unit": "br50", "side": "friendly", "kind": "landing", "label": "07:25 골드", "path": [[49.38, -0.56], [49.345, -0.57]], "source": "s1" },
@@ -152,14 +152,14 @@
       "steps": [11, 12],
       "title": "D-Day 저녁~8월 — 교두보에서 돌파까지",
       "when": "1944-06-06 24:00 ~ 08-25",
-      "caption": "첫날 다섯 해변 모두 교두보를 마련했지만 캉·바이외·생로·카랑탕은 점령하지 못했고, 독일 제21기갑사단은 소드와 주노 사이 틈으로 바다까지 나왔다가 물러났다. 연합군은 6월 26일 셰르부르, 7월 21일 캉을 점령했고, 7월 25일 생로 서쪽에서 코브라 작전으로 돌파해 8월 팔레즈 포위와 파리 해방으로 이어 갔다.",
+      "caption": "첫날 다섯 해변 모두 교두보를 마련했지만 캉·바이외·생로·카랑탕은 점령하지 못했고, 독일 제21기갑사단은 소드와 주노 사이로 바다까지 나왔다가 물러났다. 연합군은 6월 26일 셰르부르, 7월 21일 캉을 점령하고 7월 25일 코브라 작전으로 돌파했다.",
       "units": [
         { "id": "us4", "side": "friendly", "label": "미 제4보병사단", "echelon": "division", "type": "infantry", "coord": [49.41, -1.21], "source": "s3" },
         { "id": "us101", "side": "friendly", "label": "미 제101공수사단", "echelon": "division", "type": "airborne", "coord": [49.37, -1.24], "source": "s3" }
       ],
       "moves": [
-        { "unit": "g21pz", "side": "enemy", "kind": "attack", "label": "제21기갑사단 반격", "path": [[49.196, -0.353], [49.215, -0.348], [49.24, -0.355], [49.263, -0.358], [49.298, -0.327]], "source": "s1" },
-        { "unit": "us_cobra", "side": "friendly", "kind": "attack", "label": "7.25 코브라 돌파", "path": [[49.14, -1.20], [49.10, -1.18], [49.04, -1.25]], "source": "s5" }
+        { "side": "enemy", "kind": "attack", "label": "제21기갑사단 반격", "path": [[49.196, -0.353], [49.215, -0.348], [49.24, -0.355], [49.263, -0.358], [49.298, -0.327]], "source": "s1" },
+        { "side": "friendly", "kind": "attack", "label": "7.25 코브라 돌파", "path": [[49.14, -1.20], [49.10, -1.18], [49.04, -1.25]], "source": "s5" }
       ],
       "lines": [
         { "label": "D-Day 24시 전선(오마하)", "side": "friendly", "style": "front", "path": [[49.377, -0.911], [49.365, -0.911], [49.362, -0.891], [49.353, -0.876], [49.347, -0.864], [49.343, -0.854], [49.338, -0.832], [49.353, -0.824]], "source": "s6" },

@@ -60,7 +60,7 @@
       "caption": "328고지에서는 제15연대와 북한군이 15번, 유학산에서는 9번 주인이 바뀌는 쟁탈전이 벌어졌다. 8월 16일 미 극동공군 B-29 98대가 낙동강 건너편 북한군 집결지에 융단폭격을 했다.",
       "bbox": [35.96, 128.32, 36.15, 128.61],
       "units": [
-        { "id": "rok15", "side": "friendly", "label": "국군 제15연대", "echelon": "regiment", "type": "infantry", "coord": [36.042, 128.433], "source": "d7" },
+        { "id": "rok15", "side": "friendly", "label": "국군 제15연대", "echelon": "regiment", "type": "infantry", "coord": [36.037, 128.445], "source": "d7" },
         { "id": "rok12", "side": "friendly", "label": "국군 제12연대", "echelon": "regiment", "type": "infantry", "coord": [36.062, 128.475], "source": "d7" },
         { "id": "rok11", "side": "friendly", "label": "국군 제11연대", "echelon": "regiment", "type": "infantry", "coord": [36.085, 128.535], "source": "d7" },
         { "id": "nk3", "side": "enemy", "label": "북한군 제3사단", "echelon": "division", "type": "infantry", "coord": [36.046, 128.398], "source": "d1" },
@@ -75,8 +75,8 @@
       ],
       "areas": [],
       "marks": [
-        { "label": "328고지 — 주인 15번 바뀜", "kind": "event", "coord": [36.04, 128.433], "source": "d8" },
-        { "label": "유학산 — 주인 9번 바뀜", "kind": "event", "coord": [36.067, 128.498], "source": "d8" },
+        { "label": "15번 주인 바뀜", "kind": "event", "coord": [36.042, 128.433], "source": "d8" },
+        { "label": "9번 주인 바뀜", "kind": "event", "coord": [36.067, 128.498], "source": "d8" },
         { "label": "8.16 융단폭격(B-29 98대)", "kind": "air", "coord": [36.08, 128.36], "source": "d6" }
       ]
     },
@@ -112,7 +112,7 @@
       "steps": [7, 8],
       "title": "8월 18~25일 — 볼링앨리 전투",
       "when": "1950-08-18~25",
-      "caption": "다부동 북쪽 천평동 계곡의 좁고 곧은 길을 따라 북한군 전차와 보병이 밤마다 공격했지만, 미 제27연대가 지뢰·포병·전차·바주카로 막아 냈다. 양옆 고지에서는 국군이 싸웠고, 고지를 빼앗겨 병사들이 무너질 때 백선엽 사단장이 직접 앞장서 돌격을 이끌었다.",
+      "caption": "천평동 계곡의 좁은 길로 북한군 전차와 보병이 밤마다 공격했지만 미 제27연대가 지뢰·포병·전차·바주카로 막아 냈다. 양옆 고지는 국군이 지켰고, 병사들이 무너질 때 백선엽 사단장이 직접 돌격을 이끌었다.",
       "bbox": [36.03, 128.46, 36.12, 128.62],
       "units": [
         { "id": "us27", "side": "friendly", "label": "미 제27연대", "echelon": "regiment", "type": "infantry", "coord": [36.072, 128.537], "source": "d5" },
@@ -150,7 +150,7 @@
         { "id": "nk3", "side": "enemy", "label": "북한군 제3사단", "echelon": "division", "type": "infantry", "coord": [36.046, 128.394], "source": "d1" }
       ],
       "moves": [
-        { "unit": "nk15", "side": "enemy", "kind": "withdraw", "label": "8.20 제15사단 영천 방면으로", "path": [[36.085, 128.47], [36.115, 128.56], [36.12, 128.66], [36.08, 128.73]], "source": "d6" },
+        { "side": "enemy", "kind": "withdraw", "label": "8.20 제15사단 영천 방면으로", "path": [[36.085, 128.47], [36.115, 128.56], [36.12, 128.66], [36.08, 128.73]], "source": "d6" },
         { "unit": "nk13", "side": "enemy", "kind": "attack", "path": [[36.092, 128.53], [36.016, 128.536], [35.975, 128.535]], "source": "d1" },
         { "unit": "nk1", "side": "enemy", "kind": "attack", "path": [[36.11, 128.554], [36.078, 128.572], [36.048, 128.588], [36.037, 128.602]], "source": "d1" },
         { "unit": "nk3", "side": "enemy", "kind": "attack", "path": [[36.039, 128.425], [35.986, 128.43]], "source": "d1" }
