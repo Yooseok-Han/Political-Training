@@ -1,0 +1,215 @@
+{
+  "id": "jangsa-landing",
+  "battle": "research/battles/33-jangsa-landing.md",
+  "title": "장사상륙작전 작전 경과도",
+  "tier": "B",
+  "tierLabel": "작전 경과도(근사)",
+  "tierNote": "장사리 일대를 그린 원본 작전도는 찾지 못했다. 미 육군 공간사(애플먼, 『South to the Naktong, North to the Yalu』 567~568쪽)의 서술(포항 북쪽 10마일, 북한군 제5사단 후방, 해안 고지, 해안 둘레 함포 사격, 9월 18일 철수)과 국가기록원 기록물 해설(해안 초소·좌우 고지의 사격, 200고지 점령, 철수 상황)의 상대 위치를 고도 자료의 해안선·고지에 맞춰 그린 작전 경과도(근사)다.",
+  "approximation": "원본 작전도가 없는 전투라 공식 서술의 상대 위치를 고도 자료의 해안선·고지에 맞춘 근사도다. 200고지 위치는 추정이며, 북한군 반격 방향·함정 위치·화력 장막은 개념 표시다. 7번 국도는 경유지를 이은 근사선이다.",
+  "notes": [
+    "상세 전개 8(잊힘과 재조명, 위령탑·기념관·문산호 잔해)은 장소를 나타낼 지도가 필요하지 않아 지도 단계를 두지 않았다. 지도 단계는 덱 묶음 '1~2 · 3~4 · 5~6(2장) · 7'에 맞췄다.",
+    "200고지의 정확한 위치는 애플먼·국가기록원 해설 어디에도 없다. 언론 보도(검색 발췌)의 '해변에서 가장 가까운 남서쪽 고지'와 고도 자료에서 해안 남서쪽 가장 가까운 봉우리(해발 약 190m, 36.273·129.371)를 맞춰 추정했다. 약 1.2km 남서쪽에 더 높은 봉우리(약 230m)도 있어 다른 고지일 가능성이 있다.",
+    "애플먼은 부대 이름을 '밀양 유격대대(Miryang Guerrilla Battalion)'로, 상륙 시각을 '자정 지나 두 시간 반(02:30)'으로 적고, 국가기록원 해설은 날짜를 '9월 14일 02:30경'으로 적는다. 지도는 전투 자료 본문대로 '독립 제1유격대대', '9월 15일 02시경'으로 적었다.",
+    "전투 자료 본문 '시대 배경'은 국군 제3사단이 '포항 북쪽에서' 북한군 제5사단과 맞서 있었다고 쓰지만, 애플먼(567~568쪽)은 9월 16일 국군 제3사단이 '포항 바로 아래 형산강'까지 나아갔고 북한군은 강 북쪽 둑에 진지를 두었으며 국군은 20일에야 포항을 되찾았다고 쓴다. 지도는 애플먼을 따라 국군 제3사단을 포항 남쪽 형산강 남안에 두었다. 애플먼은 제3사단이 '형산강 북안(north bank)'까지 나아갔다고도 쓰지만 같은 쪽에서 북한군이 강 북쪽 둑을 지켰고 국군이 18일 다리를 건너 공격했다고 해, 진출선은 강 남안에 그렸다.",
+    "북한군 제12연대 1개 대대가 어디에서 출발해 어느 방향으로 공격했는지는 기록이 없다. 애플먼의 '해안 고지로 보내 교전, 해안까지 밀어냄'에 따라 육지 쪽(서쪽)에서 해안 쪽으로 향하는 짧은 화살표로만 나타냈다. 4·5단계의 북한군 부호도 같은 위치 개념이다.",
+    "1단계의 북한군 제5사단과 국군 제3사단 부호는 위치 개념이다(포항 북쪽 일대와 형산강 남쪽). 부산→장사리 항로는 본문의 출항지·상륙지를 해안에서 떨어진 바다로 이은 근사이며 실제 항로 기록은 없다.",
+    "해안 초소의 위치는 국가기록원 해설의 '해안경비초소에서 약 200m 지점에 상륙', '전면의 적 초소와 좌우의 고지'라는 상대 위치로 상륙 지점 북쪽 해안 뒤에 두었다. 영국 군함·미 해군 함정·조치원호의 바다 위 위치는 해안 앞바다에 둔 개념 표시다.",
+    "함포 화력 장막은 애플먼의 '해안의 부대 둘레에 고리 모양 함포 사격'을 해안을 감싸는 반원 띠로 나타낸 개념 표시다. 철수 때의 엄호 사격 위치도 기록이 없어 해안 뒤 육지 쪽에 표시만 했다.",
+    "7번 국도는 포항·흥해·송라·장사·영덕을 잇는 근사선이다. 장사리 구간은 사진(s6)에 보이는 '해안 바로 뒤의 길'에 맞춰 해안 평지에 그렸다. 2중대 5소대의 엄호 위치는 기록이 없어 해안과 고지 사이에 개념으로 두었다.",
+    "철수 날짜는 본문대로 9월 18일(국내 자료 19일)로 적었다. 국가기록원 해설은 '19일 06:30경부터 철수, 50여 명 미승선'으로, 애플먼은 '18일 725명(부상 110명) 철수, 전사자 39명을 남기고 32명이 배에 오르지 않음'으로 적는다."
+  ],
+  "sides": {
+    "friendly": "국군·영국군·미 해군",
+    "enemy": "북한군"
+  },
+  "legendSentence": "지도에서 청색은 국군·영국군·미 해군, 적색은 북한군입니다.",
+  "base": {
+    "title": "Mapzen Terrain Tiles (Terrarium)",
+    "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "license": "SRTM 등 퍼블릭 도메인 자료 기반(자료별 출처 표기: tilezen/joerd attribution)",
+    "zoom": 9,
+    "available": true,
+    "contourInterval": 100
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Roy E. Appleman, 『South to the Naktong, North to the Yalu』(미 육군 군사사센터, 1961) 567~568쪽 — 장사동(Changsa-dong, 포항 북쪽 10마일) 상륙, 북한군 제5사단 후방, 제12연대 1개 대대의 해안 고지 공격, 해안 둘레 함포 사격, 9월 18일 725명 철수, 국군 제3사단의 형산강 진출과 미주리함 포격. CMH 원문 PDF는 이 작업 환경에서 접속이 막혀, 같은 쪽 서술을 옮겨 실은 영문 위키백과 'Pusan Perimeter offensive'(애플먼 567~568쪽 인용)로 확인",
+      "url": "https://en.wikipedia.org/wiki/Pusan_Perimeter_offensive",
+      "license": "원저 퍼블릭 도메인(미국 정부 저작물), 위키백과 문서 CC BY-SA",
+      "used_for": "북한군 제5사단·국군 제3사단 위치 관계, 상륙 목표의 의미, 북한군 반격 부대와 함포 화력 장막, 형산강 진출선, 미주리함 포격"
+    },
+    {
+      "id": "s2",
+      "title": "국가기록원 기록물 해설 「제1독립유격부대」(양영조 집필, 2008)",
+      "url": "https://www.archives.go.kr/next/search/listSubjectDescription.do?id=008601&pageFlag=&sitePage=",
+      "license": "공공 기록 해설(사실 정보 인용)",
+      "used_for": "영국 군함 1척의 함포 지원, 해안 초소와 좌우 고지의 사격, 200고지 점령(14:50), 유엔 해·공군 엄호 아래 철수"
+    },
+    {
+      "id": "s3",
+      "title": "전투 자료 research/battles/33-jangsa-landing.md",
+      "url": "research/battles/33-jangsa-landing.md",
+      "license": "저장소 자료",
+      "used_for": "작전명령 제174호, 772명, 9월 14일 부산 출항(문산호), 02시경 태풍 속 상륙과 좌초, 7번 국도 위협, LST 조치원호로 약 725명 철수, 2중대 5소대 32명 잔류, 장사리 좌표"
+    },
+    {
+      "id": "s4",
+      "title": "영문·한국어 위키백과 지명 문서 좌표(GeoHack) — Pohang, Heunghae, Busan, Ulsan, Yeongdeok County, 흥해읍, 송라면(2026-12-04 API 조회)",
+      "url": "https://en.wikipedia.org/wiki/Pohang",
+      "license": "좌표 사실 정보(CC BY-SA 문서에서 좌표만 인용)",
+      "used_for": "도시·읍면 위치, 7번 국도 경유지"
+    },
+    {
+      "id": "s5",
+      "title": "Mapzen Terrain Tiles(AWS Open Data) 고도 자료 — 장사리 해안선, 해안 고지, 형산강 하류 물길, 영일만",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "SRTM 등 퍼블릭 도메인 자료 기반",
+      "used_for": "해안선 확인(함정은 바다, 부대는 육지), 고지 높이, 형산강 물줄기, 바다 이름 위치"
+    },
+    {
+      "id": "s6",
+      "title": "미 육군 통신대 사진 111-SC-349898 'ROK diversionary landing Sept 15 north of Pohang … after LST runs aground in typhoon weather'(미국 국립문서기록관리청, 위키미디어 공용)",
+      "url": "https://commons.wikimedia.org/wiki/File:CONFLICT_IN_KOREA-_ROK_diversionary_landing_Sept_15_north_of_Pohang_results_in_disaster_but_subsequent_rescue_to_780_ROK_commandos_after_LST_runs_aground_in_typhoon_weather_111-SC-349898.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "모래 해안에 옆으로 누운 문산호, 해안 바로 뒤를 지나는 길(7번 국도), 함포 사격이 멎으면 북한군이 다가와 저격해 대원들이 좌초선에 몸을 숨긴 상황"
+    },
+    {
+      "id": "s7",
+      "title": "경북매일신문 장사상륙작전 기사(2020-06-16) — '해변에서 가장 가까운 남서쪽 200고지'(검색 결과 발췌로만 확인, 원문 미열람)와 고도 자료(s5)의 해안 고지(해발 약 190m)",
+      "url": "https://www.kbmaeil.com/article/202006160281079",
+      "license": "언론 보도(사실 정보 인용)",
+      "used_for": "200고지의 위치(추정)"
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "steps": [
+        1,
+        2
+      ],
+      "title": "9월 10~14일 — 작전명령 제174호와 출항",
+      "when": "1950-09-10 ~ 09-14",
+      "caption": "육군본부는 작전명령 제174호로 학도병 위주의 독립 제1유격대대에 장사리 상륙을 명령했다. 포항 일대 북한군 제5사단의 뒤로 들어가 보급로인 7번 국도를 끊는 임무였고, 부대는 14일 3일치 물자만 싣고 부산에서 문산호에 올랐다.",
+      "file": "img/maps/jangsa-landing/stage-1.png",
+      "width": 1600,
+      "height": 900,
+      "sources": [
+        "s3",
+        "s1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Roy E. Appleman, 『South to the Naktong, North to the Yalu』(미 육군 군사사센터, 1961) 567~568쪽 — 장사동(Changsa-dong, 포항 북쪽 10마일) 상륙, 북한군 제5사단 후방, 제12연대 1개 대대의 해안 고지 공격, 해안 둘레 함포 사격, 9월 18일 725명 철수, 국군 제3사단의 형산강 진출과 미주리함 포격. CMH 원문 PDF는 이 작업 환경에서 접속이 막혀, 같은 쪽 서술을 옮겨 실은 영문 위키백과 'Pusan Perimeter offensive'(애플먼 567~568쪽 인용)로 확인 · 전투 자료 research/battles/33-jangsa-landing.md",
+      "elements": 5,
+      "bytes": 201487
+    },
+    {
+      "n": 2,
+      "steps": [
+        3,
+        4
+      ],
+      "title": "9월 15일 02시~14시 50분 — 태풍 속 상륙과 200고지 점령",
+      "when": "1950-09-15 02:00 ~ 14:50",
+      "caption": "태풍 케지아의 높은 파도에 문산호가 해안에 좌초했다. 학도병들은 해안 초소와 좌우 고지에서 쏟아지는 사격 속에 밧줄을 잡고 상륙했고, 14시 50분 해안과 200고지를 점령했지만 약 150명의 사상자를 냈다.",
+      "file": "img/maps/jangsa-landing/stage-2.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        36.262,
+        129.3424,
+        36.302,
+        129.4076
+      ],
+      "sources": [
+        "s3",
+        "s2"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 국가기록원 기록물 해설 「제1독립유격부대」(양영조 집필, 2008) · 전투 자료 research/battles/33-jangsa-landing.md",
+      "elements": 8,
+      "bytes": 163207
+    },
+    {
+      "n": 3,
+      "steps": [
+        5
+      ],
+      "title": "9월 15일 저녁 — 북한군 반격과 함포 화력 장막",
+      "when": "1950-09-15 저녁~밤",
+      "caption": "그날 저녁 북한군이 제12연대의 1개 대대로 반격해 유격대를 해안까지 밀어냈다. 대원들은 좌초한 문산호에 기대어 버텼고, 미 해군 함정이 해안 둘레에 함포 사격으로 화력 장막을 쳐 부대를 전멸 위기에서 구했다.",
+      "file": "img/maps/jangsa-landing/stage-3.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        36.262,
+        129.3424,
+        36.302,
+        129.4076
+      ],
+      "sources": [
+        "s1",
+        "s6"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Roy E. Appleman, 『South to the Naktong, North to the Yalu』(미 육군 군사사센터, 1961) 567~568쪽 — 장사동(Changsa-dong, 포항 북쪽 10마일) 상륙, 북한군 제5사단 후방, 제12연대 1개 대대의 해안 고지 공격, 해안 둘레 함포 사격, 9월 18일 725명 철수, 국군 제3사단의 형산강 진출과 미주리함 포격. CMH 원문 PDF는 이 작업 환경에서 접속이 막혀, 같은 쪽 서술을 옮겨 실은 영문 위키백과 'Pusan Perimeter offensive'(애플먼 567~568쪽 인용)로 확인 · 미 육군 통신대 사진 111-SC-349898 'ROK diversionary landing Sept 15 north of Pohang … after LST runs aground in typhoon weather'(미국 국립문서기록관리청, 위키미디어 공용)",
+      "elements": 7,
+      "bytes": 169601
+    },
+    {
+      "n": 4,
+      "steps": [
+        6
+      ],
+      "title": "9월 16~17일 — 고지 방어와 7번 국도 위협",
+      "when": "1950-09-16 ~ 09-17",
+      "caption": "보급이 끊긴 유격대는 장사리 해안을 지키며 북한군 제5사단 뒤의 7번 국도를 위협했다. 같은 때 낙동강 전선 총반격이 시작되어 국군 제3사단이 포항 남쪽 형산강까지 나아갔고, 미 전함 미주리가 강 북쪽 둑의 북한군 진지를 포격했다.",
+      "file": "img/maps/jangsa-landing/stage-4.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        35.95,
+        129.0804,
+        36.33,
+        129.6996
+      ],
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Roy E. Appleman, 『South to the Naktong, North to the Yalu』(미 육군 군사사센터, 1961) 567~568쪽 — 장사동(Changsa-dong, 포항 북쪽 10마일) 상륙, 북한군 제5사단 후방, 제12연대 1개 대대의 해안 고지 공격, 해안 둘레 함포 사격, 9월 18일 725명 철수, 국군 제3사단의 형산강 진출과 미주리함 포격. CMH 원문 PDF는 이 작업 환경에서 접속이 막혀, 같은 쪽 서술을 옮겨 실은 영문 위키백과 'Pusan Perimeter offensive'(애플먼 567~568쪽 인용)로 확인 · 전투 자료 research/battles/33-jangsa-landing.md",
+      "elements": 6,
+      "bytes": 217276
+    },
+    {
+      "n": 5,
+      "steps": [
+        7
+      ],
+      "title": "9월 18~19일 — 해상 철수와 남겨진 32명",
+      "when": "1950-09-18 ~ 09-19",
+      "caption": "유엔 해·공군의 엄호 사격 속에 LST 조치원호가 와서 약 725명을 태웠다. 철수를 엄호하던 2중대 5소대 32명 등은 배에 오르지 못하고 적지에 남았다.",
+      "file": "img/maps/jangsa-landing/stage-5.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        36.262,
+        129.3424,
+        36.302,
+        129.4076
+      ],
+      "sources": [
+        "s3",
+        "s2",
+        "s6",
+        "s1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Roy E. Appleman, 『South to the Naktong, North to the Yalu』(미 육군 군사사센터, 1961) 567~568쪽 — 장사동(Changsa-dong, 포항 북쪽 10마일) 상륙, 북한군 제5사단 후방, 제12연대 1개 대대의 해안 고지 공격, 해안 둘레 함포 사격, 9월 18일 725명 철수, 국군 제3사단의 형산강 진출과 미주리함 포격. CMH 원문 PDF는 이 작업 환경에서 접속이 막혀, 같은 쪽 서술을 옮겨 실은 영문 위키백과 'Pusan Perimeter offensive'(애플먼 567~568쪽 인용)로 확인 · 국가기록원 기록물 해설 「제1독립유격부대」(양영조 집필, 2008) · 전투 자료 research/battles/33-jangsa-landing.md · 미 육군 통신대 사진 111-SC-349898 'ROK diversionary landing Sept 15 north of Pohang … after LST runs aground in typhoon weather'(미국 국립문서기록관리청, 위키미디어 공용)",
+      "elements": 7,
+      "bytes": 165437
+    }
+  ],
+  "checked": "2026-12-04",
+  "sourceHash": "b6e72801e1a6755b",
+  "generatedAt": "2026-12-04T23:13:02.331Z"
+}
