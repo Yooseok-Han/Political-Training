@@ -1,0 +1,20 @@
+[
+  {
+    "file": "01-quote-pilsajeuksaeng.png",
+    "source_svg": "01-quote-pilsajeuksaeng.svg",
+    "title": "이순신 인용 카드 — 必死則生 必生則死(필사즉생 필생즉사)",
+    "description": "\"必死則生 必生則死(반드시 죽고자 하면 살고, 반드시 살고자 하면 죽는다)\" — 명량해전 전날인 1597년 9월 15일, 이순신이 장수들을 모아 병법을 인용하며 당부한 말. 출처: 『난중일기』 정유년 9월 15일 조(『이충무공전서』 권8). 인물 얼굴은 그리지 않았다.",
+    "date": "2026-12-03",
+    "author": "정신전력교육 자료 제작팀(자체 제작)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "",
+    "kind": "card",
+    "slot": "quote",
+    "basis": [
+      "research/heroes/k17-yi-sun-sin.md '남긴 말' 1",
+      "research/battles/18-myeongnyang-naval-battle.md '전개' 2(『난중일기』 정유년 9월 15일 원문)"
+    ],
+    "generated": true
+  }
+]

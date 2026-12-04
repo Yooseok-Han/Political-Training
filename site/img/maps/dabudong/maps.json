@@ -1,0 +1,272 @@
+{
+  "id": "dabudong",
+  "battle": "research/battles/09-dabudong.md",
+  "title": "다부동 전투 작전 경과도",
+  "tier": "A",
+  "tierLabel": "작전 경과도(근사)",
+  "tierNote": "미 육군 군사사센터(CMH) 공간사 애플먼, 『낙동강에서 압록강까지(South to the Naktong, North to the Yalu)』(1961)의 작전도(지도 III, 9월 대구 공격도, 지도 17)를 한국어로 다시 그림. 8월 국군 연대 배치처럼 원본 지도에 없는 부분은 공식 서술(한국민족문화대백과사전)·연구(김익규 2022)·언론 보도의 상대 위치와 고도 자료의 고지 위치로 보충한 근사값",
+  "approximation": "9월 전선·공격 축은 애플먼 원본 작전도를 지명·고지(고도 자료)에 맞춰 판독한 근사값(오차 약 1km)이다. 8월의 부대 위치는 공식 서술의 상대 위치로 찍은 근사값(오차 1~3km)이다. 낙동강 물길은 고도 자료의 골짜기 최저점을 이은 근사선이다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다.",
+  "notes": [
+    "지도 단계는 덱의 '1~2·3~4·5~6·7~8·9~10·11' 묶음과 맞췄다.",
+    "8월(1~4단계)의 국군 연대·북한군 사단 위치는 애플먼의 8월 대구 지도(Map IV·지도 12 등)를 받아 보지 못해, 서술(d5·d6·d7·d8)의 상대 위치와 고도 자료의 고지 위치로 찍은 근사값이다(오차 1~3km). 9월(5~6단계)은 애플먼 원본 지도(d1·d3)를 지명에 맞춰 판독했다(오차 약 1km).",
+    "국군 제1사단 예하 연대: 전투 자료 본문은 제11·12·15연대로 적는다. 영어 위키백과(애플먼 인용)는 강변에 남은 연대를 '제13연대'로 적고 제15연대는 언급하지 않는다. 본문을 따랐다.",
+    "연대 배치(제15연대 328고지, 제12연대 수암산~유학산, 제11연대 신주막 일대)는 매일신문 기사의 웹 검색 요약으로만 확인했다(기사 원문은 이 환경에서 열리지 않음). 영어 위키백과는 제11·12연대가 수암산·유학산에서 싸웠다고 적는다.",
+    "수암산: 전투 자료 본문(김익규 2022)의 '수암산'을 애플먼 지도의 518고지(고도 자료 정점 36.058·128.440)로 찍었다. 매일신문은 같은 방어선을 '328고지~숲데미산(519m)~유학산~741고지'로 적어 같은 산으로 보았으나 확정하지 못했다.",
+    "328고지는 '석적면 망정리, 왜관 북쪽 6km'(매일신문)에 맞는 고도 자료 정점(약 318m, 36.042·128.433)으로 찍었다. 당시 300고지·369고지로도 불렸다는 보도가 있다.",
+    "낙동리 위치는 애플먼 지도 17 판독값(36.37·128.30)과 고도 자료의 강 골짜기로 정했다. 오차 2km 안팎.",
+    "8월 16일 융단폭격 대상은 '낙동강 서쪽, 국군 제1사단 맞은편의 약 27제곱마일 직사각형'(d5)이다. 정확한 경계를 확인하지 못해 구역 대신 표시 하나만 찍었다.",
+    "8월 18일 대구 피탄: 전투 자료 본문·백과사전은 '가산에 침투한 북한군의 박격포탄', 영어 위키백과는 '포탄(artillery shells)'으로 적는다. 본문을 따랐다.",
+    "백선엽 사단장의 돌격(상세 전개 8)은 장소를 확인하지 못해 지도에 표시하지 않고 4단계 caption에만 적었다.",
+    "미 제23연대 일부(볼링앨리 참가, 전투 자료 본문 표)는 위치 근거를 찾지 못해 그리지 않았다.",
+    "8월 11일 방어선 중 741고지~군위 구간은 원본 지도가 없어 두 지점을 잇는 직선 근사다(군위 이북·보현산 구간은 지도 범위 밖).",
+    "국군 제15연대 연대명령요도(1950.8.13, 국가기록원 CA0247448, 위키미디어 공용 'File:연대명령요도.jpg', 퍼블릭 도메인)를 참고로 보았으나 약도라 축척이 없어 좌표 판독에는 쓰지 않았다(다부동 북쪽 신주막에 대대, 다부동 남쪽 가촌 부근에 연대 지휘소가 그려져 있음).",
+    "8월 20일 제15사단의 영천 방면 전환 화살표는 방향만 나타낸다(실제 경로 미확인)."
+  ],
+  "sides": {
+    "friendly": "국군·미군",
+    "enemy": "북한군"
+  },
+  "legendSentence": "지도에서 청색은 국군·미군, 적색은 북한군입니다.",
+  "base": {
+    "title": "Mapzen Terrain Tiles (Terrarium)",
+    "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "license": "SRTM 등 퍼블릭 도메인 자료 기반(자료별 출처 표기: tilezen/joerd attribution)",
+    "zoom": 11,
+    "available": true,
+    "contourInterval": 100
+  },
+  "sources": [
+    {
+      "id": "d1",
+      "title": "Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 'The N.K. Attacks on Taegu, 2–15 September 1950'",
+      "url": "https://commons.wikimedia.org/wiki/File:Battles_of_Taegu.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "9월 1일·15일 미·국군 전선, 북한군 제1·3·13사단 공격 축, 미 제1기병사단·국군 제1사단 경계, 다부동·칠곡·가산(902)·수암산(518)·303고지 위치(지도 판독)"
+    },
+    {
+      "id": "d2",
+      "title": "Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 III 'The Front Moves South, 14 July–1 August 1950'",
+      "url": "https://commons.wikimedia.org/wiki/File:SNK_MAP_III_2500W.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "8월 1일 제8군 전선과 국군 제1사단 담당 지역(상주~낙동리 방면)"
+    },
+    {
+      "id": "d3",
+      "title": "Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 17 'Breaking the Cordon, 16–22 September 1950'",
+      "url": "https://commons.wikimedia.org/wiki/File:SNK_MAP_17_1000W.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "9월 15일·22일 전선, 국군 제1사단 진출선, 린치 특임대(미 제1기병사단) 진격 방향, 낙동리·선산 위치(지도 판독)"
+    },
+    {
+      "id": "d5",
+      "title": "영어 위키백과 'Battle of Taegu', 'Battle of the Bowling Alley'(애플먼 원문 인용 — 단서용, 2026-12-03 열람)",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Bowling_Alley",
+      "license": "CC BY-SA(사실 정보 인용)",
+      "used_for": "북한군 제13사단 낙동리 도하(8.5~7)·제15사단 선산 남동쪽 도하(8.7~8)·유학산 집결(다부동 북서쪽 약 5km)·제1사단 군위 방면 접근, 미 제27연대 투입 경로(대구 북쪽 금호강~칠곡~다부동), 볼링앨리 위치(천평동 갈림길 1마일 남쪽)·지뢰 띠·전차전 손실, 융단폭격 대상(낙동강 서쪽, 국군 제1사단 맞은편)"
+    },
+    {
+      "id": "d6",
+      "title": "한국민족문화대백과사전 '다부동전투'(전투 자료 본문 인용)",
+      "url": "https://encykorea.aks.ac.kr/Article/E0013458",
+      "license": "공공누리(공공저작물)",
+      "used_for": "8월 11일 방어선 축소(303고지~다부동~군위~보현산), 8월 16일 융단폭격, 8월 18일 가산 침투·대구역 피탄, 북한군 제13사단의 상주~대구 도로 장악, 8월 20일 제15사단 영천 방면 전환"
+    },
+    {
+      "id": "d7",
+      "title": "매일신문 다부동 전투 기획 기사(328고지 석적면 망정리·왜관 북쪽 6km, 숲데미산 519m, 741고지 가산면 금화리, 연대 배치 — 웹 검색 요약으로 확인)",
+      "url": "https://www.imaeil.com/page/view/2022122112354405208",
+      "license": "언론 보도(사실 정보 인용)",
+      "used_for": "328고지·741고지 위치, 제15연대(328고지)·제12연대(수암산~유학산)·제11연대(신주막 일대) 배치, 741고지 8월 23일 피탈·탈환"
+    },
+    {
+      "id": "d8",
+      "title": "전투 자료 research/battles/09-dabudong.md '전개'·'상세 전개' 1~11(김익규 2022 방어선 328고지~수암산~유학산~741고지, 매일신문 328고지 15회·유학산 9회 등)",
+      "url": "research/battles/09-dabudong.md",
+      "license": "저장소 자료",
+      "used_for": "국군 제1사단 주저항선, 고지 쟁탈 횟수, 유학산 선점, 9월 공세 때 주저항선 붕괴, 북한군 제3사단과 328고지"
+    },
+    {
+      "id": "d9",
+      "title": "Mapzen Terrain Tiles(Terrarium, AWS Open Data) 고도 자료로 확인한 고지 정점과 낙동강 골짜기",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "SRTM 등 퍼블릭 도메인 자료 기반",
+      "used_for": "유학산(고도 자료 정점 약 827m, 36.067·128.498)·가산·328고지·수암산·741고지 정점 위치 확인, 낙동강 물길(골짜기 최저점 추적) 근사"
+    },
+    {
+      "id": "d10",
+      "title": "영어 위키백과 지명 좌표(GeoHack) — Waegwan station, Daegu station, Gumi, Gunwi County, Palgongsan (2026-12-03 API 조회)",
+      "url": "https://en.wikipedia.org/wiki/Waegwan_station",
+      "license": "좌표 사실 정보(CC BY-SA 문서에서 좌표만 인용)",
+      "used_for": "왜관·대구·구미·군위·팔공산 좌표"
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "steps": [
+        1,
+        2
+      ],
+      "title": "8월 1~11일 — 낙동강 방어와 방어선 축소",
+      "when": "1950-08-01~11",
+      "caption": "국군 제1사단은 낙동리 부근에서 강을 건너는 북한군을 여러 차례 물리쳤지만 한계에 이르러, 8월 11일 303고지~다부동~군위 선으로 물러났다. 그사이 북한군 제13·15사단이 유학산 등 고지를 먼저 차지했다.",
+      "file": "img/maps/dabudong/stage-1.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        35.95,
+        128.0669,
+        36.42,
+        128.8331
+      ],
+      "sources": [
+        "d6",
+        "d5",
+        "d8",
+        "d2"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 III 'The Front Moves South, 14 July–1 August 1950' · 영어 위키백과 'Battle of Taegu', 'Battle of the Bowling Alley'(애플먼 원문 인용 — 단서용, 2026-12-03 열람) · 한국민족문화대백과사전 '다부동전투'(전투 자료 본문 인용) · 전투 자료 research/battles/09-dabudong.md '전개'·'상세 전개' 1~11(김익규 2022 방어선 328고지~수암산~유학산~741고지, 매일신문 328고지 15회·유학산 9회 등)",
+      "elements": 10,
+      "bytes": 315039
+    },
+    {
+      "n": 2,
+      "steps": [
+        3,
+        4
+      ],
+      "title": "8월 14~30일 — 328고지·유학산 쟁탈과 융단폭격",
+      "when": "1950-08-14~30",
+      "caption": "328고지에서는 제15연대와 북한군이 15번, 유학산에서는 9번 주인이 바뀌는 쟁탈전이 벌어졌다. 8월 16일 미 극동공군 B-29 98대가 낙동강 건너편 북한군 집결지에 융단폭격을 했다.",
+      "file": "img/maps/dabudong/stage-2.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        35.96,
+        128.3104,
+        36.15,
+        128.6196
+      ],
+      "sources": [
+        "d8",
+        "d6",
+        "d7",
+        "d1",
+        "d5"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 'The N.K. Attacks on Taegu, 2–15 September 1950' · 영어 위키백과 'Battle of Taegu', 'Battle of the Bowling Alley'(애플먼 원문 인용 — 단서용, 2026-12-03 열람) · 한국민족문화대백과사전 '다부동전투'(전투 자료 본문 인용) · 매일신문 다부동 전투 기획 기사(328고지 석적면 망정리·왜관 북쪽 6km, 숲데미산 519m, 741고지 가산면 금화리, 연대 배치 — 웹 검색 요약으로 확인) · 전투 자료 research/battles/09-dabudong.md '전개'·'상세 전개' 1~11(김익규 2022 방어선 328고지~수암산~유학산~741고지, 매일신문 328고지 15회·유학산 9회 등)",
+      "elements": 11,
+      "bytes": 264507
+    },
+    {
+      "n": 3,
+      "steps": [
+        5,
+        6
+      ],
+      "title": "8월 18일 — 대구 위기와 미 제27연대 투입",
+      "when": "1950-08-18",
+      "caption": "가산에 침투한 북한군의 박격포탄이 대구역에 떨어져 정부가 부산으로 옮겼다. 북한군 제13사단이 다부동 바로 위 상주~대구 도로를 차지해 대구 21km 앞까지 오자, 미 제8군은 예비대인 미 제27연대를 다부동으로 올려 보냈다.",
+      "file": "img/maps/dabudong/stage-3.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        35.85,
+        128.3123,
+        36.13,
+        128.7677
+      ],
+      "sources": [
+        "d8",
+        "d5",
+        "d6"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 영어 위키백과 'Battle of Taegu', 'Battle of the Bowling Alley'(애플먼 원문 인용 — 단서용, 2026-12-03 열람) · 한국민족문화대백과사전 '다부동전투'(전투 자료 본문 인용) · 전투 자료 research/battles/09-dabudong.md '전개'·'상세 전개' 1~11(김익규 2022 방어선 328고지~수암산~유학산~741고지, 매일신문 328고지 15회·유학산 9회 등)",
+      "elements": 10,
+      "bytes": 296837
+    },
+    {
+      "n": 4,
+      "steps": [
+        7,
+        8
+      ],
+      "title": "8월 18~25일 — 볼링앨리 전투",
+      "when": "1950-08-18~25",
+      "caption": "천평동 계곡의 좁은 길로 북한군 전차와 보병이 밤마다 공격했지만 미 제27연대가 지뢰·포병·전차·바주카로 막아 냈다. 양옆 고지는 국군이 지켰고, 병사들이 무너질 때 백선엽 사단장이 직접 돌격을 이끌었다.",
+      "file": "img/maps/dabudong/stage-4.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        36.0259,
+        128.46,
+        36.1241,
+        128.62
+      ],
+      "sources": [
+        "d5",
+        "d7"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 영어 위키백과 'Battle of Taegu', 'Battle of the Bowling Alley'(애플먼 원문 인용 — 단서용, 2026-12-03 열람) · 매일신문 다부동 전투 기획 기사(328고지 석적면 망정리·왜관 북쪽 6km, 숲데미산 519m, 741고지 가산면 금화리, 연대 배치 — 웹 검색 요약으로 확인)",
+      "elements": 10,
+      "bytes": 225806
+    },
+    {
+      "n": 5,
+      "steps": [
+        9,
+        10
+      ],
+      "title": "8월 20일~9월 15일 — 위기 해소와 9월 공세",
+      "when": "1950-08-20 ~ 09-15",
+      "caption": "8월 20일 북한군은 다부동을 뚫을 수 없다고 보고 제15사단을 영천 방면으로 돌렸다. 9월 초 북한군의 9월 공세 때 국군 제1사단과 교대한 미 제1기병사단 지역에서 다부동 주저항선이 한때 무너져, 전선이 대구 쪽으로 밀렸다.",
+      "file": "img/maps/dabudong/stage-5.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        35.88,
+        128.3222,
+        36.16,
+        128.7778
+      ],
+      "sources": [
+        "d1",
+        "d6",
+        "d8"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 'The N.K. Attacks on Taegu, 2–15 September 1950' · 한국민족문화대백과사전 '다부동전투'(전투 자료 본문 인용) · 전투 자료 research/battles/09-dabudong.md '전개'·'상세 전개' 1~11(김익규 2022 방어선 328고지~수암산~유학산~741고지, 매일신문 328고지 15회·유학산 9회 등)",
+      "elements": 13,
+      "bytes": 302577
+    },
+    {
+      "n": 6,
+      "steps": [
+        11
+      ],
+      "title": "9월 16~22일 — 총반격",
+      "when": "1950-09-16~22",
+      "caption": "인천상륙작전과 함께 총반격이 시작되자 국군 제1사단은 다부동 북쪽 고지들을 되찾으며 낙동강 쪽으로 나아갔고, 미 제1기병사단의 린치 특임대는 낙동리로 달렸다. 다부동 전투는 9월 24일 공식적으로 끝났다.",
+      "file": "img/maps/dabudong/stage-6.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        35.9,
+        128.089,
+        36.38,
+        128.871
+      ],
+      "sources": [
+        "d1",
+        "d3"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 'The N.K. Attacks on Taegu, 2–15 September 1950' · Appleman, South to the Naktong, North to the Yalu (CMH, 1961), 지도 17 'Breaking the Cordon, 16–22 September 1950'",
+      "elements": 6,
+      "bytes": 315109
+    }
+  ],
+  "checked": "2026-12-04",
+  "sourceHash": "fcf51443565e462c",
+  "generatedAt": "2026-12-04T02:30:25.274Z"
+}

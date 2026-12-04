@@ -1,8 +1,8 @@
 {
   "id": "midway",
   "source": "research/battles/48-midway.md",
-  "sourceHash": "620faefa859d28ca",
-  "generatedAt": "2026-11-27T17:57:54.003Z",
+  "sourceHash": "c8db849132ec02eb",
+  "generatedAt": "2026-12-03T11:15:56.711Z",
   "map": {
     "file": "img/generated/midway-map.png",
     "width": 1500,

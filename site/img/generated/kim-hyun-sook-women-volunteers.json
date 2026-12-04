@@ -1,8 +1,8 @@
 {
   "id": "kim-hyun-sook-women-volunteers",
   "source": "research/heroes/k12-kim-hyun-sook-women-volunteers.md",
-  "sourceHash": "1b7333d1c4bd9309",
-  "generatedAt": "2026-11-27T12:56:03.519Z",
+  "sourceHash": "a61eab9ed7b78dc5",
+  "generatedAt": "2026-12-03T11:16:11.190Z",
   "map": {
     "file": "img/generated/kim-hyun-sook-women-volunteers-map.png",
     "width": 1500,
@@ -14,10 +14,10 @@
         "label": ""
       }
     ],
-    "place": "여자의용군교육대가 창설된 육군 훈련소 소재지 대구",
-    "label": "육군 훈련소 소재지 대구",
+    "place": "대구",
+    "label": "대구",
     "memorial": false,
-    "caption": "위치도(개념) — 대표 행적지: 여자의용군교육대가 창설된 육군 훈련소 소재지 대구",
+    "caption": "위치도(개념) — 대표 행적지: 대구",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
     "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(추정 — 한국민족문화대백과사전 「김현숙」의 '육군 제1훈련소 안 여자의용군 교육대'와 「여군」의 '대구와 부산 등지 모병'을 바탕으로 한 대표값)"
   },
@@ -27,24 +27,12 @@
     "height": 557,
     "items": [
       {
-        "when": "1915-07-04",
-        "what": "김현숙, 평양에서 출생"
-      },
-      {
-        "when": "1934",
-        "what": "일본 도쿄 체육전문학교 졸업, 평양 강동여자중학교 체육교사"
-      },
-      {
         "when": "1946-05",
         "what": "여경훈련소 교관으로 한국 여자경찰 창설에 기여"
       },
       {
         "when": "1948-08-26",
         "what": "간호장교 후보생 31명이 소위로 입대 — 한국 첫 여군·첫 여성 장교"
-      },
-      {
-        "when": "1949-07",
-        "what": "김현숙, 여자배속장교 사감을 거쳐 예비역 소위 임관"
       },
       {
         "when": "1950-06-25",
@@ -77,10 +65,6 @@
       {
         "when": "1955-07",
         "what": "서울 용산에 여군훈련소 창설, 초대 소장 겸무"
-      },
-      {
-        "when": "1960-09",
-        "what": "초대 여군처장으로 전역"
       },
       {
         "when": "1981-11-07",

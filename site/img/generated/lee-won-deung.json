@@ -1,8 +1,8 @@
 {
   "id": "lee-won-deung",
   "source": "research/heroes/k26-lee-won-deung.md",
-  "sourceHash": "bb24fcd0152512fd",
-  "generatedAt": "2026-11-27T12:56:13.093Z",
+  "sourceHash": "54c299d0d7ed99de",
+  "generatedAt": "2026-12-03T11:16:19.573Z",
   "map": {
     "file": "img/generated/lee-won-deung-map.png",
     "width": 1500,
@@ -24,20 +24,8 @@
   "timeline": {
     "file": "img/generated/lee-won-deung-timeline.png",
     "width": 1600,
-    "height": 527,
+    "height": 551,
     "items": [
-      {
-        "when": "1935-06-25",
-        "what": "경상북도 경주 출생(출생일은 위키백과 기준). 어려서 부모를 여의고 고학"
-      },
-      {
-        "when": "1951~1952",
-        "what": "부산 해동중학교 졸업, 영남상업고등학교 2년 수료(백과사전)"
-      },
-      {
-        "when": "1959",
-        "what": "육군 공수특전단 배치, 공수기본 6기 수료(위키백과 단서)"
-      },
       {
         "when": "1961",
         "what": "제1공수특전단 복무 중 한국 최초의 스카이다이버가 됨(백과사전). 미국에서 낙하산 정비 교육 수료(위키백과 단서)"
@@ -55,16 +43,8 @@
         "what": "상사 1계급 특진·보국훈장 삼일장 추서"
       },
       {
-        "when": "1966-02-16",
-        "what": "고 이원등 상사 기념사업위원회 구성(위키백과 단서)"
-      },
-      {
         "when": "1966-06-09",
         "what": "한강 중지도(노들섬)에 동상 건립 — 국가보훈부 현충시설"
-      },
-      {
-        "when": "1966-07-01",
-        "what": "영남상업고등학교 명예 졸업장 추서(위키백과 단서)"
       }
     ],
     "caption": "생애 연표",

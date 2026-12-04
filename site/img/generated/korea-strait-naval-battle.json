@@ -1,8 +1,8 @@
 {
   "id": "korea-strait-naval-battle",
   "source": "research/battles/20-korea-strait-naval-battle.md",
-  "sourceHash": "ea8a8c632d808590",
-  "generatedAt": "2026-11-27T17:57:43.793Z",
+  "sourceHash": "277938d97422f3f8",
+  "generatedAt": "2026-12-03T11:15:42.442Z",
   "map": {
     "file": "img/generated/korea-strait-naval-battle-map.png",
     "width": 1500,
@@ -22,7 +22,7 @@
   "timeline": {
     "file": "img/generated/korea-strait-naval-battle-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 527,
     "items": [
       {
         "when": "1945-11-11",

@@ -9,6 +9,9 @@
  *  - parseQuantity: 표 칸 글 → 수치(단일·범위). 애매하면 null(지어내지 않기 위해 보수적으로)
  *  - imageSize: PNG·JPEG·GIF·WebP 크기 읽기
  *  - readManifest: research/images/<id>/manifest.json
+ *  - splitInstructor: `<!-- 교관용 -->` … `<!-- /교관용 -->` 블록(피교육생이 몰라도 되는 세부)을 본문에서 떼어 낸다
+ *    (덱: 슬라이드·대본에서 빼고 발표자 노트의 [교관 참고]로, 사이트: 절 끝의 접힌 '상세 기록(교관 참고)'으로)
+ *  - scrubTraces / stripTraces: 슬라이드·대본용 글에서 검증 흔적([확인 필요…]·(검색 요약)·(단서)·출처 괄호)을 지운다
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -90,11 +93,19 @@ export function parseCoords(v) {
 }
 
 /** timeline 값 → [{when, what}] */
-export function parseTimeline(v) {
+/** 연표 항목 가운데 피교육생에게 불필요한 개인 신상 등은 `instructor: true`(또는 `교관용: true`)로 표시한다.
+ *  기본값은 그런 항목을 빼고 돌려준다(슬라이드 연표 그림·대본·사이트 연표). opts.includeInstructor면 표시와 함께 모두 돌려준다. */
+const isInstructorEntry = (x) => x && typeof x === 'object' && !Array.isArray(x) && (x.instructor === true || x['교관용'] === true || x.instructor === 'true');
+export function parseTimeline(v, opts = {}) {
   if (!Array.isArray(v)) return [];
+  if (!opts.includeInstructor) v = v.filter((x) => !isInstructorEntry(x));
   return v.map((x) => {
     if (x == null) return null;
     if (typeof x === 'object' && !Array.isArray(x)) {
+      if (isInstructorEntry(x)) {
+        const r = parseTimeline([{ ...x, instructor: undefined, '교관용': undefined }])[0];
+        return r ? { ...r, instructor: true } : null;
+      }
       const when = x.time ?? x.date ?? x.when ?? x.at ?? x.시각 ?? x.날짜 ?? x.datetime;
       const what = x.event ?? x.label ?? x.text ?? x.what ?? x.desc ?? x.description ?? x.내용 ?? x.사건 ?? x.title;
       if (when != null && what != null) return { when: String(when).trim(), what: String(what).trim() };
@@ -264,11 +275,14 @@ export function parseFrontmatter(src) {
   }
   return { fm, body: src.slice(m[0].length) };
 }
-/** "## 제목"(괄호 설명 뗌) → {lines, subs:{"### 소제목": lines}, order:[소제목]} */
+/** "## 제목"(괄호 설명 뗌) → {lines, subs:{"### 소제목": lines}, order:[소제목]}
+ *  교관용 블록은 뺀다(발표 내용·도표에 쓰지 않는다). 뗀 블록은 secs.instructor(열거되지 않는 속성)에 둔다. */
 export function parseSections(body) {
   const secs = {};
+  const { body: student, blocks } = splitInstructor(body);
+  Object.defineProperty(secs, 'instructor', { value: blocks, enumerable: false });
   let name = null, sub = null;
-  for (const line of String(body).split(/\r?\n/)) {
+  for (const line of String(student).split(/\r?\n/)) {
     const h2 = line.match(/^##\s+(.+?)\s*$/);
     const h3 = line.match(/^###\s+(.+?)\s*$/);
     if (h2 && !/^###/.test(line)) { name = h2[1].trim().replace(/\s*\(.*\)\s*$/, ''); sub = null; secs[name] = { lines: [], subs: {}, order: [] }; continue; }
@@ -283,6 +297,215 @@ export function allLines(sec) {
   if (!sec) return [];
   return [...sec.lines, ...sec.order.flatMap((k) => sec.subs[k])];
 }
+
+// ---------------------------------------------------------------- 교관용 블록
+/*
+ * research 파일에서 피교육생이 몰라도 되는 세부(개인 신상·출처 논쟁·지엽적 일화 등)는 줄 단위로 감싼다.
+ *   <!-- 교관용 -->
+ *   - 1975년 ○○도 출생 …
+ *   <!-- /교관용 -->
+ * 절 전체가 교관용이면 절 제목 바로 아래부터 끝까지 감싼다(절 제목은 남는다 → 그 절의 장은 만들지 않는다).
+ * 표시 줄 한 줄 안에 열고 닫기(<!-- 교관용 --> 글 <!-- /교관용 -->)도 받는다.
+ */
+const INSTR_OPEN = /^\s*<!--\s*교관용\s*-->(.*)$/;
+const INSTR_CLOSE = /^(.*?)<!--\s*\/\s*교관용\s*-->\s*$/;
+export const INSTRUCTOR_MARK = /<!--\s*\/?\s*교관용\s*-->/;
+const secKey = (h) => h.trim().replace(/\s*\(.*\)\s*$/, '').trim();
+
+/**
+ * 본문(frontmatter 뒤 글) → { body: 교관용 줄을 뺀 본문, blocks: [{ sec, sub, lines, prev, next }] }
+ *  - sec: 블록이 든 '## 절' 이름(괄호 설명 뗌, parseSections 키와 같음. 첫 절 앞이면 ''), sub: 블록 앞의 '### 소제목'
+ *  - lines: 블록 안 원문 줄(표시 줄 제외), prev/next: 같은 절에서 블록 바로 앞·뒤의 글 줄(장 찾기용)
+ *  - 닫는 표시 없이 다음 '## 절'이 나오면 블록을 거기서 닫는다(unclosed: true).
+ * 빈 줄을 새로 넣지 않는다(표 행을 감싼 경우 표가 끊기지 않게).
+ */
+/** 절 제목 별칭: 희생 사례 영웅 파일의 '사건 경위'는 '결정적 순간'과 같은 절로 다룬다(화면 제목은 괄호 안 원래 이름이 남는다). */
+export function normalizeHeadings(body) {
+  return movePreamble(String(body).replace(/^##\s+사건 경위\s*$/gm, '## 결정적 순간 (사건 경위)'));
+}
+/**
+ * 제목(# …)과 '## 한 줄 소개' 사이에 놓인 인용 상자('교육 전 참고' 등)를 '한 줄 소개' 절 끝으로 옮긴다.
+ * 빌드 도구는 안내 상자를 '한 줄 소개' 절 안의 인용문으로 읽기 때문이다. 인용문(>)과 빈 줄만 있을 때만 옮긴다.
+ */
+function movePreamble(s) {
+  const lines = s.split(/\r?\n/);
+  const h1 = lines.findIndex((l) => /^#\s/.test(l));
+  const h2 = lines.findIndex((l) => /^##\s/.test(l));
+  if (h1 < 0 || h2 < 0 || h2 < h1 || !/^##\s+한 줄 (?:소개|요약)\s*$/.test(lines[h2])) return s;
+  const pre = lines.slice(h1 + 1, h2);
+  if (!pre.some((l) => /^\s*>/.test(l)) || pre.some((l) => l.trim() && !/^\s*>/.test(l))) return s;
+  let end = lines.findIndex((l, i) => i > h2 && /^##?\s/.test(l));
+  if (end < 0) end = lines.length;
+  const sec = lines.slice(h2 + 1, end);
+  while (sec.length && !sec[sec.length - 1].trim()) sec.pop();
+  const box = pre.slice();
+  while (box.length && !box[0].trim()) box.shift();
+  while (box.length && !box[box.length - 1].trim()) box.pop();
+  return [...lines.slice(0, h1 + 1), '', lines[h2], ...sec, '', ...box, '', ...lines.slice(end)].join('\n');
+}
+export function splitInstructor(body) {
+  body = normalizeHeadings(body);
+  const out = [];
+  const blocks = [];
+  let sec = '', sub = '', cur = null, lastText = '';
+  const close = (unclosed) => { if (cur) { if (unclosed) cur.unclosed = true; cur.lines = trimBlank(cur.lines); if (cur.lines.length) blocks.push(cur); cur = null; } };
+  for (const line of String(body).split(/\r?\n/)) {
+    const h2 = /^##\s+(?!#)(.+?)\s*$/.exec(line);
+    if (cur && h2) close(true);
+    if (cur) {
+      const c = INSTR_CLOSE.exec(line);
+      if (c) { if (c[1].trim()) cur.lines.push(c[1]); close(false); continue; }
+      cur.lines.push(line);
+      continue;
+    }
+    const o = INSTR_OPEN.exec(line);
+    if (o) {
+      cur = { sec, sub, lines: [], prev: lastText, next: '' };
+      let rest = o[1];
+      const c = INSTR_CLOSE.exec(rest);
+      if (c) { if (c[1].trim()) cur.lines.push(c[1]); close(false); continue; }
+      if (rest.trim()) cur.lines.push(rest);
+      continue;
+    }
+    if (INSTR_CLOSE.test(line)) { const c = INSTR_CLOSE.exec(line); if (c[1].trim()) out.push(c[1]); continue; }   // 짝 없는 닫는 표시는 버린다
+    if (h2) { sec = secKey(h2[1]); sub = ''; lastText = ''; }
+    else { const h3 = /^###\s+(.+?)\s*$/.exec(line); if (h3) { sub = h3[1].trim(); lastText = ''; } }
+    if (line.trim() && !h2) {
+      for (let k = blocks.length - 1; k >= 0 && !blocks[k].next && blocks[k].sec === sec; k--) blocks[k].next = line.trim();
+      if (!/^###\s/.test(line)) lastText = line.trim();
+    }
+    out.push(line);
+  }
+  close(true);
+  return { body: out.join('\n'), blocks };
+}
+function trimBlank(lines) {
+  let a = 0, b = lines.length;
+  while (a < b && !lines[a].trim()) a++;
+  while (b > a && !lines[b - 1].trim()) b--;
+  return lines.slice(a, b);
+}
+/** frontmatter가 있는 원문 전체 → { src: 교관용 블록을 뺀 원문, blocks } */
+export function stripInstructor(src) {
+  const m = String(src).match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  const head = m ? m[0] : '';
+  const r = splitInstructor(String(src).slice(head.length));
+  return { src: head + r.body, blocks: r.blocks };
+}
+
+// ---------------------------------------------------------------- 검증 흔적 지우기(슬라이드·대본용)
+/*
+ * research 문장에는 검증 흔적이 붙어 있다: [확인 필요…], [원문 대조 필요], (검색 요약), (검색 결과 발췌…), (단서),
+ * 문장 끝 출처 괄호 "(정책브리핑 2010-06-23)", "(백과사전)", "(국가보훈부)". 피교육생이 보는 슬라이드·대본에서는 지우고
+ * 출처는 '출처' 장과 발표자 노트에만 남긴다. 지운 뒤 문장이 비거나 깨지면 그 문장은 빼고 노트로 보낸다.
+ */
+const TRACE_WORDS = /확인\s*필요|대조\s*필요|원문\s*대조|미열람|미확인|미대조|검증\s*필요|검색\s*(?:요약|결과|발췌)|(?:^|[\s,·—–(])단서(?:$|[\s,·)])/;
+const TRACE_BRACKET = /\s*\[[^\[\]]*(?:확인\s*필요|대조\s*필요|원문\s*대조|미열람|미확인|미대조|검증\s*필요)[^\[\]]*\](?!\()/g;
+// 어디에 있든 출처로 보는 괄호(출처 이름이 분명한 말)
+const CITE_STRONG = /백과|위키|wiki|브리핑|보도|신문|국방일보|연합뉴스|공훈록|공훈전자사료관|홈페이지|누리집|사이트|열람|서지|참고문헌|첨부|재인용|인용|요약|발췌|기사(?![가-힣])|Encyclopedia|Britannica|\.org\b|\.com\b|\.kr\b|https?:|Herodotus\s+\d|Livius/i;
+// 문장 끝에 올 때만 출처로 보는 괄호(기관 이름 + 연도·보도자료 등): "(국가보훈부)", "(해군, 백과사전)", "(국가보훈부 선정현황)"
+const ORG = '(?:국가보훈부|국가보훈처|보훈처|국방부|해군|육군|공군|해병대|합참|합동참모본부|특전사|전쟁기념관|국사편찬위원회|군사편찬연구소|국방부 군사편찬연구소|국가기록원|국립서울현충원|국립대전현충원|현충원|경찰청|해양경찰청|감사원|합조단|행정안전부|문화재청|국가유산청|독립기념관|국립중앙박물관|국가보훈부 선정현황|해군본부|육군본부|공군본부|해병대사령부|미 국방부|미 육군|미 해군|미 공군|IWM|CWGC|NARA|US Army|US Navy|DVIDS|Medal of Honor citation)';
+const ORG_RE = new RegExp('^\\s*' + ORG + '(.*)$');
+/** 기관 이름으로 시작하는 출처 표기: "(국가보훈부)", "(국가보훈부, 2023)", "(국가보훈부 '히어로드' 춘천전투)". "(해군 제2함대)"처럼 설명이면 아니다 */
+function orgCite(t) {
+  const m = ORG_RE.exec(t);
+  if (!m) return false;
+  const rest = m[1].trim();
+  if (!rest) return true;
+  return rest.length <= 60 && /['‘’"“”「」『』]|\d{4}|자료|발표|페이지|공식|선정|공적|기록|제공|안내문|등$/.test(rest);
+}
+/** 괄호 안 글이 검증 흔적·출처 표기인가(atEnd: 문장·칸 끝에 붙은 괄호인가) */
+export function isTraceParen(inner, atEnd) {
+  const t = String(inner).trim();
+  if (!t) return true;
+  if (/^(?:현|지금의|오늘날의|당시)\s/.test(t)) return false;           // "(현 국가보훈부)" 같은 이름 풀이는 남긴다
+  if (TRACE_WORDS.test(t) || CITE_STRONG.test(t)) return true;
+  // 자료 묶음 안의 상호 출처 표기: "(전투사 자료)", "(같은 자료)", "(전투사 자료, → k32)", "(본 자료 31번 참조)"
+  if (/^(?:전투사|전투|같은|본|이)\s*자료(?:\s*출처)?(?:$|\s*[,·]|\s+[kw]?\d+번?\s*참조$)/.test(t)) return true;
+  return !!atEnd && orgCite(t);
+}
+/** 글 하나에서 검증 흔적을 지운다(문장은 그대로 둔다). cites: false면 출처 괄호는 남긴다('출처' 장) */
+export function stripTraces(s, opts = {}) {
+  const cites = opts.cites !== false;
+  let t = String(s == null ? '' : s).replace(/`(\[[^\]`]*\])`/g, '$1');
+  t = t.replace(TRACE_BRACKET, ' ');   // 빈칸으로("출생지는 [확인 필요]이다" → "출생지는 이다": 깨진 문장으로 알아보게)
+  const paren = (re) => (m, inner, at, all) => {
+    const after = all.slice(at + m.length);
+    const atEnd = /^\s*(?:$|[.。!?,，;；:/|]|[—–]\s)/.test(after);
+    if (TRACE_WORDS.test(inner)) return '';
+    if (!cites) return m;
+    return isTraceParen(inner, atEnd) ? '' : m;
+  };
+  // 괄호: 안쪽부터(몇 번 되풀이), 그다음 한 겹 중첩 괄호 전체("(…(영국 27·스페인 15)…; 검색 결과 발췌)")
+  for (let k = 0; k < 3; k++) { const before = t; t = t.replace(/\s*\(([^()]*)\)/g, paren()); if (t === before) break; }
+  t = t.replace(/\s*\(((?:[^()]|\([^()]*\))*)\)/g, paren());
+  // 출처 장: 괄호 밖 검증 메모 조각(" — 검색 요약으로만 확인", "; 원문 미대조")도 뗀다(따옴표 속 기사 제목은 그대로)
+  if (!cites) t = t.replace(/\s*(?:[—–]|;)\s*[^—–;「」『』“”"]*?(?:검색\s*(?:요약|결과|발췌)|확인\s*필요|원문\s*미?대조|대조\s*필요|미열람|미대조|열람\s*불가)[^—–;「」『』“”"]*/g, '');
+  // 끝 괄호를 지우고 나니 남은 꼬리 구분표("정답 ① — (위키백과 인용)" → "정답 ①"). 원래부터 '—'로 끝난 글(빈 칸 표시)은 그대로
+  const src0 = String(s == null ? '' : s);
+  if (t !== src0 && !/[—–:]\s*[.。]?\s*$/.test(src0)) t = t.replace(/\s*[—–:]\s*([.。]?)\s*$/, '$1');
+  return t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\(\s*\)/g, '').replace(/\s+([.,。!?;:])/g, '$1').replace(/([.。])\s*\1+/g, '$1').replace(/\s{2,}/g, ' ').trim();
+}
+/** 검증 흔적이 있는가 */
+export function hasTrace(s) {
+  const norm = (x) => String(x).replace(/\s{2,}/g, ' ').replace(/\s+([.,。!?;:])/g, '$1').trim();
+  return norm(stripTraces(s)) !== norm(s);
+}
+/** 따옴표·괄호 안은 끊지 않고 문장으로 나눈다 */
+export function splitSentencesKo(s) {
+  const out = []; let cur = '', dq = 0, depth = 0;
+  const chars = [...String(s)];
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i]; cur += ch;
+    if (ch === '"') dq ^= 1;
+    if (ch === '“') dq = 1;
+    if (ch === '”') dq = 0;
+    if (/[(\[（]/.test(ch)) depth++;
+    if (/[)\]）]/.test(ch) && depth > 0) depth--;
+    if (!dq && !depth && /[.?!。]/.test(ch) && (i + 1 >= chars.length || /\s/.test(chars[i + 1])) && /[가-힣A-Za-z0-9)\]"”'’]/.test(chars[i - 1] || '')) { out.push(cur.trim()); cur = ''; }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter(Boolean);
+}
+/** 흔적을 지운 문장이 깨졌는가: 비었거나, "~는 이다"처럼 서술어 앞이 비었거나, 조사·쉼표로 끝난다 */
+export function brokenSentence(s) {
+  const t = String(s).replace(/[\s.。!?…]+$/, '').trim();
+  if (!t || !/[가-힣A-Za-z0-9]/.test(t)) return true;
+  if (/^[,，.·:;)\]—–-]/.test(t)) return true;
+  if (/[,，·:;(\[—–-]$/.test(t)) return true;
+  if (/[가-힣](?:은|는|을|를|이|가|의|에|에서|와|과|로|으로)\s+(?:이다|입니다|이었다|였다|이며|이고|이었으며|다|됐다|되었다)$/.test(t)) return true;   // "~는 이다"
+  if (/(?:^|\s)(?:이다|입니다|이었다|였다)$/.test(t) && t.split(/\s+/).length <= 1) return true;
+  if (/[가-힣]+(?:은|는|을|를|에서|에게|및)$/.test(t) && !/(?:다는|라는|하는|되는|있는|없는|않는|같은|많은|작은|높은|좋은|다른|모든)$/.test(t.slice(-3)) && t.length < 400) {
+    // 체언 + 은/는/을/를로 끝나는 문장(서술어가 지워짐). 물음표 문장은 앞에서 걸렀다
+    return true;
+  }
+  return false;
+}
+/**
+ * 슬라이드·대본용 글 → { text, dropped }. 흔적이 있는 문장만 고치고, 지운 뒤 깨진 문장은 빼서 dropped로 돌려준다.
+ * opts.cites: false면 출처 괄호는 남긴다('출처' 장)
+ */
+export function scrubTraces(s, opts = {}) {
+  const src = String(s == null ? '' : s);
+  if (!src.trim()) return { text: src.trim(), dropped: [] };
+  const dropped = [];
+  const keep = [];
+  const norm = (x) => x.replace(/\s+/g, ' ').replace(/\s+([.,。!?;:])/g, '$1').trim();
+  for (const sen of splitSentencesKo(src)) {
+    const t = stripTraces(sen, opts);
+    // 괄호 밖에도 검증 메모가 든 문장("…로 적는다는 검색 요약이 있어 …")은 통째로 뺀다(출처 장은 조각만 뗐다)
+    if (opts.cites !== false && BARE_TRACE.test(unquoted(t))) { dropped.push(sen); continue; }
+    if (norm(t) === norm(sen)) { keep.push(sen); continue; }
+    // 물음 문장(퀴즈·토의)은 괄호만 지우고 남긴다
+    if (/\?$/.test(t.trim()) && /[가-힣]/.test(t)) { keep.push(t); continue; }
+    if (brokenSentence(t) && !brokenSentence(sen)) { dropped.push(sen); continue; }
+    keep.push(t);
+  }
+  return { text: keep.join(' ').replace(/\s{2,}/g, ' ').trim(), dropped };
+}
+/** 괄호 밖에 남은 검증 메모 말(따옴표 속 인용·기사 제목은 빼고 본다) */
+const BARE_TRACE = /검색\s*(?:요약|결과|발췌)|확인\s*필요|원문\s*미?대조|대조\s*필요|미열람|미대조/;
+const unquoted = (t) => String(t).replace(/「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"/g, ' ');
 
 // ---------------------------------------------------------------- 전쟁영웅(research/heroes/) 도우미
 /** research/heroes/ 의 인물 파일(k01-…, w01-…)만. EXCLUDED.md 같은 검토 메모는 뺀다 */

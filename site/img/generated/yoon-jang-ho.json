@@ -1,8 +1,8 @@
 {
   "id": "yoon-jang-ho",
   "source": "research/heroes/k37-yoon-jang-ho.md",
-  "sourceHash": "45464ec63adc5273",
-  "generatedAt": "2026-11-27T12:56:22.839Z",
+  "sourceHash": "352184d91635cc41",
+  "generatedAt": "2026-12-03T11:16:26.364Z",
   "map": {
     "file": "img/generated/yoon-jang-ho-map.png",
     "width": 1500,
@@ -24,27 +24,11 @@
   "timeline": {
     "file": "img/generated/yoon-jang-ho-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 596,
     "items": [
-      {
-        "when": "1980-09-21",
-        "what": "출생(위키백과)"
-      },
-      {
-        "when": "1990년대",
-        "what": "서울에서 초·중학교를 다니다 미국으로 건너가 중·고교 졸업(위키백과 단서)"
-      },
-      {
-        "when": "2000년대 초",
-        "what": "미국 인디애나 대학교 졸업, 신학대학원 재학(위키백과 단서)"
-      },
       {
         "when": "2005-06",
         "what": "군 입대를 위해 귀국 후 육군 입대(위키백과 단서)"
-      },
-      {
-        "when": "2006-07",
-        "what": "육군 특수전사령부 정보처 전입(위키백과 단서)"
       },
       {
         "when": "2006-09",
@@ -69,10 +53,6 @@
       {
         "when": "2007-05",
         "what": "주한미군사령부, 용산기지에 추모비 건립"
-      },
-      {
-        "when": "2008-02-27",
-        "what": "특전사·국립대전현충원에서 1주기 추모행사"
       }
     ],
     "caption": "생애 연표",

@@ -22,6 +22,8 @@ import { tocHtml, sec, titleClass, coverHtml } from './detail.js';
     return b ? `<a href="${itemHref(b)}">${esc(b.title)} 전투사 자료</a>` : m;
   });
   const s = Object.fromEntries(Object.entries(f.sections).map(([k, v]) => [k, linkFiles(v)]));
+  // 교관용 블록: 절 글에는 끝에 접힌 상자로 들어 있고, 따로 그리는 칸(요약·토의·출처)은 여기서 붙인다
+  const ins = Object.fromEntries(Object.entries(f.instructor || {}).map(([k, v]) => [k, linkFiles(v)]));
   const steps = [
     ['background', '실제 역사'],
     ['facts', '사실과 각색'],
@@ -45,7 +47,7 @@ import { tocHtml, sec, titleClass, coverHtml } from './detail.js';
         ${rb ? `<dt>관련 전투</dt><dd><a href="${itemHref(rb)}">${esc(rb.title)}</a></dd>` : ''}
       </dl>
       ${coverHtml(f.cover)}
-      <div class="summary-box"><p class="label">한 줄 소개</p><p>${esc(f.summary)}</p></div>
+      <div class="summary-box"><p class="label">한 줄 소개</p><p>${esc(f.summary)}</p>${ins.summary || ''}</div>
       <div class="actions">
         ${likeButton(f.id)}
         ${deckButtons(f.id, D.decks, { small: true })}
@@ -72,14 +74,14 @@ import { tocHtml, sec, titleClass, coverHtml } from './detail.js';
         ${sec('lesson', 4, '정신전력 교훈', `<div class="prose lesson-list">${s.lessons}</div>
           ${s.learn ? `<h3 class="sub">우리 군이 배울 점</h3><div class="prose">${s.learn}</div>` : ''}`)}
 
-        ${sec('discuss', 5, '토의 질문', `<ol class="discuss">${f.discussion.map((q) => `<li><span>${q}</span></li>`).join('')}</ol>`)}
+        ${sec('discuss', 5, '토의 질문', `<ol class="discuss">${f.discussion.map((q) => `<li><span>${q}</span></li>`).join('')}</ol>${ins.discussion || ''}`)}
 
         ${sec('tips', 6, '상영 팁', `<div class="prose">${s.tips}</div>`)}
 
         ${rb ? sec('battle', '', '관련 전투', `<ul class="related-box"><li><a href="${itemHref(rb)}"><b>${esc(rb.title)}</b><span>${esc(rb.dateLabel)} · ${esc(rb.summary)}</span></a></li>
           ${siblings.map((x) => `<li><a href="${itemHref(x)}"><b>${esc(x.title)}</b><span>같은 전투를 다룬 ${esc(x.mediaType)} · ${esc(x.year)}</span></a></li>`).join('')}</ul>`) : ''}
 
-        ${sec('sources', '', '출처', `<div class="prose sources">${f.sources.html}</div>
+        ${sec('sources', '', '출처', `<div class="prose sources">${f.sources.html}${ins.sources || ''}</div>
           <p class="muted" style="font-size:14px">원 자료: <a href="research/${esc(f.file.replace(/^research\//, ''))}">${esc(f.file)}</a></p>`)}
 
         ${sec('tags', '', '해시태그', `<ul class="tags">${f.tags.map((t) => `<li>${tagChip(t)}</li>`).join('')}</ul>`)}

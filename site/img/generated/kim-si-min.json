@@ -1,8 +1,8 @@
 {
   "id": "kim-si-min",
   "source": "research/heroes/k18-kim-si-min.md",
-  "sourceHash": "797bc630d3e64b52",
-  "generatedAt": "2026-11-27T12:56:07.393Z",
+  "sourceHash": "4693a20b07469e7e",
+  "generatedAt": "2026-12-03T11:16:14.543Z",
   "map": {
     "file": "img/generated/kim-si-min-map.png",
     "width": 1500,
@@ -26,18 +26,6 @@
     "width": 1600,
     "height": 557,
     "items": [
-      {
-        "when": "1554 (명종 9)",
-        "what": "목천(지금의 충남 천안)에서 출생. 본관 안동, 자 면오. 고려 김방경의 12대손"
-      },
-      {
-        "when": "1578 (선조 11)",
-        "what": "무과 급제, 군기시에 들어감"
-      },
-      {
-        "when": "1583",
-        "what": "이탕개의 난 때 도순찰사 정언신의 막하 장수로 출정해 공을 세움"
-      },
       {
         "when": "1583 이후",
         "what": "훈련원판관. 군사에 관한 건의가 채택되지 않자 사직"

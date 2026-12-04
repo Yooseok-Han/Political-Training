@@ -1,30 +1,30 @@
 {
   "id": "sergeant-reckless",
   "source": "research/heroes/w07-sergeant-reckless.md",
-  "sourceHash": "6bff51a54221dab8",
-  "generatedAt": "2026-11-27T12:56:30.630Z",
+  "sourceHash": "e63f4249803f977c",
+  "generatedAt": "2026-12-03T11:16:36.199Z",
   "map": {
     "file": "img/generated/sergeant-reckless-map.png",
     "width": 1500,
     "height": 1100,
     "coords": [
       {
-        "lat": 37.95,
-        "lon": 126.75,
+        "lat": 38.005,
+        "lon": 126.798,
         "label": ""
       }
     ],
-    "place": "경기 파주 북쪽 판문점 동쪽 '네바다 전초'",
-    "label": "북쪽 판문점 동쪽 네바다 전초",
+    "place": "경기 파주 북쪽",
+    "label": "경기 파주 북쪽",
     "memorial": false,
-    "caption": "위치도(개념) — 대표 행적지: 경기 파주 북쪽 판문점 동쪽 '네바다 전초'",
+    "caption": "위치도(개념) — 대표 행적지: 경기 파주 북쪽",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
-    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주 북쪽 판문점 동쪽 '네바다 전초'(베가스·리노·카슨) 일대 지도상 근사값 [확인 필요: 정확한 전초 위치])"
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(경기 파주 북쪽, 판문점 동북쪽 '네바다 전초'(베가스·리노·카슨) 일대 — 영문 위키 'Battle for Outpost Vegas' 문서 좌표(대략값))"
   },
   "timeline": {
     "file": "img/generated/sergeant-reckless-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 596,
     "items": [
       {
         "when": "1948 무렵",
@@ -51,32 +51,8 @@
         "what": "전투 공로로 콥럴(Corporal) 진급"
       },
       {
-        "when": "1953",
-        "what": "해병대 말로는 처음으로 상륙 이동(인천에서 수송선 탑승)에 참가"
-      },
-      {
-        "when": "1954-04-10",
-        "what": "제1해병사단장 랜돌프 페이트 장군이 서전트(Sergeant)로 진급시킴"
-      },
-      {
-        "when": "1954-11-10",
-        "what": "미국 샌프란시스코 도착(해병대 창설 기념일), 해병대 생일 무도회 참석"
-      },
-      {
         "when": "1959-08-31",
         "what": "해병대사령관 페이트가 캠프 펜들턴에서 스태프 서전트로 진급시킴(예포 19발, 장병 1,700명 사열)"
-      },
-      {
-        "when": "1968-05-13",
-        "what": "캠프 펜들턴에서 숨짐"
-      },
-      {
-        "when": "2013-07-26",
-        "what": "미 국립해병대박물관(버지니아주 콴티코)에 동상 건립"
-      },
-      {
-        "when": "2018-05-12",
-        "what": "켄터키 호스 파크에 청동상 건립"
       }
     ],
     "caption": "생애 연표",

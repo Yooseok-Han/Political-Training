@@ -1,0 +1,73 @@
+{
+  "id": "william-f-dean",
+  "source": "research/heroes/w19-william-f-dean.md",
+  "sourceHash": "245b7e3de313a278",
+  "generatedAt": "2026-12-03T11:16:43.102Z",
+  "map": {
+    "file": "img/generated/william-f-dean-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 36.3319,
+        "lon": 127.4345,
+        "label": ""
+      }
+    ],
+    "place": "대전역",
+    "label": "대전역",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 대전역",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(대전역 일대(1950년 7월 19~20일 대전 시가전 지역의 대표점) — 영문 위키백과 'Daejeon Station' 좌표. research/battles 에 대전 전투 파일이 없어 related_battles 는 비워 둠)"
+  },
+  "timeline": {
+    "file": "img/generated/william-f-dean-timeline.png",
+    "width": 1600,
+    "height": 557,
+    "items": [
+      {
+        "when": "1947-10",
+        "what": "주한 미군정 군정장관 취임(주한미군 사령관 하지 중장 휘하)"
+      },
+      {
+        "when": "1949-10",
+        "what": "일본 규슈 고쿠라의 미 제24보병사단장 취임"
+      },
+      {
+        "when": "1950-07-03",
+        "what": "대전 도착, 한국에 투입된 미 지상군 지휘(7-01 스미스 특임부대 파견 명령)"
+      },
+      {
+        "when": "1950-07-05~12",
+        "what": "오산·평택·천안·조치원 지연전, 7-12 금강을 건너 대전 방어선 구축"
+      },
+      {
+        "when": "1950-07-19~20",
+        "what": "대전 시가전에서 직접 적 전차 공격·전차 사격 지휘, 마지막까지 남아 철수 지휘"
+      },
+      {
+        "when": "1950-07-20 밤",
+        "what": "철수 중 매복을 만나 도보로 이동하다 낭떠러지에서 떨어져 부상, 낙오"
+      },
+      {
+        "when": "1950-08-25",
+        "what": "36일 동안 산길을 헤매다 전북 진안에서 밀고로 북한군에 체포"
+      },
+      {
+        "when": "1951-01-09",
+        "what": "실종 상태에서 트루먼 대통령이 가족에게 명예훈장 전달(일반명령 1951-02-16 제7호)"
+      },
+      {
+        "when": "1953-09-04",
+        "what": "포로 교환(빅 스위치 작전)으로 판문점을 통해 귀환"
+      },
+      {
+        "when": "1981-08-24",
+        "what": "82세로 별세, 샌프란시스코 국립묘지 안장(1955-10-31 전역)"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

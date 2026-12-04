@@ -1,8 +1,8 @@
 {
   "id": "hudner-and-brown",
   "source": "research/heroes/w04-hudner-and-brown.md",
-  "sourceHash": "56b750d9564f4e43",
-  "generatedAt": "2026-11-27T12:56:28.563Z",
+  "sourceHash": "89c0476fd55ab37c",
+  "generatedAt": "2026-12-03T11:16:34.428Z",
   "map": {
     "file": "img/generated/hudner-and-brown-map.png",
     "width": 1500,
@@ -24,27 +24,11 @@
   "timeline": {
     "file": "img/generated/hudner-and-brown-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 562,
     "items": [
-      {
-        "when": "1924-08-31",
-        "what": "허드너, 매사추세츠주 폴리버에서 태어남"
-      },
-      {
-        "when": "1926-10-13",
-        "what": "브라운, 미시시피주 해티스버그의 가난한 소작농 가정에서 태어남"
-      },
-      {
-        "when": "1946",
-        "what": "허드너 해군사관학교 졸업 / 브라운 해군 입대(해군 예비 생도)"
-      },
       {
         "when": "1948-10-21",
         "what": "브라운, 해군 기본 비행 교육을 마친 첫 흑인 조종사로 조종 휘장을 받음"
-      },
-      {
-        "when": "1949-01",
-        "what": "브라운, 항공모함 레이테호의 제32전투비행대대(VF-32) 배치"
       },
       {
         "when": "1950-10",
@@ -71,20 +55,8 @@
         "what": "허드너, 트루먼 대통령에게 명예훈장 받음. 브라운의 아내 데이지를 만나 평생 교류"
       },
       {
-        "when": "1973-02-17",
-        "what": "호위함 USS Jesse L. Brown 취역(허드너 축사)"
-      },
-      {
         "when": "2013-07",
         "what": "허드너, 89세에 브라운 유해를 찾으려 평양 방문"
-      },
-      {
-        "when": "2017-11-13",
-        "what": "허드너 별세(93세), 2018년 알링턴 국립묘지 안장"
-      },
-      {
-        "when": "2018-12-01",
-        "what": "이지스 구축함 USS Thomas Hudner(DDG-116) 취역"
       }
     ],
     "caption": "생애 연표",

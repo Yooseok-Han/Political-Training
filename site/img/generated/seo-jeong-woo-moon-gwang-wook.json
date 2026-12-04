@@ -1,8 +1,8 @@
 {
   "id": "seo-jeong-woo-moon-gwang-wook",
   "source": "research/heroes/k34-seo-jeong-woo-moon-gwang-wook.md",
-  "sourceHash": "27814f0990c2d618",
-  "generatedAt": "2026-11-27T12:56:20.229Z",
+  "sourceHash": "a9faa5d9760805f8",
+  "generatedAt": "2026-12-03T11:16:24.362Z",
   "map": {
     "file": "img/generated/seo-jeong-woo-moon-gwang-wook-map.png",
     "width": 1500,
@@ -24,7 +24,7 @@
   "timeline": {
     "file": "img/generated/seo-jeong-woo-moon-gwang-wook-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 596,
     "items": [
       {
         "when": "2010-11-23 13:30",
@@ -55,20 +55,8 @@
         "what": "해병대장 영결식, 국립대전현충원 안장(하사·일병 추서)"
       },
       {
-        "when": "2012-11-24",
-        "what": "연평도 평화공원에 두 해병의 부조를 새긴 위령탑 제막, 연평도 포격전 기념관 개관"
-      },
-      {
-        "when": "2015-11",
-        "what": "국립대전현충원 제2연평해전 전사자 곁 합동묘역으로 이장(언론 보도)"
-      },
-      {
         "when": "2021-04",
         "what": "국방부, '연평도 포격전' 공식 명칭 사용"
-      },
-      {
-        "when": "2025-11-23",
-        "what": "제15주년 연평도 포격전 전투영웅 추모 및 전승기념행사"
       }
     ],
     "caption": "생애 연표",

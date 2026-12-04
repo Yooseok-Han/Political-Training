@@ -6,23 +6,30 @@
  *   research/films/*.md   → site/data/films.json
  *   research/heroes/*.md  → site/data/heroes.json (전쟁영웅. 전투 데이터에는 역참조 heroes 목록을 더한다)
  *   research/TAGS.md      → site/data/synonyms.json (표준 태그 분류 + 연관어 사전, #전쟁영웅 연관어 포함)
- *   research/**           → site/research/** (원본 글 사본: site/ 폴더만 배포해도 편집기가 원본을 읽도록. images/ 는 빼고 — 그림은 npm run graphics가 site/img/research/ 로 복사.
+ *   research/**           → site/research/** (원본 글 사본: site/ 폴더만 배포해도 편집기가 원본을 읽도록. images/·graphics/ 는 빼고 — 그림은 npm run graphics가 site/img/research/·site/img/graphics/ 로 복사.
  *                           heroes/EXCLUDED.md(제외 인물 검토 메모)는 교육 자료가 아니므로 사본에서 뺀다)
  *
  * 규칙
  *  - research/ 파일은 읽기만 한다. 내용은 원문 그대로 옮기고(사실·수치를 만들지 않는다),
  *    `[확인 필요]` 표시는 지우지 않고 화면에서 눈에 띄게 표시할 수 있도록 <span class="verify">로 감싼다.
  *  - 절(## 제목)이 빠진 파일도 건너뛰지 않고, 있는 절만 담는다. 빠진 절은 경고로 알려 준다.
+ *  - 교관용 블록(<!-- 교관용 --> … <!-- /교관용 -->: 피교육생이 몰라도 되는 세부)은 본문에서 빼고, 각 절 끝에 접힌
+ *    '상세 기록(교관 참고)'(<details class="instructor-detail">)로 붙인다. 토의·퀴즈·출처·요약처럼 화면이 따로 그리는 절은
+ *    instructor.{summary,notice,discussion,quiz,sources} 로 따로 담는다. 검색용 글(text)에는 블록 내용도 넣는다.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readManifest, manifestRefs, shortLicense, isRelated, imageSize, captionText, extraFrontmatter, parseTimeline } from './lib/research.mjs';
+import { readManifest, manifestRefs, shortLicense, isRelated, imageSize, captionText, extraFrontmatter, parseTimeline, splitInstructor, normalizeHeadings, INSTRUCTOR_MARK } from './lib/research.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const RESEARCH = path.join(ROOT, 'research');
+// --research=<폴더> --data=<폴더>: 시험용(기본: 저장소 research/ → site/data/). --data를 주면 site/ 에는 아무것도 쓰지 않는다
+// (site/research 사본·영웅 대표 그림 임시 복사를 건너뛴다).
+const optArg = (k) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? path.resolve(a.slice(k.length + 3)) : null; };
+const TEST_DATA = optArg('data');
+const RESEARCH = optArg('research') || path.join(ROOT, 'research');
 const SITE = path.join(ROOT, 'site');
-const DATA = path.join(SITE, 'data');
+const DATA = TEST_DATA || path.join(SITE, 'data');
 const warnings = [];
 
 /** 상세 페이지 대표 그림: research/images/<id>/manifest.json 의 첫 비제외 항목(경로는 build-graphics가 복사하는 site/img/research/<id>/) */
@@ -61,20 +68,46 @@ function parseFrontmatter(src) {
   return { fm, body: src.slice(m[0].length) };
 }
 
-/** "## 제목" 단위로 나눈다. 제목 뒤 괄호 설명은 key에서 뗀다. */
+/** "## 제목" 단위로 나눈다. 제목 뒤 괄호 설명은 key에서 뗀다.
+ *  교관용 블록은 본문 줄에서 빼고 out.instr[절]에(블록 목록), 블록까지 든 원문 줄은 out.raw[절]에 둔다(둘 다 열거되지 않는 속성). */
 function splitSections(body) {
-  const out = {};
-  let key = '_intro';
-  out[key] = [];
-  for (const line of body.split(/\r?\n/)) {
-    const h = line.match(/^##\s+(.+?)\s*$/);
-    if (h && !line.startsWith('###')) {
-      key = h[1].replace(/\s*\(.*\)\s*$/, '').trim();
-      out[key] = out[key] || [];
-      continue;
+  const { body: student, blocks } = splitInstructor(body);
+  const cut = (text) => {
+    const out = {};
+    let key = '_intro';
+    out[key] = [];
+    for (const line of text.split(/\r?\n/)) {
+      const h = line.match(/^##\s+(.+?)\s*$/);
+      if (h && !line.startsWith('###')) {
+        key = h[1].replace(/\s*\(.*\)\s*$/, '').trim();
+        out[key] = out[key] || [];
+        continue;
+      }
+      out[key].push(line);
     }
-    out[key].push(line);
-  }
+    return out;
+  };
+  const out = cut(student);
+  const instr = {};
+  for (const b of blocks) (instr[b.sec || '_intro'] = instr[b.sec || '_intro'] || []).push(b);
+  Object.defineProperty(out, 'instr', { value: instr, enumerable: false });
+  Object.defineProperty(out, 'raw', { value: cut(normalizeHeadings(body).split(/\r?\n/).filter((l) => !INSTRUCTOR_MARK.test(l) || l.replace(INSTRUCTOR_MARK, '').trim()).map((l) => l.replace(new RegExp(INSTRUCTOR_MARK.source, 'g'), '')).join('\n')), enumerable: false });
+  return out;
+}
+
+/** 교관용 블록들 → 접힌 '상세 기록(교관 참고)' 상자(없으면 '') */
+function instructorBox(list) {
+  if (!list || !list.length) return '';
+  const inner = list.map((b) => {
+    const ind = Math.min(...b.lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
+    return blocks(b.lines.map((l) => l.slice(Number.isFinite(ind) ? ind : 0)));
+  }).filter(Boolean).join('\n');
+  return inner ? `<details class="instructor-detail"><summary>상세 기록(교관 참고)</summary><div class="instructor-body">${inner}</div></details>` : '';
+}
+/** 화면이 따로 그리는 절(요약·토의·퀴즈·출처 등)의 교관용 상자 */
+function instructorOf(sec, map) {
+  const out = {};
+  for (const [k, name] of Object.entries(map)) { const h = instructorBox((sec.instr || {})[name]); if (h) out[k] = h; }
   return out;
 }
 
@@ -173,7 +206,7 @@ function topItems(lines) {
   return items;
 }
 
-function sectionHtml(sec, name) { return sec[name] ? blocks(sec[name]) : ''; }
+function sectionHtml(sec, name) { return (sec[name] ? blocks(sec[name]) : '') + instructorBox((sec.instr || {})[name]); }
 function sectionText(sec, name) { return sec[name] ? plain(sec[name].join(' ')) : ''; }
 
 function parseQuiz(lines) {
@@ -269,6 +302,7 @@ function buildBattle(file) {
   for (const need of ['한 줄 요약', '전개', '정신전력 교훈', '토의 질문', '퀴즈', '출처']) if (!sec[need]) warnings.push(`${file}: '${need}' 절 없음`);
   const intro = (sec._intro || []).filter((l) => !/^#\s/.test(l));
   const discussion = topItems(sec['토의 질문'] || []).map((p) => inline(p.join(' ')));
+  const raw = sec.raw;
   const tags = normTags(fm.tags);
   const out = {
     id, kind: 'battle', file: `research/battles/${file}`,
@@ -301,9 +335,12 @@ function buildBattle(file) {
     discussion,
     quiz: parseQuiz(sec['퀴즈']),
     sources: parseSources(sec['출처']),
-    text: plain([sec['배경'], sec['전개'], sec['결과와 의의'], sec['인물 이야기'], sec['정신전력 교훈'], sec['우리 군이 배울 점']].flat().filter(Boolean).join(' ')),
+    instructor: instructorOf(sec, { summary: '한 줄 요약', notice: '_intro', discussion: '토의 질문', quiz: '퀴즈', sources: '출처' }),
+    text: plain([raw['배경'], raw['전개'], raw['결과와 의의'], raw['인물 이야기'], raw['정신전력 교훈'], raw['우리 군이 배울 점']].flat().filter(Boolean).join(' ')),
     relatedFilms: [],
-    cover: coverImage(id)
+    cover: coverImage(id),
+    // 전술지도(research/maps/<id>.json이 있으면): 상세 페이지가 npm run maps의 출력 maps.json을 읽어 단계별 지도를 보여 준다
+    ...(fs.existsSync(path.join(RESEARCH, 'maps', id + '.json')) ? { maps: `img/maps/${id}/maps.json` } : {})
   };
   return out;
 }
@@ -317,12 +354,17 @@ function buildFilm(file) {
   for (const need of ['한 줄 소개', '실제 역사 배경', '사실과 각색', '교육 활용 장면', '토의 질문', '출처']) if (!sec[need]) warnings.push(`${file}: '${need}' 절 없음`);
   // 사실과 각색 → ### 소제목으로 나눔
   const fa = { fact: [], fiction: [], other: [] };
+  const faKind = (h) => (/사실/.test(h) && !/각색|창작/.test(h) ? 'fact' : /각색|창작/.test(h) ? 'fiction' : 'other');
   let cur = 'other';
   for (const line of sec['사실과 각색'] || []) {
     const h = line.match(/^###\s+(.+)$/);
-    if (h) { cur = /사실/.test(h[1]) && !/각색|창작/.test(h[1]) ? 'fact' : /각색|창작/.test(h[1]) ? 'fiction' : 'other'; continue; }
+    if (h) { cur = faKind(h[1]); continue; }
     fa[cur].push(line);
   }
+  // 교관용 블록은 블록 앞 소제목(사실/각색)의 칸 끝에
+  const faInstr = { fact: [], fiction: [], other: [] };
+  for (const b of (sec.instr || {})['사실과 각색'] || []) faInstr[b.sub ? faKind(b.sub) : 'other'].push(b);
+  const raw = sec.raw;
   const tags = normTags(fm.tags);
   const eras = [...new Set(tags.map((t) => TAG_TO_ERA[t]).filter(Boolean))];
   const runtime = String(fm.runtime || '');
@@ -346,9 +388,9 @@ function buildFilm(file) {
     summaryHtml: sectionHtml(sec, '한 줄 소개'),
     sections: {
       background: sectionHtml(sec, '실제 역사 배경'),
-      fact: blocks(fa.fact),
-      fiction: blocks(fa.fiction),
-      factOther: blocks(fa.other),
+      fact: blocks(fa.fact) + instructorBox(faInstr.fact),
+      fiction: blocks(fa.fiction) + instructorBox(faInstr.fiction),
+      factOther: blocks(fa.other) + instructorBox(faInstr.other),
       scenes: sectionHtml(sec, '교육 활용 장면'),
       lessons: sectionHtml(sec, '정신전력 교훈'),
       learn: sectionHtml(sec, '우리 군이 배울 점'),
@@ -356,7 +398,8 @@ function buildFilm(file) {
     },
     discussion: topItems(sec['토의 질문'] || []).map((p) => inline(p.join(' '))),
     sources: parseSources(sec['출처']),
-    text: plain([sec['실제 역사 배경'], sec['사실과 각색'], sec['교육 활용 장면'], sec['정신전력 교훈']].flat().filter(Boolean).join(' ')),
+    instructor: instructorOf(sec, { summary: '한 줄 소개', discussion: '토의 질문', sources: '출처' }),
+    text: plain([raw['실제 역사 배경'], raw['사실과 각색'], raw['교육 활용 장면'], raw['정신전력 교훈']].flat().filter(Boolean).join(' ')),
     cover: coverImage(id)
   };
 }
@@ -381,7 +424,7 @@ function heroCover(id) {
   if (!cover || !chosen) return null;
   cover.portrait = cover.kind === 'portrait' && !isRelated(chosen);
   const dst = path.join(SITE, cover.src);
-  if (!fs.existsSync(dst)) {
+  if (!fs.existsSync(dst) && !TEST_DATA) {
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     fs.copyFileSync(path.join(dir, chosen.file), dst);
     heroImagesCopied++;
@@ -405,10 +448,18 @@ function splitIntro(lines) {
   const other = [];
   for (const n of notes) {
     const s = n.join(' ').trim();
-    (/교육\s*전\s*참고|교육\s*시\s*유의/.test(s) ? caution : other).push(s);
+    (/교육\s*전\s*참고|교육\s*시\s*유의/.test(s) ? caution : other).push(/교육\s*전\s*참고|교육\s*시\s*유의/.test(s) ? n : s);
   }
   // 상자 제목은 원문의 앞머리("교육 전 참고 — …:", "교육 시 유의:")를 그대로 쓴다
-  const cautionOut = caution.map((s) => {
+  const cautionOut = caution.map((n) => {
+    const s = n.join(' ').trim();
+    // 여러 문단·목록으로 된 상자: 첫 줄의 굵은 제목을 상자 제목으로, 나머지는 문단·목록 그대로
+    if (n.some((l) => !l.trim()) || n.some((l) => /^\s*[-*]\s/.test(l))) {
+      const f = n.findIndex((l) => l.trim());
+      const tm = n[f].trim().match(/^\*\*\s*(교육\s*(?:전\s*참고|시\s*유의)[^*]*?)\s*[:：]?\s*\*\*\s*[:：]?\s*(.*)$/);
+      const rest = tm ? [...(tm[2] ? [tm[2]] : []), ...n.slice(f + 1)] : n;
+      return { title: tm ? tm[1].trim() : '교육 전 참고', html: blocks(rest), block: true };
+    }
     const m = s.match(/^\**\s*(교육\s*(?:전\s*참고|시\s*유의)[^:：*]*?)\s*\**\s*[:：]\s*\**\s*(.*)$/);
     return m ? { title: m[1].trim(), html: inline(m[2].trim()) } : { title: '교육 전 참고', html: inline(s) };
   });
@@ -506,7 +557,8 @@ function buildHero(file) {
     discussion: topItems(sec['토의 질문'] || []).map((p) => inline(p.join(' '))),
     quiz: parseQuiz(sec['퀴즈']),
     sources: parseSources(sec['출처']),
-    text: plain([[fullTitle, fm.name || '', fm.country || '', ...honors].join(' '), sec['시대 배경'], sec['생애'], sec['결정적 순간'], sec['함께한 사람들'], sec['남긴 말'], sec['훈장과 추서'], sec['기억과 기념'], sec['리더십·정신 분석'], sec['정신전력 교훈'], sec['우리 군이 배울 점']].flat().filter(Boolean).join(' ')),
+    instructor: instructorOf(sec, { summary: '한 줄 소개', discussion: '토의 질문', quiz: '퀴즈', sources: '출처' }),
+    text: plain([[fullTitle, fm.name || '', fm.country || '', ...honors].join(' '), ...['시대 배경', '생애', '결정적 순간', '함께한 사람들', '남긴 말', '훈장과 추서', '기억과 기념', '리더십·정신 분석', '정신전력 교훈', '우리 군이 배울 점'].map((k) => sec.raw[k])].flat().filter(Boolean).join(' ')),
     cover: heroCover(id)
   };
   if (!out.quiz.length) warnings.push(`heroes/${file}: 퀴즈 없음`);
@@ -542,10 +594,12 @@ function copyResearch() {
   const dest = path.join(SITE, 'research');
   fs.rmSync(dest, { recursive: true, force: true });
   // research/images 는 tools/build-graphics.mjs가 site/img/research/ 로 따로 복사한다(크기를 줄여서). 여기서는 글 자료만.
-  const images = path.join(RESEARCH, 'images');
+  // research/graphics(자체 제작 그래픽 PNG·SVG)도 build-graphics가 site/img/graphics/ 로 PNG만 복사하므로 빼고, research/maps 는 지도 데이터(JSON)만 싣는다.
+  const images = path.join(RESEARCH, 'images'), graphics = path.join(RESEARCH, 'graphics');
+  const under = (p, d) => p === d || p.startsWith(d + path.sep);
   // heroes/EXCLUDED.md: 인물 파일로 만들지 않은 사람과 사유(편집 검토 메모) — 교육 자료가 아니므로 배포본에 싣지 않는다
   const excluded = path.join(RESEARCH, 'heroes', 'EXCLUDED.md');
-  fs.cpSync(RESEARCH, dest, { recursive: true, filter: (p) => !path.basename(p).startsWith('.') && p !== images && !p.startsWith(images + path.sep) && p !== excluded });
+  fs.cpSync(RESEARCH, dest, { recursive: true, filter: (p) => !path.basename(p).startsWith('.') && !under(p, images) && !under(p, graphics) && p !== excluded });
   return dest;
 }
 
@@ -593,11 +647,11 @@ fs.writeFileSync(path.join(DATA, 'battles.json'), JSON.stringify({ generatedAt, 
 fs.writeFileSync(path.join(DATA, 'films.json'), JSON.stringify({ generatedAt, films }, null, 1));
 fs.writeFileSync(path.join(DATA, 'heroes.json'), JSON.stringify({ generatedAt, groups: HERO_GROUPS, eraOrder: heroEras, heroes }, null, 1));
 fs.writeFileSync(path.join(DATA, 'synonyms.json'), JSON.stringify({ generatedAt, ...syn }, null, 1));
-copyResearch();
+if (!TEST_DATA) copyResearch();
 
 // 표준 태그에 없는 태그(자유 태그) 수 집계만 알려 준다
 const std = new Set(syn.categories.flatMap((c) => c.tags));
 const free = new Set([...battles, ...films, ...heroes].flatMap((x) => x.tags).filter((t) => !std.has(t)));
 console.log(`전투사 ${battles.length}건, 영화 ${films.length}건, 전쟁영웅 ${heroes.length}건(국내 ${heroes.filter((h) => h.scope === '국내').length}·국제 ${heroes.filter((h) => h.scope === '국제').length}, 이 전투의 영웅 연결 ${battles.filter((b) => b.heroes.length).length}개 전투), 표준 태그 ${std.size}개(자유 태그 ${free.size}개), 연관어 태그 ${Object.keys(syn.synonyms).length}개${syn.synonyms['#전쟁영웅'] ? `(#전쟁영웅 연관어 ${syn.synonyms['#전쟁영웅'].length}개)` : ''}`);
-console.log(`→ site/data/battles.json, films.json, heroes.json, synonyms.json, site/research/ 사본${heroImagesCopied ? ` · 영웅 대표 그림 ${heroImagesCopied}장을 site/img/research/ 에 임시 복사(npm run graphics가 다시 복사)` : ''}`);
+console.log(TEST_DATA ? `→ (시험) ${DATA}/battles.json, films.json, heroes.json, synonyms.json` : `→ site/data/battles.json, films.json, heroes.json, synonyms.json, site/research/ 사본${heroImagesCopied ? ` · 영웅 대표 그림 ${heroImagesCopied}장을 site/img/research/ 에 임시 복사(npm run graphics가 다시 복사)` : ''}`);
 if (warnings.length) { console.log(`경고 ${warnings.length}건:`); for (const w of warnings) console.log('  - ' + w); }

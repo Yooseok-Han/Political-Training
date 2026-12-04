@@ -1,0 +1,69 @@
+{
+  "id": "kim-jae-hyun-railway-engineers",
+  "source": "research/heroes/k43-kim-jae-hyun-railway-engineers.md",
+  "sourceHash": "7a7b71d9650332a2",
+  "generatedAt": "2026-12-03T11:16:29.633Z",
+  "map": {
+    "file": "img/generated/kim-jae-hyun-railway-engineers-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 36.332,
+        "lon": 127.434,
+        "label": ""
+      }
+    ],
+    "place": "대전역",
+    "label": "대전역",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 대전역",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(대전역 일대 지도상 근사값(기관차가 진입한 대전역 기준))"
+  },
+  "timeline": {
+    "file": "img/generated/kim-jae-hyun-railway-engineers-timeline.png",
+    "width": 1600,
+    "height": 527,
+    "items": [
+      {
+        "when": "1950-06-25",
+        "what": "6·25전쟁 발발. 철도는 병력·군수품·피난민 수송의 핵심이 됨"
+      },
+      {
+        "when": "1950-07-14~20",
+        "what": "미 제24보병사단, 대전 일대에서 지연전(대전 전투)"
+      },
+      {
+        "when": "1950-07-19 또는 20",
+        "what": "대전기관차사무소 김재현 기관사와 현재영·황남호 부기관사가 미군을 태운 증기기관차로 적 사격 속에 대전역 진입"
+      },
+      {
+        "when": "같은 날",
+        "what": "복귀 중 총격으로 김재현 순직, 현재영 부상. 기관차는 옥천까지 돌아옴"
+      },
+      {
+        "when": "1950-07-20 밤",
+        "what": "딘 소장, 대전 철수 중 낙오(이후 8월 25일 북한군 포로 — 위키백과)"
+      },
+      {
+        "when": "1983",
+        "what": "김재현, 철도인 최초로 국립서울현충원 안장(국가보훈처)"
+      },
+      {
+        "when": "2012-06-26",
+        "what": "미 제8군사령관, 김재현 유족에게 미 국방부 공로훈장 전달"
+      },
+      {
+        "when": "2015",
+        "what": "현재영·황남호에게 미 국방부 공로훈장(국가보훈처)"
+      },
+      {
+        "when": "2020-05",
+        "what": "국가보훈처 '이달의 6·25전쟁영웅' 선정. 같은 해 전쟁기념관 『호국인물총서』는 '보급품 후송' 임무로 기술"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

@@ -1,8 +1,8 @@
 {
   "id": "seungho-ri-bridge-strike",
   "source": "research/battles/24-seungho-ri-bridge-strike.md",
-  "sourceHash": "975aecd6de4f990d",
-  "generatedAt": "2026-11-27T17:57:45.548Z",
+  "sourceHash": "112e8fbaea38a73b",
+  "generatedAt": "2026-12-03T11:15:44.672Z",
   "map": {
     "file": "img/generated/seungho-ri-bridge-strike-map.png",
     "width": 1500,
@@ -22,7 +22,7 @@
   "timeline": {
     "file": "img/generated/seungho-ri-bridge-strike-timeline.png",
     "width": 1600,
-    "height": 527,
+    "height": 497,
     "items": [
       {
         "when": "1949-10-01",

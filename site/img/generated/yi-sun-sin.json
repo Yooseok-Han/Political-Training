@@ -1,8 +1,8 @@
 {
   "id": "yi-sun-sin",
   "source": "research/heroes/k17-yi-sun-sin.md",
-  "sourceHash": "c9a94ba491813bdd",
-  "generatedAt": "2026-11-27T12:56:06.620Z",
+  "sourceHash": "024f46b53ab058ab",
+  "generatedAt": "2026-12-03T11:16:13.674Z",
   "map": {
     "file": "img/generated/yi-sun-sin-map.png",
     "width": 1500,
@@ -27,10 +27,6 @@
     "height": 617,
     "items": [
       {
-        "when": "1545 (인종 1)",
-        "what": "서울 건천동(지금의 중구 인현동 부근)에서 출생. 본관 덕수, 자 여해"
-      },
-      {
         "when": "1572",
         "what": "28세에 훈련원별과에 응시했으나 낙마로 왼발을 다쳐 실격"
       },
@@ -41,10 +37,6 @@
       {
         "when": "1587 무렵",
         "what": "조산보만호 겸 녹도둔전사의 때 병력 증원 요청이 거절된 뒤 여진 침입의 책임을 지고 첫 번째 백의종군"
-      },
-      {
-        "when": "1589",
-        "what": "정읍현감. 유성룡의 추천으로 승진"
       },
       {
         "when": "1591",

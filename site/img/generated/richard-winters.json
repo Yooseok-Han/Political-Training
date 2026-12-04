@@ -1,8 +1,8 @@
 {
   "id": "richard-winters",
   "source": "research/heroes/w10-richard-winters.md",
-  "sourceHash": "af3dcdbbf8e12c7a",
-  "generatedAt": "2026-11-27T12:56:33.030Z",
+  "sourceHash": "8ad7e591785f478b",
+  "generatedAt": "2026-12-03T11:16:37.917Z",
   "map": {
     "file": "img/generated/richard-winters-map.png",
     "width": 1500,
@@ -24,24 +24,8 @@
   "timeline": {
     "file": "img/generated/richard-winters-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 588,
     "items": [
-      {
-        "when": "1918-01-21",
-        "what": "미국 펜실베이니아주 뉴홀랜드에서 태어남"
-      },
-      {
-        "when": "1941-06",
-        "what": "프랭클린 앤드 마셜 대학 경제학과 수석 졸업"
-      },
-      {
-        "when": "1941-08-25",
-        "what": "징집에 앞서 자원 입대"
-      },
-      {
-        "when": "1942-07-02",
-        "what": "포트베닝 장교후보생학교 수료, 보병 소위 임관"
-      },
       {
         "when": "1942-08",
         "what": "토코아 훈련소 제506낙하산보병연대 E(이지)중대 배치"
@@ -63,28 +47,8 @@
         "what": "수훈십자훈장 받음(브래들리 중장 수여)"
       },
       {
-        "when": "1944-10-05",
-        "what": "네덜란드 마켓가든 작전 중 1개 분대로 독일군 기관총 진지 기습, 이후 증원해 약 300명 규모의 적 격퇴"
-      },
-      {
-        "when": "1944-10-09",
-        "what": "대위로 제2대대 부대대장"
-      },
-      {
-        "when": "1944-12~1945-01",
-        "what": "벌지 전투 바스토뉴 포위전에서 포이 부근 방어선 사수"
-      },
-      {
-        "when": "1945-05-05",
-        "what": "제2대대를 이끌고 베르히테스가덴 도착, 소령"
-      },
-      {
         "when": "2001",
         "what": "HBO 드라마 '밴드 오브 브라더스' 방영(윈터스 역 데미언 루이스)"
-      },
-      {
-        "when": "2011-01-02",
-        "what": "92세로 별세, 고향 에프라타에 안장"
       }
     ],
     "caption": "생애 연표",

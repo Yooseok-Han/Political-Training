@@ -1,8 +1,8 @@
 {
   "id": "george-a-davis-jr",
   "source": "research/heroes/w02-george-a-davis-jr.md",
-  "sourceHash": "a830e0459b42eadc",
-  "generatedAt": "2026-11-27T12:56:26.769Z",
+  "sourceHash": "c8a439efb9b9591a",
+  "generatedAt": "2026-12-03T11:16:33.340Z",
   "map": {
     "file": "img/generated/george-a-davis-jr-map.png",
     "width": 1500,
@@ -24,35 +24,11 @@
   "timeline": {
     "file": "img/generated/george-a-davis-jr-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 527,
     "items": [
-      {
-        "when": "1920-12-01",
-        "what": "미국 텍사스주 더블린에서 9남매 중 일곱째로 태어남"
-      },
-      {
-        "when": "1942-03-21",
-        "what": "텍사스 러벅에서 육군 입대, 6월 항공 생도가 됨"
-      },
-      {
-        "when": "1943-02-16",
-        "what": "조종 교육 수료, 육군항공대 소위 임관"
-      },
-      {
-        "when": "1943-12-31",
-        "what": "뉴기니 전선 제348전투비행전대에서 첫 공중전 승리(P-47)"
-      },
-      {
-        "when": "1944-12",
-        "what": "필리핀 상공에서 5기째 격추로 에이스가 됨, 은성훈장"
-      },
       {
         "when": "1945",
         "what": "2차대전 266회 출격, 일본기 7기 격추로 종전"
-      },
-      {
-        "when": "1947-09-18",
-        "what": "미 공군 독립 창설과 함께 공군 대위로 임관"
       },
       {
         "when": "1951-10",
@@ -80,7 +56,7 @@
       },
       {
         "when": "1954-05-14",
-        "what": "명예훈장 수여(보훈부 보도자료 기준) [유족 전달 시점은 1953년 4월로 쓴 자료도 있음]"
+        "what": "명예훈장 수여(1954-04-30 일반명령, 텍사스 리스 공군기지에서 미망인에게 전달 — 보훈부 공적자료)"
       },
       {
         "when": "2024-02",

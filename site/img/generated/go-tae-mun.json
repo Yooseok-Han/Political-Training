@@ -1,8 +1,8 @@
 {
   "id": "go-tae-mun",
   "source": "research/heroes/k10-go-tae-mun.md",
-  "sourceHash": "8ebb915afab8b653",
-  "generatedAt": "2026-11-27T12:56:02.266Z",
+  "sourceHash": "bfa2a923a87e65bd",
+  "generatedAt": "2026-12-03T11:16:09.868Z",
   "map": {
     "file": "img/generated/go-tae-mun-map.png",
     "width": 1500,
@@ -14,30 +14,18 @@
         "label": ""
       }
     ],
-    "place": "강원 고성 351고지",
-    "label": "강원 고성 351고지",
+    "place": "351고지는 '강원도 고성 남쪽 월비산에서 동쪽 2km'로 고성 통일전망대 부근이며",
+    "label": "고성 통일전망대 부근이며",
     "memorial": false,
-    "caption": "위치도(개념) — 대표 행적지: 강원 고성 351고지",
+    "caption": "위치도(개념) — 대표 행적지: 351고지는 '강원도 고성 남쪽 월비산에서 동쪽 2km'로 고성 통일전망대 부근이며",
     "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
     "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(전투사 hill-351-air-support의 대략값(351고지는 '고성 남쪽 월비산에서 동쪽 2km'))"
   },
   "timeline": {
     "file": "img/generated/go-tae-mun-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 596,
     "items": [
-      {
-        "when": "1929-01-03",
-        "what": "제주도 북제주군 구좌읍 한동리에서 출생"
-      },
-      {
-        "when": "1941",
-        "what": "중앙초등학교 졸업 뒤 일본으로 건너가 공업학교 졸업"
-      },
-      {
-        "when": "1950년 무렵",
-        "what": "육군 입대·임관(군번 204432) [입대·임관 일자 확인 필요]"
-      },
       {
         "when": "1951-08-24",
         "what": "제11사단 제9연대 7중대 소대장으로 펀치볼 동부 884고지 탈환작전 참가. 선두에서 포복으로 적진에 접근해 백병전 끝에 고지 탈환"

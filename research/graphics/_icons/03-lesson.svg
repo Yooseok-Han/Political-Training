@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="t d">
+<title id="t">교훈 아이콘</title>
+<desc id="d">펼친 책 — 교훈 장 구분 아이콘</desc>
+
+<path d="M 540 300 C 450 225, 300 205, 150 225 L 150 800 C 300 780, 450 800, 540 875 C 630 800, 780 780, 930 800 L 930 225 C 780 205, 630 225, 540 300 Z" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M 540 300 L 540 875" fill="none" stroke="#2A5BA8" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M 270 420 C 340 412, 400 418, 440 432 M 270 560 C 340 552, 400 558, 440 572 M 640 432 C 680 418, 740 412, 810 420 M 640 572 C 680 558, 740 552, 810 560" fill="none" stroke="#2A5BA8" stroke-width="44.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

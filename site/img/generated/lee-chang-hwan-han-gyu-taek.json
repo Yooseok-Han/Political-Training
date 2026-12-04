@@ -1,8 +1,8 @@
 {
   "id": "lee-chang-hwan-han-gyu-taek",
   "source": "research/heroes/k14-lee-chang-hwan-han-gyu-taek.md",
-  "sourceHash": "dde207b587e1ee28",
-  "generatedAt": "2026-11-27T12:56:04.687Z",
+  "sourceHash": "b3e65d2a8d2b52f5",
+  "generatedAt": "2026-12-03T11:16:12.157Z",
   "map": {
     "file": "img/generated/lee-chang-hwan-han-gyu-taek-map.png",
     "width": 1500,
@@ -24,16 +24,8 @@
   "timeline": {
     "file": "img/generated/lee-chang-hwan-han-gyu-taek-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 562,
     "items": [
-      {
-        "when": "1929-08-05",
-        "what": "이창환, 경상북도 경산에서 출생"
-      },
-      {
-        "when": "1930-04",
-        "what": "한규택, 제주도에서 출생(공적자료 본문 4월 13일, 인적사항 4월 16일)"
-      },
       {
         "when": "1950-08",
         "what": "한규택, 제주에서 해병대 자원입대"

@@ -45,7 +45,9 @@
     };
     el.src = img.src;
   }
-  /** 이 덱에서 고를 수 있는 그림: site/img/research/<id>/manifest.json + site/img/generated/<id>.json */
+  /** 이 덱에서 고를 수 있는 그림: site/img/research/<id>/manifest.json + site/img/generated/<id>.json
+   *  + 전술지도 단계 그림(site/img/maps/<id>/maps.json) + 자체 제작 그래픽(site/img/graphics/<id>/manifest.json, 아이콘 제외)
+   *  지도·그래픽의 캡션·출처 줄은 tools/build-decks.mjs(mapImage·loadGraphics)와 같은 꼴로 만든다. */
   function loadImageChoices(id) {
     state.imageChoices = [];
     function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
@@ -60,7 +62,8 @@
         return Promise.all(refs).then(function (more) { return own.concat.apply(own, more); });
       });
     }
-    return Promise.all([man(rid, 1), get('img/generated/' + encodeURIComponent(id) + '.json')]).then(function (res) {
+    var enc = encodeURIComponent(id);
+    return Promise.all([man(rid, 1), get('img/generated/' + enc + '.json'), get('img/maps/' + enc + '/maps.json'), get('img/graphics/' + enc + '/manifest.json')]).then(function (res) {
       var list = [];
       (res[0] || []).forEach(function (m) {
         if (!m || !m.file) return;
@@ -73,6 +76,32 @@
       [['map', '위치도'], ['timeline', '연표'], ['forces', '전력 막대 도표']].forEach(function (k) {
         var x = g[k[0]]; if (!x) return;
         list.push({ label: '생성 그림: ' + k[1], image: { src: x.file, width: x.width, height: x.height, caption: x.caption, credit: x.credit, alt: x.caption, kind: 'generated-' + k[0] } });
+      });
+      var mp = res[2];
+      if (mp && Array.isArray(mp.stages)) {
+        var short = function (t) { var x = String(t || '').replace(/\s*[(（][^)）]*[)）]?/g, '').replace(/\s+/g, ' ').trim(); return x.length > 34 ? x.slice(0, 33).replace(/[\s,·]+$/, '') + '…' : x; };
+        mp.stages.forEach(function (st) {
+          if (!st || !st.file) return;
+          var used = (mp.sources || []).filter(function (x) { return (st.sources || []).indexOf(x.id) >= 0; });
+          if (!used.length) used = mp.sources || [];
+          var by = used.length ? short(used[0].title) + (used.length > 1 ? ' 외 ' + (used.length - 1) + '건' : '') : '';
+          list.push({ label: '전술지도: ' + st.n + '단계 — ' + String(st.title || '').slice(0, 50), image: {
+            src: st.file, width: st.width, height: st.height,
+            alt: mp.title + ' ' + st.n + '단계 — ' + st.title + '. ' + (st.caption || ''),
+            caption: st.title ? mp.tierLabel + ' ' + st.n + '단계 — ' + st.title : mp.tierLabel,
+            credit: [mp.tierLabel + '(자료로 그림)', by && (mp.tier === 'C' ? '근거: ' : '원본: ') + by, '고도: Mapzen Terrain Tiles'].filter(Boolean).join(' · '),
+            kind: 'tactical-map' } });
+        });
+      }
+      (Array.isArray(res[3]) ? res[3] : []).forEach(function (m) {
+        if (!m || !m.file || m.kind === 'icon') return;
+        var file = String(m.file).split('/').pop();
+        var title = String(m.title || file);
+        var cap = m.kind === 'illustration' ? '가상 상황 그림 — ' + title.replace(/^사례 토의\s*\d+\s*[—–:-]\s*/, '') : title;
+        list.push({ label: '그래픽: ' + title.slice(0, 60), image: {
+          src: 'img/graphics/' + id + '/' + file, caption: cap.slice(0, 80),
+          credit: [String(m.author || '').split('\n')[0].trim(), String(m.license || '').split('\n')[0].trim()].filter(Boolean).join(' · '),
+          alt: String(m.description || title), kind: 'graphic' } });
       });
       state.imageChoices = list;
       return list;
@@ -510,7 +539,8 @@
       '당신은 한국군 정신전력교육 슬라이드를 고치는 편집자입니다. 교관의 요청에 맞춰 아래 덱 JSON을 고쳐 덱 전체를 다시 돌려줍니다.',
       '규칙:',
       '1. 요청한 부분만 바꾸고, 나머지 장·필드는 글자 하나 바꾸지 말고 그대로 둡니다. 장 순서도 요청이 없으면 그대로 둡니다.',
-      '2. 원본 자료(research)에 없는 사실·수치·인물·인용을 새로 만들지 않습니다. 원본의 [확인 필요] 표시는 지우지 않습니다. 쉬운 말로 바꾸기·줄이기·순서 바꾸기·질문 만들기는 괜찮습니다.',
+      '2. 원본 자료(research)에 없는 사실·수치·인물·인용을 새로 만들지 않습니다. 쉬운 말로 바꾸기·줄이기·순서 바꾸기·질문 만들기는 괜찮습니다. 원본의 검증 흔적([확인 필요…]·[원문 대조 필요]·(검색 요약)·(단서)·문장 끝 출처 괄호)은 슬라이드 본문·대본에 쓰지 않고 notes에만 둡니다. 확인되지 않은 내용을 확정된 사실처럼 쓰지도 않습니다.',
+      '2-1. 원본의 <!-- 교관용 --> … <!-- /교관용 --> 블록 안 내용(피교육생이 몰라도 되는 개인 신상·출처 논쟁·지엽적 세부)은 슬라이드 본문·대본·인용·퀴즈·토의에 넣지 않습니다. 교관이 직접 요청하면 해당 장 notes 끝의 [교관 참고]에만 둡니다.',
       '3. 교관이 요청 문장 안에서 직접 준 내용(우리 부대 사례 등)은 반영하되, 그 내용이 들어간 장의 origin을 "instructor"로 표시합니다. 그 밖에 내용을 바꾼 장도 origin을 "instructor"로 둡니다. 바꾸지 않은 장의 origin은 그대로 둡니다.',
       '4. 바꾼 내용을 changeSummary에 한국어로 짧게 요약합니다(장 번호 포함).',
       '5. 장마다 script(구어체 발표 대본: text, minutes, cues, transition)를 유지합니다. 글을 바꾼 장은 대본도 맞게 고치고, 장을 줄이거나 늘리면 각 장 minutes와 연결 멘트(transition)를 맞춥니다. 시간 요청이 없으면 덱 합계는 약 50분입니다.',

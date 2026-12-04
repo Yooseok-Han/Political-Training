@@ -1,8 +1,8 @@
 {
   "id": "ansi",
   "source": "research/battles/02-ansi.md",
-  "sourceHash": "5887a938bfe33162",
-  "generatedAt": "2026-11-27T17:57:35.392Z",
+  "sourceHash": "951d0aa197c537b9",
+  "generatedAt": "2026-12-03T11:15:30.527Z",
   "map": {
     "file": "img/generated/ansi-map.png",
     "width": 1500,

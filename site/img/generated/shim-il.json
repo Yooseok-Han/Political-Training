@@ -1,0 +1,57 @@
+{
+  "id": "shim-il",
+  "source": "research/heroes/k41-shim-il.md",
+  "sourceHash": "7648526c01b9bbd2",
+  "generatedAt": "2026-12-03T11:16:28.526Z",
+  "map": {
+    "file": "img/generated/shim-il-map.png",
+    "width": 1500,
+    "height": 1100,
+    "coords": [
+      {
+        "lat": 37.9,
+        "lon": 127.72,
+        "label": ""
+      }
+    ],
+    "place": "춘천 옥산포·소양강",
+    "label": "춘천 옥산포·소양강",
+    "memorial": false,
+    "caption": "위치도(개념) — 대표 행적지: 춘천 옥산포·소양강",
+    "credit": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords",
+    "creditFull": "지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(춘천 옥산포·소양강 일대 지도상 근사값(옥산포는 춘천 북쪽 4km, 백과사전 '심일') — research/battles/08-chuncheon-hongcheon.md와 같음)"
+  },
+  "timeline": {
+    "file": "img/generated/shim-il-timeline.png",
+    "width": 1600,
+    "height": 624,
+    "items": [
+      {
+        "when": "1950-06-25",
+        "what": "제6사단 제7연대 대전차포중대 2소대장으로 춘천 곰나루터에서 57mm 대전차포 사격, 이후 옥산포로 진지 이동(백과사전)"
+      },
+      {
+        "when": "1950-06-25~26",
+        "what": "옥산포·소양교 일대 북한군 자주포 파괴 공적 — 자료와 기관마다 일시·대수·방식 서술이 다름"
+      },
+      {
+        "when": "1951-01",
+        "what": "제7사단 수색중대장으로 강원도 영월지구 전투에서 전사(백과사전). 전사 경위에는 다른 주장이 있음"
+      },
+      {
+        "when": "1951",
+        "what": "태극무공훈장 수여(백과사전 1951-10-15, 위키백과 1951-07-26 — 불일치)"
+      },
+      {
+        "when": "2011-06",
+        "what": "국가보훈처 '이달의 6·25전쟁영웅' 첫 선정 인물"
+      },
+      {
+        "when": "2017-04-25",
+        "what": "국방부 공적확인위원회, 옥산포·소양교 공적이 모두 사실이라는 최종 결과 발표"
+      }
+    ],
+    "caption": "생애 연표",
+    "credit": "연구 자료 timeline 기준(생성 도표)"
+  }
+}

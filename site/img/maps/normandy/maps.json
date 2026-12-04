@@ -1,0 +1,245 @@
+{
+  "id": "normandy",
+  "battle": "research/battles/50-normandy.md",
+  "title": "노르망디 상륙작전 작전 경과도",
+  "tier": "A",
+  "tierLabel": "작전 경과도(근사)",
+  "tierNote": "미 육군 군사사센터(CMH)·미 육군 전사부 공간사(Cross-Channel Attack, Utah Beach to Cherbourg)와 웨스트포인트 전쟁사 지도, 미 제12집단군(FUSAG) 상황도 등 퍼블릭 도메인 원본 작전도를 한국어로 다시 그림. 부대 위치·전선은 원본 지도를 지명 기준으로 맞춰 판독한 근사값",
+  "approximation": "부대 위치·전선은 원본 지도를 지명(위키백과 좌표)에 맞춰 판독한 근사값으로 오차는 대축척 지도(s1·s6·s7·s5)에서 0.5km 안팎, 소축척 지도(s3·s4)에서 수 km다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다. 해변 이름은 바다 쪽에 적었다.",
+  "notes": [
+    "상세 전개 1~2(영국 남부 집결·타이거 훈련·아이젠하워의 결단)는 지도 범위 밖(영국)이라 1단계에 상륙부대가 센만으로 향하는 항로(s2)로만 나타냈다. 지도 단계는 덱의 '1~3·4~6·7~8·9~10·11~12' 묶음과 맞췄다.",
+    "독일군 사단 위치(s4)는 1:300만급 소축척 지도의 사단 부호 자리를 옮긴 것이라 오차가 수 km다. 제716보병사단의 서쪽 경계(제352사단과의 경계)는 s1의 '352 × 716' 경계(르아멜 남쪽, 약 서경 0.56도)를 따랐다. FUSAG 상황도(s3)는 당시 정보 판단이라 제352사단을 생로 북쪽, 제91사단을 페리에 부근에 두는 등 s4와 다르게 그렸다.",
+    "미 공수사단은 실제로 크게 흩어져 낙하했다. 실제 낙하 분포도는 받아 보지 못해 계획 낙하지대(s7)만 그렸다.",
+    "미 제4보병사단은 계획(출구 3 앞)보다 약 1.8km 남쪽(출구 2 앞)에 상륙했다(전투 자료 본문). 상륙 화살표는 본문을 따라 남쪽 끝으로 그렸다.",
+    "푸앵트 뒤 오크의 옮겨진 포 위치는 본문의 '약 550m 남쪽 과수원'을 따랐다. 다른 자료는 내륙 1km 남짓으로 적기도 한다.",
+    "유타 교두보의 D-Day 24시 전선은 근거 지도를 확보하지 못해 선으로 그리지 않고, FUSAG 상황도(s3)의 부대 부호 위치(당시 정보 판단, 오차 2~3km)로만 나타냈다.",
+    "코브라 돌파 화살표는 융단폭격 구역에서 남쪽으로 향하는 방향만 나타낸다. 이후 아브랑슈 돌파, 팔레즈 포위망(8.12~21), 파리 해방(8.25)은 지도 범위 밖이라 caption으로만 다뤘다.",
+    "D-Day 첫날 목표(캉·바이외·생로·카랑탕)는 지명으로만 표시했다. 계획 목표선 원본 지도는 확보하지 못했다."
+  ],
+  "sides": {
+    "friendly": "영국군·미군·캐나다군",
+    "enemy": "독일군"
+  },
+  "legendSentence": "지도에서 청색은 영국군·미군·캐나다군, 적색은 독일군입니다.",
+  "base": {
+    "title": "Mapzen Terrain Tiles (Terrarium)",
+    "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "license": "SRTM 등 퍼블릭 도메인 자료 기반(자료별 출처 표기: tilezen/joerd attribution)",
+    "zoom": 10,
+    "available": true,
+    "contourInterval": 25
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day'",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Second_British_Army_on_D-Day.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "골드·주노·소드 상륙 지역, 영 제6공수사단 낙하·글라이더 지대, 페가수스 다리·메르빌 포대, 르아멜 거점, 6월 6일 24시 영·캐나다군 전선, 독일 제21기갑사단 반격로, 제352·716사단 경계, 오른강·캉 운하"
+    },
+    {
+      "id": "s2",
+      "title": "Harrison, Cross-Channel Attack (CMH, 1951), 지도 'Allied Assault Routes, 6 June 1944'",
+      "url": "https://commons.wikimedia.org/wiki/File:D-day_allied_assault_routes_map.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "U·O·G·J·S 상륙부대 해상 항로, 공수사단 항공 진입로"
+    },
+    {
+      "id": "s3",
+      "title": "미 제1집단군(FUSAG)·제12집단군 공병대, 'Situation 2400 hrs 6 June 1944' 상황도(1:500,000)",
+      "url": "https://commons.wikimedia.org/wiki/File:D-Day5.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "D-Day 24시 미 제4보병사단·제101공수사단 위치(당시 정보 판단), 센만"
+    },
+    {
+      "id": "s4",
+      "title": "미 육군사관학교(웨스트포인트) 전쟁사학과 지도 54 'Northwestern France 1944: Allied Invasion Force and German Dispositions, 6 June 1944'",
+      "url": "https://commons.wikimedia.org/wiki/File:Allied_Invasion_Force.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "6월 6일 독일군 사단 배치(제709·91·352·716보병사단, 제21기갑사단)"
+    },
+    {
+      "id": "s5",
+      "title": "웨스트포인트 전쟁사학과 지도 61 'St. Lô and Vicinity: German Dispositions, Night of 24–25 July 1944'",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Lo_and_Vicinity.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "7월 24~25일 전선, 코브라 작전 융단폭격 구역, 돌파 방향"
+    },
+    {
+      "id": "s6",
+      "title": "웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반)",
+      "url": "https://commons.wikimedia.org/wiki/File:Omaha_beachhead_6_June_1944.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "오마하 해변 구역(116연대·16연대 상륙 지역), 독일군 거점, 정오까지 돌파 지점, D-Day 종료 시 보병 위치·교두보"
+    },
+    {
+      "id": "s7",
+      "title": "미 육군 전사부, Utah Beach to Cherbourg (6–27 June 1944) (1947), 지도 'Airborne Plan, 6 June 1944'",
+      "url": "https://commons.wikimedia.org/wiki/File:Planned_airborne_drop_zones,_D-Day,_6_June_1944.JPG",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "제82·101공수사단 계획 낙하지대(DZ T·O·N·A·C·D), 유타 해변·출구, 미 제4보병사단 상륙 방향, 메르데레강·두브강"
+    },
+    {
+      "id": "s8",
+      "title": "미 육군 군사사센터, 'Plan for Assault at Pointe du Hoc, 2nd Ranger Battalion, 6 June 1944'",
+      "url": "https://commons.wikimedia.org/wiki/File:Plan_for_assault_at_Pointe_Du_Hoc.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "푸앵트 뒤 오크 포대 위치와 제2레인저대대 공격 계획"
+    },
+    {
+      "id": "s9",
+      "title": "영어 위키백과 각 지명 문서의 좌표(GeoHack) — Caen, Bayeux, Saint-Lô, Carentan, Cherbourg-Octeville, Sainte-Mère-Église, Coutances, Ouistreham, Bénouville, Vierville-sur-Mer, Colleville-sur-Mer, Pointe du Hoc, Asnelles, Utah/Omaha/Gold/Juno/Sword Beach (2026-12-03 API 조회)",
+      "url": "https://en.wikipedia.org/wiki/Normandy_landings",
+      "license": "좌표 사실 정보(CC BY-SA 문서에서 좌표만 인용)",
+      "used_for": "지명 좌표. 해변 이름은 해변 좌표에서 조금 바다 쪽으로 옮겨 적음"
+    },
+    {
+      "id": "s10",
+      "title": "전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용)",
+      "url": "research/battles/50-normandy.md",
+      "license": "저장소 자료",
+      "used_for": "시각(00:16, 06:30, 08:30), 낙하 분산, 폭격 지연, DD 전차 침몰, 푸앵트 뒤 오크 포 발견, 구축함 근접 사격, 셰르부르(6.26)·캉(7.21) 점령"
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "title": "6월 5~6일 밤 — 결행과 첫 전투(페가수스 다리)",
+      "when": "1944-06-05~06 00:16",
+      "caption": "아이젠하워의 결행 명령에 따라 다섯 상륙부대가 영국 남부를 떠나 센만으로 향했다. 6일 0시 16분 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 점령해 첫 전투를 이겼다.",
+      "file": "img/maps/normandy/stage-1.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        49.12,
+        -1.569,
+        49.62,
+        0.069
+      ],
+      "sources": [
+        "s2",
+        "s1",
+        "s4"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day' · Harrison, Cross-Channel Attack (CMH, 1951), 지도 'Allied Assault Routes, 6 June 1944' · 미 육군사관학교(웨스트포인트) 전쟁사학과 지도 54 'Northwestern France 1944: Allied Invasion Force and German Dispositions, 6 June 1944'",
+      "elements": 13,
+      "bytes": 197426
+    },
+    {
+      "n": 2,
+      "steps": [
+        4,
+        5,
+        6
+      ],
+      "title": "6월 6일 새벽 — 미 공수사단 낙하와 유타 상륙",
+      "when": "1944-06-06 00:15~07:00",
+      "caption": "미 제82·101공수사단이 유타 해변 뒤쪽에 낙하했으나 구름과 대공 사격으로 크게 흩어졌다. 새벽 폭격 뒤 06시 30분 미 제4보병사단은 해류에 밀려 계획보다 남쪽에 내렸지만, 방어가 약한 그 자리에서 곧바로 전투를 시작했다.",
+      "file": "img/maps/normandy/stage-2.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        49.28,
+        -1.5205,
+        49.5,
+        -0.7995
+      ],
+      "sources": [
+        "s7",
+        "s2",
+        "s10",
+        "s4"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Harrison, Cross-Channel Attack (CMH, 1951), 지도 'Allied Assault Routes, 6 June 1944' · 미 육군사관학교(웨스트포인트) 전쟁사학과 지도 54 'Northwestern France 1944: Allied Invasion Force and German Dispositions, 6 June 1944' · 미 육군 전사부, Utah Beach to Cherbourg (6–27 June 1944) (1947), 지도 'Airborne Plan, 6 June 1944' · 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용)",
+      "elements": 13,
+      "bytes": 188060
+    },
+    {
+      "n": 3,
+      "steps": [
+        7,
+        8
+      ],
+      "title": "06:30~오전 — 오마하의 위기와 푸앵트 뒤 오크",
+      "when": "1944-06-06 06:30~12:00",
+      "caption": "오마하에 상륙한 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단의 사격에 해변에 묶였고, 08시 30분 차량 상륙이 멈췄다. 서쪽 푸앵트 뒤 오크에서는 제2레인저대대가 절벽을 올라 옮겨진 포를 찾아 무력화했다.",
+      "file": "img/maps/normandy/stage-3.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        49.33,
+        -1.036,
+        49.41,
+        -0.774
+      ],
+      "sources": [
+        "s6",
+        "s8",
+        "s10"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반) · 미 육군 군사사센터, 'Plan for Assault at Pointe du Hoc, 2nd Ranger Battalion, 6 June 1944' · 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용)",
+      "elements": 11,
+      "bytes": 146619
+    },
+    {
+      "n": 4,
+      "steps": [
+        9,
+        10
+      ],
+      "title": "오전~오후 — 골드·주노·소드 상륙과 오마하 돌파",
+      "when": "1944-06-06 07:25~18:00",
+      "caption": "영국군은 골드에서 르아멜 거점과 싸우며 내륙으로, 캐나다군은 주노에서 큰 피해를 입으며 마을을 하나씩 소탕했고, 소드의 영국군은 오후에 공수부대와 연결했다. 오마하에서는 구축함의 근접 사격과 소부대의 절벽 돌파로 골짜기 출구가 열렸다.",
+      "file": "img/maps/normandy/stage-4.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        49.1853,
+        -0.95,
+        49.4146,
+        -0.2
+      ],
+      "sources": [
+        "s1",
+        "s6",
+        "s10"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day' · 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반) · 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용)",
+      "elements": 13,
+      "bytes": 201587
+    },
+    {
+      "n": 5,
+      "steps": [
+        11,
+        12
+      ],
+      "title": "D-Day 저녁~8월 — 교두보에서 돌파까지",
+      "when": "1944-06-06 24:00 ~ 08-25",
+      "caption": "첫날 다섯 해변 모두 교두보를 마련했지만 캉·바이외·생로·카랑탕은 점령하지 못했고, 독일 제21기갑사단은 소드와 주노 사이로 바다까지 나왔다가 물러났다. 연합군은 6월 26일 셰르부르, 7월 21일 캉을 점령하고 7월 25일 코브라 작전으로 돌파했다.",
+      "file": "img/maps/normandy/stage-5.png",
+      "width": 1600,
+      "height": 900,
+      "sources": [
+        "s5",
+        "s6",
+        "s1",
+        "s10",
+        "s3"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day' · 미 제1집단군(FUSAG)·제12집단군 공병대, 'Situation 2400 hrs 6 June 1944' 상황도(1:500,000) · 웨스트포인트 전쟁사학과 지도 61 'St. Lô and Vicinity: German Dispositions, Night of 24–25 July 1944' · 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반) · 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용)",
+      "elements": 11,
+      "bytes": 206502
+    }
+  ],
+  "checked": "2026-12-04",
+  "sourceHash": "a60d1dcbfd51db9d",
+  "generatedAt": "2026-12-04T02:30:37.484Z"
+}

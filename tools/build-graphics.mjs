@@ -18,6 +18,8 @@
  *    - <id>-timeline.png : frontmatter timeline → 연표(순서만 나타냄. 전쟁영웅은 '생애 연표')
  *    - <id>-forces.png   : '양측 전력 비교' 표의 수치 → 막대 도표(출처별로 다른 값은 범위 막대)
  *    그림 설명·출처는 site/img/generated/<id>.json 에 적고, tools/build-decks.mjs가 읽어 덱에 넣는다.
+ * 3) research/graphics/<id>/ (그래픽 디자이너가 SVG로 그린 개념도·사례 일러스트·인용 카드·아이콘, manifest.json의 slot으로 넣을 장을 지정)
+ *    → site/img/graphics/<id>/ 로 PNG와 manifest.json만 복사(SVG 원본은 research에만 둔다). 내용이 같은 파일은 다시 쓰지 않는다.
  * 색·글꼴: site/css/tokens.css(군별 강조색·글자색), 글꼴은 저장소 fonts/ 의 Pretendard.
  * research/ 는 읽기만 한다. AI가 상상해 그린 전투 장면·인물 그림은 만들지 않는다.
  */
@@ -27,7 +29,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
-import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs, isExcluded, isHeroFile, heroPlace, shortPlaceLabel } from './lib/research.mjs';
+import { parseFrontmatter, parseSections, extraFrontmatter, parseCoords, parseTimeline, parseTable, parseQuantity, imageSize, readManifest, manifestRefs, isExcluded, isHeroFile, heroPlace, shortPlaceLabel, stripTraces } from './lib/research.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +38,8 @@ const RESEARCH = path.resolve(ROOT, (process.argv.find((a) => a.startsWith('--re
 const IMG_SRC = path.join(RESEARCH, 'images');
 const IMG_OUT = path.join(ROOT, 'site/img/research');
 const GEN_OUT = path.join(ROOT, 'site/img/generated');
+const GFX_SRC = path.join(RESEARCH, 'graphics');
+const GFX_OUT = path.join(ROOT, 'site/img/graphics');
 const FONTS = path.join(ROOT, 'fonts');
 const FILTERS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const UPDATE = process.argv.includes('--update');
@@ -236,8 +240,9 @@ function timelineSvg({ items, accent, note }) {
   const CITE = /\s*\([^()]*(?:백과|사전|실록|일기|논문|자료|기사|「|『|'|항목|기준|따름|참고|재인용|출처)[^()]*\)/g;
   const blocks = list.map((it, i) => {
     const w = slot;
-    const whenL = wrap(clean(it.when), whenSize, w, 2);
-    const whatL = wrap(clean(it.what).replace(CITE, '').trim(), whatSize, w, 4);
+    // 연표 그림은 슬라이드에 그대로 보이므로 검증 흔적([확인 필요]·(단서)·출처 괄호)을 뗀다
+    const whenL = wrap(stripTraces(clean(it.when)), whenSize, w, 2);
+    const whatL = wrap(stripTraces(clean(it.what)).replace(CITE, '').trim(), whatSize, w, 4);
     return { up: i % 2 === 0, whenL, whatL, h: whenL.length * whenSize * 1.25 + 8 + whatL.length * whatSize * 1.3 };
   });
   const maxUp = Math.max(0, ...blocks.filter((b) => b.up).map((b) => b.h));
@@ -380,6 +385,43 @@ function copyImages(id) {
   return { copied, shrunk, bytes };
 }
 
+/** research/graphics/<id>/ → site/img/graphics/<id>/ : manifest에 적힌 PNG와 manifest.json. 바이트가 같으면 쓰지 않는다 */
+function copyGraphics() {
+  const out = { dirs: 0, files: 0, written: 0, bytes: 0 };
+  const keepDirs = new Set();
+  if (fs.existsSync(GFX_SRC)) {
+    for (const d of fs.readdirSync(GFX_SRC).sort()) {
+      const src = path.join(GFX_SRC, d);
+      if (d.startsWith('.') || !fs.statSync(src).isDirectory()) continue;
+      let man = [];
+      try { man = JSON.parse(fs.readFileSync(path.join(src, 'manifest.json'), 'utf8')); } catch { warnings.push(`graphics/${d}: manifest.json 없음·읽기 오류 — 건너뜀`); continue; }
+      if (!Array.isArray(man)) { warnings.push(`graphics/${d}: manifest.json이 배열이 아님 — 건너뜀`); continue; }
+      const dst = path.join(GFX_OUT, d);
+      fs.mkdirSync(dst, { recursive: true });
+      keepDirs.add(d);
+      const keep = new Set(['manifest.json']);
+      for (const m of man) {
+        if (!m || !m.file || !/\.png$/i.test(m.file)) continue;
+        const from = path.join(src, path.basename(m.file));
+        if (!fs.existsSync(from)) { warnings.push(`graphics/${d}: manifest에 있으나 파일 없음 — ${m.file}`); continue; }
+        keep.add(path.basename(m.file));
+      }
+      for (const f of keep) {
+        const from = path.join(src, f), to = path.join(dst, f);
+        const buf = fs.readFileSync(from);
+        out.files++; out.bytes += buf.length;
+        if (fs.existsSync(to) && fs.readFileSync(to).equals(buf)) continue;
+        fs.writeFileSync(to, buf); out.written++;
+      }
+      for (const f of fs.readdirSync(dst)) if (!keep.has(f)) fs.rmSync(path.join(dst, f), { recursive: true, force: true });
+      out.dirs++;
+    }
+  }
+  // research에서 없어진 폴더는 지운다
+  if (fs.existsSync(GFX_OUT)) for (const d of fs.readdirSync(GFX_OUT)) if (!keepDirs.has(d)) fs.rmSync(path.join(GFX_OUT, d), { recursive: true, force: true });
+  return out;
+}
+
 // ------------------------------------------------------------------ 실행
 const warnings = [];
 fs.mkdirSync(GEN_OUT, { recursive: true });
@@ -458,7 +500,7 @@ for (const file of files) {
   const fd = forcesData(table);
   if (fd) {
     const f = path.join(GEN_OUT, `${outId}-forces.png`);
-    const note = `출처: 연구 자료(${rel}) '양측 전력 비교' 표의 수치. 범위 막대는 출처마다 다른 값, 항목마다 축이 다름. [확인 필요] 칸·종류가 섞인 칸은 제외.`;
+    const note = `출처: 연구 자료(${rel}) '양측 전력 비교' 표의 수치. 범위 막대는 출처마다 다른 값, 항목마다 축이 다름. 확인되지 않은 칸·종류가 섞인 칸은 제외.`;
     const { svg } = forcesSvg({ data: fd, accent, note });
     const r = toPng(svg, f);
     meta.forces = { file: `img/generated/${outId}-forces.png`, width: r.width, height: r.height, sides: fd.sides,
@@ -477,6 +519,9 @@ for (const file of files) {
   } else if (fs.existsSync(metaFile)) fs.rmSync(metaFile);
   if (done.length) report.push(`${outId}: ${done.join(', ')}`);
 }
+// 그래픽(개념도·사례 일러스트·인용 카드·아이콘)은 자료 필터와 관계없이 전부 맞춘다(작고 빠름)
+const gfx = copyGraphics();
+if (gfx.dirs) report.push(`그래픽 research/graphics → site/img/graphics: 폴더 ${gfx.dirs}개, 파일 ${gfx.files}개(새로 씀 ${gfx.written}) ${(gfx.bytes / 1048576).toFixed(1)}MB`);
 console.log(`그림 만들기: 자료 ${files.length}개 중 ${report.length}개${report.length ? '\n  ' + report.join('\n  ') : ''}`);
 if (kept.length) console.log(`예전 생성 그림 그대로 둠 ${kept.length}개(검증된 덱이 쓰는 그림 — 다시 그리려면 --update): ${kept.join(', ')}`);
 if (!fontFiles.length) console.log('경고: fonts/ 에 Pretendard가 없어 시스템 글꼴로 그렸습니다.');

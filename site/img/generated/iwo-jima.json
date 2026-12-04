@@ -1,8 +1,8 @@
 {
   "id": "iwo-jima",
   "source": "research/battles/51-iwo-jima.md",
-  "sourceHash": "3bc306cfeae159d8",
-  "generatedAt": "2026-11-27T17:57:56.993Z",
+  "sourceHash": "c442d7323c5c62ba",
+  "generatedAt": "2026-12-03T11:16:00.495Z",
   "map": {
     "file": "img/generated/iwo-jima-map.png",
     "width": 1500,

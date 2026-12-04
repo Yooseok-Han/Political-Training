@@ -1,8 +1,8 @@
 {
   "id": "salamis",
   "source": "research/battles/42-salamis.md",
-  "sourceHash": "01dbe84a36538f19",
-  "generatedAt": "2026-11-27T17:57:51.119Z",
+  "sourceHash": "ef07accdd9993865",
+  "generatedAt": "2026-12-03T11:15:52.440Z",
   "map": {
     "file": "img/generated/salamis-map.png",
     "width": 1500,

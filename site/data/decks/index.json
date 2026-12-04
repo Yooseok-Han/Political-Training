@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T17:58:54.903Z",
+  "generatedAt": "2026-12-03T11:17:48.344Z",
   "decks": [
     {
       "id": "1917",
@@ -53,7 +53,7 @@
         "#포항여중전투"
       ],
       "source": "research/films/06-71-into-the-fire.md",
-      "slides": 31,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/71-into-the-fire.json",
@@ -497,6 +497,37 @@
       "script": "script.html?id=cha-il-hyeok"
     },
     {
+      "id": "chae-su-geun",
+      "title": "채수근",
+      "subtitle": "해병대 상병, 2023 예천 수해 실종자 수색 중 순직 · 2003~2023",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "해병대"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#해병대",
+        "#희생정신",
+        "#임무완수",
+        "#책임감",
+        "#전사자추모",
+        "#민군협력",
+        "#지휘통제",
+        "#채수근",
+        "#순직해병",
+        "#재난대응"
+      ],
+      "source": "research/heroes/k47-chae-su-geun.md",
+      "slides": 30,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/chae-su-geun.json",
+      "pptx": "slides/chae-su-geun.pptx",
+      "editor": "editor.html?id=chae-su-geun",
+      "script": "script.html?id=chae-su-geun"
+    },
+    {
       "id": "cheonan-46-heroes",
       "title": "천안함 46용사",
       "subtitle": "초계함 천안함 승조원 · 2010년",
@@ -519,7 +550,7 @@
         "#서해수호"
       ],
       "source": "research/heroes/k33-cheonan-46-heroes.md",
-      "slides": 30,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/cheonan-46-heroes.json",
@@ -1123,7 +1154,7 @@
         "#연화동전투"
       ],
       "source": "research/heroes/k28-gangneung-1996-fallen.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/gangneung-1996-fallen.json",
@@ -1186,7 +1217,7 @@
         "#351고지"
       ],
       "source": "research/heroes/k10-go-tae-mun.md",
-      "slides": 29,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/go-tae-mun.json",
@@ -1227,7 +1258,7 @@
     {
       "id": "gwiju",
       "title": "귀주대첩(구주대첩)",
-      "subtitle": "1018년 12월 ~ 1019년 2월 (음력, 거란 3차 침입 기간. 귀주 전투는 1019년 음력 2월 — 위키백과는 『고려사』 현종 10년 2월 기축(초하루)로 인용) · 흥화진(평북 의주 일대), 귀주(구주, 평북 구성 일대)",
+      "subtitle": "1018년 12월 ~ 1019년 2월 · 흥화진(평북 의주 일대), 귀주(구주, 평북 구성 일대)",
       "kind": "battle",
       "scope": "국내",
       "branch": [
@@ -1401,7 +1432,7 @@
         "#UDT"
       ],
       "source": "research/heroes/k32-han-ju-ho.md",
-      "slides": 30,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/han-ju-ho.json",
@@ -1779,7 +1810,7 @@
         "#설마리전투"
       ],
       "source": "research/heroes/w08-james-carne.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/james-carne.json",
@@ -2031,7 +2062,7 @@
         "#재구상"
       ],
       "source": "research/heroes/k25-kang-jae-gu.md",
-      "slides": 28,
+      "slides": 27,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/kang-jae-gu.json",
@@ -2073,6 +2104,37 @@
       "script": "script.html?id=kim-hyun-sook-women-volunteers"
     },
     {
+      "id": "kim-jae-hyun-railway-engineers",
+      "title": "김재현·현재영·황남호",
+      "subtitle": "철도 기관사·부기관사, 1950년 대전 전투 기관차 투입 · 1950년",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "민간"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#6·25전쟁",
+        "#민군협력",
+        "#군수지원",
+        "#희생정신",
+        "#용기",
+        "#임무완수",
+        "#역사관",
+        "#김재현",
+        "#철도기관사",
+        "#대전전투"
+      ],
+      "source": "research/heroes/k43-kim-jae-hyun-railway-engineers.md",
+      "slides": 27,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/kim-jae-hyun-railway-engineers.json",
+      "pptx": "slides/kim-jae-hyun-railway-engineers.pptx",
+      "editor": "editor.html?id=kim-jae-hyun-railway-engineers",
+      "script": "script.html?id=kim-jae-hyun-railway-engineers"
+    },
+    {
       "id": "kim-jwa-jin",
       "title": "김좌진",
       "subtitle": "북로군정서 사령관 · 1889~1930",
@@ -2106,7 +2168,7 @@
     {
       "id": "kim-man-sul",
       "title": "김만술",
-      "subtitle": "육군 소위·제1사단 제11연대 제6중대 제2소대장, 뒤에 대위 · 1931~1991",
+      "subtitle": "육군 소위·제1사단 제11연대 제6중대 제2소대장, 뒤에 대위 · 1929~1991",
       "kind": "hero",
       "scope": "국내",
       "branch": [
@@ -2165,6 +2227,38 @@
       "pptx": "slides/kim-mun-seong.pptx",
       "editor": "editor.html?id=kim-mun-seong",
       "script": "script.html?id=kim-mun-seong"
+    },
+    {
+      "id": "kim-o-rang",
+      "title": "김오랑",
+      "subtitle": "육군 중령 추서, 1979년 특전사령관 비서실장 · 1944~1979",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "육군"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#육군",
+        "#국가관",
+        "#군인정신",
+        "#충성",
+        "#책임감",
+        "#용기",
+        "#임무완수",
+        "#명예",
+        "#김오랑",
+        "#특전사",
+        "#12·12군사반란"
+      ],
+      "source": "research/heroes/k44-kim-o-rang.md",
+      "slides": 29,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/kim-o-rang.json",
+      "pptx": "slides/kim-o-rang.pptx",
+      "editor": "editor.html?id=kim-o-rang",
+      "script": "script.html?id=kim-o-rang"
     },
     {
       "id": "kim-pung-ik",
@@ -2252,7 +2346,7 @@
         "#팔만대장경"
       ],
       "source": "research/heroes/k03-kim-young-hwan.md",
-      "slides": 30,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/kim-young-hwan.json",
@@ -2385,6 +2479,36 @@
       "script": "script.html?id=lee-chang-hwan-han-gyu-taek"
     },
     {
+      "id": "lee-dae-jun",
+      "title": "이대준",
+      "subtitle": "해양수산부 서해어업관리단 어업지도 공무원, 2020 서해 북한군 피격 희생자 · 2020년",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "민간"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#북한도발",
+        "#대적관",
+        "#국가관",
+        "#안보관",
+        "#도발대응",
+        "#전사자추모",
+        "#이대준",
+        "#서해피격",
+        "#연평도"
+      ],
+      "source": "research/heroes/k48-lee-dae-jun.md",
+      "slides": 30,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/lee-dae-jun.json",
+      "pptx": "slides/lee-dae-jun.pptx",
+      "editor": "editor.html?id=lee-dae-jun",
+      "script": "script.html?id=lee-dae-jun"
+    },
+    {
       "id": "lee-geun-seok",
       "title": "이근석",
       "subtitle": "공군 대령·비행단장, 준장 추서 · 1917~1950",
@@ -2447,6 +2571,67 @@
       "script": "script.html?id=lee-in-ho"
     },
     {
+      "id": "lee-jong-myung",
+      "title": "이종명",
+      "subtitle": "예비역 육군 대령, 전 1사단 수색대대장",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "육군"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#육군",
+        "#전우애",
+        "#책임감",
+        "#리더십",
+        "#준비태세",
+        "#지휘통제",
+        "#역사관",
+        "#이종명",
+        "#DMZ지뢰",
+        "#비무장지대"
+      ],
+      "source": "research/heroes/k45-lee-jong-myung.md",
+      "slides": 28,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/lee-jong-myung.json",
+      "pptx": "slides/lee-jong-myung.pptx",
+      "editor": "editor.html?id=lee-jong-myung",
+      "script": "script.html?id=lee-jong-myung"
+    },
+    {
+      "id": "lee-seung-bok",
+      "title": "이승복",
+      "subtitle": "1968 울진·삼척 무장공비 침투 사건 민간인 희생자 · 1959~1968",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "민간"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#북한도발",
+        "#대적관",
+        "#안보관",
+        "#역사관",
+        "#전사자추모",
+        "#민군협력",
+        "#이승복",
+        "#울진삼척무장공비",
+        "#민간인희생"
+      ],
+      "source": "research/heroes/k46-lee-seung-bok.md",
+      "slides": 28,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/lee-seung-bok.json",
+      "pptx": "slides/lee-seung-bok.pptx",
+      "editor": "editor.html?id=lee-seung-bok",
+      "script": "script.html?id=lee-seung-bok"
+    },
+    {
       "id": "lee-won-deung",
       "title": "이원등",
       "subtitle": "육군 상사·제1공수특전단 강하조장 · 1935~1966",
@@ -2469,7 +2654,7 @@
         "#공수강하"
       ],
       "source": "research/heroes/k26-lee-won-deung.md",
-      "slides": 27,
+      "slides": 26,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/lee-won-deung.json",
@@ -2532,7 +2717,7 @@
         "#제100폭격전대"
       ],
       "source": "research/films/19-masters-of-the-air.md",
-      "slides": 31,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/masters-of-the-air.json",
@@ -2667,6 +2852,38 @@
       "pptx": "slides/myeongnyang.pptx",
       "editor": "editor.html?id=myeongnyang",
       "script": "script.html?id=myeongnyang"
+    },
+    {
+      "id": "nancy-wake",
+      "title": "낸시 웨이크",
+      "subtitle": "영국 특수작전집행부 요원·응급간호의용대 소위, 프랑스 레지스탕스 · 1912~2011",
+      "kind": "hero",
+      "scope": "국제",
+      "branch": [
+        "육군",
+        "민간"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#2차세계대전",
+        "#게릴라전",
+        "#용기",
+        "#리더십",
+        "#정보전",
+        "#연합작전",
+        "#낸시웨이크",
+        "#여군",
+        "#특수작전",
+        "#레지스탕스"
+      ],
+      "source": "research/heroes/w20-nancy-wake.md",
+      "slides": 30,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/nancy-wake.json",
+      "pptx": "slides/nancy-wake.pptx",
+      "editor": "editor.html?id=nancy-wake",
+      "script": "script.html?id=nancy-wake"
     },
     {
       "id": "noor-inayat-khan",
@@ -2895,6 +3112,37 @@
       "script": "script.html?id=operation-dawn-of-gulf-of-aden"
     },
     {
+      "id": "paik-sun-yup",
+      "title": "백선엽",
+      "subtitle": "육군 대장, 6·25전쟁 다부동 전투 당시 국군 제1사단장 · 1920~2020",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "육군"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#육군",
+        "#6·25전쟁",
+        "#방어전",
+        "#리더십",
+        "#솔선수범",
+        "#한미동맹",
+        "#역사관",
+        "#백선엽",
+        "#다부동",
+        "#낙동강방어선"
+      ],
+      "source": "research/heroes/k42-paik-sun-yup.md",
+      "slides": 30,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/paik-sun-yup.json",
+      "pptx": "slides/paik-sun-yup.pptx",
+      "editor": "editor.html?id=paik-sun-yup",
+      "script": "script.html?id=paik-sun-yup"
+    },
+    {
       "id": "park-jeong-mo",
       "title": "박정모",
       "subtitle": "해병대 소위·제2대대 제6중대 1소대장, 뒤에 대령 · 1927~2010",
@@ -2948,7 +3196,7 @@
         "#영원한빛"
       ],
       "source": "research/heroes/k40-park-myung-ryul-park-in-cheol.md",
-      "slides": 29,
+      "slides": 26,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/park-myung-ryul-park-in-cheol.json",
@@ -3116,7 +3364,7 @@
     {
       "id": "salamis",
       "title": "살라미스 해전",
-      "subtitle": "기원전 480년 9월 [확인 필요: 영어 위키 정보상자 9월 26일 또는 27일, 브리태니커는 연도만 표기] · 그리스 아티카 앞바다, 살라미스 섬과 본토 사이의 좁은 해협",
+      "subtitle": "기원전 480년 9월 · 그리스 아티카 앞바다, 살라미스 섬과 본토 사이의 좁은 해협",
       "kind": "battle",
       "scope": "국제",
       "branch": [
@@ -3293,7 +3541,7 @@
         "#서해수호"
       ],
       "source": "research/heroes/k34-seo-jeong-woo-moon-gwang-wook.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/seo-jeong-woo-moon-gwang-wook.json",
@@ -3324,7 +3572,7 @@
         "#네바다전초전투"
       ],
       "source": "research/heroes/w07-sergeant-reckless.md",
-      "slides": 29,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/sergeant-reckless.json",
@@ -3364,6 +3612,36 @@
       "script": "script.html?id=seungho-ri-bridge-strike"
     },
     {
+      "id": "shim-il",
+      "title": "심일",
+      "subtitle": "육군 소령 추서, 6·25 개전 당시 제6사단 제7연대 대전차포중대 소대장 · 1923~1951",
+      "kind": "hero",
+      "scope": "국내",
+      "branch": [
+        "육군"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#육군",
+        "#6·25전쟁",
+        "#지연전",
+        "#방어전",
+        "#용기",
+        "#역사관",
+        "#심일",
+        "#춘천대첩",
+        "#대전차전투"
+      ],
+      "source": "research/heroes/k41-shim-il.md",
+      "slides": 28,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/shim-il.json",
+      "pptx": "slides/shim-il.pptx",
+      "editor": "editor.html?id=shim-il",
+      "script": "script.html?id=shim-il"
+    },
+    {
       "id": "shim-jeong-min",
       "title": "심정민",
       "subtitle": "공군 소령·제10전투비행단 F-5E 조종사 · 1993~2022",
@@ -3386,7 +3664,7 @@
         "#영원한빛"
       ],
       "source": "research/heroes/k39-shim-jeong-min.md",
-      "slides": 29,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/shim-jeong-min.json",
@@ -3417,7 +3695,7 @@
         "#저격수"
       ],
       "source": "research/heroes/w16-simo-hayha.md",
-      "slides": 30,
+      "slides": 29,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/simo-hayha.json",
@@ -3476,7 +3754,7 @@
         "#낙동강방어선"
       ],
       "source": "research/films/05-taegukgi.md",
-      "slides": 29,
+      "slides": 28,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/taegukgi.json",
@@ -3537,7 +3815,7 @@
         "#미해병1사단"
       ],
       "source": "research/films/18-the-pacific.md",
-      "slides": 32,
+      "slides": 31,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/the-pacific.json",
@@ -3752,13 +4030,45 @@
         "#공중강습"
       ],
       "source": "research/films/13-we-were-soldiers.md",
-      "slides": 31,
+      "slides": 30,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/we-were-soldiers.json",
       "pptx": "slides/we-were-soldiers.pptx",
       "editor": "editor.html?id=we-were-soldiers",
       "script": "script.html?id=we-were-soldiers"
+    },
+    {
+      "id": "william-f-dean",
+      "title": "윌리엄 F. 딘",
+      "subtitle": "미 육군 소장·미 제24보병사단장 · 1899~1981",
+      "kind": "hero",
+      "scope": "국제",
+      "branch": [
+        "육군"
+      ],
+      "tags": [
+        "#전쟁영웅",
+        "#유엔군",
+        "#6·25전쟁",
+        "#육군",
+        "#지연전",
+        "#솔선수범",
+        "#리더십",
+        "#인내",
+        "#한미동맹",
+        "#윌리엄딘",
+        "#대전전투",
+        "#제주4·3"
+      ],
+      "source": "research/heroes/w19-william-f-dean.md",
+      "slides": 30,
+      "minutes": 50,
+      "version": 1,
+      "json": "data/decks/william-f-dean.json",
+      "pptx": "slides/william-f-dean.pptx",
+      "editor": "editor.html?id=william-f-dean",
+      "script": "script.html?id=william-f-dean"
     },
     {
       "id": "yeonpyeong-7th-battery",
@@ -3908,7 +4218,7 @@
         "#해외파병"
       ],
       "source": "research/heroes/k37-yoon-jang-ho.md",
-      "slides": 28,
+      "slides": 26,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/yoon-jang-ho.json",
@@ -3939,7 +4249,7 @@
         "#윤영하함"
       ],
       "source": "research/heroes/k30-yoon-young-ha.md",
-      "slides": 29,
+      "slides": 26,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/yoon-young-ha.json",
