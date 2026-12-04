@@ -1,8 +1,8 @@
 {
   "id": "battle-of-britain",
   "source": "research/battles/47-battle-of-britain.md",
-  "sourceHash": "170c2a19417b6cb7",
-  "generatedAt": "2026-12-03T11:15:56.051Z",
+  "sourceHash": "7e2284be0a4a47c7",
+  "generatedAt": "2026-12-04T17:36:14.978Z",
   "map": {
     "file": "img/generated/battle-of-britain-map.png",
     "width": 1500,

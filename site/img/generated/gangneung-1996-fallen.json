@@ -1,8 +1,8 @@
 {
   "id": "gangneung-1996-fallen",
   "source": "research/heroes/k28-gangneung-1996-fallen.md",
-  "sourceHash": "96d2f996135a7519",
-  "generatedAt": "2026-12-03T11:16:20.591Z",
+  "sourceHash": "48dabb857b9c6e74",
+  "generatedAt": "2026-12-04T17:36:38.900Z",
   "map": {
     "file": "img/generated/gangneung-1996-fallen-map.png",
     "width": 1500,
@@ -24,7 +24,7 @@
   "timeline": {
     "file": "img/generated/gangneung-1996-fallen-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 617,
     "items": [
       {
         "when": "1996-09-13",

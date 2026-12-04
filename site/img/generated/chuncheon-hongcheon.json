@@ -1,8 +1,8 @@
 {
   "id": "chuncheon-hongcheon",
   "source": "research/battles/08-chuncheon-hongcheon.md",
-  "sourceHash": "1a43ca3b503ca2e1",
-  "generatedAt": "2026-12-03T11:15:34.856Z",
+  "sourceHash": "07ac2d349ab62502",
+  "generatedAt": "2026-12-04T17:35:57.061Z",
   "map": {
     "file": "img/generated/chuncheon-hongcheon-map.png",
     "width": 1500,
@@ -22,7 +22,7 @@
   "timeline": {
     "file": "img/generated/chuncheon-hongcheon-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 587,
     "items": [
       {
         "when": "1950-06-25 05:00",

@@ -676,7 +676,7 @@
       // 글꼴이 없는 PC에서 맑은 고딕으로 대체되도록 글꼴 정보를 고쳐서 내려받는다(JSZip은 pptxgen.bundle.js에 들어 있음).
       if (!window.JSZip) return pptx.writeFile({ fileName: state.deck.id + '.pptx' });
       return R.writePptx(pptx, window.JSZip, 'blob').then(function (blob) { C.download(state.deck.id + '.pptx', blob, blob.type); });
-    }).then(function () { notice('PPTX를 내려받았습니다(대본은 슬라이드 노트에 들어 있습니다).'); })
+    }).then(function () { notice('PPTX를 내려받았습니다(대본은 슬라이드 노트에 들어 있습니다). 발표 PC에 나눔스퀘어 네오 글꼴이 없으면 맑은 고딕으로 보이니 [글꼴 받기]로 설치하세요.'); })
       .catch(function (e) { notice(e.message, true); })
       .finally(function () { btn.disabled = false; });
   }

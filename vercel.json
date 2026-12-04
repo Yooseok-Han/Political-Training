@@ -3,5 +3,16 @@
   "framework": null,
   "installCommand": "echo 'static site: install skipped'",
   "buildCommand": "echo 'static site: build skipped (generated files are committed)'",
-  "outputDirectory": "site"
+  "outputDirectory": "site",
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
 }

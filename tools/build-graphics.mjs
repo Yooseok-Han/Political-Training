@@ -21,9 +21,10 @@
  * 3) research/graphics/<id>/ (그래픽 디자이너가 SVG로 그린 개념도·사례 일러스트·인용 카드·아이콘, manifest.json의 slot으로 넣을 장을 지정)
  *    → site/img/graphics/<id>/ 로 PNG와 manifest.json만 복사(SVG 원본은 research에만 둔다). 내용이 같은 파일은 다시 쓰지 않는다.
  *    아이콘(_icons)은 흰색 256px로 다시 그려 site/img/icons/<slot>.png 에도 둔다(덱의 퀴즈·토의·교훈·사례 토의 장 제목 왼쪽).
- * 색·글꼴: site/css/tokens.css(군별 강조색·글자색), 글꼴은 저장소 fonts/ 의 Pretendard.
+ * 색·글꼴: site/css/tokens.css(군별 강조색·글자색), 글꼴은 저장소 fonts/ 의 나눔스퀘어 네오.
  * research/ 는 읽기만 한다. AI가 상상해 그린 전투 장면·인물 그림은 만들지 않는다.
  */
+import { loadCmap, useFallback } from './font-fallback.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -42,10 +43,11 @@ const GEN_OUT = path.join(ROOT, 'site/img/generated');
 const GFX_SRC = path.join(RESEARCH, 'graphics');
 const GFX_OUT = path.join(ROOT, 'site/img/graphics');
 const FONTS = path.join(ROOT, 'fonts');
+const FALLBACK_FONTS = path.join(ROOT, 'tools', 'fonts');
 const FILTERS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const UPDATE = process.argv.includes('--update');
 // 그림 그리는 코드가 바뀌면 올린다(sourceHash에 들어가 sourceHash 있는 그림을 다시 그리게 한다)
-const GRAPHICS_VERSION = 'g2';
+const GRAPHICS_VERSION = 'g3'; // g3: 글꼴 나눔스퀘어 네오
 
 const { Resvg } = require('@resvg/resvg-js');
 const { geoMercator, geoPath, geoGraticule10, geoArea } = require('d3-geo');
@@ -75,8 +77,15 @@ const C = {
     '해병대': V['--branch-marine'] || '#A33B3B', '합동': V['--branch-joint'] || '#5B4F94'
   }
 };
-const FONT = 'Pretendard';
-const fontFiles = ['Pretendard-Regular.otf', 'Pretendard-Medium.otf', 'Pretendard-SemiBold.otf', 'Pretendard-Bold.otf'].map((f) => path.join(FONTS, f)).filter((f) => fs.existsSync(f));
+// 나눔스퀘어 네오(굵기 400·700·800·900). resvg는 글꼴 가족 이름 'NanumSquare Neo'와 font-weight로 굵기를 고른다(500→400, 600→700).
+const FONT = 'NanumSquare Neo';
+const fontFiles = ['NanumSquareNeo-bRg.ttf', 'NanumSquareNeo-cBd.ttf', 'NanumSquareNeo-dEb.ttf', 'NanumSquareNeo-eHv.ttf'].map((f) => path.join(FONTS, f)).filter((f) => fs.existsSync(f))
+  // 나눔스퀘어 네오에 없는 글자(é·ô 같은 악센트 라틴, 키릴·그리스 문자)가 든 글은 tools/fonts 의 Pretendard로 그린다(font-fallback.mjs)
+  .concat(['Pretendard-Regular.otf', 'Pretendard-Bold.otf'].map((f) => path.join(FALLBACK_FONTS, f)).filter((f) => fs.existsSync(f)));
+const FONT_CMAP = fs.existsSync(path.join(FONTS, 'NanumSquareNeo-bRg.ttf')) ? loadCmap(path.join(FONTS, 'NanumSquareNeo-bRg.ttf')) : null;
+const FALLBACK_FILE = fontFiles.find((f) => /Pretendard-Regular/.test(f));
+const FALLBACK_FAMILY = FALLBACK_FILE ? 'Pretendard' : null;
+const FALLBACK_CMAP = FALLBACK_FILE ? loadCmap(FALLBACK_FILE) : null;
 
 function accentOf(fm) {
   const b = Array.isArray(fm.branch) ? fm.branch : fm.branch ? [fm.branch] : [];
@@ -91,6 +100,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const clean = (s) => String(s || '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '$1').replace(/\s+/g, ' ').trim();
 
 function toPng(svg, file) {
+  [svg] = useFallback(svg, FONT_CMAP, FALLBACK_FAMILY, FALLBACK_CMAP); // 나눔스퀘어 네오에 없는 글자(é 등)가 든 글은 글 전체를 Pretendard로
   const r = new Resvg(svg, { font: { fontFiles, loadSystemFonts: fontFiles.length === 0, defaultFontFamily: FONT }, fitTo: { mode: 'original' }, background: '#FFFFFF' });
   const png = r.render().asPng();
   // 내용이 같으면 쓰지 않는다(생성물 변경 없음)
@@ -99,7 +109,8 @@ function toPng(svg, file) {
 }
 
 // 글자 폭 추정(줄바꿈용): 한글 1em, 라틴·숫자 0.58em, 공백 0.3em
-function em(s) { let w = 0; for (const ch of String(s)) { const c = ch.codePointAt(0); w += c === 32 ? 0.3 : c >= 0x1100 ? 1 : /[A-Z0-9]/.test(ch) ? 0.62 : 0.55; } return w; }
+// 글자 폭 추정(나눔스퀘어 네오 실측 기준, 약간 넉넉히): 한글 1em, 대문자 0.74, 숫자 0.69, 그 밖 0.6
+function em(s) { let w = 0; for (const ch of String(s)) { const c = ch.codePointAt(0); w += c === 32 ? 0.3 : c >= 0x1100 ? 1 : /[A-Z]/.test(ch) ? 0.74 : /[0-9]/.test(ch) ? 0.69 : 0.6; } return w; }
 function wrap(text, size, width, maxLines) {
   const words = String(text).split(/\s+/).filter(Boolean);
   const lines = [];
@@ -556,5 +567,5 @@ const icons = buildIcons();
 if (icons.files) report.push(`장 구분 아이콘 → site/img/icons: ${icons.files}개(새로 씀 ${icons.written})`);
 console.log(`그림 만들기: 자료 ${files.length}개 중 ${report.length}개${report.length ? '\n  ' + report.join('\n  ') : ''}`);
 if (kept.length) console.log(`예전 생성 그림 그대로 둠 ${kept.length}개(검증된 덱이 쓰는 그림 — 다시 그리려면 --update): ${kept.join(', ')}`);
-if (!fontFiles.length) console.log('경고: fonts/ 에 Pretendard가 없어 시스템 글꼴로 그렸습니다.');
+if (!fontFiles.length) console.log('경고: fonts/ 에 나눔스퀘어 네오가 없어 시스템 글꼴로 그렸습니다.');
 if (warnings.length) console.log(`경고 ${warnings.length}건:\n  ` + warnings.join('\n  '));

@@ -1,8 +1,8 @@
 {
   "id": "arrowhead-hill",
   "source": "research/battles/13-arrowhead-hill.md",
-  "sourceHash": "24a4647d1428d3fe",
-  "generatedAt": "2026-12-03T11:15:37.856Z",
+  "sourceHash": "474c43a0c968fd86",
+  "generatedAt": "2026-12-04T17:35:59.758Z",
   "map": {
     "file": "img/generated/arrowhead-hill-map.png",
     "width": 1500,

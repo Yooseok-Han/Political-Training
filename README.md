@@ -4,7 +4,7 @@
 빌드 도구 없이 `site/` 폴더만 웹 서버에 올리면 동작하고, 모든 경로는 상대 경로라 GitHub Pages에 바로 배포할 수 있습니다.
 
 - 내용은 `research/`의 검증 자료에서만 가져옵니다. 원 자료의 `[확인 필요]` 표시는 화면에 노란 표시로 그대로 보입니다.
-- 디자인 기준: `docs/DESIGN_REFERENCES.md`의 '디자인 결정'과 `site/css/tokens.css`(본문 Pretendard GOV, 표어·짧은 제목 Black Han Sans).
+- 디자인 기준: `docs/DESIGN_REFERENCES.md`의 '디자인 결정'과 `site/css/tokens.css`(글꼴 나눔스퀘어 네오 한 가족: 본문 400, 굵게 700, 표어·짧은 제목 800).
 
 ## 사이트 구조
 
@@ -24,7 +24,8 @@ tools/
   build-slides.mjs        npm run slides 덱 JSON → site/slides/<id>.pptx
   build-index.mjs         npm run index  research → research/INDEX.md (자료 목록 표)
   check-slides.py         npm run check:slides  PPTX 장 수·노트·글 넘침·글꼴·그림 포함·파일 크기(30MB) 점검
-fonts/                    교육장 PC 설치용 글꼴(Black Han Sans, Pretendard)과 OFL 라이선스 전문
+fonts/                    교육장 PC 설치용 글꼴(나눔스퀘어 네오 Regular·Bold·ExtraBold·Heavy TTF)과 OFL 라이선스 전문
+tools/fonts/              그림·지도 생성용 대체 글꼴(Pretendard, OFL) — 나눔스퀘어 네오에 없는 é·키릴 문자가 든 글에만 쓴다(tools/font-fallback.mjs)
 firestore.rules           좋아요·문의 Firestore 보안 규칙
 docs/
   DESIGN_REFERENCES.md    디자인 조사와 결정
@@ -126,7 +127,7 @@ npx serve site        # http://localhost:3000
 
 ### 교육장 PC에 글꼴 설치
 
-슬라이드 제목·표지·핵심 문구는 **Black Han Sans**, 본문은 **Pretendard**로 만들어집니다. 교육장 PC에 이 글꼴이 없으면 PowerPoint가 맑은 고딕으로 대신 보여 주므로 내용은 그대로 읽히지만 제목의 인상이 달라집니다. 저장소의 `fonts/` 폴더에 있는 `BlackHanSans-Regular.ttf`와 `Pretendard-*.otf`(Regular·Medium·SemiBold·Bold·ExtraBold)를 모두 선택해 마우스 오른쪽 버튼 → **[모든 사용자용으로 설치]**(Windows) 또는 서체 관리자(macOS)로 설치한 뒤 PowerPoint를 다시 여세요. 두 글꼴 모두 SIL Open Font License 1.1이라 교육용 배포·설치가 자유롭습니다(라이선스 전문: `fonts/OFL-BlackHanSans.txt`, `fonts/OFL-Pretendard.txt`). 외부로 파일을 보낼 때는 `fonts/` 폴더를 함께 넘기면 됩니다.
+슬라이드는 **나눔스퀘어 네오**(NAVER) 한 가족으로 만들어집니다 — 본문 `NanumSquare Neo Regular`, 굵은 글 `NanumSquare Neo Bold`, 제목·표지·핵심 문구 `NanumSquare Neo ExtraBold`. 교육장 PC에 이 글꼴이 없으면 PowerPoint가 맑은 고딕(굵은 글은 맑은 고딕 굵게)으로 대신 보여 주므로 내용은 그대로 읽히지만 인상이 달라집니다. 저장소의 `fonts/` 폴더에 있는 `NanumSquareNeo-*.ttf` 4개(bRg Regular·cBd Bold·dEb ExtraBold·eHv Heavy)를 모두 선택해 마우스 오른쪽 버튼 → **[모든 사용자용으로 설치]**(Windows) 또는 서체 관리자(macOS)로 설치한 뒤 PowerPoint를 다시 여세요. 네이버 공식 페이지(https://campaign.naver.com/nanumsquare_neo)에서 받아도 같습니다. SIL Open Font License 1.1이라 상업적 이용·교육용 배포·설치가 자유롭고, PowerPoint의 '파일에 글꼴 포함'도 허용됩니다(글꼴 자체 판매만 금지, 라이선스 전문: `fonts/OFL-NanumSquareNeo.txt`). 외부로 파일을 보낼 때는 `fonts/` 폴더를 함께 넘기면 됩니다. 이 글꼴에는 한자가 없어 한자는 맑은 고딕 등 시스템 글꼴로 보입니다.
 
 ### Claude Code로 슬라이드 고치기
 
@@ -187,4 +188,4 @@ npx serve site        # http://localhost:3000
 - `npm run test:editor` — 편집기·대본 페이지 점검(Playwright, 전역 설치).
 - `npm run check:slides` — PPTX 장 수·발표 대본 노트·글 넘침(fonts/의 실제 글꼴 폭으로 계산)·글꼴 지정과 맑은 고딕 대체 지정, 전술지도 장(그림 폭·비율·출처·노트·이미지 출처 장, 전체 화면 장은 그림이 장을 채우는지)과 그래픽 장 출처 점검.
 - `npm run test:editor`는 장 구분 아이콘(퀴즈 장에 있고 상세 전개 장에 없는지, PPTX 그림 수), 전술지도 덱이 있으면 편집기 지도 장 미리보기와 전투 상세 페이지의 단계별 지도(이전·다음, 360px 가로 스크롤 없음)도 봅니다.
-- 웹폰트는 jsDelivr(`pretendard-gov@1.3.9`, `@fontsource/black-han-sans@5.3.0`)에서 버전을 고정해 불러옵니다. 막힌 망에서는 시스템 글꼴(맑은 고딕 등)로 대체됩니다.
+- 웹폰트는 사이트가 직접 제공합니다: `site/fonts/NanumSquareNeo-{bRg,cBd,dEb}.woff2`(저장소 `fonts/`의 TTF를 손실 없이 woff2로만 바꾼 것, 굵기 400·700·800)와 `site/css/fonts.css`. 외부 CDN을 쓰지 않아 막힌 망에서도 같은 모양으로 보입니다. 그림·지도 생성 도구(build-graphics·build-maps)와 check-slides도 `fonts/`의 같은 글꼴을 씁니다.

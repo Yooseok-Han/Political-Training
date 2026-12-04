@@ -20,19 +20,25 @@
   var PT_PER_IN = 72;
   /*
    * 글꼴(docs/DESIGN_REFERENCES.md '디자인 결정' > 글꼴)
-   *   - 본문: Pretendard 계열.  - 장 제목·표지 제목·핵심 문구(화면당 1~2곳, 24pt 이상): Black Han Sans.
+   *   - 나눔스퀘어 네오(NAVER, SIL OFL 1.1) 한 가족만 쓴다: 본문 Regular, 굵게 Bold,
+   *     장 제목·표지 제목·핵심 문구(화면당 1~2곳, 24pt 이상) ExtraBold.
+   *   - 이 글꼴은 Windows에서 굵기마다 다른 글꼴 이름("NanumSquare Neo Regular"·"… Bold"·"… ExtraBold")으로 설치된다.
+   *     PPTX에는 굵기별 이름을 적고, 굵은 글은 bold도 켜 둔다(설치된 PC에서는 글꼴 자체가 굵어 덧칠하지 않고,
+   *     없는 PC에서는 맑은 고딕 굵게로 보인다).
    *   - PPTX는 받는 PC에 글꼴이 없을 수 있다. 글꼴 이름 옆에 맑은 고딕의 PANOSE·한글 문자 집합을 적어 두어
    *     (fixPptxFonts) PowerPoint가 없는 글꼴을 맑은 고딕으로 대체하게 하고, 테마 글꼴도 맑은 고딕으로 둔다.
    *     교육장 PC에는 저장소 fonts/ 폴더의 글꼴을 설치하면 디자인 그대로 보인다.
+   *   - 한자는 이 글꼴에 없어 시스템 글꼴(맑은 고딕 등)로 보인다.
    */
-  var FONT = 'Pretendard';               // PPTX 본문
-  var FONT_DISPLAY = 'Black Han Sans';   // PPTX 제목·핵심 문구
+  var FONT = 'NanumSquare Neo Regular';          // PPTX 본문
+  var FONT_BOLD = 'NanumSquare Neo Bold';        // PPTX 굵은 글
+  var FONT_DISPLAY = 'NanumSquare Neo ExtraBold'; // PPTX 제목·핵심 문구
   var FONT_FALLBACK = 'Malgun Gothic';   // 글꼴이 없을 때 대체(테마 글꼴)
   var DISPLAY_MIN = 24;
-  var DISPLAY_MAX_CHARS = 50;            // 핵심 문구로 Black Han Sans를 쓰는 최대 글자 수                  // 이보다 작게 줄여야 들어가는 글은 본문 글꼴 굵게로 쓴다(디자인 결정: 표어 28px 이상)
-  var CSS_FONT = "'Pretendard GOV','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR','Noto Sans CJK KR',sans-serif";
-  var CSS_DISPLAY = "'Black Han Sans','Pretendard GOV','Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif";
-  var LINE = 1.1;                        // PPTX 줄 간격 배수
+  var DISPLAY_MAX_CHARS = 50;            // 핵심 문구로 제목 굵기(ExtraBold)를 쓰는 최대 글자 수. 이보다 작게 줄여야 들어가는 글은 굵게(Bold)로 쓴다(디자인 결정: 표어 28px 이상)
+  var CSS_FONT = "'NanumSquare Neo',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR','Noto Sans CJK KR',sans-serif";
+  var CSS_DISPLAY = "'NanumSquare Neo','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif";
+  var LINE = 1.15;                       // PPTX 줄 간격 배수(나눔스퀘어 네오는 기본 줄 높이가 1.1em으로 낮아, 1.15배로 미리보기 1.3과 비슷하게 맞춘다)
   var LH_EST = 1.42;                     // 넘침 계산용 줄 높이(글자 크기 대비, 여유 포함)
   var INSET = 0.08;                      // 글 상자 안쪽 여백(인치)
 
@@ -156,8 +162,10 @@
         (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0x3000 && c <= 0x303F) || (c >= 0xFF00 && c <= 0xFFEF) ||
         (c >= 0x2460 && c <= 0x24FF) || (c >= 0x3200 && c <= 0x32FF)) return 1.0;
     if (c >= 0x0370 && c <= 0x03FF) return 0.62;           // 그리스 문자
-    if (/[A-Z0-9#%&@]/.test(ch)) return 0.64;
-    if (/[a-z]/.test(ch)) return 0.54;
+    // 나눔스퀘어 네오 실측(Regular~ExtraBold): 대문자 0.71~0.73, 숫자 0.67~0.68, 소문자 0.57~0.60, 한글 0.95
+    if (/[A-Z#%&@]/.test(ch)) return 0.74;
+    if (/[0-9]/.test(ch)) return 0.69;
+    if (/[a-z]/.test(ch)) return 0.6;
     if ('.,:;\'"!|()[]·-/'.indexOf(ch) >= 0) return 0.36;
     return 0.7;
   }
@@ -206,14 +214,14 @@
   }
 
   /**
-   * 제목·핵심 문구용 맞춤: Black Han Sans로 maxSize→DISPLAY_MIN 사이에서 맞으면 그 크기,
-   * 그보다 줄여야 하면 본문 글꼴 굵게(minSize까지)로 바꾼다. → {size, display, overflow}
+   * 제목·핵심 문구용 맞춤: 제목 굵기(ExtraBold)로 maxSize→DISPLAY_MIN 사이에서 맞으면 그 크기,
+   * 그보다 줄여야 하면 굵게(Bold, minSize까지)로 바꾼다. → {size, display, overflow}
    */
   function displayFit(text, w, h, maxSize, minSize) {
     if (/[\u3400-\u9fff]/.test(text)) { var g = fitSize([para([run(text)])], w, h, Math.min(DISPLAY_MIN, maxSize), minSize); return { size: g.size, display: false, overflow: g.overflow }; }
     var ps = [para([run(text)])];
-    // Black Han Sans는 라틴 글자 폭이 넓어 추정 폭보다 여유를 둔다
-    var f = fitSize(ps, w * 0.88, h, maxSize, Math.min(DISPLAY_MIN, maxSize));
+    // ExtraBold는 Regular보다 글자 폭이 조금 넓어(라틴·숫자 약 3%) 추정 폭보다 여유를 둔다
+    var f = fitSize(ps, w * 0.92, h, maxSize, Math.min(DISPLAY_MIN, maxSize));
     if (!f.overflow) return { size: f.size, display: true, overflow: false };
     f = fitSize(ps, w, h, Math.min(DISPLAY_MIN, maxSize), minSize);
     return { size: f.size, display: false, overflow: f.overflow };
@@ -239,13 +247,13 @@
   function run(text, o) { return Object.assign({ text: String(text == null ? '' : text) }, o || {}); }
   function para(runs, o) { return Object.assign({ runs: runs }, o || {}); }
 
-  /** 핵심 문구(lead 표시 run)가 DISPLAY_MIN 이상으로 맞으면 Black Han Sans로 바꾼다(화면당 1곳). */
+  /** 핵심 문구(lead 표시 run)가 DISPLAY_MIN 이상으로 맞으면 제목 굵기(ExtraBold)로 바꾼다(화면당 1곳). */
   function useDisplay(ps, size) {
     ps.forEach(function (p) {
       p.runs.forEach(function (r) {
         if (!r.lead) return;
         delete r.lead;
-        // 짧은 핵심 문구만(긴 문장은 굵은 본문 글꼴이 더 읽기 쉽다). Black Han Sans에 없는 한자가 들어 있으면 쓰지 않는다.
+        // 짧은 핵심 문구만(긴 문장은 굵게(Bold)가 더 읽기 쉽다). 한자가 들어 있으면(글꼴에 없어 다른 글꼴로 섞여 보임) 쓰지 않는다.
         if (size * (p.rel || 1) >= DISPLAY_MIN && String(r.text).length <= DISPLAY_MAX_CHARS && !/[\u3400-\u9fff]/.test(r.text)) { r.display = true; r.bold = false; }
       });
     });
@@ -279,13 +287,13 @@
     out.push(textBox(0.6, 7.0, 8.6, 0.38, [para([run(foot)])], { size: 10, color: th.muted, valign: 'middle', role: 'footer' }));
     if (slide.origin === 'instructor') {
       out.push(rect(9.35, 7.07, 1.35, 0.26, th.accentSoft, { radius: 0.06 }));
-      out.push(textBox(9.35, 7.04, 1.35, 0.32, [para([run('교관 수정', { bold: true, color: th.accent })])], { size: 9, align: 'center', valign: 'middle', role: 'footer' }));
+      out.push(textBox(9.35, 7.02, 1.35, 0.36, [para([run('교관 수정', { bold: true, color: th.accent })])], { size: 9, align: 'center', valign: 'middle', role: 'footer' }));
     }
     // 교관 참고 장(발표용 아님): 아래쪽에 표시하고, PPTX에서는 슬라이드 쇼에서 숨긴다(renderPptx)
     if (slide.role === 'briefing') {
       var bx = slide.origin === 'instructor' ? 7.45 : 9.35;
       out.push(rect(bx, 7.07, 1.8, 0.26, 'FDECC8', { radius: 0.06 }));
-      out.push(textBox(bx, 7.04, 1.8, 0.32, [para([run('교관 참고 · 발표용 아님', { bold: true, color: '7A4B00' })])], { size: 9, align: 'center', valign: 'middle', role: 'footer' }));
+      out.push(textBox(bx, 7.02, 1.8, 0.36, [para([run('교관 참고 · 발표용 아님', { bold: true, color: '7A4B00' })])], { size: 9, align: 'center', valign: 'middle', role: 'footer' }));
     }
     out.push(textBox(W - 2.1, 7.0, 1.5, 0.38, [para([run((idx + 1) + ' / ' + total)])], { size: 10, color: th.muted, align: 'right', valign: 'middle', role: 'footer' }));
   }
@@ -837,7 +845,7 @@
     prim.paras.forEach(function (p, pi) {
       var size = Math.round(prim.size * (p.rel || 1) * 2) / 2;
       p.runs.forEach(function (r, ri) {
-        var o = { fontSize: size, color: r.color || prim.color, bold: !!r.bold, fontFace: r.display ? FONT_DISPLAY : FONT };
+        var o = { fontSize: size, color: r.color || prim.color, bold: !!(r.bold || r.display), fontFace: r.display ? FONT_DISPLAY : r.bold ? FONT_BOLD : FONT };
         if (ri === 0) {
           if (p.bullet) o.bullet = { indent: 16 };
           if (p.indent) o.indentLevel = p.indent;
@@ -904,7 +912,7 @@
   }
   /*
    * 글꼴 대체 지정(PPTX 후처리). PptxGenJS는 글꼴 이름만 적고 동아시아 문자 집합을 중국어(-122)로 둔다.
-   * 맑은 고딕의 PANOSE와 한글 문자 집합(-127)으로 바꿔, 받는 PC에 Pretendard·Black Han Sans가 없으면
+   * 맑은 고딕의 PANOSE와 한글 문자 집합(-127)으로 바꿔, 받는 PC에 나눔스퀘어 네오가 없으면
    * PowerPoint가 비슷한 한글 고딕(맑은 고딕)을 고르게 한다. 테마의 동아시아 글꼴도 맑은 고딕으로 채운다.
    */
   var MALGUN_ATTRS = 'panose="020B0503020000020004" pitchFamily="50" charset="-127"';

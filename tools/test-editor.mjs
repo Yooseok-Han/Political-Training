@@ -32,7 +32,7 @@ execFileSync(path.join(ROOT, 'node_modules/.bin/esbuild'), [
 const pptxBundle = path.join(ROOT, 'node_modules/pptxgenjs/dist/pptxgen.bundle.js');
 
 // ---------------------------------------------------------------- 정적 서버(저장소 루트)
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const f = path.join(ROOT, p);
@@ -69,8 +69,7 @@ let nextReply = null;           // 다음 가짜 응답 { text, stop }
 const apiRequests = [];
 await ctx.route('https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/**', (r) => r.fulfill({ path: pptxBundle, headers: { 'content-type': 'text/javascript', ...CORS } }));
 await ctx.route('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.4.0/+esm', (r) => r.fulfill({ path: sdkBundle, headers: { 'content-type': 'text/javascript', ...CORS } }));
-// 웹 글꼴 CSS(Pretendard GOV·Black Han Sans)는 오프라인 점검이라 빈 CSS로 대신한다(글꼴은 시스템에 있으면 그대로 쓰인다).
-await ctx.route(/https:\/\/cdn\.jsdelivr\.net\/npm\/(pretendard-gov|@fontsource\/black-han-sans)@.*\.css$/, (r) => r.fulfill({ body: '', headers: { 'content-type': 'text/css', ...CORS } }));
+// 웹 글꼴(나눔스퀘어 네오)은 사이트가 직접 제공한다(site/fonts, css/fonts.css) — 따로 막을 외부 요청이 없다.
 await ctx.route('https://api.anthropic.com/**', async (r) => {
   const req = r.request();
   if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: CORS });
@@ -282,6 +281,30 @@ await check('PPTX 내려받기(브라우저 PptxGenJS)', async () => {
   const want = d.slides.filter((s) => s.image && s.image.src).length + icons;
   assert(icons > 0, '아이콘이 들어갈 장 없음');
   assert(+out[2] === want, `PPTX 그림 수 ${out[2]} ≠ 그림 장 ${want - icons} + 아이콘 ${icons}`);
+  // 글꼴: 나눔스퀘어 네오 굵기별 이름(본문 Regular, 굵게 Bold, 제목 ExtraBold). 굵은 글은 Regular로 쓰지 않는다.
+  const faces = JSON.parse(execFileSync('python3', ['-c', `import json;from pptx import Presentation;p=Presentation(${JSON.stringify(f)});c={}
+for s in p.slides:
+  for sh in s.shapes:
+    if sh.has_text_frame:
+      for pa in sh.text_frame.paragraphs:
+        for r in pa.runs:
+          k=(r.font.name or '')+('|b' if r.font.bold else '');c[k]=c.get(k,0)+1
+print(json.dumps(c))`]).toString());
+  const names = Object.keys(faces);
+  assert(faces['NanumSquare Neo Regular'] > 0, '본문 NanumSquare Neo Regular 없음: ' + names.join(', '));
+  assert(faces['NanumSquare Neo ExtraBold|b'] > 0, '제목 NanumSquare Neo ExtraBold(굵게) 없음: ' + names.join(', '));
+  assert(names.every((k) => /^NanumSquare Neo (Regular|Bold\|b|ExtraBold\|b)$/.test(k)), '예상 밖 글꼴 지정: ' + names.join(', '));
+});
+
+await check('웹 글꼴: 나눔스퀘어 네오를 사이트에서 직접 불러옴(400·700·800)', async () => {
+  const r = await page.evaluate(async () => {
+    const ws = ['400', '700', '800'];
+    const loaded = await Promise.all(ws.map((w) => document.fonts.load(`${w} 20px "NanumSquare Neo"`, '가A1').then((l) => l.length)));
+    const fam = getComputedStyle(document.body).fontFamily;
+    return { loaded, fam, ok: ws.every((w) => document.fonts.check(`${w} 20px "NanumSquare Neo"`, '가')) };
+  });
+  assert(/NanumSquare Neo/.test(r.fam), '본문 글꼴이 나눔스퀘어 네오가 아님: ' + r.fam);
+  assert(r.loaded.every((n) => n > 0) && r.ok, '웹 글꼴을 불러오지 못함: ' + JSON.stringify(r));
 });
 
 await check('장 구분 아이콘: 퀴즈 장에 흰 아이콘(투명 바탕), 상세 전개 장에는 없음', async () => {

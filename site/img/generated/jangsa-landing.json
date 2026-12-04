@@ -1,8 +1,8 @@
 {
   "id": "jangsa-landing",
   "source": "research/battles/33-jangsa-landing.md",
-  "sourceHash": "74586c9c44620ad0",
-  "generatedAt": "2026-12-03T11:15:50.736Z",
+  "sourceHash": "56d68f3661321835",
+  "generatedAt": "2026-12-04T17:36:09.842Z",
   "map": {
     "file": "img/generated/jangsa-landing-map.png",
     "width": 1500,
@@ -22,7 +22,7 @@
   "timeline": {
     "file": "img/generated/jangsa-landing-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 587,
     "items": [
       {
         "when": "1950-09-10",

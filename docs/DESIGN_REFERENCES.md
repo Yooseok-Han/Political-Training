@@ -203,7 +203,7 @@
 | Gasoek One(가석체) | npm `@fontsource/gasoek-one@5.3.0` | SIL OFL 1.1 | 가능 / 가능 | 가장 강렬하지만 속공간이 막혀 "필생즉사" 판독성이 떨어짐 |
 | SB 어그로체 B | npm `@noonnu/sb-aggro-b@0.1.0` | 샌드박스네트워크 자체 약관(무료, 상업 사용 가능으로 배포). OFL 아님 | 가능 / 원문 약관 확인 필요 | 썸네일용이라 주목도는 높으나 예능 어조가 강하고, 약관을 원문으로 확인하지 못함 |
 
-### 추천: 제목·핵심 문구에는 Black Han Sans, 본문에는 Pretendard GOV
+### (이전 결정, 2026-12-04에 바뀜) 제목·핵심 문구에는 Black Han Sans, 본문에는 Pretendard GOV
 
 이유:
 1. **주의 환기력.** 견본에서 Gasoek One 다음으로 가장 강했다. 그러면서도 "필사즉생 필생즉사" 여덟 글자가 막히지 않고 읽혔다. 표어·명언·전투 이름처럼 짧은 문구를 눈에 박는 데 맞는 군 포스터·표어 어조다(도현체·어그로체는 가볍고, 가석체는 판독성이 떨어진다).
@@ -222,6 +222,26 @@
 - **Pretendard GOV / Pretendard**: GitHub 릴리스와 npm 패키지에 OTF/TTF가 있다. OFL이라 설치 파일을 자료와 함께 배포해도 된다.
 - **글꼴이 없는 PC의 대체 글꼴**: 제목은 `맑은 고딕` 굵게(Windows 기본)로, 본문은 `맑은 고딕`으로 바꾼다. pptxgenjs로 만들 때는 `fontFace: "Black Han Sans"`를 지정하되, 설치되지 않은 PC에서는 PowerPoint가 기본 글꼴로 바꿔 줄 간격이 달라질 수 있다. 그러니 표어 상자는 한 줄 기준 글자 수(약 10자)를 지킨다.
 - 따라서 슬라이드 배포 묶음에는 `BlackHanSans-Regular.ttf`와 `PretendardGOV-*.otf`, OFL 전문을 함께 넣는 것을 권한다.
+
+### 글꼴 변경(2026-12-04): 나눔스퀘어 네오 한 가족으로
+
+발표 자료용으로 많이 쓰이는 무료 글꼴 5종(Paperlogy, Freesentation, SUIT, 나눔스퀘어 네오, Wanted Sans)을 공식 배포 파일로 받아 비교했다. 라이선스(공식 저장소의 OFL 전문과 글꼴 이름표), PowerPoint 글꼴 포함 권한(OS/2 fsType), 덱에 실제 쓰인 1,695자 전부의 글자 지원을 확인했다.
+
+| 후보 | 라이선스 | fsType(포함 권한) | 덱 글자 지원 |
+|---|---|---|---|
+| Paperlogy | SIL OFL 1.1 | 8(편집 가능 포함) | 한자 대부분 있음 |
+| Freesentation | SIL OFL 1.1 | 0(제한 없음) | 한자 지원 가장 넓음 |
+| SUIT | SIL OFL 1.1 | 4 | — 와 – 없음(덱에 2,238번 쓰임) |
+| **나눔스퀘어 네오** | SIL OFL 1.1(NAVER) | 8(편집 가능 포함) | —·①·· 등 덱 기호 모두 있음, 한자 없음 |
+| Wanted Sans | SIL OFL 1.1 | 0 | ⑩⑪ 없음 |
+
+교관 선택으로 **나눔스퀘어 네오**를 쓴다. 각진 고딕이라 군 교육 자료의 단정한 인상과 맞고, 굵기 5단계(Light 350 · Regular 400 · Bold 700 · ExtraBold 800 · Heavy 900)로 본문과 제목을 한 가족에서 나눌 수 있다.
+- 적용: 사이트 본문 400·굵게 700·표어 800, 슬라이드 본문 Regular·굵게 Bold·제목 ExtraBold, 그림·지도 생성 도구도 같은 글꼴.
+- Windows에서는 굵기마다 다른 글꼴 이름으로 설치되므로 PPTX에는 굵기별 이름을 적고, 굵은 글은 bold도 켠다(설치된 PC는 글꼴 자체가 굵어 덧칠하지 않고, 없는 PC는 맑은 고딕 굵게로 보인다).
+- 기본 줄 높이가 1.105em으로 Pretendard(1.19em)보다 낮아 PPTX 줄 간격 배수를 1.1 → 1.15로 올렸다.
+- 영문·숫자 폭이 Pretendard보다 넓다(대문자 약 0.72em, 숫자 약 0.67em). 넘침 추정값(deck-render.js `charEm`, build-maps·build-graphics `em`)을 실측에 맞췄다.
+- 한자는 없다(Pretendard·Black Han Sans도 없었다). 한자 문구는 시스템 글꼴로 보이며, 한자 인용 카드는 그릴 때 한자 글꼴(Pretendard JP)을 따로 넣는다.
+- 웹폰트는 TTF를 woff2로만 바꾼 파일(글자 빼기 없음)을 그대로 제공한다. OFL에서 글자를 빼는(subset) 것은 수정본이 되어 이름을 바꿔야 할 수 있으므로 하지 않았다. 굵기당 약 400KB이며 한 번 받으면 캐시된다.
 
 ## 6. 디자인 결정
 
@@ -265,7 +285,10 @@
 
 ### 글꼴
 
-- **본문·UI·목록 제목**: Pretendard GOV(`pretendard-gov@1.3.9`, OFL), 대체 순서는 Pretendard → Apple SD Gothic Neo → 맑은 고딕 → Noto Sans KR. 본문 17px, 행간 1.65, 한 줄 최대 68자.
-- **표어·핵심 문구**: Black Han Sans(`@fontsource/black-han-sans@5.3.0`, OFL), 28px 이상, 화면당 1~2곳. 없으면 Pretendard GOV 800으로 대체한다.
+(2026-12-04 변경: Pretendard GOV·Black Han Sans → 나눔스퀘어 네오. 근거는 5절 끝 '글꼴 변경' 참고.)
+- **본문·UI·목록 제목**: 나눔스퀘어 네오(NAVER, SIL OFL 1.1) 400·700·800. 대체 순서는 Apple SD Gothic Neo → 맑은 고딕 → Noto Sans KR. 본문 17px, 행간 1.65, 한 줄 최대 68자.
+- **표어·핵심 문구**: 같은 글꼴 800(ExtraBold), 자간 −0.01em, 28px 이상, 화면당 1~2곳.
+- **웹폰트**: 사이트가 직접 제공(`site/fonts/*.woff2`, `site/css/fonts.css`) — 외부 CDN 없음.
+- **슬라이드(PPTX)**: 굵기별 글꼴 이름 `NanumSquare Neo Regular`(본문)·`NanumSquare Neo Bold`(굵게)·`NanumSquare Neo ExtraBold`(제목·핵심 문구). 없는 PC는 맑은 고딕으로 대체(PANOSE·한글 문자 집합 지정).
 - 글자 크기 단계: 13 · 14 · 17 · 19 · 22 · 28 · 36 · 48 · 64px(`--text-xs` ~ `--text-5xl`).
 - 간격 단계: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80px. 모서리: 4 · 6 · 10 · 16px · 알약.
