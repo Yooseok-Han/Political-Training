@@ -156,7 +156,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 23 'Chip'yong-ni, 13–14 February 1951' · 한국민족문화대백과사전 '지평리전투'(양영조 집필)",
       "elements": 15,
-      "bytes": 198393
+      "bytes": 197977
     },
     {
       "n": 4,
@@ -262,6 +262,6 @@
     }
   ],
   "checked": "2026-12-04",
-  "sourceHash": "6eea154de23af848",
-  "generatedAt": "2026-12-04T23:00:24.733Z"
+  "sourceHash": "94337ea70b363784",
+  "generatedAt": "2026-12-04T23:01:06.822Z"
 }

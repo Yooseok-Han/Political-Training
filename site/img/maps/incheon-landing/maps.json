@@ -146,7 +146,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: Montross·Canzona, U.S. Marine Operations in Korea 1950–1953, Vol. II: The Inchon-Seoul Operation (미 해병대 역사과, 1955), 지도 'Movement to the Objective Area'(82쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 11,
-      "bytes": 167034
+      "bytes": 167056
     },
     {
       "n": 2,
@@ -172,8 +172,8 @@
         "s2"
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
-      "elements": 8,
-      "bytes": 171605
+      "elements": 7,
+      "bytes": 171102
     },
     {
       "n": 3,
@@ -199,7 +199,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 9,
-      "bytes": 151575
+      "bytes": 150907
     },
     {
       "n": 4,
@@ -227,7 +227,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 같은 책, 지도 'Seizure of Red Beach, 5th Marines'(109쪽) · 같은 책, 지도 'Seizure of Blue Beach, 1st Marines'(119쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 11,
-      "bytes": 176589
+      "bytes": 175944
     },
     {
       "n": 5,
@@ -252,7 +252,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Marine Attacks D-plus 1'(137쪽)과 지도 목록의 'NK Counterattack Ascom City, 17 September'(149쪽) · 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽)",
       "elements": 12,
-      "bytes": 215236
+      "bytes": 214070
     },
     {
       "n": 6,
@@ -333,6 +333,6 @@
     }
   ],
   "checked": "2026-12-04",
-  "sourceHash": "e1b2c4a7a8934bab",
-  "generatedAt": "2026-12-04T23:00:11.428Z"
+  "sourceHash": "c57934314f866d50",
+  "generatedAt": "2026-12-04T23:00:51.934Z"
 }

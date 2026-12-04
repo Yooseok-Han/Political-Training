@@ -20,8 +20,6 @@
     { "name": "비어수로", "coord": [37.315, 126.415], "kind": "strait", "source": "s3" },
     { "name": "월미도", "coord": [37.4725, 126.6024], "kind": "island", "source": "s2" },
     { "name": "소월미도", "coord": [37.4633, 126.6003], "kind": "island", "source": "s2" },
-    { "name": "응봉산(관측고지)", "coord": [37.4762, 126.6219], "kind": "hill", "ele": 69, "source": "s4" },
-    { "name": "문학산(233고지)", "coord": [37.4314, 126.6771], "kind": "peak", "ele": 233, "source": "s5" },
     { "name": "부평(애스컴 시티)", "coord": [37.495, 126.721], "kind": "town", "source": "s6" },
     { "name": "소사", "coord": [37.4855, 126.787], "kind": "town", "source": "s7" },
     { "name": "행주산성(125고지)", "coord": [37.5969, 126.8319], "kind": "hill", "ele": 125, "source": "s8" },
@@ -81,8 +79,7 @@
       "areas": [],
       "marks": [
         { "label": "9.14 새벽 피습 — 임병래 중위·홍시욱 이등병조 자결", "kind": "event", "coord": [37.255, 126.47], "source": "s11" },
-        { "label": "팔미도 등대 점등 — 함대 길잡이", "kind": "event", "coord": [37.3577, 126.5121], "source": "s11" },
-        { "label": "함포 사격", "kind": "fire", "coord": [37.469, 126.606], "source": "s3" }
+        { "label": "팔미도 등대 점등 — 함대 길잡이", "kind": "event", "coord": [37.3577, 126.5121], "source": "s11" }
       ]
     },
     {
@@ -120,7 +117,7 @@
       "bbox": [37.425, 126.575, 37.50, 126.685],
       "units": [
         { "id": "m35", "side": "friendly", "label": "미 해병 제5연대 3대대", "echelon": "battalion", "type": "marine", "coord": [37.4725, 126.6024], "source": "s2" },
-        { "id": "m5", "side": "friendly", "label": "미 해병 제5연대", "echelon": "regiment", "type": "marine", "coord": [37.4762, 126.6235], "source": "s4" },
+        { "id": "m5", "side": "friendly", "label": "미 해병 제5연대(응봉산 점령)", "echelon": "regiment", "type": "marine", "coord": [37.4762, 126.6235], "source": "s4" },
         { "id": "kmc3", "side": "friendly", "label": "한국 해병 제3대대", "echelon": "battalion", "type": "marine", "coord": [37.4815, 126.6168], "source": "s11" },
         { "id": "m1", "side": "friendly", "label": "미 해병 제1연대", "echelon": "regiment", "type": "marine", "coord": [37.4505, 126.6535], "source": "s5" },
         { "id": "nk87", "side": "enemy", "label": "북한군 제87연대", "echelon": "regiment", "type": "infantry", "coord": [37.4655, 126.6455], "source": "s11" }
