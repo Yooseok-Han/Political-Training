@@ -106,11 +106,15 @@
   }
 
   var LAYOUTS = ['title', 'agenda', 'text', 'bullets', 'timeline', 'two-column', 'quote', 'person', 'lesson', 'discussion', 'quiz', 'sources',
-    'objectives', 'image-full', 'image-side', 'map', 'chart', 'table', 'case', 'credits'];
+    'objectives', 'image-full', 'image-side', 'map', 'chart', 'table', 'case', 'credits', 'map-full'];
   /* 그림이 들어가는 레이아웃. slide.image = {src, width, height, caption, credit, alt}
    *   src: site/ 기준 상대 경로(예: img/research/<id>/01.jpg, img/generated/<id>-map.png).
    *   width·height: 원본 픽셀 크기(비율 유지 배치에 쓴다). 없으면 4:3으로 본다. */
-  var IMAGE_LAYOUTS = ['image-full', 'image-side', 'map', 'chart'];
+  var IMAGE_LAYOUTS = ['image-full', 'image-side', 'map', 'chart', 'map-full'];
+  /* 장 구분 아이콘: 이 역할의 장은 제목 왼쪽에 강조색 사각형 + 흰 아이콘(img/icons/<이름>.png, npm run graphics가 만든다).
+   * deck.noIcons가 true면 그리지 않는다. */
+  var ICON_ROLES = { quiz: 'quiz', discussion: 'discussion', lesson: 'lesson', 'case': 'case' };
+  var ICON_DIR = 'img/icons/';
   /* 글 위주 장에 그림이 붙으면(그래픽 slot: 사례 토의 상황 그림·교훈·퀴즈·토의 등) 오른쪽 칸에 그림을 두고 글은 남은 폭에 맞춘다 */
   var ASIDE_LAYOUTS = ['case', 'lesson', 'quiz', 'discussion'];
   var ASIDE_W = 4.5;
@@ -259,9 +263,15 @@
   function master(deck, slide, idx, total, th, out) {
     out.push(rect(0, 0, W, H, th.bg));
     out.push(rect(0, 0, W, 0.09, th.accent));
-    out.push(rect(0.6, 0.42, 0.09, 0.62, th.accent));
-    var tf = displayFit(slide.title || '', W - 1.6, 0.86, 30, 18);
-    out.push(textBox(0.8, 0.3, W - 1.6, 0.86, [para([run(slide.title || '', dispRun(tf))])],
+    var icon = deck && !deck.noIcons && ICON_ROLES[slide.role];
+    var tx = 0.8;
+    if (icon) {
+      out.push(rect(0.6, 0.39, 0.68, 0.68, th.accent, { radius: 0.1 }));
+      out.push({ kind: 'image', x: 0.7, y: 0.49, w: 0.48, h: 0.48, src: ICON_DIR + icon + '.png', alt: '', role: 'icon' });
+      tx = 1.46;
+    } else out.push(rect(0.6, 0.42, 0.09, 0.62, th.accent));
+    var tf = displayFit(slide.title || '', W - 0.8 - tx, 0.86, 30, 18);
+    out.push(textBox(tx, 0.3, W - 0.8 - tx, 0.86, [para([run(slide.title || '', dispRun(tf))])],
       { size: tf.size, valign: 'middle', ref: 'title', overflow: tf.overflow, role: 'title' }));
     out.push(line(0.6, 1.2, W - 1.2, th.line, 0.75));
     out.push(line(0.6, 6.98, W - 1.2, th.line, 0.5));
@@ -595,6 +605,21 @@
       sideLayout(slide, th, out, { imageLeft: false, imageW: wideSide(slide.image) ? 7.3 : 5.9 });
     },
 
+    // 전술지도 전체 화면: 지도 그림(16:9 — 제목·설명·범례·출처 띠가 그림 안에 있다)이 장을 꽉 채운다. 장 번호만 오른쪽 아래에 작게.
+    'map-full': function (deck, slide, idx, total, th, out) {
+      var img = slide.image || {};
+      if (!img.src) {
+        master(deck, slide, idx, total, th, out);
+        out.push(rect(CONTENT.x, CONTENT.y, CONTENT.w, CONTENT.h, 'EEF0F3', { radius: 0.06 }));
+        out.push(textBox(CONTENT.x, CONTENT.y, CONTENT.w, CONTENT.h, [para([run('지도 그림이 없습니다 — 그림을 고르십시오')])], { size: 16, color: th.muted, align: 'center', valign: 'middle', role: 'placeholder' }));
+        return;
+      }
+      out.push(rect(0, 0, W, H, 'FFFFFF'));
+      var f = fitImage(img, 0, 0, W, H);
+      out.push(picture(f.x, f.y, f.w, f.h, img));
+      out.push(textBox(W - 1.6, H - 0.4, 1.45, 0.38, [para([run((idx + 1) + ' / ' + total)])], { size: 9, color: th.muted, align: 'right', valign: 'middle', role: 'footer' }));
+    },
+
     map: function (deck, slide, idx, total, th, out) {
       master(deck, slide, idx, total, th, out);
       sideLayout(slide, th, out, { imageLeft: true, imageW: 7.25 });
@@ -922,6 +947,16 @@
     });
   }
 
+  /** 덱을 그릴 때 쓰는 그림 경로 전부(장 그림 + 장 구분 아이콘 등). PPTX로 내보내기 전에 미리 읽어 둘 목록 */
+  function imageSources(deck) {
+    deck = normalizeDeck(deck);
+    var srcs = [];
+    deck.slides.forEach(function (slide, i) {
+      layoutSlide(deck, slide, i).forEach(function (p) { if (p.kind === 'image' && p.src && srcs.indexOf(p.src) < 0) srcs.push(p.src); });
+    });
+    return srcs;
+  }
+
   /** 넘침 점검: 글 상자마다 추정 넘침 여부 목록 */
   function overflowReport(deck) {
     deck = normalizeDeck(deck);
@@ -943,6 +978,7 @@
     '.dr-ell{position:absolute;border-radius:50%}',
     '.dr-line{position:absolute;height:0}',
     '.dr-img{position:absolute;display:block;object-fit:contain;background:#EEF0F3}',
+    '.dr-icon{background:transparent}',
     '.dr-text{position:absolute;display:flex;flex-direction:column;overflow:hidden;padding:calc(100cqw * ' + (INSET / W) + ')}',
     '.dr-text p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}',
     '.dr-text p.dr-b{position:relative;padding-left:1.1em}',
@@ -976,6 +1012,8 @@
       if (p.kind === 'rect') return '<div class="dr-rect" style="' + pos + 'background:#' + p.fill + ';' + (p.radius ? 'border-radius:' + cq(p.radius * 72) + ';' : '') + '"></div>';
       if (p.kind === 'ellipse') return '<div class="dr-ell" style="' + pos + 'background:#' + p.fill + '"></div>';
       if (p.kind === 'line') return '<div class="dr-line" style="' + pos + 'border-top:' + cq(p.width) + ' solid #' + p.color + '"></div>';
+      // 장 구분 아이콘(투명 바탕)은 그림 자리표시 회색을 깔지 않고, 편집기에서 '장 그림'으로 잡히지 않게 한다
+      if (p.kind === 'image' && p.role === 'icon') return '<img class="dr-img dr-icon" style="' + pos + '" src="' + esc((opts.imageBase || '') + p.src) + '" alt="" draggable="false">';
       if (p.kind === 'image') return '<img class="dr-img" style="' + pos + '" src="' + esc((opts.imageBase || '') + p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" draggable="false"' + ' data-ref="image">';
       var jc = p.valign === 'middle' ? 'center' : p.valign === 'bottom' ? 'flex-end' : 'flex-start';
       var inner = p.paras.map(function (pa, i) {
@@ -997,7 +1035,7 @@
     theme: theme, layoutSlide: layoutSlide, renderPptx: renderPptx, renderSlideHtml: renderSlideHtml,
     ensureStyles: ensureStyles, css: CSS, configureFromVars: configureFromVars, configureFromCss: configureFromCss, parseCssVars: parseCssVars,
     design: function () { return { font: FONT, fontDisplay: FONT_DISPLAY, fontFallback: FONT_FALLBACK, cssFont: CSS_FONT, cssDisplay: CSS_DISPLAY, branch: Object.assign({}, BRANCH_COLORS), base: Object.assign({}, BASE) }; }, notesText: notesText, scriptMarkdown: scriptMarkdown, scriptText: scriptText,
-    seriesOffset: seriesOffset, totalMinutes: totalMinutes, normalizeDeck: normalizeDeck, overflowReport: overflowReport,
+    seriesOffset: seriesOffset, totalMinutes: totalMinutes, normalizeDeck: normalizeDeck, overflowReport: overflowReport, imageSources: imageSources, ICON_ROLES: ICON_ROLES,
     countLines: countLines, fitSize: fitSize
   };
 });

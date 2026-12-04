@@ -20,6 +20,7 @@
  *    그림 설명·출처는 site/img/generated/<id>.json 에 적고, tools/build-decks.mjs가 읽어 덱에 넣는다.
  * 3) research/graphics/<id>/ (그래픽 디자이너가 SVG로 그린 개념도·사례 일러스트·인용 카드·아이콘, manifest.json의 slot으로 넣을 장을 지정)
  *    → site/img/graphics/<id>/ 로 PNG와 manifest.json만 복사(SVG 원본은 research에만 둔다). 내용이 같은 파일은 다시 쓰지 않는다.
+ *    아이콘(_icons)은 흰색 256px로 다시 그려 site/img/icons/<slot>.png 에도 둔다(덱의 퀴즈·토의·교훈·사례 토의 장 제목 왼쪽).
  * 색·글꼴: site/css/tokens.css(군별 강조색·글자색), 글꼴은 저장소 fonts/ 의 Pretendard.
  * research/ 는 읽기만 한다. AI가 상상해 그린 전투 장면·인물 그림은 만들지 않는다.
  */
@@ -422,6 +423,35 @@ function copyGraphics() {
   return out;
 }
 
+/**
+ * 장 구분 아이콘: research/graphics/_icons 의 아이콘(kind icon, slot quiz·discussion·lesson·case) SVG를
+ * 흰색·투명 바탕 256px PNG로 그려 site/img/icons/<slot>.png 에 둔다. deck-render가 강조색 사각형 위에 얹는다(군별 색과 무관).
+ */
+const ICON_OUT = path.join(ROOT, 'site/img/icons');
+function buildIcons() {
+  const out = { files: 0, written: 0 };
+  const dir = path.join(GFX_SRC, '_icons');
+  let man = [];
+  try { man = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')); } catch { return out; }
+  fs.mkdirSync(ICON_OUT, { recursive: true });
+  const keep = new Set();
+  for (const m of Array.isArray(man) ? man : []) {
+    if (!m || m.kind !== 'icon' || !m.slot || !m.source_svg) continue;
+    const from = path.join(dir, path.basename(m.source_svg));
+    if (!fs.existsSync(from)) { warnings.push(`graphics/_icons: SVG 없음 — ${m.source_svg}`); continue; }
+    // 선·면 색을 모두 흰색으로(none은 그대로)
+    const svg = fs.readFileSync(from, 'utf8').replace(/(stroke|fill)="#[0-9A-Fa-f]{3,8}"/g, '$1="#FFFFFF"');
+    const png = new Resvg(svg, { fitTo: { mode: 'width', value: 256 } }).render().asPng();
+    const name = String(m.slot).replace(/[^a-z0-9-]/gi, '') + '.png';
+    const to = path.join(ICON_OUT, name);
+    keep.add(name); out.files++;
+    if (fs.existsSync(to) && fs.readFileSync(to).equals(png)) continue;
+    fs.writeFileSync(to, png); out.written++;
+  }
+  for (const f of fs.readdirSync(ICON_OUT)) if (!keep.has(f)) fs.rmSync(path.join(ICON_OUT, f), { recursive: true, force: true });
+  return out;
+}
+
 // ------------------------------------------------------------------ 실행
 const warnings = [];
 fs.mkdirSync(GEN_OUT, { recursive: true });
@@ -522,6 +552,8 @@ for (const file of files) {
 // 그래픽(개념도·사례 일러스트·인용 카드·아이콘)은 자료 필터와 관계없이 전부 맞춘다(작고 빠름)
 const gfx = copyGraphics();
 if (gfx.dirs) report.push(`그래픽 research/graphics → site/img/graphics: 폴더 ${gfx.dirs}개, 파일 ${gfx.files}개(새로 씀 ${gfx.written}) ${(gfx.bytes / 1048576).toFixed(1)}MB`);
+const icons = buildIcons();
+if (icons.files) report.push(`장 구분 아이콘 → site/img/icons: ${icons.files}개(새로 씀 ${icons.written})`);
 console.log(`그림 만들기: 자료 ${files.length}개 중 ${report.length}개${report.length ? '\n  ' + report.join('\n  ') : ''}`);
 if (kept.length) console.log(`예전 생성 그림 그대로 둠 ${kept.length}개(검증된 덱이 쓰는 그림 — 다시 그리려면 --update): ${kept.join(', ')}`);
 if (!fontFiles.length) console.log('경고: fonts/ 에 Pretendard가 없어 시스템 글꼴로 그렸습니다.');

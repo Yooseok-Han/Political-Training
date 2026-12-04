@@ -185,6 +185,11 @@ def check_maps(stem, deck, prs, problems):
             except Exception:
                 pass
         ptext = " ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame)
+        # 전술지도 전체 화면 장(map-full)은 출처 띠가 지도 그림 안에 있다(build-maps가 그림 아래 띠에 원본·바탕 고도를 적음)
+        if sd.get("layout") == "map-full":
+            if not pics or pics and max(pics, key=lambda p: p.width).width / 914400 < 13.0:
+                problems.append(f"{stem} #{i}: 지도 전체 화면 장인데 그림이 장을 채우지 않음")
+            continue
         if "Mapzen" not in ptext:
             problems.append(f"{stem} #{i}: PPTX 지도 장에 출처(바탕 고도) 글 없음")
     if map_slides:

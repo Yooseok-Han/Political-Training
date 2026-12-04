@@ -21,7 +21,7 @@
   var LAYOUT_NAMES = {
     title: '표지', agenda: '순서', text: '강조 글', bullets: '글머리 목록', timeline: '전개(타임라인)',
     'two-column': '두 칸 비교', quote: '인용', person: '인물', lesson: '교훈', discussion: '토의 질문', quiz: '퀴즈', sources: '출처',
-    objectives: '학습 목표', 'image-full': '사진+캡션', 'image-side': '사진+본문', map: '위치도+설명', chart: '도표+설명', table: '표', 'case': '사례 토의', credits: '이미지 출처'
+    objectives: '학습 목표', 'image-full': '사진+캡션', 'image-side': '사진+본문', map: '위치도+설명', chart: '도표+설명', table: '표', 'case': '사례 토의', credits: '이미지 출처', 'map-full': '전술지도 전체 화면'
   };
   var IMAGE_LAYOUTS = R.IMAGE_LAYOUTS || ['image-full', 'image-side', 'map', 'chart'];
   // 표 ↔ 글: "a | b | c" 줄
@@ -682,7 +682,8 @@
   }
   /** 덱에 쓰인 그림 → {src: dataURL} (못 읽은 그림은 빠짐) */
   function imagesAsData(deck) {
-    var srcs = [];
+    // 장 그림뿐 아니라 렌더러가 그리는 그림(장 구분 아이콘 등)도 모두 읽는다
+    var srcs = R.imageSources ? R.imageSources(deck) : [];
     (deck.slides || []).forEach(function (sl) { if (sl.image && sl.image.src && srcs.indexOf(sl.image.src) < 0) srcs.push(sl.image.src); });
     var out = {};
     return Promise.all(srcs.map(function (src) {
