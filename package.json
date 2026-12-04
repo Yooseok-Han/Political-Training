@@ -6,12 +6,13 @@
   "scripts": {
     "data": "node tools/build-site-data.mjs",
     "graphics": "node tools/build-graphics.mjs",
+    "maps": "node tools/build-maps.mjs",
     "decks": "node tools/build-decks.mjs",
     "slides": "node tools/build-slides.mjs",
     "index": "node tools/build-index.mjs",
     "check:slides": "python3 tools/check-slides.py",
     "test:editor": "NODE_PATH=\"$(npm root -g)\" node tools/test-editor.mjs",
-    "build": "npm run data && npm run graphics && npm run decks && npm run slides && npm run index"
+    "build": "npm run data && npm run graphics && npm run maps && npm run decks && npm run slides && npm run index"
   },
   "dependencies": {
     "jszip": "3.10.2",
