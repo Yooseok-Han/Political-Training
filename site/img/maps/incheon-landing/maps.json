@@ -1,0 +1,338 @@
+{
+  "id": "incheon-landing",
+  "battle": "research/battles/32-incheon-landing.md",
+  "title": "인천상륙작전과 9·28 서울 수복 작전 경과도",
+  "tier": "A",
+  "tierLabel": "작전 경과도(근사)",
+  "tierNote": "미 해병대 공간사 Montross·Canzona, 『U.S. Marine Operations in Korea 1950–1953, Vol. II: The Inchon-Seoul Operation』(1955)의 작전도(월미도·적색 해안·청색 해안·D+1·9월 18일 상황·한강 도하·영등포·서울 전투)를 한국어로 다시 그림. 부대 위치·화살표는 원본 지도를 고지·건물(월미산·응봉산·문학산·안산·인왕산·중앙청) 좌표에 맞춰 판독한 근사값. 1단계 전국 규모 그림(기만·이동)은 같은 책의 '상륙 지역으로의 이동' 지도와 전투 자료 본문의 서술로 그린 개략도",
+  "approximation": "부대 위치·화살표는 미 해병대 공간사 작전도를 고지·건물 좌표에 맞춰 판독한 근사값(대축척 지도 200~300m, 소축척 지도 0.5~1km 오차)이다. 바탕 지형은 지금의 고도 자료라 1950년 이후 매립된 인천항 일대가 육지로 보이므로, 당시 바다였던 곳을 점선 범위로 표시했다. 한강은 지금의 물줄기를 근사로 그렸다. 1단계 전국 그림은 개략도다.",
+  "notes": [
+    "상세 전개 1~2(블루하츠 계획 무산, 크로마이트 채택)는 도쿄의 계획 과정이라 지도 단계를 두지 않았다. 지도 단계는 덱 묶음 '3~4 · 5~6(2장) · 7~8(2장) · 9~10(2장) · 11'에 맞췄다. 같은 묶음 안에서도 축척이 크게 다른 장면(월미도·적색/청색 해안과 김포, 행주 도하와 서울 시가전)은 지도를 나눴다.",
+    "바탕 고도 자료(2000년 무렵)에는 1950년 이후의 매립지가 육지로 나온다. 월미도는 지금 육지와 붙어 있고, 적색 해안은 지금 해안선에서 약 1km, 청색 해안은 약 2km 안쪽이다. 그래서 3·4단계에 원본 작전도(s2·s3·s5)의 1950년 해안선으로 '1950년 당시 바다(지금은 매립지)' 범위를 근사로 표시했다. 남쪽 항만 범위는 개략 지도(s3)를 따라 오차가 수백 m다.",
+    "한강 도하(9.20)를 함께한 한국 해병대 대대를 전투 자료 본문은 '한국 해병 제1대대'로, 미 해병대 공간사 지도(s8)는 '2/1 KMC(제1연대 제2대대)'로 적는다. 지도에는 대대 번호 없이 '한국 해병대(1개 대대)'로 적었다.",
+    "본문 상세 전개 8은 국군 제17연대가 미 제7사단과 함께 16~18일에 후속 상륙했다고 쓰지만, 9월 18일 상황도(s7)에는 국군 제17연대가 없고 서울 공격 계획도(s10, 9.26)에야 남산 남쪽에 나온다. 상륙 날짜를 확인하지 못해 5단계에는 그리지 않고 7~8단계에만 그렸다.",
+    "1단계의 북한군 주력·국군 낙동강 방어선 부호는 본문 서술(김광수 2010)에 따른 위치 개념 표시다. 낙동강 방어선 자체는 근거 지도를 받지 않아 선으로 그리지 않았다. 서해안 폭격 구역도 본문의 '평양~군산 서해안 상륙 가능 지역'을 해안 띠로 근사한 것이다.",
+    "1단계 함대 항로는 s1의 소축척 개략도를 옮긴 것이다(지점 이름 Point California·Arkansas·Iowa는 생략). 2단계 비어수로 진입로는 s3의 접근 항로 방향과 고도 자료의 물길을 따른 근사다.",
+    "영흥도를 공격한 북한군 1개 대대의 출발 방향은 근거가 없어 화살표를 그리지 않고 섬 위에 부호만 두었다. 팔미도 등대 점등 시각(00:50)은 본문이 '단서'로만 적어 지도에는 시각을 쓰지 않았다.",
+    "인천 시내의 북한군 제87연대는 본문(백과사전) 표기이며, 원본 작전도에는 부대 번호가 없어 시가지 동쪽에 위치 개념으로 두었다. 서울 전투의 북한군도 원본 지도에 부대 번호가 없어 '북한군'으로만 적었다.",
+    "9월 28일 국군 제17연대의 소탕 경로는 원본 지도가 없어 남산 남동쪽 위치(s10)에서 시내 쪽으로 향하는 방향만 나타냈다.",
+    "적색·청색 해안 상륙 시각은 본문 연표가 17:24(영문 위키, 단서)로 적고, 해병대 공간사는 17:32~17:33으로 적어 '17:30경'으로 표기했다.",
+    "원본 지도 판독 오차: 대축척 지도(s2·s4·s5·s8, 축척 막대 있음)는 기준 고지에 맞춰 200~300m 안팎, 소축척 지도(s3·s7·s9·s10)는 0.5~1km. s10 서울 공격 계획도는 축척 막대와 실제 거리가 맞지 않아 위치는 '서울 전투도'에서 읽고 부대 식별에만 썼다."
+  ],
+  "sides": {
+    "friendly": "해군·미군·국군",
+    "enemy": "북한군"
+  },
+  "legendSentence": "지도에서 청색은 해군·미군·국군, 적색은 북한군입니다.",
+  "base": {
+    "title": "Mapzen Terrain Tiles (Terrarium)",
+    "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "license": "SRTM 등 퍼블릭 도메인 자료 기반(자료별 출처 표기: tilezen/joerd attribution)",
+    "zoom": 7,
+    "available": true,
+    "contourInterval": 100
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Montross·Canzona, U.S. Marine Operations in Korea 1950–1953, Vol. II: The Inchon-Seoul Operation (미 해병대 역사과, 1955), 지도 'Movement to the Objective Area'(82쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=114",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "상륙 함대의 출항지(부산·일본)와 서해로 돌아 인천 앞바다로 모이는 항로"
+    },
+    {
+      "id": "s2",
+      "title": "같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=121",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "녹색 해안·노스 포인트, 제3대대의 상륙과 월미산(라디오 고지)·소월미도 공격, 월미도 둑길·적색 해안·외항 갑문의 1950년 해안선"
+    },
+    {
+      "id": "s3",
+      "title": "같은 책, 지도 'Plan for Inchon Assault'(99쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=131",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "세 해안의 위치 관계, 청색 해안 접근로, 구축함 화력 지원 위치, 남쪽 항만의 1950년 해안선(개략)"
+    },
+    {
+      "id": "s4",
+      "title": "같은 책, 지도 'Seizure of Red Beach, 5th Marines'(109쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=141",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "적색 해안 상륙 지점, 묘지고지·관측고지(응봉산) 공격, 9월 15일 24시 제5연대 위치"
+    },
+    {
+      "id": "s5",
+      "title": "같은 책, 지도 'Seizure of Blue Beach, 1st Marines'(119쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=151",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "청색 해안 상륙 지점, 117·233·94고지, 9월 15일 24시 제1연대 위치"
+    },
+    {
+      "id": "s6",
+      "title": "같은 책, 지도 'Marine Attacks D-plus 1'(137쪽)과 지도 목록의 'NK Counterattack Ascom City, 17 September'(149쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=169",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "9월 16일 교두보선(Force Beachhead Line), 애스컴 시티(부평)·간석리 위치, 9월 17일 애스컴 시티 전차 반격"
+    },
+    {
+      "id": "s7",
+      "title": "같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=230",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "9월 18일 미 해병 제5·제1연대, 한국 해병대, 미 제7사단 제32연대 위치, 김포·소사·애스컴 시티, 북한군 집결 보고 지역(영등포·행주·서울)"
+    },
+    {
+      "id": "s8",
+      "title": "같은 책, 지도 'Han River Crossing & Seizure of Hill 125, 5th Marines, 20 Sep'(189쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=237",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "행주나루 도하 지점, 125고지(행주산성), 제5연대의 동쪽 진출로, 도하에 함께한 한국 해병 대대"
+    },
+    {
+      "id": "s9",
+      "title": "같은 책, 지도 'Assault of Yongdung-po, 1st Marines, 21 Sep'(224쪽)과 'Smashing the MLR, 5th Marines, 22–24 Sep'(242쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=272",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "제1연대의 영등포 공격 방향, 104·105·56·88·296고지(연희고지 일대) 북한군 주저항선, 한국 해병대의 공격 참가"
+    },
+    {
+      "id": "s10",
+      "title": "같은 책, 지도 'Seoul Assault Plan, 26 Sep 50'(265쪽)과 'The Battle of Seoul'(266쪽)",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:U.S._Marine_Operations_In_Korea_1950-1953,_Volume_II,_The_Inchon-Seoul_Operation.pdf&page=314",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "9월 25~27일 제5·제1·제7해병연대, 미 제32연대·국군 제17연대의 위치와 공격 방향, 북한군 야간 역습, 9월 27일 24시 미 제10군단 전선, 남산·마포·서울 구간 한강 물줄기"
+    },
+    {
+      "id": "s11",
+      "title": "전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
+      "url": "research/battles/32-incheon-landing.md",
+      "license": "저장소 자료",
+      "used_for": "첩보대(X-Ray 작전)·영흥도 피습과 자결, 서해안 폭격·군산·삼척 양동·장사상륙작전, 팔미도 등대, 월미도 북한군 규모, 인천 시내 제87연대, 한국 해병 제3대대, LST 8척 접안, 중앙청 태극기 게양, 9월 28일 탈환·29일 환도식, 북한군 주력의 낙동강 전선 집중"
+    },
+    {
+      "id": "s12",
+      "title": "영어 위키백과 지명 문서 좌표(GeoHack) — Gimpo International Airport, Yeongdeungpo Station, Seoul Station, Government-General of Chōsen Building, Gunsan, Samcheok, Busan, Pyongyang, Yanghwa·Seogang·Dongjak·Dangsan Railway Bridge 등(2026-12-04 API 조회)",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Inchon",
+      "license": "좌표 사실 정보(CC BY-SA 문서에서 좌표만 인용)",
+      "used_for": "지명 좌표, 한강 물줄기 보정"
+    },
+    {
+      "id": "s13",
+      "title": "Mapzen Terrain Tiles(AWS Open Data) 고도 자료에서 찾은 봉우리·섬 위치 — 월미산 37.4725,126.6024, 응봉산 37.4762,126.6219, 문학산 37.4314,126.6771, 안산 37.577,126.9463, 인왕산 37.5849,126.9577, 남산 37.5517,126.9875, 팔미도·영흥도",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "SRTM 등 퍼블릭 도메인 자료 기반",
+      "used_for": "원본 작전도를 맞추는 기준점(고지)과 섬 위치"
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "steps": [
+        3,
+        4
+      ],
+      "title": "8월 22일~9월 14일 — 첩보전과 기만",
+      "when": "1950-08-22 ~ 09-14",
+      "caption": "해군 첩보대가 영흥도에서 인천의 조수·갯벌 정보를 모으는 동안, 유엔군은 서해안을 넓게 폭격하고 군산·삼척·장사리에서 양동작전을 벌여 상륙 지점을 감췄다. 상륙 함대는 부산과 일본에서 출항해 인천 앞바다로 모였다.",
+      "file": "img/maps/incheon-landing/stage-1.png",
+      "width": 1600,
+      "height": 900,
+      "sources": [
+        "s11",
+        "s1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Montross·Canzona, U.S. Marine Operations in Korea 1950–1953, Vol. II: The Inchon-Seoul Operation (미 해병대 역사과, 1955), 지도 'Movement to the Objective Area'(82쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
+      "elements": 11,
+      "bytes": 167034
+    },
+    {
+      "n": 2,
+      "steps": [
+        5,
+        6
+      ],
+      "title": "9월 14~15일 새벽 — 영흥도의 희생과 함대 진입",
+      "when": "1950-09-14 ~ 09-15 06:30",
+      "caption": "9월 14일 새벽 북한군이 영흥도를 덮치자 임병래 중위와 홍시욱 이등병조는 기밀을 지키려 스스로 목숨을 끊었다. 이튿날 새벽 함대는 팔미도 등대 불빛을 길잡이 삼아 비어수로를 올라가 06시 30분 월미도에 상륙했다.",
+      "file": "img/maps/incheon-landing/stage-2.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.22,
+        126.2617,
+        37.52,
+        126.7583
+      ],
+      "sources": [
+        "s3",
+        "s11",
+        "s2"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
+      "elements": 8,
+      "bytes": 171605
+    },
+    {
+      "n": 3,
+      "steps": [
+        6
+      ],
+      "title": "9월 15일 06:30 — 월미도 점령",
+      "when": "1950-09-15 06:30",
+      "caption": "아침 만조에 맞춰 미 해병 제5연대 3대대가 함포 사격 아래 월미도 녹색 해안에 올랐다. 대대는 월미산과 소월미도를 차례로 점령해 인천항을 내려다보는 요충을 확보했다.",
+      "file": "img/maps/incheon-landing/stage-3.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.455,
+        126.5728,
+        37.492,
+        126.6342
+      ],
+      "sources": [
+        "s2",
+        "s3",
+        "s11"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
+      "elements": 9,
+      "bytes": 151575
+    },
+    {
+      "n": 4,
+      "steps": [
+        7
+      ],
+      "title": "9월 15일 저녁 — 적색·청색 해안 상륙",
+      "when": "1950-09-15 17:30~24:00",
+      "caption": "저녁 만조에 미 해병 제5연대와 한국 해병 제3대대는 적색 해안의 방파제를 사다리로 넘었고, 미 해병 제1연대는 청색 해안의 갯벌을 수륙양용차로 건넜다. 밤사이 해병대는 응봉산과 청색 해안 뒤 고지를 차지했다.",
+      "file": "img/maps/incheon-landing/stage-4.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.425,
+        126.5678,
+        37.5,
+        126.6922
+      ],
+      "sources": [
+        "s3",
+        "s2",
+        "s4",
+        "s5",
+        "s11"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 같은 책, 지도 'Seizure of Red Beach, 5th Marines'(109쪽) · 같은 책, 지도 'Seizure of Blue Beach, 1st Marines'(119쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
+      "elements": 11,
+      "bytes": 176589
+    },
+    {
+      "n": 5,
+      "steps": [
+        8
+      ],
+      "title": "9월 16~18일 — 교두보 확장과 김포비행장 확보",
+      "when": "1950-09-16 ~ 09-18",
+      "caption": "16일 해병대는 교두보선까지 나아갔고 17일 새벽 북한군 전차 반격을 물리쳤다. 18일 미 해병 제5연대는 김포비행장을, 제1연대는 소사를 차지했고, 미 제7사단이 인천에 후속 상륙했다.",
+      "file": "img/maps/incheon-landing/stage-5.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.42,
+        126.6025,
+        37.625,
+        126.9425
+      ],
+      "sources": [
+        "s6",
+        "s7"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Marine Attacks D-plus 1'(137쪽)과 지도 목록의 'NK Counterattack Ascom City, 17 September'(149쪽) · 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽)",
+      "elements": 12,
+      "bytes": 215236
+    },
+    {
+      "n": 6,
+      "steps": [
+        9
+      ],
+      "title": "9월 20~22일 — 한강 도하와 영등포 탈환",
+      "when": "1950-09-20 ~ 09-22",
+      "caption": "20일 아침 미 해병 제5연대와 한국 해병대가 행주나루에서 한강을 건너 서울 서쪽 연희고지의 북한군 주저항선과 격전을 벌였다. 강 남쪽에서는 미 해병 제1연대가 22일 영등포를 되찾았다.",
+      "file": "img/maps/incheon-landing/stage-6.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.49,
+        126.7605,
+        37.625,
+        126.9845
+      ],
+      "sources": [
+        "s9",
+        "s8",
+        "s7"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽) · 같은 책, 지도 'Han River Crossing & Seizure of Hill 125, 5th Marines, 20 Sep'(189쪽) · 같은 책, 지도 'Assault of Yongdung-po, 1st Marines, 21 Sep'(224쪽)과 'Smashing the MLR, 5th Marines, 22–24 Sep'(242쪽)",
+      "elements": 11,
+      "bytes": 186687
+    },
+    {
+      "n": 7,
+      "steps": [
+        10
+      ],
+      "title": "9월 25~27일 — 세 방면 서울 시가전",
+      "when": "1950-09-25 ~ 09-27",
+      "caption": "해병대는 연희동과 마포 방면에서, 미 제32연대와 국군 제17연대는 한강을 건너 남산 방면에서 서울로 들어갔다. 북한군의 야간 역습을 물리치며 시가전을 벌였고, 27일 새벽 한국 해병대 박정모 소위가 중앙청에 태극기를 올렸다.",
+      "file": "img/maps/incheon-landing/stage-7.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.505,
+        126.902,
+        37.605,
+        127.068
+      ],
+      "sources": [
+        "s10",
+        "s11",
+        "s7"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽) · 같은 책, 지도 'Seoul Assault Plan, 26 Sep 50'(265쪽)과 'The Battle of Seoul'(266쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
+      "elements": 13,
+      "bytes": 222753
+    },
+    {
+      "n": 8,
+      "steps": [
+        11
+      ],
+      "title": "9월 28~29일 — 서울 수복과 환도",
+      "when": "1950-09-28 ~ 09-29",
+      "caption": "27일 밤 미 제10군단은 서울 시가지 대부분을 장악했고, 28일 국군 제17연대가 시내 잔적을 소탕해 서울을 완전히 되찾았다. 29일 정오 중앙청에서 환도식이 열렸다.",
+      "file": "img/maps/incheon-landing/stage-8.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.505,
+        126.902,
+        37.605,
+        127.068
+      ],
+      "sources": [
+        "s10",
+        "s11"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seoul Assault Plan, 26 Sep 50'(265쪽)과 'The Battle of Seoul'(266쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
+      "elements": 8,
+      "bytes": 220155
+    }
+  ],
+  "checked": "2026-12-04",
+  "sourceHash": "e1b2c4a7a8934bab",
+  "generatedAt": "2026-12-04T23:00:11.428Z"
+}

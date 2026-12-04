@@ -1,0 +1,203 @@
+{
+  "id": "midway",
+  "battle": "research/battles/48-midway.md",
+  "title": "미드웨이 해전 작전 경과도",
+  "tier": "A",
+  "tierLabel": "작전 경과도(근사)",
+  "tierNote": "미 해군 공식 항적도 'Track of the Battle of Midway, 3-6 June 1942'(미 국립문서기록관리청 소장, 위경도 격자)와 웨스트포인트 전쟁사학과 지도(태평양 전쟁 지도 15)를 한국어로 다시 그림. 함대·공격 위치는 항적도의 위경도 격자에서 판독한 근사값이며, 항적도 자체가 '모든 보고의 종합(주요 사건만)'이라 당시 보고의 오차를 안고 있다. 공격대의 비행 경로는 원본에 없어 출발·목표 지점을 잇는 방향만 그렸다.",
+  "approximation": "함대·피격 위치는 항적도(1942)의 위경도 격자에서 판독한 값으로 판독 오차는 약 0.05도(5km) 안팎이지만, 원본 자체가 당시 보고의 종합이라 실제 위치와 수십 km 차이가 날 수 있다. 1단계 대양 규모 항로는 소축척 개념 화살표라 오차가 수백 km다. 공격대 화살표는 방향만 나타내며 실제 비행 경로가 아니다.",
+  "notes": [
+    "경도는 날짜변경선(180도)을 넘어도 선이 끊기지 않도록 동경 기준 0~360도로 적었다. 예: 미드웨이 182.65 = 서경 177.35도, 미쿠마 격침 173.17 = 동경 173.17도.",
+    "6월 3일 PBY 발견 위치는 항적도의 '0902/3 초계기, 수송선 2척 보고'(약 25.2°N 174.3°E, 미드웨이에서 약 480해리) 지점에 찍었다. 전투 자료 본문 timeline의 '서남서 약 500해리'와 맞는다. 항적도에는 같은 무렵 '주력 11척'을 더 서쪽(약 26.4°N 169.7°E, 약 700해리)에서 보고한 기록도 있어, 상륙부대 화살표는 이 두 보고와 B-17 공격 지점을 지나게 그렸다.",
+    "항적도(m1)는 1942년 당시 '모든 보고를 종합해 주요 사건만' 그린 지도라 일본 항모 위치가 사후 연구와 조금 다르다. 영어 위키백과 각 함 문서의 침몰 좌표는 가가 30.38°N 179.28°W, 소류 30.63°N 179.22°W, 아카기 30.5°N 178.67°W(다음 날 아침 자침), 요크타운 30.60°N 176.57°W로, 항적도의 피격 위치와 20~40km 차이가 난다. 지도에는 피격 순간 위치에 가까운 항적도 값을 썼다.",
+    "공격대(뇌격기·급강하폭격기·히류 공격대)의 실제 비행 경로는 원본 지도에 없어, 출발 함대와 목표를 잇는 방향 화살표로만 그렸다. 호닛 공격대가 잘못된 방위로 날아간 일, 맥클러스키 편대가 일본 구축함의 항적을 따라간 경로는 근거 지도를 확보하지 못해 그리지 않았다.",
+    "항적도는 '제16기동부대 항적, 제17기동부대는 요크타운 피격 전까지 같은 부근'이라고 적고 있어, 2~3단계에서 두 기동부대를 한 부호로 묶었다.",
+    "4단계 히류의 정오 무렵 위치는 항적도에 없어 『All Hands』 개념도(m3)의 '히류 무리가 북동쪽에 떨어져 있음'을 따라 오전 공격 지역의 북동쪽에 근사로 찍었다.",
+    "1단계의 일본 함대 항로는 웨스트포인트 지도(m2)의 소축척 개념 화살표를 옮긴 것이라 오차가 수백 km다. 상륙부대의 3일 위치(PBY 발견·B-17 공격)는 항적도(m1) 값이다. 알류샨 공격(AL 작전) 부대와 일본 잠수함 초계선은 상세 전개 1~12에 나오지 않아 그리지 않았다.",
+    "야마모토 주력부대(전함)의 6월 4~5일 위치와 일본 잠수함 I-168의 위치는 근거 지도를 확보하지 못해 부호로 그리지 않고 caption·표시 글로만 다뤘다."
+  ],
+  "sides": {
+    "friendly": "미군",
+    "enemy": "일본군"
+  },
+  "legendSentence": "지도에서 청색은 미군, 적색은 일본군입니다.",
+  "base": {
+    "title": "Mapzen Terrain Tiles (Terrarium)",
+    "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "license": "SRTM 등 퍼블릭 도메인 자료 기반(자료별 출처 표기: tilezen/joerd attribution)",
+    "zoom": 6,
+    "available": true,
+    "contourInterval": 200
+  },
+  "sources": [
+    {
+      "id": "m1",
+      "title": "미 해군, 'Track of the Battle of Midway, 3-6 June 1942'(모든 보고 종합 항적도, 미 국립문서기록관리청 NAID 152914619)",
+      "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Midway_Track_Chart.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "위경도 격자로 판독: 일본 기동부대 접근선·04:30 공습대 발진 위치·오전 공격 지역(아카기·가가·소류)·17:05 히류 피격 위치·5일 북서쪽 철수, 미 제16기동부대 3일 18:00~4일 항적과 07:06~08:04 공격대 발진, 요크타운 12:07·14:33 피격과 6일 잠수함 피격 위치, 3일 PBY 발견·B-17 공격 위치, 6일 미쿠마 공격 위치, 5~6일 추격 항적, 포인트 럭(32°N 173°W)"
+    },
+    {
+      "id": "m2",
+      "title": "미 육군사관학교(웨스트포인트) 전쟁사학과, 태평양 전쟁 지도 15 'The Far East and the Pacific 1941: The Battle of the Coral Sea; The Battle of Midway'",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_War_-_Coral_Sea_and_Midway_-_Map.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "일본 주력부대·기동부대(일본 본토 출항)·상륙부대(마리아나 출항)의 접근 방향, 미 항모부대(진주만 출항)의 기동 방향"
+    },
+    {
+      "id": "m3",
+      "title": "미 해군 『All Hands』 1943년 11월호 지도 'Attacks of Midway-based aircraft on 4 June 1942'·'Attacks on Japanese occupation force 3-4 June 1942'",
+      "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Midway_map_-_attacks_of_Midway_based_aircraft_on_4_June_1942.png",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "미드웨이 기지 항공대의 공격 방향(축척 없는 개념도), 오전 공격 때 히류 무리가 가가·아카기 무리의 북동쪽에 떨어져 있던 배치"
+    },
+    {
+      "id": "m4",
+      "title": "영어 위키백과 지명 문서 좌표(GeoHack) — Midway Atoll, Pearl Harbor, Tokyo, Saipan, Wake Island (2026-12-04 API 조회)",
+      "url": "https://en.wikipedia.org/wiki/Midway_Atoll",
+      "license": "좌표 사실 정보(CC BY-SA 문서에서 좌표만 인용)",
+      "used_for": "지명 좌표"
+    },
+    {
+      "id": "m5",
+      "title": "전투 자료 research/battles/48-midway.md '상세 전개' 1~12(미 해군역사유산사령부·NSA·국립2차대전박물관 등 인용)",
+      "url": "research/battles/48-midway.md",
+      "license": "저장소 자료",
+      "used_for": "시각(04:30, 07:15, 09:20~10:20, 10:22, 17:00), 'AF' 확인·기만 전문, 요크타운 응급 수리, 미드웨이 피해, 무장 변경 번복, VT-8 피해, 결정적 5분의 명중 내용"
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "title": "5월~6월 3일 — 암호 해독과 매복, 첫 발견",
+      "when": "1942-05 ~ 06-03",
+      "caption": "진주만의 무전정보반이 일본군의 목표 'AF'가 미드웨이임을 밝혀내자, 니미츠는 응급 수리한 요크타운까지 모아 미드웨이 북동쪽에 항모 3척을 매복시켰다. 6월 3일 미드웨이의 PBY 초계기가 서쪽에서 다가오는 일본 상륙부대를 먼저 찾아냈다.",
+      "file": "img/maps/midway/stage-1.png",
+      "width": 1600,
+      "height": 900,
+      "sources": [
+        "m2",
+        "m5",
+        "m1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 미 해군, 'Track of the Battle of Midway, 3-6 June 1942'(모든 보고 종합 항적도, 미 국립문서기록관리청 NAID 152914619) · 미 육군사관학교(웨스트포인트) 전쟁사학과, 태평양 전쟁 지도 15 'The Far East and the Pacific 1941: The Battle of the Coral Sea; The Battle of Midway' · 전투 자료 research/battles/48-midway.md '상세 전개' 1~12(미 해군역사유산사령부·NSA·국립2차대전박물관 등 인용)",
+      "elements": 9,
+      "bytes": 81193
+    },
+    {
+      "n": 2,
+      "steps": [
+        4,
+        5,
+        6
+      ],
+      "title": "6월 4일 04:30~08:00 — 미드웨이 공습과 나구모의 딜레마",
+      "when": "1942-06-04 04:30~08:00",
+      "caption": "나구모는 북서쪽에서 108기로 미드웨이를 공습했고, 미드웨이 기지 항공대는 차례로 일본 항모를 공격했으나 명중하지 못했다. 육상 공격용으로 무장을 바꾸던 나구모는 도네 정찰기의 '적 함대 발견' 보고를 받고 다시 대함 무장으로 바꾸게 해 반격이 늦어졌다.",
+      "file": "img/maps/midway/stage-2.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        27.4,
+        174.0463,
+        33.5,
+        189.1537
+      ],
+      "sources": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 미 해군, 'Track of the Battle of Midway, 3-6 June 1942'(모든 보고 종합 항적도, 미 국립문서기록관리청 NAID 152914619) · 미 해군 『All Hands』 1943년 11월호 지도 'Attacks of Midway-based aircraft on 4 June 1942'·'Attacks on Japanese occupation force 3-4 June 1942' · 전투 자료 research/battles/48-midway.md '상세 전개' 1~12(미 해군역사유산사령부·NSA·국립2차대전박물관 등 인용)",
+      "elements": 11,
+      "bytes": 63275
+    },
+    {
+      "n": 3,
+      "steps": [
+        7,
+        8
+      ],
+      "title": "6월 4일 07:00~10:20 — 스프루언스의 결단과 뇌격기의 희생",
+      "when": "1942-06-04 07:00~10:20",
+      "caption": "스프루언스는 사거리 한계에 가까웠지만 일본 항모가 공격대를 회수하는 때를 노려 곧바로 공격대를 띄웠다. 먼저 닿은 뇌격기 부대는 거의 전멸했지만, 일본 전투기를 저고도로 끌어내려 다음 공격의 길을 열었다.",
+      "file": "img/maps/midway/stage-3.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        27.9,
+        176.9509,
+        32,
+        187.0491
+      ],
+      "sources": [
+        "m1",
+        "m5"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 미 해군, 'Track of the Battle of Midway, 3-6 June 1942'(모든 보고 종합 항적도, 미 국립문서기록관리청 NAID 152914619) · 전투 자료 research/battles/48-midway.md '상세 전개' 1~12(미 해군역사유산사령부·NSA·국립2차대전박물관 등 인용)",
+      "elements": 7,
+      "bytes": 47868
+    },
+    {
+      "n": 4,
+      "steps": [
+        9,
+        10
+      ],
+      "title": "6월 4일 10:22~오후 — 결정적 5분과 히류의 반격",
+      "when": "1942-06-04 10:22~15:00",
+      "caption": "엔터프라이즈와 요크타운의 급강하폭격기가 동시에 도착해 몇 분 만에 가가·소류·아카기를 불길에 휩싸이게 했다. 홀로 남은 히류는 두 차례 공격대를 보내 요크타운에 폭탄 3발과 어뢰 2발을 맞혔다.",
+      "file": "img/maps/midway/stage-4.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        29.6,
+        179.1706,
+        31.8,
+        184.6294
+      ],
+      "sources": [
+        "m1",
+        "m3"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 미 해군, 'Track of the Battle of Midway, 3-6 June 1942'(모든 보고 종합 항적도, 미 국립문서기록관리청 NAID 152914619) · 미 해군 『All Hands』 1943년 11월호 지도 'Attacks of Midway-based aircraft on 4 June 1942'·'Attacks on Japanese occupation force 3-4 June 1942'",
+      "elements": 10,
+      "bytes": 56516
+    },
+    {
+      "n": 5,
+      "steps": [
+        11,
+        12
+      ],
+      "title": "6월 4일 17:00~7일 — 히류 격파, 추격과 요크타운의 최후",
+      "when": "1942-06-04 17:00 ~ 06-07",
+      "caption": "17시 무렵 엔터프라이즈 급강하폭격기가 마지막 항모 히류를 격파했고, 야마모토는 5일 새벽 작전을 중지했다. 서쪽으로 추격한 미군은 6일 중순양함 미쿠마를 격침했지만, 같은 날 예인 중이던 요크타운이 일본 잠수함의 어뢰를 맞아 7일 가라앉았다.",
+      "file": "img/maps/midway/stage-5.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        27.9,
+        171.5762,
+        33.4,
+        185.2238
+      ],
+      "sources": [
+        "m1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: 미 해군, 'Track of the Battle of Midway, 3-6 June 1942'(모든 보고 종합 항적도, 미 국립문서기록관리청 NAID 152914619)",
+      "elements": 7,
+      "bytes": 52300
+    }
+  ],
+  "checked": "2026-12-04",
+  "sourceHash": "8c6662057019752a",
+  "generatedAt": "2026-12-04T22:57:23.141Z"
+}
