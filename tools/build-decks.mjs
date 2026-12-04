@@ -971,6 +971,16 @@ function loadGraphics(id) {
 }
 /** 글을 견주기 위해 띄어쓰기·문장부호를 뺀다 */
 const squash = (t) => String(t || '').replace(/[\s.,·:;!?'"“”‘’()（）「」『』—–\-]/g, '');
+/** 글 위주 장(lesson 등)에 오른쪽 그림을 넣어도 본문이 넘치지 않고 글자가 1pt 넘게 작아지지 않으면 true(deck-render 배치로 잼) */
+function asideFits(slide, image) {
+  const sizes = (img) => {
+    const d = RENDER.normalizeDeck({ title: 'x', slides: [{ ...slide, image: img }] });
+    const parts = RENDER.layoutSlide(d, d.slides[0], 0, 1).filter((p) => p.kind === 'text' && /^body/.test(p.ref || ''));
+    return { over: parts.some((p) => p.overflow), min: Math.min(...parts.map((p) => p.size)) };
+  };
+  const a = sizes(image), b = sizes(undefined);
+  return !a.over && a.min >= b.min - 1;
+}
 /** 지도 장 본문이 image-full 아래 설명 줄(최대 18pt → 13pt 이상)에 들어가면 true */
 function fitsUnderImage(body) {
   const ps = body.map((it, i) => ({ runs: [{ text: (it.label ? it.label + '  ' : '') + (it.text || '') }], spaceBefore: i ? 4 : 0 }));
@@ -1215,6 +1225,7 @@ function expandedBattle(ctx, knobs) {
   const gen = loadGenerated(fm.id);
   const pool = imagePool(loadImages(fm.id));
   const maps = loadMaps(fm.id);
+  const displaced = [];   // 전술지도에 자리를 내준 전개 장 사진
   const gfx = loadGraphics(fm.id);
   const gfxLeft = [];
   const steps = entriesOf(secs['상세 전개']).length ? entriesOf(secs['상세 전개']) : entriesOf(secs['전개']);
@@ -1369,7 +1380,7 @@ function expandedBattle(ctx, knobs) {
         const p = stageImgs[i];
         stageImgs[i] = null;
         const to = imageDayKey(p) == null ? groups.map((_, k) => k).filter((k) => !over[k] && !stageImgs[k]).sort((u, v) => Math.abs(u - i) - Math.abs(v - i))[0] : undefined;
-        if (to != null) stageImgs[to] = p; else pool.giveBack(p);
+        if (to != null) stageImgs[to] = p; else { pool.giveBack(p); displaced.push(p); }
       });
     }
     let mapSaid = false;
@@ -1481,6 +1492,16 @@ function expandedBattle(ctx, knobs) {
 
   commonTail(ctx, S, knobs);
   if (gfx.length) applyGraphicSlots(fm.id, slides, gfx, gfxLeft);
+  // 전술지도에 자리를 내준 전개 장 사진: 옮길 빈 전개 장이 없었으면 첫 장을 '결정적 순간 분석' 장 오른쪽에
+  // (그래픽이 이미 들어갔거나, 그림을 넣으면 본문이 넘치거나 글자가 작아지면 넣지 않음 — 그 사진은 이 덱에서 빠짐)
+  const dec = displaced.length && slides.find((x) => x.role === 'decisive' && x.layout === 'lesson' && !(x.image && x.image.src));
+  const moved = dec && displaced.find((p) => pool.left.includes(p) && asideFits(dec, p.image));
+  if (moved) {
+    pool.left.splice(pool.left.indexOf(moved), 1);
+    pool.used.push(moved);
+    dec.image = moved.image;
+    dec.notes = (dec.notes ? dec.notes + '\n' : '') + `[사진] ${moved.image.caption || moved.title || ''} — 상세 전개 장에 전술지도를 넣으면서 이 장으로 옮김(${moved.image.credit || ''})`;
+  }
   creditsSlide(S, slides, pool, maps || gfx.length ? { maps, gfx } : {});
   return slides;
 }

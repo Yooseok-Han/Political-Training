@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T01:51:18.212Z",
+ "generatedAt": "2026-12-04T02:30:15.423Z",
  "eraOrder": [
   "전근대",
   "고대",
@@ -8112,6 +8112,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:Maj._Gen._Paik_Sun_Yup.jpg",
     "kind": "portrait"
    },
+   "maps": "img/maps/dabudong/maps.json",
    "heroes": [
     "paik-sun-yup"
    ]

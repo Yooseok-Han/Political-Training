@@ -1,7 +1,7 @@
 {
   "id": "normandy",
   "source": "research/battles/50-normandy.md",
-  "sourceHash": "01425d29c3100fd0",
+  "sourceHash": "41df073c36335361",
   "kind": "battle",
   "scope": "국제",
   "title": "노르망디 상륙작전",
@@ -27,7 +27,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:42.288Z",
+  "generatedAt": "2026-12-04T02:35:11.143Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -139,7 +139,7 @@
       "origin": "research",
       "script": {
         "text": "본격적으로 들어가기 전에 질문 하나 드리겠습니다. 오마하 해변에서 계획이 무너졌을 때 병사들이 앞으로 나아갈 수 있었던 힘은 무엇이었을까요? 정답을 찾기보다 떠오르는 생각을 편하게 말해 보십시오.",
-        "minutes": 2,
+        "minutes": 1.5,
         "cues": [
           "질문을 천천히 두 번 읽기",
           "2~3명에게 30초씩 답변 듣기",
@@ -499,23 +499,25 @@
           "text": "영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 온전히 점령했다."
         }
       ],
-      "notes": "- 1944년 봄 — 준비와 기만: 수백만 명의 병력과 물자가 영국 남부에 모였다. 4월 28일 예행연습(타이거 훈련) 중 독일 어뢰정의 기습으로 미군 다수가 숨지는 사고가 있었다.\n- 6월 4~5일 — 결단: 아이젠하워는 스태그의 예보를 듣고 지휘관들과 논의한 뒤 6일 결행을 명했다. 실패하면 책임을 지겠다는 성명 초안도 미리 써 두었다(기존 본문).\n- 6월 6일 00:16 — 페가수스 다리: 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 온전히 점령했다. D-Day의 첫 전투였다. 메르빌 포대 공격에서는 600명 중 160명만 집결지에 모였지만 오트웨이 중령은 그 병력으로 공격을 감행했다.\n\n[교관 참고]\n- (IWM 'How the D-Day landings were delayed by a weather forecast', 미국 국립2차대전박물관 'Pressure: The D-Day Weather Forecast Story', 미 육군 D-Day 누리집)",
+      "notes": "- 1944년 봄 — 준비와 기만: 수백만 명의 병력과 물자가 영국 남부에 모였다. 4월 28일 예행연습(타이거 훈련) 중 독일 어뢰정의 기습으로 미군 다수가 숨지는 사고가 있었다.\n- 6월 4~5일 — 결단: 아이젠하워는 스태그의 예보를 듣고 지휘관들과 논의한 뒤 6일 결행을 명했다. 실패하면 책임을 지겠다는 성명 초안도 미리 써 두었다(기존 본문).\n- 6월 6일 00:16 — 페가수스 다리: 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 온전히 점령했다. D-Day의 첫 전투였다. 메르빌 포대 공격에서는 600명 중 160명만 집결지에 모였지만 오트웨이 중령은 그 병력으로 공격을 감행했다.\n[전술지도] 작전 경과도(근사)(A등급) 1/5단계 — 6월 5~6일 밤 — 결행과 첫 전투(페가수스 다리) (1944-06-05~06 00:16) · 확대 범위\n지도 설명: 아이젠하워의 결행 명령에 따라 다섯 상륙부대가 영국 남부를 떠나 센만으로 향했다. 6일 0시 16분 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 점령해 첫 전투를 이겼다.\n근거: Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day' (퍼블릭 도메인(미국 정부 저작물)) / Harrison, Cross-Channel Attack (CMH, 1951), 지도 'Allied Assault Routes, 6 June 1944' (퍼블릭 도메인(미국 정부 저작물)) / 미 육군사관학교(웨스트포인트) 전쟁사학과 지도 54 'Northwestern France 1944: Allied Invasion Force and German Dispositions, 6 June 1944' (퍼블릭 도메인(미국 정부 저작물))\n근사: 부대 위치·전선은 원본 지도를 지명(위키백과 좌표)에 맞춰 판독한 근사값으로 오차는 대축척 지도(s1·s6·s7·s5)에서 0.5km 안팎, 소축척 지도(s3·s4)에서 수 km다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다. 해변 이름은 바다 쪽에 적었다.\n바탕 고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · 등고선 25m 간격\n\n[교관 참고]\n- (IWM 'How the D-Day landings were delayed by a weather forecast', 미국 국립2차대전박물관 'Pressure: The D-Day Weather Forecast Story', 미 육군 D-Day 누리집)",
       "origin": "research",
       "image": {
-        "src": "img/research/normandy/01-into-the-jaws-of-death-23-0455m-edit.jpg",
-        "width": 1280,
-        "height": 1030,
-        "alt": "'죽음의 아가리 속으로' — 1944년 6월 6일 오마하 해변에 상륙하는 미 제1보병사단 병력(미 해안경비대 촬영)",
-        "caption": "'죽음의 아가리 속으로' — 1944년 6월 6일 오마하 해변에 상륙하는 미 제1보병사단 병력(미 해안경비대 촬영)",
-        "credit": "Chief Photographer's Mate (CPHoM) Robe… · 퍼블릭 도메인",
-        "kind": "photo"
+        "src": "img/maps/normandy/stage-1.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "노르망디 상륙작전 작전 경과도 1단계 — 6월 5~6일 밤 — 결행과 첫 전투(페가수스 다리). 아이젠하워의 결행 명령에 따라 다섯 상륙부대가 영국 남부를 떠나 센만으로 향했다. 6일 0시 16분 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 점령해 첫 전투를 이겼다.",
+        "caption": "작전 경과도(근사) 1단계 — 6월 5~6일 밤 — 결행과 첫 전투(페가수스 다리)",
+        "credit": "작전 경과도(근사)(자료로 그림) · 원본: Harrison, Cross-Channel Attack, 지… 외 2건 · 고도: Mapzen Terrain Tiles",
+        "kind": "tactical-map"
       },
       "script": {
-        "text": "이제 전투를 단계별로 자세히 보겠습니다. 첫째 단계, 1944년 봄입니다. 준비와 기만입니다. 수백만 명의 병력과 물자가 영국 남부에 모였습니다. 4월 28일 예행연습(타이거 훈련) 중 독일 어뢰정의 기습으로 미군 다수가 숨지는 사고가 있었습니다. 둘째 단계, 6월 4~5일입니다. 결단입니다. 아이젠하워는 스태그의 예보를 듣고 지휘관들과 논의한 뒤 6일 결행을 명했습니다. 실패하면 책임을 지겠다는 성명 초안도 미리 써 두었습니다(기존 본문). 셋째 단계, 6월 6일 00은 16입니다. 페가수스 다리입니다. 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 온전히 점령했습니다. D-Day의 첫 전투였습니다. 메르빌 포대 공격에서는 600명 중 160명만 집결지에 모였지만 오트웨이 중령은 그 병력으로 공격을 감행했습니다.",
+        "text": "이제 전투를 단계별로 자세히 보겠습니다. 지도를 보겠습니다. 지도에서 청색은 영국군·미군·캐나다군, 적색은 독일군입니다. 부대 위치와 화살표는 원본 작전도를 옮긴 근사입니다. 첫째 단계, 1944년 봄입니다. 준비와 기만입니다. 수백만 명의 병력과 물자가 영국 남부에 모였습니다. 4월 28일 예행연습(타이거 훈련) 중 독일 어뢰정의 기습으로 미군 다수가 숨지는 사고가 있었습니다. 둘째 단계, 6월 4~5일입니다. 결단입니다. 아이젠하워는 스태그의 예보를 듣고 지휘관들과 논의한 뒤 6일 결행을 명했습니다. 실패하면 책임을 지겠다는 성명 초안도 미리 써 두었습니다(기존 본문). 셋째 단계, 6월 6일 00은 16입니다. 페가수스 다리입니다. 영국 제6공수사단 글라이더 부대가 캉 운하와 오른강의 다리를 몇 분 만에 온전히 점령했습니다. D-Day의 첫 전투였습니다. 메르빌 포대 공격에서는 600명 중 160명만 집결지에 모였지만 오트웨이 중령은 그 병력으로 공격을 감행했습니다.",
         "minutes": 1.5,
         "cues": [
           "단계 번호를 말하며 연표와 연결",
-          "중간에 “여기서 가장 중요한 순간은?” 묻기"
+          "중간에 “여기서 가장 중요한 순간은?” 묻기",
+          "지도에서 청색(아군)·적색(적군) 화살표를 손으로 따라가며 설명",
+          "작전 경과도(근사): 원본 작전도를 옮긴 근사임을 안내"
         ],
         "transition": "이어서 '상세 전개 4~6단계'로 넘어가겠습니다."
       },
@@ -556,22 +558,23 @@
           "text": "미 제4보병사단은 해류에 밀려 남쪽에 내렸지만 방어가 약했다."
         }
       ],
-      "notes": "- 00:15~02:30 — 미 공수사단 낙하: 짙은 구름과 대공 사격으로 낙하가 크게 흩어졌다. 24시간 뒤 사단 통제 아래 모인 병력은 3분의 1 정도였다. 그러나 흩어진 공수부대원들이 곳곳에서 싸워 독일군은 상황을 파악하지 못했다.\n- 새벽 — 폭격과 함포: 폭격기 2,200여 대가 해안을 폭격했으나, 오마하에서는 낮은 구름과 아군 상륙정 오폭을 우려해 폭탄을 늦게 떨어뜨려 해변 방어를 거의 부수지 못했다.\n- 06:30 — 유타: 미 제4보병사단은 해류에 밀려 남쪽에 내렸지만 방어가 약했다. 루스벨트 준장의 판단으로 그 자리에서 전투를 시작했다. 사상자는 200명이 안 되었다.",
+      "notes": "- 00:15~02:30 — 미 공수사단 낙하: 짙은 구름과 대공 사격으로 낙하가 크게 흩어졌다. 24시간 뒤 사단 통제 아래 모인 병력은 3분의 1 정도였다. 그러나 흩어진 공수부대원들이 곳곳에서 싸워 독일군은 상황을 파악하지 못했다.\n- 새벽 — 폭격과 함포: 폭격기 2,200여 대가 해안을 폭격했으나, 오마하에서는 낮은 구름과 아군 상륙정 오폭을 우려해 폭탄을 늦게 떨어뜨려 해변 방어를 거의 부수지 못했다.\n- 06:30 — 유타: 미 제4보병사단은 해류에 밀려 남쪽에 내렸지만 방어가 약했다. 루스벨트 준장의 판단으로 그 자리에서 전투를 시작했다. 사상자는 200명이 안 되었다.\n[전술지도] 작전 경과도(근사)(A등급) 2/5단계 — 6월 6일 새벽 — 미 공수사단 낙하와 유타 상륙 (1944-06-06 00:15~07:00) · 확대 범위\n지도 설명: 미 제82·101공수사단이 유타 해변 뒤쪽에 낙하했으나 구름과 대공 사격으로 크게 흩어졌다. 새벽 폭격 뒤 06시 30분 미 제4보병사단은 해류에 밀려 계획보다 남쪽에 내렸지만, 방어가 약한 그 자리에서 곧바로 전투를 시작했다.\n근거: Harrison, Cross-Channel Attack (CMH, 1951), 지도 'Allied Assault Routes, 6 June 1944' (퍼블릭 도메인(미국 정부 저작물)) / 미 육군사관학교(웨스트포인트) 전쟁사학과 지도 54 'Northwestern France 1944: Allied Invasion Force and German Dispositions, 6 June 1944' (퍼블릭 도메인(미국 정부 저작물)) / 미 육군 전사부, Utah Beach to Cherbourg (6–27 June 1944) (1947), 지도 'Airborne Plan, 6 June 1944' (퍼블릭 도메인(미국 정부 저작물)) / 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용) (저장소 자료)\n근사: 부대 위치·전선은 원본 지도를 지명(위키백과 좌표)에 맞춰 판독한 근사값으로 오차는 대축척 지도(s1·s6·s7·s5)에서 0.5km 안팎, 소축척 지도(s3·s4)에서 수 km다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다. 해변 이름은 바다 쪽에 적었다.\n바탕 고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · 등고선 25m 간격",
       "origin": "research",
       "image": {
-        "src": "img/research/normandy/04-normandy-invasion-june-1944-80-g-231250.jpg",
-        "width": 1280,
-        "height": 1030,
-        "alt": "1944년 6월 6일 오마하 해변 상륙 지원 포격 중인 미 전함 아칸소",
-        "caption": "1944년 6월 6일 오마하 해변 상륙 지원 포격 중인 미 전함 아칸소",
-        "credit": "Unknown authorUnknown author · 퍼블릭 도메인",
-        "kind": "photo"
+        "src": "img/maps/normandy/stage-2.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "노르망디 상륙작전 작전 경과도 2단계 — 6월 6일 새벽 — 미 공수사단 낙하와 유타 상륙. 미 제82·101공수사단이 유타 해변 뒤쪽에 낙하했으나 구름과 대공 사격으로 크게 흩어졌다. 새벽 폭격 뒤 06시 30분 미 제4보병사단은 해류에 밀려 계획보다 남쪽에 내렸지만, 방어가 약한 그 자리에서 곧바로 전투를 시작했다.",
+        "caption": "작전 경과도(근사) 2단계 — 6월 6일 새벽 — 미 공수사단 낙하와 유타 상륙",
+        "credit": "작전 경과도(근사)(자료로 그림) · 원본: Harrison, Cross-Channel Attack, 지… 외 3건 · 고도: Mapzen Terrain Tiles",
+        "kind": "tactical-map"
       },
       "script": {
-        "text": "넷째 단계, 00는 15~02:30입니다. 미 공수사단 낙하입니다. 짙은 구름과 대공 사격으로 낙하가 크게 흩어졌습니다. 24시간 뒤 사단 통제 아래 모인 병력은 3분의 1 정도였습니다. 그러나 흩어진 공수부대원들이 곳곳에서 싸워 독일군은 상황을 파악하지 못했습니다. 다섯째 단계, 새벽입니다. 폭격과 함포입니다. 폭격기 2,200여 대가 해안을 폭격했으나, 오마하에서는 낮은 구름과 아군 상륙정 오폭을 우려해 폭탄을 늦게 떨어뜨려 해변 방어를 거의 부수지 못했습니다. 여섯째 단계, 06는 30입니다. 유타입니다. 미 제4보병사단은 해류에 밀려 남쪽에 내렸지만 방어가 약했습니다. 루스벨트 준장의 판단으로 그 자리에서 전투를 시작했습니다. 사상자는 200명이 안 되었습니다.",
+        "text": "이번 지도는 싸움이 벌어진 곳을 확대한 것입니다. 넷째 단계, 00는 15~02:30입니다. 미 공수사단 낙하입니다. 짙은 구름과 대공 사격으로 낙하가 크게 흩어졌습니다. 24시간 뒤 사단 통제 아래 모인 병력은 3분의 1 정도였습니다. 그러나 흩어진 공수부대원들이 곳곳에서 싸워 독일군은 상황을 파악하지 못했습니다. 다섯째 단계, 새벽입니다. 폭격과 함포입니다. 폭격기 2,200여 대가 해안을 폭격했으나, 오마하에서는 낮은 구름과 아군 상륙정 오폭을 우려해 폭탄을 늦게 떨어뜨려 해변 방어를 거의 부수지 못했습니다. 여섯째 단계, 06는 30입니다. 유타입니다. 미 제4보병사단은 해류에 밀려 남쪽에 내렸지만 방어가 약했습니다. 루스벨트 준장의 판단으로 그 자리에서 전투를 시작했습니다. 사상자는 200명이 안 되었습니다.",
         "minutes": 1.5,
         "cues": [
-          "이 단계의 의미를 한 문장으로 정리"
+          "이 단계의 의미를 한 문장으로 정리",
+          "지도에서 이 단계의 화살표를 따라가며 설명"
         ],
         "transition": "이어서 '상세 전개 7~8단계'로 넘어가겠습니다."
       },
@@ -608,22 +611,23 @@
           "text": "러더 중령의 제2레인저대대 약 200명이 30m 절벽을 갈고리와 밧줄로 올랐다."
         }
       ],
-      "notes": "- 06:30 — 오마하: 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단과 맞닥뜨렸다. 장애물은 그대로였고 DD 전차 대부분이 가라앉았다. 08:30 차량 상륙이 중단되었다. 사상자는 약 2,000명이었다. 늦은 오전까지 절벽 위로 올라간 병력은 600명 정도였다.\n- 아침 — 푸앵트 뒤 오크: 러더 중령의 제2레인저대대 약 200명이 30m 절벽을 갈고리와 밧줄로 올랐다. 포는 이미 옮겨져 있었으나, 레인저들은 약 550m 남쪽 과수원에서 포를 찾아 무력화했다. 고립된 채 반격을 막았고, 7일 새벽 싸울 수 있는 인원은 90명뿐이었다.",
+      "notes": "- 06:30 — 오마하: 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단과 맞닥뜨렸다. 장애물은 그대로였고 DD 전차 대부분이 가라앉았다. 08:30 차량 상륙이 중단되었다. 사상자는 약 2,000명이었다. 늦은 오전까지 절벽 위로 올라간 병력은 600명 정도였다.\n- 아침 — 푸앵트 뒤 오크: 러더 중령의 제2레인저대대 약 200명이 30m 절벽을 갈고리와 밧줄로 올랐다. 포는 이미 옮겨져 있었으나, 레인저들은 약 550m 남쪽 과수원에서 포를 찾아 무력화했다. 고립된 채 반격을 막았고, 7일 새벽 싸울 수 있는 인원은 90명뿐이었다.\n[전술지도] 작전 경과도(근사)(A등급) 3/5단계 — 06:30~오전 — 오마하의 위기와 푸앵트 뒤 오크 (1944-06-06 06:30~12:00) · 확대 범위\n지도 설명: 오마하에 상륙한 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단의 사격에 해변에 묶였고, 08시 30분 차량 상륙이 멈췄다. 서쪽 푸앵트 뒤 오크에서는 제2레인저대대가 절벽을 올라 옮겨진 포를 찾아 무력화했다.\n근거: 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반) (퍼블릭 도메인(미국 정부 저작물)) / 미 육군 군사사센터, 'Plan for Assault at Pointe du Hoc, 2nd Ranger Battalion, 6 June 1944' (퍼블릭 도메인(미국 정부 저작물)) / 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용) (저장소 자료)\n근사: 부대 위치·전선은 원본 지도를 지명(위키백과 좌표)에 맞춰 판독한 근사값으로 오차는 대축척 지도(s1·s6·s7·s5)에서 0.5km 안팎, 소축척 지도(s3·s4)에서 수 km다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다. 해변 이름은 바다 쪽에 적었다.\n바탕 고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · 등고선 25m 간격",
       "origin": "research",
       "image": {
-        "src": "img/research/normandy/05-infantry-waiting-to-move-off-queen-white-beach.jpg",
-        "width": 1280,
-        "height": 1262,
-        "alt": "1944년 6월 6일 소드 해변 '퀸 화이트' 구역에서 이동을 기다리는 영국군 보병",
-        "caption": "1944년 6월 6일 소드 해변 '퀸 화이트' 구역에서 이동을 기다리는 영국군 보병",
-        "credit": "Mapham, Jim (Photographer), No. 5 Army… · 퍼블릭 도메인",
-        "kind": "photo"
+        "src": "img/maps/normandy/stage-3.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "노르망디 상륙작전 작전 경과도 3단계 — 06:30~오전 — 오마하의 위기와 푸앵트 뒤 오크. 오마하에 상륙한 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단의 사격에 해변에 묶였고, 08시 30분 차량 상륙이 멈췄다. 서쪽 푸앵트 뒤 오크에서는 제2레인저대대가 절벽을 올라 옮겨진 포를 찾아 무력화했다.",
+        "caption": "작전 경과도(근사) 3단계 — 06:30~오전 — 오마하의 위기와 푸앵트 뒤 오크",
+        "credit": "작전 경과도(근사)(자료로 그림) · 원본: 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhe… 외 2건 · 고도: Mapzen Terrain Tiles",
+        "kind": "tactical-map"
       },
       "script": {
-        "text": "일곱째 단계, 06는 30입니다. 오마하입니다. 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단과 맞닥뜨렸습니다. 장애물은 그대로였고 DD 전차 대부분이 가라앉았습니다. 08입니다. 30 차량 상륙이 중단되었습니다. 사상자는 약 2,000명이었습니다. 늦은 오전까지 절벽 위로 올라간 병력은 600명 정도였습니다. 여덟째 단계, 아침입니다. 푸앵트 뒤 오크입니다. 러더 중령의 제2레인저대대 약 200명이 30m 절벽을 갈고리와 밧줄로 올랐습니다. 포는 이미 옮겨져 있었으나, 레인저들은 약 550m 남쪽 과수원에서 포를 찾아 무력화했습니다. 고립된 채 반격을 막았고, 7일 새벽 싸울 수 있는 인원은 90명뿐이었습니다.",
-        "minutes": 1,
+        "text": "이번 지도는 싸움이 벌어진 곳을 확대한 것입니다. 일곱째 단계, 06는 30입니다. 오마하입니다. 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단과 맞닥뜨렸습니다. 장애물은 그대로였고 DD 전차 대부분이 가라앉았습니다. 08입니다. 30 차량 상륙이 중단되었습니다. 사상자는 약 2,000명이었습니다. 늦은 오전까지 절벽 위로 올라간 병력은 600명 정도였습니다. 여덟째 단계, 아침입니다. 푸앵트 뒤 오크입니다. 러더 중령의 제2레인저대대 약 200명이 30m 절벽을 갈고리와 밧줄로 올랐습니다. 포는 이미 옮겨져 있었으나, 레인저들은 약 550m 남쪽 과수원에서 포를 찾아 무력화했습니다. 고립된 채 반격을 막았고, 7일 새벽 싸울 수 있는 인원은 90명뿐이었습니다.",
+        "minutes": 1.5,
         "cues": [
-          "이 단계의 의미를 한 문장으로 정리"
+          "이 단계의 의미를 한 문장으로 정리",
+          "지도에서 이 단계의 화살표를 따라가며 설명"
         ],
         "transition": "이어서 '상세 전개 9~10단계'로 넘어가겠습니다."
       },
@@ -660,22 +664,23 @@
           "text": "구축함들이 해변 가까이 들어와 직접 사격을 했고, 소부대들이 절벽과 골짜기의 독일 진지를 하나씩 없애 골짜기 출구를 열었다."
         }
       ],
-      "notes": "- 오전 — 골드·주노·소드: 영국군은 골드에서 르아멜 거점과 싸우며 내륙으로 나아갔고, 스탠리 홀리스 상사는 D-Day 유일의 빅토리아 십자훈장을 받았다. 캐나다군은 주노에서 파도 때문에 지원 전차보다 먼저 내려 큰 피해를 입었지만 마을을 하나씩 소탕했다. 소드의 영국군은 오후에 공수부대와 연결했다.\n- 정오 이후 — 오마하 돌파: 구축함들이 해변 가까이 들어와 직접 사격을 했고, 소부대들이 절벽과 골짜기의 독일 진지를 하나씩 없애 골짜기 출구를 열었다.",
+      "notes": "- 오전 — 골드·주노·소드: 영국군은 골드에서 르아멜 거점과 싸우며 내륙으로 나아갔고, 스탠리 홀리스 상사는 D-Day 유일의 빅토리아 십자훈장을 받았다. 캐나다군은 주노에서 파도 때문에 지원 전차보다 먼저 내려 큰 피해를 입었지만 마을을 하나씩 소탕했다. 소드의 영국군은 오후에 공수부대와 연결했다.\n- 정오 이후 — 오마하 돌파: 구축함들이 해변 가까이 들어와 직접 사격을 했고, 소부대들이 절벽과 골짜기의 독일 진지를 하나씩 없애 골짜기 출구를 열었다.\n[전술지도] 작전 경과도(근사)(A등급) 4/5단계 — 오전~오후 — 골드·주노·소드 상륙과 오마하 돌파 (1944-06-06 07:25~18:00) · 확대 범위\n지도 설명: 영국군은 골드에서 르아멜 거점과 싸우며 내륙으로, 캐나다군은 주노에서 큰 피해를 입으며 마을을 하나씩 소탕했고, 소드의 영국군은 오후에 공수부대와 연결했다. 오마하에서는 구축함의 근접 사격과 소부대의 절벽 돌파로 골짜기 출구가 열렸다.\n근거: Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day' (퍼블릭 도메인(미국 정부 저작물)) / 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반) (퍼블릭 도메인(미국 정부 저작물)) / 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용) (저장소 자료)\n근사: 부대 위치·전선은 원본 지도를 지명(위키백과 좌표)에 맞춰 판독한 근사값으로 오차는 대축척 지도(s1·s6·s7·s5)에서 0.5km 안팎, 소축척 지도(s3·s4)에서 수 km다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다. 해변 이름은 바다 쪽에 적었다.\n바탕 고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · 등고선 25m 간격",
       "origin": "research",
       "image": {
-        "src": "img/research/normandy/06-canada-junobeach-1-rcncommando.jpg",
-        "width": 600,
-        "height": 463,
-        "alt": "1944년 6월 6일 주노 해변 마이크 구역에 상륙하는 캐나다 해군 해변특공대",
-        "caption": "1944년 6월 6일 주노 해변 마이크 구역에 상륙하는 캐나다 해군 해변특공대",
-        "credit": "Erikh at English Wikipedia · 퍼블릭 도메인",
-        "kind": "photo"
+        "src": "img/maps/normandy/stage-4.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "노르망디 상륙작전 작전 경과도 4단계 — 오전~오후 — 골드·주노·소드 상륙과 오마하 돌파. 영국군은 골드에서 르아멜 거점과 싸우며 내륙으로, 캐나다군은 주노에서 큰 피해를 입으며 마을을 하나씩 소탕했고, 소드의 영국군은 오후에 공수부대와 연결했다. 오마하에서는 구축함의 근접 사격과 소부대의 절벽 돌파로 골짜기 출구가 열렸다.",
+        "caption": "작전 경과도(근사) 4단계 — 오전~오후 — 골드·주노·소드 상륙과 오마하 돌파",
+        "credit": "작전 경과도(근사)(자료로 그림) · 원본: Harrison, Cross-Channel Attack, 지… 외 2건 · 고도: Mapzen Terrain Tiles",
+        "kind": "tactical-map"
       },
       "script": {
-        "text": "아홉째 단계, 오전입니다. 골드·주노·소드입니다. 영국군은 골드에서 르아멜 거점과 싸우며 내륙으로 나아갔고, 스탠리 홀리스 상사는 D-Day 유일의 빅토리아 십자훈장을 받았습니다. 캐나다군은 주노에서 파도 때문에 지원 전차보다 먼저 내려 큰 피해를 입었지만 마을을 하나씩 소탕했습니다. 소드의 영국군은 오후에 공수부대와 연결했습니다. 열째 단계, 정오 이후입니다. 오마하 돌파입니다. 구축함들이 해변 가까이 들어와 직접 사격을 했고, 소부대들이 절벽과 골짜기의 독일 진지를 하나씩 없애 골짜기 출구를 열었습니다.",
+        "text": "이번 지도는 싸움이 벌어진 곳을 확대한 것입니다. 아홉째 단계, 오전입니다. 골드·주노·소드입니다. 영국군은 골드에서 르아멜 거점과 싸우며 내륙으로 나아갔고, 스탠리 홀리스 상사는 D-Day 유일의 빅토리아 십자훈장을 받았습니다. 캐나다군은 주노에서 파도 때문에 지원 전차보다 먼저 내려 큰 피해를 입었지만 마을을 하나씩 소탕했습니다. 소드의 영국군은 오후에 공수부대와 연결했습니다. 열째 단계, 정오 이후입니다. 오마하 돌파입니다. 구축함들이 해변 가까이 들어와 직접 사격을 했고, 소부대들이 절벽과 골짜기의 독일 진지를 하나씩 없애 골짜기 출구를 열었습니다.",
         "minutes": 1,
         "cues": [
-          "이 단계의 의미를 한 문장으로 정리"
+          "이 단계의 의미를 한 문장으로 정리",
+          "지도에서 이 단계의 화살표를 따라가며 설명"
         ],
         "transition": "이어서 '상세 전개 11~12단계'로 넘어가겠습니다."
       },
@@ -700,7 +705,7 @@
     },
     {
       "role": "stage",
-      "layout": "person",
+      "layout": "image-side",
       "title": "상세 전개 11~12단계",
       "body": [
         {
@@ -712,13 +717,23 @@
           "text": "셰르부르(6월 26일)와 캉(7월 21일)을 점령했다."
         }
       ],
-      "notes": "- D-Day 저녁: 다섯 해변 모두 교두보를 마련했지만 첫날 목표(캉, 바이외, 생로, 카랑탕)는 하나도 점령하지 못했다. 독일 제21기갑사단의 반격은 소드와 주노 사이 틈으로 바다까지 닿았다가 물러났다.\n- 6~8월 — 교두보 확대와 돌파: 셰르부르(6월 26일)와 캉(7월 21일)을 점령했다. 7월 25일 코브라 작전으로 미군이 돌파했고, 8월 팔레즈 포위망에서 독일군 약 5만 명이 사라졌다. 8월 25일 파리가 해방되었다. 노르망디에 투입된 독일 전차·돌격포 약 2,300대 중 센강을 건너 돌아간 것은 100~120대 정도였다.",
+      "notes": "- D-Day 저녁: 다섯 해변 모두 교두보를 마련했지만 첫날 목표(캉, 바이외, 생로, 카랑탕)는 하나도 점령하지 못했다. 독일 제21기갑사단의 반격은 소드와 주노 사이 틈으로 바다까지 닿았다가 물러났다.\n- 6~8월 — 교두보 확대와 돌파: 셰르부르(6월 26일)와 캉(7월 21일)을 점령했다. 7월 25일 코브라 작전으로 미군이 돌파했고, 8월 팔레즈 포위망에서 독일군 약 5만 명이 사라졌다. 8월 25일 파리가 해방되었다. 노르망디에 투입된 독일 전차·돌격포 약 2,300대 중 센강을 건너 돌아간 것은 100~120대 정도였다.\n[전술지도] 작전 경과도(근사)(A등급) 5/5단계 — D-Day 저녁~8월 — 교두보에서 돌파까지 (1944-06-06 24:00 ~ 08-25)\n지도 설명: 첫날 다섯 해변 모두 교두보를 마련했지만 캉·바이외·생로·카랑탕은 점령하지 못했고, 독일 제21기갑사단은 소드와 주노 사이로 바다까지 나왔다가 물러났다. 연합군은 6월 26일 셰르부르, 7월 21일 캉을 점령하고 7월 25일 코브라 작전으로 돌파했다.\n근거: Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day' (퍼블릭 도메인(미국 정부 저작물)) / 미 제1집단군(FUSAG)·제12집단군 공병대, 'Situation 2400 hrs 6 June 1944' 상황도(1:500,000) (퍼블릭 도메인(미국 정부 저작물)) / 웨스트포인트 전쟁사학과 지도 61 'St. Lô and Vicinity: German Dispositions, Night of 24–25 July 1944' (퍼블릭 도메인(미국 정부 저작물)) / 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반) (퍼블릭 도메인(미국 정부 저작물)) / 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용) (저장소 자료)\n근사: 부대 위치·전선은 원본 지도를 지명(위키백과 좌표)에 맞춰 판독한 근사값으로 오차는 대축척 지도(s1·s6·s7·s5)에서 0.5km 안팎, 소축척 지도(s3·s4)에서 수 km다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다. 해변 이름은 바다 쪽에 적었다.\n바탕 고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · 등고선 25m 간격",
       "origin": "research",
+      "image": {
+        "src": "img/maps/normandy/stage-5.png",
+        "width": 1600,
+        "height": 900,
+        "alt": "노르망디 상륙작전 작전 경과도 5단계 — D-Day 저녁~8월 — 교두보에서 돌파까지. 첫날 다섯 해변 모두 교두보를 마련했지만 캉·바이외·생로·카랑탕은 점령하지 못했고, 독일 제21기갑사단은 소드와 주노 사이로 바다까지 나왔다가 물러났다. 연합군은 6월 26일 셰르부르, 7월 21일 캉을 점령하고 7월 25일 코브라 작전으로 돌파했다.",
+        "caption": "작전 경과도(근사) 5단계 — D-Day 저녁~8월 — 교두보에서 돌파까지",
+        "credit": "작전 경과도(근사)(자료로 그림) · 원본: Harrison, Cross-Channel Attack, 지… 외 4건 · 고도: Mapzen Terrain Tiles",
+        "kind": "tactical-map"
+      },
       "script": {
         "text": "11번째 단계, D-Day 저녁입니다. 다섯 해변 모두 교두보를 마련했지만 첫날 목표(캉, 바이외, 생로, 카랑탕)는 하나도 점령하지 못했습니다. 독일 제21기갑사단의 반격은 소드와 주노 사이 틈으로 바다까지 닿았다가 물러났습니다. 12번째 단계, 6~8월입니다. 교두보 확대와 돌파입니다. 셰르부르(6월 26일)와 캉(7월 21일)을 점령했습니다. 7월 25일 코브라 작전으로 미군이 돌파했고, 8월 팔레즈 포위망에서 독일군 약 5만 명이 사라졌습니다. 8월 25일 파리가 해방되었습니다. 노르망디에 투입된 독일 전차·돌격포 약 2,300대 중 센강을 건너 돌아간 것은 100~120대 정도였습니다.",
         "minutes": 1,
         "cues": [
-          "이 단계의 의미를 한 문장으로 정리"
+          "이 단계의 의미를 한 문장으로 정리",
+          "지도에서 이 단계의 화살표를 따라가며 설명"
         ],
         "transition": "이어서 '결정적 순간 분석'으로 넘어가겠습니다."
       },
@@ -863,7 +878,7 @@
       "origin": "research",
       "script": {
         "text": "제임스 러더 이야기입니다. 제2레인저대대장입니다. 푸앵트 뒤 오크 절벽 등반을 지휘했습니다. 시어도어 루스벨트 2세 이야기입니다. 유타 해변 1진과 함께 상륙한 최고령 장성입니다. 명예훈장을 받았고 7월 심장마비로 숨졌습니다. 스탠리 홀리스 이야기입니다. 영국 그린하워즈 연대 중대 선임부사관입니다. 골드 해변에서 혼자 독일 토치카를 공격하는 등 활약해 D-Day 유일의 빅토리아 십자훈장을 받았습니다.",
-        "minutes": 1,
+        "minutes": 1.5,
         "cues": [
           "인물의 선택에 초점",
           "“이 사람에게서 본받을 점 하나만 꼽는다면?” 묻기"
@@ -1123,7 +1138,7 @@
       "origin": "research",
       "script": {
         "text": "이 전투에서 우리 군이 배울 점을 정리해 보겠습니다. 먼저 연합작전 지휘체계입니다. 연합군 최고사령부 아래 여러 나라 육·해·공군이 하나의 계획으로 움직였습니다. 한미연합군사령부 체제 아래 연합 작전계획·연합 연습의 중요성과 직접 연결됩니다. 다음으로 상륙작전은 합동작전의 결정체입니다. 해군 수송·함포, 공군 제공권·폭격, 공수 강하, 지상군·공병이 시간 단위로 맞물렸습니다. 우리 해병대·해군·육군·공군의 합동 상륙훈련(쌍룡훈련 등)이 왜 중요한지 보여 줍니다. 다음으로 기만과 정보입니다. 포티튜드 작전은 적 예비대를 엉뚱한 곳에 묶어 두었습니다. 작전 보안과 기만이 실제 전력만큼 중요합니다. 다음으로 임무형 지휘와 소부대 주도성입니다. 흩어진 공수부대원, 오마하의 소부대가 상급 명령 없이도 목표를 향해 싸웠습니다. 지휘관 의도를 이해한 소부대 리더 육성이 필요합니다. 다음으로 군수지원의 혁신입니다. 인공항구와 해저 송유관 등으로 대규모 병력을 지속 지원했습니다. 지속지원 계획이 작전 성패를 좌우합니다. 다음으로 기상·해양 정보의 군사적 가치입니다. 노르망디의 결행은 기상 예보 한 건에 걸려 있었습니다. 우리 군의 기상·해양 관측과 예보 능력(공군 기상단, 해군 해양정보 등)도 작전의 핵심 요소입니다. 다음으로 결심 권한의 위임입니다. 독일 기갑 예비대는 상층부의 허락을 기다리느라 늦게 움직였습니다. 상황이 급변하는 해안 방어에서는 현장 지휘관에게 일정한 예비대 투입 권한을 미리 주는 문제를 생각해 볼 수 있습니다. 마지막으로 다국적 연합 지휘입니다. 미·영·캐나다·자유프랑스·폴란드·노르웨이 등 여러 나라가 하나의 사령부 아래 움직였습니다. 한미연합사 체제의 의미와 연결됩니다.",
-        "minutes": 2.5,
+        "minutes": 2,
         "cues": [
           "오늘날 우리 부대 임무와 연결해 설명",
           "시대가 다르므로 그대로 옮길 수 없다는 점도 짚기"
@@ -1683,30 +1698,22 @@
           "text": "연구 자료 timeline 기준(생성 도표)"
         },
         {
-          "label": "'죽음의 아가리 속으로' — 1944년 6월 6일 오마하 해변에 상륙하는 미 제1보병사단 병력(미 해안경비대 촬영)",
-          "text": "원본: Into the Jaws of Death 23-0455M edit.jpg · Chief Photographer's Mate (CPHoM) Robert F. Sarg… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg"
+          "label": "노르망디 상륙작전 작전 경과도 — 단계 지도 5장(작전 경과도(근사))",
+          "text": "research/maps 지도 데이터로 코드가 그림 · 원본: Harrison, Cross-Channel Attack, 지도 'The…(퍼블릭 도메인); Harrison, Cross-Channel Attack, 지도 'All…(퍼블릭 도메인); 미 제1집단군·제12집단군 공병대, 'Situation 2400 hrs…(퍼블릭 도메인); 미 육군사관학교 전쟁사학과 지도 54 'Northwestern Fran…(퍼블릭 도메인); 웨스트포인트 전쟁사학과 지도 61 'St. Lô and Vicinity…(퍼블릭 도메인) 외 4건(전체는 노트)"
         },
         {
-          "label": "1944년 6월 6일 오마하 해변 상륙 지원 포격 중인 미 전함 아칸소",
-          "text": "원본: Normandy Invasion, June 1944 - 80-G-231250.jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Normandy_Invasion,_June_1944_-_80-G-231250.jpg"
-        },
-        {
-          "label": "1944년 6월 6일 소드 해변 '퀸 화이트' 구역에서 이동을 기다리는 영국군 보병",
-          "text": "원본: Infantry waiting to move off 'Queen White' Beach.jpg · Mapham, Jim (Photographer), No. 5 Army Film and … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Infantry_waiting_to_move_off_'Queen_White'_Beach.jpg"
-        },
-        {
-          "label": "1944년 6월 6일 주노 해변 마이크 구역에 상륙하는 캐나다 해군 해변특공대",
-          "text": "원본: Canada JunoBeach 1 RCNCOMMANDO.jpg · Erikh at English Wikipedia · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Canada_JunoBeach_1_RCNCOMMANDO.jpg"
+          "label": "전술지도 바탕 고도",
+          "text": "Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · https://registry.opendata.aws/terrain-tiles/"
         },
         {
           "label": "노르망디 미군 묘지의 십자가 묘비(2012)",
           "text": "원본: Crosses, Normandy American Cemetery and Memorial, June 2012.jpg · Peter K Burian · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Crosses,_Normandy_American_Cemetery_and_Memorial,_June_2012.jpg"
         }
       ],
-      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 사우스윅 하우스의 D-Day 작전 지도(연합군 사령부, 1944): 원본: D-Day map, Southwick House.jpg · Hchc2009 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:D-Day_map,_Southwick_House.jpg\n- 위치도(개념) — 프랑스 북서부 노르망디 해안과 내륙: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 칼바도스 도 오마하 해변(콜빌쉬르메르~비에르빌) 일대 — 지도상 근사값. 다섯 해변은 동서 약 80km에 걸쳐 있음)\n- 연표: 연구 자료 timeline 기준(생성 도표)\n- '죽음의 아가리 속으로' — 1944년 6월 6일 오마하 해변에 상륙하는 미 제1보병사단 병력(미 해안경비대 촬영): 원본: Into the Jaws of Death 23-0455M edit.jpg · Chief Photographer's Mate (CPHoM) Robert F. Sarg… · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg\n- 1944년 6월 6일 오마하 해변 상륙 지원 포격 중인 미 전함 아칸소: 원본: Normandy Invasion, June 1944 - 80-G-231250.jpg · Unknown authorUnknown author · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Normandy_Invasion,_June_1944_-_80-G-231250.jpg\n- 1944년 6월 6일 소드 해변 '퀸 화이트' 구역에서 이동을 기다리는 영국군 보병: 원본: Infantry waiting to move off 'Queen White' Beach.jpg · Mapham, Jim (Photographer), No. 5 Army Film and … · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Infantry_waiting_to_move_off_'Queen_White'_Beach.jpg\n- 1944년 6월 6일 주노 해변 마이크 구역에 상륙하는 캐나다 해군 해변특공대: 원본: Canada JunoBeach 1 RCNCOMMANDO.jpg · Erikh at English Wikipedia · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:Canada_JunoBeach_1_RCNCOMMANDO.jpg\n- 노르망디 미군 묘지의 십자가 묘비(2012): 원본: Crosses, Normandy American Cemetery and Memorial, June 2012.jpg · Peter K Burian · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Crosses,_Normandy_American_Cemetery_and_Memorial,_June_2012.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.",
+      "notes": "이미지 출처(제목 · 저작자 · 라이선스 · 원본 주소)\n- 사우스윅 하우스의 D-Day 작전 지도(연합군 사령부, 1944): 원본: D-Day map, Southwick House.jpg · Hchc2009 · 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/File:D-Day_map,_Southwick_House.jpg\n- 위치도(개념) — 프랑스 북서부 노르망디 해안과 내륙: 지도 데이터: Natural Earth(퍼블릭 도메인) · 지점: 연구 자료 frontmatter coords(프랑스 칼바도스 도 오마하 해변(콜빌쉬르메르~비에르빌) 일대 — 지도상 근사값. 다섯 해변은 동서 약 80km에 걸쳐 있음)\n- 연표: 연구 자료 timeline 기준(생성 도표)\n- 노르망디 상륙작전 작전 경과도 — 단계 지도 5장(작전 경과도(근사)): research/maps 지도 데이터로 코드가 그림 · 원본: Harrison, Cross-Channel Attack, 지도 'The…(퍼블릭 도메인); Harrison, Cross-Channel Attack, 지도 'All…(퍼블릭 도메인); 미 제1집단군·제12집단군 공병대, 'Situation 2400 hrs…(퍼블릭 도메인); 미 육군사관학교 전쟁사학과 지도 54 'Northwestern Fran…(퍼블릭 도메인); 웨스트포인트 전쟁사학과 지도 61 'St. Lô and Vicinity…(퍼블릭 도메인) 외 4건(전체는 노트)\n- 전술지도 바탕 고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · https://registry.opendata.aws/terrain-tiles/\n- 노르망디 미군 묘지의 십자가 묘비(2012): 원본: Crosses, Normandy American Cemetery and Memorial, June 2012.jpg · Peter K Burian · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Crosses,_Normandy_American_Cemetery_and_Memorial,_June_2012.jpg\n사진은 퍼블릭 도메인·CC·공공누리 제1유형만 썼다(research/images/<id>/manifest.json). 위치도·연표·막대 도표는 연구 자료의 사실로 코드가 그렸다.\n전술지도: 작전 경과도(근사)(A등급) — 미 육군 군사사센터(CMH)·미 육군 전사부 공간사(Cross-Channel Attack, Utah Beach to Cherbourg)와 웨스트포인트 전쟁사 지도, 미 제12집단군(FUSAG) 상황도 등 퍼블릭 도메인 원본 작전도를 한국어로 다시 그림. 부대 위치·전선은 원본 지도를 지명 기준으로 맞춰 판독한 근사값\n[전술지도 근거 전체]\n- Harrison, Cross-Channel Attack (U.S. Army in World War II, CMH, 1951), 지도 'The Second British Army on D Day' · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:The_Second_British_Army_on_D-Day.jpg\n- Harrison, Cross-Channel Attack (CMH, 1951), 지도 'Allied Assault Routes, 6 June 1944' · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:D-day_allied_assault_routes_map.jpg\n- 미 제1집단군(FUSAG)·제12집단군 공병대, 'Situation 2400 hrs 6 June 1944' 상황도(1:500,000) · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:D-Day5.jpg\n- 미 육군사관학교(웨스트포인트) 전쟁사학과 지도 54 'Northwestern France 1944: Allied Invasion Force and German Dispositions, 6 June 1944' · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:Allied_Invasion_Force.jpg\n- 웨스트포인트 전쟁사학과 지도 61 'St. Lô and Vicinity: German Dispositions, Night of 24–25 July 1944' · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:Saint_Lo_and_Vicinity.jpg\n- 웨스트포인트 전쟁사학과 지도 57 'Omaha Beachhead 1944: V Corps D-Day Operations, 6 June 1944'(Harrison, Cross-Channel Attack 기반) · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:Omaha_beachhead_6_June_1944.jpg\n- 미 육군 전사부, Utah Beach to Cherbourg (6–27 June 1944) (1947), 지도 'Airborne Plan, 6 June 1944' · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:Planned_airborne_drop_zones,_D-Day,_6_June_1944.JPG\n- 미 육군 군사사센터, 'Plan for Assault at Pointe du Hoc, 2nd Ranger Battalion, 6 June 1944' · 퍼블릭 도메인(미국 정부 저작물) · https://commons.wikimedia.org/wiki/File:Plan_for_assault_at_Pointe_Du_Hoc.jpg\n- 전투 자료 research/battles/50-normandy.md '상세 전개' 1~12(국립2차대전박물관·IWM·미 육군 D-Day 누리집 등 인용) · 저장소 자료 · research/battles/50-normandy.md\n바탕 고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반) · https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "origin": "research",
       "script": {
-        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다.",
+        "text": "오늘 화면에 쓴 사진과 도표의 출처입니다. 사진은 저작권이 허용된 자료만 썼고, 지도와 도표는 연구 자료의 수치로 그렸습니다. 전술지도는 기록을 바탕으로 그린 근사 그림입니다.",
         "minutes": 1,
         "cues": [
           "교관 참고용 장: 읽지 않고 넘어가도 됨"

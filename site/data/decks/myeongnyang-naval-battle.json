@@ -1,7 +1,7 @@
 {
   "id": "myeongnyang-naval-battle",
   "source": "research/battles/18-myeongnyang-naval-battle.md",
-  "sourceHash": "20cbeccf10cebdfc",
+  "sourceHash": "2f3581060b30cf69",
   "kind": "battle",
   "scope": "국내",
   "title": "명량해전",
@@ -24,7 +24,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-04T01:59:51.649Z",
+  "generatedAt": "2026-12-04T02:30:40.948Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

@@ -21,7 +21,10 @@
  *   kind "current" 또는 unit 없는 neutral·naval은 회색 물결 조류 화살표)·
  *   units(milsymbol로 간소화한 부대 부호 + 한국어 라벨)·marks를 그리고, 범례·축척(등급 A만)·방위표·단계 제목·시각,
  *   아래에 "작전 경과도(근사) — 원본: …"(등급 A·B) 또는 "개념도 — 전해지는 전개"(등급 C)와 바탕 자료 출처를 적는다.
- * 라벨은 격자 비용(다른 글자·부호·화살표·선과 겹치는 정도)이 가장 작은 자리에 놓는다.
+ * 라벨은 격자 비용(다른 글자·부호·화살표·선과 겹치는 정도)이 가장 작은 자리에 놓는다. 자리가 한 곳뿐인 바다·해협 이름(이 단계 글에 나오는 것)은
+ *   먼저 놓고, 선 이름은 다른 선에 더 가까운 자리·자기 선을 가로지르는 자리를 피하며, 선 옆에 자리가 없으면 지시선을 단다.
+ *   지도 제목·단계 글에 나오지 않는 '배경 지명'과 강·도로 이름은 다른 글자·부호를 덮을 자리밖에 없으면 뺀다(콘솔 '참고'에 적음).
+ * 선·화살표·지역은 지도 칸 + 여유 40px로 잘라 SVG에 넣는다(멀리 뻗은 좌표는 resvg가 패닉함).
  * 다시 그리기: maps.json의 sourceHash(지도 데이터·그리기 코드 판)가 같고 그림이 다 있으면 건너뛴다. PNG는 내용이 같으면 쓰지 않는다.
  * 색·글꼴: site/css/tokens.css(아군 --color-accent, 적군 --color-danger, 글자색), deck-render.js의 군별 강조색, 저장소 fonts/ 의 Pretendard.
  */
@@ -413,7 +416,21 @@ class CostGrid {
     for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) this.g[j * this.gw + i] += wt;
   }
   disc(x, y, r, wt) { this.rect(x - r, y - r, 2 * r, 2 * r, wt); }
-  polyline(pts, width, wt) {
+  /** 기울어진 띠 안 가장 큰 값 */
+  maxSeg(p0, p1, width) {
+    const r = width / 2, n = Math.max(1, Math.ceil(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / (CELL * 0.8)));
+    let m = 0;
+    for (let k = 0; k <= n; k++) { const x = p0[0] + (p1[0] - p0[0]) * k / n, y = p0[1] + (p1[1] - p0[1]) * k / n; m = Math.max(m, this.max(x - r, y - r, 2 * r, 2 * r)); }
+    return m;
+  }
+  /** 칸 안 가장 큰 값(기호가 이미 다른 글자에 덮였는지 볼 때) */
+  max(x, y, w, h) {
+    let m = 0;
+    for (let j = Math.max(0, Math.floor(y / CELL)); j <= Math.min(this.gh - 1, Math.floor((y + h) / CELL)); j++) for (let i = Math.max(0, Math.floor(x / CELL)); i <= Math.min(this.gw - 1, Math.floor((x + w) / CELL)); i++) m = Math.max(m, this.g[j * this.gw + i]);
+    return m;
+  }
+  /** own(Set)을 주면 이 선이 차지한 칸 번호를 모은다 — 그 선의 글자는 자기 선과 겹치는 값을 치지 않는다 */
+  polyline(pts, width, wt, own) {
     const r = width / 2;
     for (let s = 1; s < pts.length; s++) {
       const [x0, y0] = pts[s - 1], [x1, y1] = pts[s];
@@ -422,12 +439,14 @@ class CostGrid {
         const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n;
         const a = Math.max(0, Math.floor((x - r) / CELL)), b = Math.min(this.gw - 1, Math.floor((x + r) / CELL));
         const c = Math.max(0, Math.floor((y - r) / CELL)), d = Math.min(this.gh - 1, Math.floor((y + r) / CELL));
-        for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const q = j * this.gw + i; this.g[q] = Math.max(this.g[q], wt); }
+        for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const q = j * this.gw + i; this.g[q] = Math.max(this.g[q], wt); if (own) own.add(q); }
       }
     }
   }
+  /** 칸 값 — 자기 선(own)의 칸이면 선·화살표·강 몫(WT.arrow 이하)은 빼고 본다 */
+  val(q, own) { const v = this.g[q]; return own && own.has(q) && v <= WT.arrow ? 0 : v; }
   /** 기울어진 글자 띠(p0→p1, 폭 width)의 비용 */
-  costSeg(p0, p1, width) {
+  costSeg(p0, p1, width, own) {
     const r = width / 2, seen = new Set();
     let s = 0;
     const n = Math.max(1, Math.ceil(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / (CELL * 0.8)));
@@ -437,22 +456,22 @@ class CostGrid {
         const q = j * 100000 + i;
         if (seen.has(q)) continue;
         seen.add(q);
-        s += i < 0 || j < 0 || i >= this.gw || j >= this.gh ? 5000 : this.g[j * this.gw + i];
+        s += i < 0 || j < 0 || i >= this.gw || j >= this.gh ? 5000 : this.val(j * this.gw + i, own);
       }
     }
     return s;
   }
-  cost(x, y, w, h) {
+  cost(x, y, w, h, own) {
     const a = Math.floor(x / CELL), b = Math.floor((x + w) / CELL), c = Math.floor(y / CELL), d = Math.floor((y + h) / CELL);
     let s = 0;
     for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) {
       if (i < 0 || j < 0 || i >= this.gw || j >= this.gh) { s += 5000; continue; }
-      s += this.g[j * this.gw + i];
+      s += this.val(j * this.gw + i, own);
     }
     return s;
   }
 }
-const WT = { hard: 2000, label: 1500, symbol: 400, marker: 250, arrow: 60, line: 45, river: 14 };
+const WT = { hard: 2000, label: 1500, symbol: 400, marker: 250, leader: 200, arrow: 60, line: 45, river: 14 };
 
 // ------------------------------------------------------------------ 곡선·화살표
 function quad(a, c, b, n) { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); } return out; }
@@ -478,6 +497,16 @@ function smoothPath(pts, bend = 0.16) {
     return quad(a, c, b, 28);
   }
   return catmull(pts, 14);
+}
+/** 점과 폴리라인 사이 거리 */
+function distToPath(p, P) {
+  let m = Infinity;
+  for (let i = 1; i < P.length; i++) {
+    const [ax, ay] = P[i - 1], [bx, by] = P[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    const t = l2 ? Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / l2)) : 0;
+    m = Math.min(m, Math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy));
+  }
+  return m;
 }
 function pathLen(P) { let s = 0; for (let i = 1; i < P.length; i++) s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return s; }
 /** 처음부터 거리 d 지점에서 자른 앞부분 */
@@ -530,6 +559,50 @@ function currentSvg(P, color) {
     `<path d="${dOf(pts)}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>` +
     `<path d="${hd}" fill="${color}" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
   return { svg: s, body: P, head };
+}
+/** 선분 p→q를 사각형 R{x0,y0,x1,y1}로 자른다(Liang–Barsky) → [시작, 끝, t0, t1] 또는 null */
+function clipSeg(p, q, R) {
+  const dx = q[0] - p[0], dy = q[1] - p[1];
+  const pp = [-dx, dx, -dy, dy], qq = [p[0] - R.x0, R.x1 - p[0], p[1] - R.y0, R.y1 - p[1]];
+  let t0 = 0, t1 = 1;
+  for (let k = 0; k < 4; k++) {
+    if (pp[k] === 0) { if (qq[k] < 0) return null; continue; }
+    const t = qq[k] / pp[k];
+    if (pp[k] < 0) { if (t > t1) return null; if (t > t0) t0 = t; } else { if (t < t0) return null; if (t < t1) t1 = t; }
+  }
+  return [[p[0] + t0 * dx, p[1] + t0 * dy], [p[0] + t1 * dx, p[1] + t1 * dy], t0, t1];
+}
+/** 폴리라인을 사각형으로 잘라 안에 든 구간들(점 2개 이상)만 돌려준다. 구간마다 cutStart·cutEnd(원래 끝점이 잘렸는지).
+ *  보이는 범위에서 멀리(수백 px 이상) 뻗은 좌표를 SVG에 넣으면 resvg가 패닉하므로(geom.rs fit_to_rect) 모든 선·화살표·지역은 이걸 거친다. */
+function clipPolyline(pts, R) {
+  const runs = [];
+  let cur = null;
+  for (let i = 1; i < pts.length; i++) {
+    const c = clipSeg(pts[i - 1], pts[i], R);
+    if (!c) { cur = null; continue; }
+    if (!cur || c[2] > 0) { cur = [c[0]]; cur.cutStart = i > 1 || c[2] > 0; runs.push(cur); }
+    cur.push(c[1]);
+    cur.cutEnd = c[3] < 1 || i < pts.length - 1;
+    if (c[3] < 1) cur = null;
+  }
+  return runs.filter((r) => r.length >= 2 && pathLen(r) > 0.5);
+}
+/** 다각형을 사각형으로 자른다(Sutherland–Hodgman) */
+function clipPolygon(pts, R) {
+  const edges = [[(p) => p[0] >= R.x0, (a, b) => [R.x0, a[1] + (b[1] - a[1]) * (R.x0 - a[0]) / (b[0] - a[0])]],
+    [(p) => p[0] <= R.x1, (a, b) => [R.x1, a[1] + (b[1] - a[1]) * (R.x1 - a[0]) / (b[0] - a[0])]],
+    [(p) => p[1] >= R.y0, (a, b) => [a[0] + (b[0] - a[0]) * (R.y0 - a[1]) / (b[1] - a[1]), R.y0]],
+    [(p) => p[1] <= R.y1, (a, b) => [a[0] + (b[0] - a[0]) * (R.y1 - a[1]) / (b[1] - a[1]), R.y1]]];
+  let out = pts;
+  for (const [ins, cut] of edges) {
+    const src = out; out = [];
+    for (let i = 0; i < src.length; i++) {
+      const a = src[(i + src.length - 1) % src.length], b = src[i];
+      if (ins(b)) { if (!ins(a)) out.push(cut(a, b)); out.push(b); } else if (ins(a)) out.push(cut(a, b));
+    }
+    if (!out.length) break;
+  }
+  return out;
 }
 /** 지도 칸 안에 든 구간만: 끝점이 든 구간(없으면 가장 긴 구간). 끝이 칸 밖이면 그 구간 끝에 화살촉(가장자리 화살표) */
 function insideRun(pts, inside) {
@@ -638,6 +711,8 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   const map = L.map;
   const P = (c) => L.proj(c);
   const inMap = (p, m = 0) => p[0] >= map.x + m && p[0] <= map.x + map.w - m && p[1] >= map.y + m && p[1] <= map.y + map.h - m;
+  // SVG로 내보내는 선·지역은 지도 칸 + 여유 40px로 자른다(그 밖은 mapclip이 어차피 가림; 멀리 뻗은 좌표는 resvg 패닉 원인)
+  const CLIP = { x0: map.x - 40, y0: map.y - 40, x1: map.x + map.w + 40, y1: map.y + map.h + 40 };
   // 지도 밖 칸은 글자가 못 가게
   grid.rect(0, 0, W, map.y, WT.hard); grid.rect(0, map.y + map.h, W, H, WT.hard);
   if (map.x > 0) grid.rect(0, 0, map.x, H, WT.hard);
@@ -660,22 +735,28 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   };
 
   // --- 지명(파일 공통: 강·도로·고지·마을 …)
+  // 지도 제목·이 단계의 제목·설명·요소 글자에 나오지 않는 지명은 '배경 지명' — 자리가 없으면(다른 글자와 겹치면) 기호·글자를 함께 뺀다(강·도로는 선만 남김)
+  const stageText = [data.title, stage.title, stage.caption, ...['units', 'moves', 'lines', 'areas', 'marks'].flatMap((k) => (stage[k] || []).map((x) => x.label || ''))].join(' ');
+  const mentioned = (name) => { const b = String(name).replace(/\s*[(（][^)）]*[)）]/g, '').replace(/\s*해변$/, '').trim(); return !!b && stageText.includes(b); };
   for (const pl of data.places || []) {
+    const bgPlace = !mentioned(pl.name);
     if (pl.path && pl.path.length >= 2) {
       const pts = pl.path.map(P);
       const sm = pts.length > 2 ? catmull(pts, 10) : pts;
-      // 확대한 단계 등에서 지도 칸에 전혀 들지 않는 강·도로는 그리지 않는다(글자는 칸 안에 든 구간에만)
-      if (!sm.some((q) => inMap(q, -30))) continue;
+      // 확대한 단계 등에서 지도 칸에 전혀 들지 않는 강·도로는 그리지 않는다(선은 칸+여유로 자르고, 글자는 칸 안에 든 구간에만)
+      const runs = clipPolyline(sm, CLIP);
+      if (!runs.length) continue;
+      const d = runs.map(dOf).join(' ');
       const vis = insideRun(sm, (q) => inMap(q, 16));
       const lab = vis && pathLen(vis.pts) > 80 ? vis.pts : null;
+      const own = new Set();
+      for (const r of runs) grid.polyline(r, 8, WT.river, own);
       if (pl.kind === 'river') {
-        layers.river += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${dOf(sm)}" fill="none" stroke="${C.water}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-        grid.polyline(sm, 8, WT.river);
-        if (lab) labels.push({ text: pl.name, size: 23, weight: 600, color: C.waterText, line: lab, prio: 30, rotate: true, lineW: 10 });
+        layers.river += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${C.water}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        if (lab) labels.push({ text: pl.name, size: 23, weight: 600, color: C.waterText, line: lab, prio: 30, rotate: true, lineW: 10, bgPlace, own, pathName: true });
       } else {
-        layers.river += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${dOf(sm)}" fill="none" stroke="#857A6A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pl.kind === 'road' ? '14 6' : ''}"/>`;
-        grid.polyline(sm, 8, WT.river);
-        if (lab) labels.push({ text: pl.name, size: 21, weight: 500, color: '#5C5346', line: lab, prio: 25, rotate: true, lineW: 10 });
+        layers.river += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#857A6A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pl.kind === 'road' ? '14 6' : ''}"/>`;
+        if (lab) labels.push({ text: pl.name, size: 21, weight: 500, color: '#5C5346', line: lab, prio: 25, rotate: true, lineW: 10, bgPlace, own, pathName: true });
       }
       continue;
     }
@@ -685,23 +766,26 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     const k = pl.kind || 'town';
     if (k === 'peak' || k === 'hill') {
       const s = k === 'peak' ? 11 : 9;
-      layers.place += `<path d="M${f1(p[0])} ${f1(p[1] - s)} L${f1(p[0] + s * 1.05)} ${f1(p[1] + s * 0.75)} L${f1(p[0] - s * 1.05)} ${f1(p[1] + s * 0.75)} Z" fill="${k === 'peak' ? '#5E4F3F' : '#FFFFFF'}" stroke="${k === 'peak' ? '#FFFFFF' : '#5E4F3F'}" stroke-width="${k === 'peak' ? 2.5 : 3}" stroke-linejoin="round"/>`;
+      const glyph = `<path d="M${f1(p[0])} ${f1(p[1] - s)} L${f1(p[0] + s * 1.05)} ${f1(p[1] + s * 0.75)} L${f1(p[0] - s * 1.05)} ${f1(p[1] + s * 0.75)} Z" fill="${k === 'peak' ? '#5E4F3F' : '#FFFFFF'}" stroke="${k === 'peak' ? '#FFFFFF' : '#5E4F3F'}" stroke-width="${k === 'peak' ? 2.5 : 3}" stroke-linejoin="round"/>`;
       grid.disc(p[0], p[1], s + 2, WT.marker);
       fixed.push([p[0], p[1], s + 1]);
-      labels.push({ text: pl.name, sub: pl.ele != null && pl.ele !== '' ? String(pl.ele) + 'm' : '', size: 24, weight: 700, color: '#3F352B', at: p, r: s + 5, prio: 60 });
+      // 이름에 이미 높이가 들어 있으면('328고지', '수암산(518고지)') 높이 글자를 또 붙이지 않는다
+      const ele = pl.ele != null && pl.ele !== '' && !String(pl.name).includes(String(pl.ele)) ? String(pl.ele) + 'm' : '';
+      labels.push({ text: pl.name, sub: ele, size: 24, weight: 700, color: '#3F352B', at: p, r: s + 5, prio: 60, bgPlace, glyph });
     } else if (k === 'sea' || k === 'strait') {
-      labels.push({ text: pl.name, size: k === 'sea' ? 26 : 23, weight: 700, color: C.waterText, at: p, r: 0, prio: 20, center: true, spacing: k === 'sea' ? 4 : 1 });
+      // 이 단계 글에 나오는 바다·해협·해변 이름은 자리가 한 곳뿐이라 미끄러질 수 있는 선·화살표 글자보다 먼저 놓는다
+      labels.push({ text: pl.name, size: k === 'sea' ? 26 : 23, weight: 700, color: C.waterText, at: p, r: 0, prio: bgPlace ? 20 : 75, center: true, spacing: k === 'sea' ? 4 : 1, bgPlace });
     } else if (k === 'island') {
-      labels.push({ text: pl.name, size: 23, weight: 700, color: '#3F352B', at: p, r: 0, prio: 35, center: true });
+      labels.push({ text: pl.name, size: 23, weight: 700, color: '#3F352B', at: p, r: 0, prio: bgPlace ? 35 : 75, center: true, bgPlace });
     } else if (k === 'pass') {
-      layers.place += `<path d="M${f1(p[0] - 9)} ${f1(p[1] - 10)} Q${f1(p[0] - 3)} ${f1(p[1])} ${f1(p[0] - 9)} ${f1(p[1] + 10)} M${f1(p[0] + 9)} ${f1(p[1] - 10)} Q${f1(p[0] + 3)} ${f1(p[1])} ${f1(p[0] + 9)} ${f1(p[1] + 10)}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M${f1(p[0] - 9)} ${f1(p[1] - 10)} Q${f1(p[0] - 3)} ${f1(p[1])} ${f1(p[0] - 9)} ${f1(p[1] + 10)} M${f1(p[0] + 9)} ${f1(p[1] - 10)} Q${f1(p[0] + 3)} ${f1(p[1])} ${f1(p[0] + 9)} ${f1(p[1] + 10)}" fill="none" stroke="#3A3F45" stroke-width="3.5" stroke-linecap="round"/>`;
+      const glyph = `<path d="M${f1(p[0] - 9)} ${f1(p[1] - 10)} Q${f1(p[0] - 3)} ${f1(p[1])} ${f1(p[0] - 9)} ${f1(p[1] + 10)} M${f1(p[0] + 9)} ${f1(p[1] - 10)} Q${f1(p[0] + 3)} ${f1(p[1])} ${f1(p[0] + 9)} ${f1(p[1] + 10)}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M${f1(p[0] - 9)} ${f1(p[1] - 10)} Q${f1(p[0] - 3)} ${f1(p[1])} ${f1(p[0] - 9)} ${f1(p[1] + 10)} M${f1(p[0] + 9)} ${f1(p[1] - 10)} Q${f1(p[0] + 3)} ${f1(p[1])} ${f1(p[0] + 9)} ${f1(p[1] + 10)}" fill="none" stroke="#3A3F45" stroke-width="3.5" stroke-linecap="round"/>`;
       grid.disc(p[0], p[1], 11, WT.marker);
-      labels.push({ text: pl.name, size: 22, weight: 600, color: C.ink, at: p, r: 14, prio: 50 });
+      labels.push({ text: pl.name, size: 22, weight: 600, color: C.ink, at: p, r: 14, prio: 50, bgPlace, glyph });
     } else {
-      layers.place += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7.5" fill="#3A3F45" stroke="#FFFFFF" stroke-width="3"/>`;
+      const glyph = `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7.5" fill="#3A3F45" stroke="#FFFFFF" stroke-width="3"/>`;
       grid.disc(p[0], p[1], 9, WT.marker);
       fixed.push([p[0], p[1], 8]);
-      labels.push({ text: pl.name, size: 23, weight: 600, color: C.ink, at: p, r: 10, prio: 55 });
+      labels.push({ text: pl.name, size: 23, weight: 600, color: C.ink, at: p, r: 10, prio: 55, bgPlace, glyph });
     }
   }
 
@@ -709,7 +793,8 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   for (const a of stage.areas || []) {
     if (!a.polygon || a.polygon.length < 3) continue;
     srcOk(a, `지역 '${a.label || ''}'`);
-    const pts = a.polygon.map(P);
+    const pts = clipPolygon(a.polygon.map(P), CLIP);
+    if (pts.length < 3) continue;
     const ax0 = Math.min(...pts.map((q) => q[0])), ax1 = Math.max(...pts.map((q) => q[0])), ay0 = Math.min(...pts.map((q) => q[1])), ay1 = Math.max(...pts.map((q) => q[1]));
     if (ax1 < map.x || ax0 > map.x + map.w || ay1 < map.y || ay0 > map.y + map.h) continue;
     used.area = true;
@@ -720,6 +805,7 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   }
 
   // --- 선(전선·방어선·목표선·경계)
+  const lineGeoms = [];   // 이 단계 선들(선 글자가 다른 선에 더 가까이 붙어 엉뚱한 선의 이름으로 읽히지 않게)
   const enemyUnits = (stage.units || []).filter((u) => u.side === 'enemy' && u.coord).map((u) => P(u.coord));
   const enemyC = enemyUnits.length ? [enemyUnits.reduce((s, q) => s + q[0], 0) / enemyUnits.length, enemyUnits.reduce((s, q) => s + q[1], 0) / enemyUnits.length] : null;
   for (const ln of stage.lines || []) {
@@ -728,33 +814,39 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     const style = ln.style || 'front';
     const pts = ln.path.map(P);
     const sm = pts.length > 2 ? catmull(pts, 10) : pts;
-    if (!sm.some((q) => inMap(q, -20))) continue;
+    const runs = clipPolyline(sm, CLIP);
+    if (!runs.some((r) => r.some((q) => inMap(q, -20)))) continue;
+    const ld = runs.map(dOf).join(' ');
     used.lines.add(style);
     const col = style === 'boundary' ? '#3A3F45' : SIDE_COLOR[ln.side] || C.neutral;
     if (style === 'boundary') {
-      layers.line += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.8"/><path d="${dOf(sm)}" fill="none" stroke="${col}" stroke-width="3.5" stroke-dasharray="16 6 3 6"/>`;
+      layers.line += `<path d="${ld}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.8"/><path d="${ld}" fill="none" stroke="${col}" stroke-width="3.5" stroke-dasharray="16 6 3 6"/>`;
     } else if (style === 'objective') {
-      layers.line += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.8" stroke-linecap="round"/><path d="${dOf(sm)}" fill="none" stroke="${col}" stroke-width="5.5" stroke-dasharray="18 10" stroke-linecap="round"/>`;
+      layers.line += `<path d="${ld}" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.8" stroke-linecap="round"/><path d="${ld}" fill="none" stroke="${col}" stroke-width="5.5" stroke-dasharray="18 10" stroke-linecap="round"/>`;
     } else {
-      layers.line += `<path d="${dOf(sm)}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="${dOf(sm)}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+      layers.line += `<path d="${ld}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="${ld}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
       if (style === 'defense') {
         // 방어선: 적 쪽으로 짧은 빗금
         const mid = pointAt(sm, 0.5);
         let sgn = 1;
         if (enemyC) sgn = ((enemyC[0] - mid.x) * -mid.dy + (enemyC[1] - mid.y) * mid.dx) >= 0 ? 1 : -1;
-        const total = pathLen(sm);
         let ticks = '';
-        for (let d = 14; d < total - 8; d += 24) {
-          const q = pointAt(sm, d / total);
-          const nx = -q.dy * sgn, ny = q.dx * sgn;
-          ticks += `M${f1(q.x + nx * 3)} ${f1(q.y + ny * 3)} L${f1(q.x + nx * 15)} ${f1(q.y + ny * 15)} `;
+        for (const r of runs) {
+          const total = pathLen(r);
+          for (let d = 14; d < total - 8; d += 24) {
+            const q = pointAt(r, d / total);
+            const nx = -q.dy * sgn, ny = q.dx * sgn;
+            ticks += `M${f1(q.x + nx * 3)} ${f1(q.y + ny * 3)} L${f1(q.x + nx * 15)} ${f1(q.y + ny * 15)} `;
+          }
         }
-        layers.line += `<path d="${ticks}" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="${ticks}" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`;
+        if (ticks) layers.line += `<path d="${ticks}" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="${ticks}" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`;
       }
     }
-    grid.polyline(sm, style === 'defense' ? 32 : 14, WT.line);
+    const own = new Set();
+    for (const r of runs) grid.polyline(r, style === 'defense' ? 32 : 14, WT.line, own);
+    for (const r of runs) lineGeoms.push({ ln, pts: r });
     const lrun = insideRun(sm, (q) => inMap(q, 20));
-    if (ln.label && lrun && pathLen(lrun.pts) > 30) labels.push({ text: ln.label, size: 23, weight: 700, color: col, line: lrun.pts, prio: 70, lineW: style === 'defense' ? 32 : 14, rotate: true });
+    if (ln.label && lrun && pathLen(lrun.pts) > 30) labels.push({ text: ln.label, size: 23, weight: 700, color: col, line: lrun.pts, prio: 70, lineW: style === 'defense' ? 32 : 14, rotate: true, own, ownLine: ln });
   }
 
   // --- 기동 화살표
@@ -768,8 +860,12 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     const kind = mv.kind === 'current' || (!mv.unit && side === 'neutral' && mv.kind === 'naval') ? 'current' : MOVE_STYLE[mv.kind] ? mv.kind : 'advance';
     const pts = mv.path.map(P);
     const full = smoothPath(pts, typeof mv.bend === 'number' ? mv.bend : 0.16);
-    // 확대한 단계 등에서 지도 칸 밖으로 나가는 부분은 잘라 내고, 끝이 밖이면 가장자리에 화살촉
-    const run = insideRun(full, (q) => inMap(q, 2));
+    // 확대한 단계 등에서 지도 칸 밖으로 나가는 부분은 칸 가장자리(2px 안쪽)에서 잘라 내고, 끝이 밖이면 가장자리에 화살촉.
+    // 여러 구간이 남으면 끝점이 든 구간, 없으면 가장 긴 구간
+    const mruns = clipPolyline(full, { x0: map.x + 2, y0: map.y + 2, x1: map.x + map.w - 2, y1: map.y + map.h - 2 });
+    const mlast = mruns[mruns.length - 1];
+    const mpick = mlast && !mlast.cutEnd ? mlast : mruns.reduce((a, b) => (!a || pathLen(b) > pathLen(a) ? b : a), null);
+    const run = mpick ? { pts: mpick, cutStart: !!mpick.cutStart, cutEnd: !!mpick.cutEnd } : null;
     if (!run || pathLen(run.pts) < 40) { if (!view.zoomed) warn(`${data.id} ${stage.n}단계: 기동 '${mv.label || mv.unit || ''}'가 지도 범위 밖`); continue; }
     const sm = run.pts;
     const color = kind === 'current' ? CURRENT_COLOR : SIDE_COLOR[side] || C.neutral;
@@ -778,10 +874,11 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     if (kind !== 'current') used.sides.add(side);
     used.moves.add(kind);
     layers.move += a.svg;
-    grid.polyline(sm, (MOVE_STYLE[kind].w || 10) + 10, WT.arrow);
-    if (a.head) grid.polyline([a.head[1], a.head[0], a.head[2]], 10, WT.arrow);
+    const own = new Set();
+    grid.polyline(sm, (MOVE_STYLE[kind].w || 10) + 10, WT.arrow, own);
+    if (a.head) grid.polyline([a.head[1], a.head[0], a.head[2]], 10, WT.arrow, own);
     // 화살표 글자(선택): 자리가 없으면 그리지 않는다
-    if (mv.label) labels.push({ text: mv.label, size: kind === 'current' ? 21 : 20, weight: 700, color: kind === 'current' ? '#4A535D' : side === 'neutral' ? C.ink2 : SIDE_COLOR[side], line: sm, prio: kind === 'current' ? 18 : 15, lineW: (MOVE_STYLE[kind].w || 10) + (kind === 'current' ? 20 : 10), optional: true, rotate: true });
+    if (mv.label) labels.push({ text: mv.label, size: kind === 'current' ? 21 : 20, weight: 700, color: kind === 'current' ? '#4A535D' : side === 'neutral' ? C.ink2 : SIDE_COLOR[side], line: sm, prio: kind === 'current' ? 18 : 15, lineW: (MOVE_STYLE[kind].w || 10) + (kind === 'current' ? 20 : 10), optional: true, rotate: true, own });
   }
 
   // --- 표시(폭격·화력·침몰 …)
@@ -831,6 +928,11 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
       if (ox > 0 && oy > 0) { moved = true; if (ox < oy) U.x += (U.x >= fx ? 1 : -1) * ox; else U.y += (U.y >= fy ? 1 : -1) * oy; }
     }
     for (const U of units) { const dx = U.x - U.p[0], dy = U.y - U.p[1], d = Math.hypot(dx, dy); if (d > 80) { U.x = U.p[0] + dx / d * 80; U.y = U.p[1] + dy / d * 80; } }
+    // 부호가 지도 가장자리에서 잘리지 않게 칸 안으로(실제 위치와는 지시선으로 잇는다)
+    for (const U of units) {
+      const nx = Math.max(map.x + 6 + U.sym.ax, Math.min(map.x + map.w - 6 - (U.sym.w - U.sym.ax), U.x)), ny = Math.max(map.y + 6 + U.sym.ay, Math.min(map.y + map.h - 6 - (U.sym.h - U.sym.ay), U.y));
+      if (Math.abs(nx - U.x) > 0.5 || Math.abs(ny - U.y) > 0.5) { U.x = nx; U.y = ny; moved = true; }
+    }
     if (!moved) break;
   }
   for (const U of units) {
@@ -907,11 +1009,17 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   // --- 라벨 배치(우선순위 높은 것부터, 비용이 가장 작은 자리)
   labels.sort((a, b) => b.prio - a.prio);
   const placed = [];
+  const measure = (lb) => [em(lb.text) * lb.size + (lb.spacing || 0) * [...lb.text].length + (lb.sub ? em(' ' + lb.sub) * lb.size * 0.75 : 0), lb.size * 1.18];
+  // 바다·해협·섬 이름 자리를 미리 살짝(칸당 RESV) 잡아 두어, 먼저 놓이는 선·화살표·지명 글자가 그 자리를 되도록 피하게 한다. 자기 차례에 돌려놓는다.
+  const RESV = 20;
+  const reserve = (lb, sgn) => { const [tw, th] = measure(lb); grid.rect(lb.at[0] - tw / 2, lb.at[1] - th / 2, tw, th, sgn * RESV); };
+  for (const lb of labels) if (lb.center && !lb.area) reserve(lb, 1);
   for (const lb of labels) {
-    const tw = em(lb.text) * lb.size + (lb.spacing || 0) * [...lb.text].length + (lb.sub ? em(' ' + lb.sub) * lb.size * 0.75 : 0);
-    const th = lb.size * 1.18;
+    const [tw, th] = measure(lb);
+    if (lb.center && !lb.area) reserve(lb, -1);
     const cands = [];
-    if (lb.line && lb.rotate) {
+    // 글자가 보이는 선보다 훨씬 길면 선을 따라 기울이지 않는다(짧은 선 끝에서 길게 삐져나가 다른 자리를 막음)
+    if (lb.line && lb.rotate && pathLen(lb.line) >= tw * 0.8) {
       // 화살표 글자: 화살표 방향을 따라 기울여(거꾸로 서지 않게) 화살표 옆에
       for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.22, 0.78, 0.15, 0.85]) {
         const q = pointAt(lb.line, t);
@@ -937,22 +1045,34 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     } else if (lb.line) {
       for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.22, 0.78, 0.14, 0.86]) {
         const q = pointAt(lb.line, t);
-        const off = (lb.lineW || 12) / 2 + (lb.optional ? 8 : 4) + th / 2;
-        for (const sgn of [-1, 1]) {
-          const cx = q.x - q.dy * off * sgn, cy = q.y + q.dx * off * sgn;
-          cands.push({ x: cx - tw / 2, y: cy - th / 2, pen: Math.abs(t - 0.5) * 30 + (sgn > 0 ? 2 : 0) });
+        for (const [far, fp] of [[0, 0], [th + 6, 18]]) {
+          const off = (lb.lineW || 12) / 2 + (lb.optional ? 8 : 4) + th / 2 + far;
+          for (const sgn of [-1, 1]) {
+            const cx = q.x - q.dy * off * sgn, cy = q.y + q.dx * off * sgn;
+            cands.push({ x: cx - tw / 2, y: cy - th / 2, pen: Math.abs(t - 0.5) * 30 + (sgn > 0 ? 2 : 0) + fp });
+          }
         }
       }
     } else if (lb.center) {
       const [ax, ay] = lb.at;
       for (const [dx, dy, pen] of [[0, 0, 0], [0, -th, 6], [0, th, 6], [-tw * 0.4, 0, 8], [tw * 0.4, 0, 8], [0, -2 * th, 14], [0, 2 * th, 14], [-tw * 0.7, -th, 16], [tw * 0.7, th, 16]]) cands.push({ x: ax - tw / 2 + dx, y: ay - th / 2 + dy, pen });
+      // 지역 이름: 지역 테두리 안에서 위아래로 더(가운데가 부대 부호 등으로 막혔을 때)
+      if (lb.area) {
+        const ys = lb.area.map((q) => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        for (const k of [-4, -3, 3, 4]) { const y = ay - th / 2 + k * th; if (y >= y0 + 4 && y + th <= y1 - 4) cands.push({ x: ax - tw / 2, y, pen: 18 + Math.abs(k) * 3 }); }
+        // 좁은 지역(글자가 안에 안 들어감)은 테두리 바로 바깥 네 방향에도
+        const xs = lb.area.map((q) => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
+        cands.push({ x: x0 - tw - 10, y: ay - th / 2, pen: 34 }, { x: x1 + 10, y: ay - th / 2, pen: 34 }, { x: ax - tw / 2, y: y0 - th - 6, pen: 36 }, { x: ax - tw / 2, y: y1 + 6, pen: 36 });
+      }
       // 해협·바다 이름: 가운데가 막히면 조금 떨어진 둘레에(지시선 없이)
       if (!lb.area) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) cands.push({ x: ax - tw / 2 + dx * (tw / 2 + 14), y: ay - th / 2 + dy * (th / 2 + 14), pen: 24 });
+      // 그래도 막히면 위아래로 두세 줄 떨어진 곳까지(옆으로는 조금만 — 해안을 따라 멀리 밀리면 다른 해변·해협으로 읽힌다)
+      if (!lb.area) for (const [m, pen] of [[2, 40], [3, 60]]) for (const dy of [-1, 1]) for (const dx of [0, -0.4, 0.4]) cands.push({ x: ax - tw / 2 + dx * tw, y: ay - th / 2 + dy * m * (th / 2 + 14), pen: pen + Math.abs(dx) * 20 });
     } else {
       const [ax, ay] = lb.at;
       const bx = lb.box;
       const rr = lb.r;
-      for (const [ring, k] of [[0, 0], [1, 14], [2, 32], [3, 56]]) {
+      for (const [ring, k] of [[0, 0], [1, 14], [2, 32], [3, 56], [4, 90], [5, 130]]) {
         const d = ring;
         const gx = (bx ? bx.w / 2 : rr) + 6 + k, gy = (bx ? bx.h / 2 : rr) + 3 + k;
         const pos = [
@@ -962,28 +1082,73 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
         for (const [, x, y, pen] of pos) cands.push({ x, y, pen: pen + d * 12, ring: d });
       }
     }
+    // 배경 지명: 기호 자리가 이미 다른 글자에 덮였으면 기호·글자를 함께 뺀다
+    if (lb.bgPlace && lb.glyph && grid.max(lb.at[0] - 4, lb.at[1] - 4, 8, 8) >= WT.label) { ctx.info(`${data.id} ${stage.n}단계: 배경 지명 '${lb.text}'는 기호 자리가 다른 글자에 덮여 뺌(이 단계 글에 나오지 않음)`); continue; }
+    // 멀리 놓는 라벨(둘레 2 이상)은 지시선이 지나는 자리도 비용에 넣는다(지시선이 다른 글자를 가로지르지 않게)
+    const leaderOf = (c, at = c.at || lb.at, r = c.r ?? lb.r) => {
+      const cx = Math.max(c.x, Math.min(c.x + tw, at[0])), cy = Math.max(c.y, Math.min(c.y + th, at[1]));
+      const d = Math.hypot(cx - at[0], cy - at[1]) || 1, r0 = Math.min(d, (r || 6) + 3);
+      return [[at[0] + (cx - at[0]) * r0 / d, at[1] + (cy - at[1]) * r0 / d], [cx, cy]];
+    };
     let best = null;
     for (const c of cands) {
-      const cost = (c.rot ? grid.costSeg(c.rot.p0, c.rot.p1, th + 4) : grid.cost(c.x - 3, c.y - 2, tw + 6, th + 4)) + c.pen;
+      // 자기 선과 겹치는 값은 선을 따라 기울인 글자에만 빼 준다(굽은 선을 살짝 지나는 것은 괜찮지만, 눕힌 글자가 자기 선을 가로지르면 안 됨)
+      let cost = (c.rot ? grid.costSeg(c.rot.p0, c.rot.p1, th + 4, lb.own) : grid.cost(c.x - 3, c.y - 2, tw + 6, th + 4)) + c.pen;
+      if (c.ring >= 2 && lb.at) { const [a, b] = leaderOf(c); cost += grid.costSeg(a, b, 4); }
+      // 선 이름: 다른 선이 자기 선보다 가까운 자리는 엉뚱한 선의 이름으로 읽히므로 글자 겹침만큼 비싸게
+      if (lb.ownLine && lineGeoms.length > 1) {
+        const samp = c.rot ? [0, 0.25, 0.5, 0.75, 1].map((t) => [c.rot.p0[0] + (c.rot.p1[0] - c.rot.p0[0]) * t, c.rot.p0[1] + (c.rot.p1[1] - c.rot.p0[1]) * t])
+          : [0, 0.25, 0.5, 0.75, 1].flatMap((t) => [[c.x + tw * t, c.y], [c.x + tw * t, c.y + th]]);
+        let dOwn = Infinity, dOther = Infinity;
+        for (const g of lineGeoms) for (const q of samp) { const d = distToPath(q, g.pts); if (g.ln === lb.ownLine) dOwn = Math.min(dOwn, d); else dOther = Math.min(dOther, d); }
+        if (dOther < dOwn) cost += WT.label;
+      }
+      // 눕힌 선 이름이 굽은 자기 선을 가로지르면 글자 겹침만큼 비싸게
+      if (lb.ownLine && !c.rot && lineGeoms.some((g) => g.ln === lb.ownLine && clipPolyline(g.pts, { x0: c.x, y0: c.y + 3, x1: c.x + tw, y1: c.y + th - 3 }).length)) cost += WT.label;
       if (!best || cost < best.cost) best = { ...c, cost };
     }
     if (!best) continue;
+    // 선 이름이 선 옆 어디에도 자리가 없으면 선 가운데쯤에서 지시선을 단 둘레 자리도 본다
+    if (lb.line && !lb.optional && best.cost >= WT.label) {
+      for (const t of [0.5, 0.35, 0.65]) {
+        const q = pointAt(lb.line, t), at = [q.x, q.y], r = (lb.lineW || 12) / 2 + 2;
+        for (const [ring, k] of [[2, 32], [3, 56], [4, 90], [5, 130]]) {
+          const gx = r + 6 + k, gy = r + 3 + k;
+          for (const [x, y, pen] of [[at[0] + gx, at[1] - th / 2, 0], [at[0] - gx - tw, at[1] - th / 2, 1], [at[0] - tw / 2, at[1] + gy, 1.5], [at[0] - tw / 2, at[1] - gy - th, 2]]) {
+            const c = { x, y, ring, at, r, pen: 40 + pen + ring * 12 + Math.abs(t - 0.5) * 30 };
+            const [a, b] = leaderOf(c);
+            let cost = grid.cost(x - 3, y - 2, tw + 6, th + 4) + grid.costSeg(a, b, 4, lb.own) + c.pen;
+            if (lb.ownLine && lineGeoms.some((g) => g.ln === lb.ownLine && clipPolyline(g.pts, { x0: x, y0: y + 3, x1: x + tw, y1: y + th - 3 }).length)) cost += WT.label;
+            if (cost < best.cost) best = { ...c, cost };
+          }
+        }
+      }
+    }
     if (lb.optional && best.cost >= WT.symbol) continue;
-    if (best.cost >= WT.label) ctx.info(`${data.id} ${stage.n}단계: 라벨 '${lb.text}' 자리가 좁아 다른 요소와 겹칠 수 있음`);
+    // 가장 나은 자리도 다른 글자·부대 부호·지명 기호를 덮는가(선·화살표·강과 겹치는 건 괜찮음)
+    // (놓인 글자가 둘레에 잡아 둔 여백 칸은 빼고 보려고 상자를 조금 줄여서 본다)
+    const covers = best.cost >= WT.marker && (best.rot ? grid.maxSeg(best.rot.p0, best.rot.p1, th - 10) : grid.max(best.x + 9, best.y + 6, tw - 18, th - 12)) >= WT.marker;
+    // 배경 지명은 그러면 뺀다. 강·도로 이름도 다른 글자·부호를 덮을 바에는 뺀다(선은 그대로 남음)
+    if (covers && lb.pathName && !lb.bgPlace) { ctx.info(`${data.id} ${stage.n}단계: 강·도로 이름 '${lb.text}'는 자리가 없어 뺌(선만 그림)`); continue; }
+    if (lb.bgPlace && covers) { ctx.info(`${data.id} ${stage.n}단계: 배경 지명 '${lb.text}'는 자리가 없어 뺌(이 단계 글에 나오지 않음)`); continue; }
+    if (lb.glyph) layers.place += lb.glyph;
+    if (covers) ctx.info(`${data.id} ${stage.n}단계: 라벨 '${lb.text}' 자리가 좁아 다른 글자·부호와 겹칠 수 있음`);
     // 글자끼리 붙지 않게 둘레 여백까지 차지한다
     if (best.rot) grid.polyline([best.rot.p0, best.rot.p1], th + 10, WT.label);
     else grid.rect(best.x - 8, best.y - 5, tw + 16, th + 10, WT.label);
-    placed.push({ lb, x: best.x, y: best.y, tw, th, ring: best.ring || 0, rot: best.rot });
+    const at = best.at || lb.at;
+    if (best.ring >= 2 && at) grid.polyline(leaderOf(best), 6, WT.leader);
+    placed.push({ lb, x: best.x, y: best.y, tw, th, ring: best.ring || 0, rot: best.rot, at });
   }
-  for (const { lb, x, y, tw, th, ring, rot } of placed) {
+  for (const { lb, x, y, tw, th, ring, rot, at } of placed) {
     if (rot) {
       layers.label += `<text transform="translate(${f1(rot.cx)} ${f1(rot.cy)}) rotate(${f1(rot.deg)})" x="${f1(-tw / 2)}" y="${f1(lb.size * 0.36)}" font-size="${lb.size}" font-weight="${lb.weight}" fill="${lb.color}" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${esc(lb.text)}</text>`;
       continue;
     }
     // 멀리 놓인 부대·표시 라벨은 가는 지시선
-    if (ring >= 2 && lb.at) {
-      const cx = Math.max(x, Math.min(x + tw, lb.at[0])), cy = Math.max(y, Math.min(y + th, lb.at[1]));
-      layers.label += `<line x1="${f1(lb.at[0])}" y1="${f1(lb.at[1])}" x2="${f1(cx)}" y2="${f1(cy)}" stroke="${lb.color}" stroke-width="2" stroke-opacity="0.8"/>`;
+    if (ring >= 2 && at) {
+      const cx = Math.max(x, Math.min(x + tw, at[0])), cy = Math.max(y, Math.min(y + th, at[1]));
+      layers.label += `<line x1="${f1(at[0])}" y1="${f1(at[1])}" x2="${f1(cx)}" y2="${f1(cy)}" stroke="${lb.color}" stroke-width="2" stroke-opacity="0.8"/>`;
     }
     const base = y + th * 0.8;
     const sp = lb.spacing ? ` letter-spacing="${lb.spacing}"` : '';
