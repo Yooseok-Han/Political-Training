@@ -20,10 +20,10 @@
     "역곡천 물길은 Hermes 전선도와 고도 자료, 국방일보 위치도의 하천대로 맞춘 근사선이다. 국가보훈부 공적자료는 화살머리고지를 '역곡천 북안'으로 적어 물길이 고지 남쪽으로 흐를 가능성도 있다."
   ],
   "sides": {
-    "friendly": "프랑스군·국군",
+    "friendly": "국군·프랑스군",
     "enemy": "중공군"
   },
-  "legendSentence": "지도에서 청색은 프랑스군·국군, 적색은 중공군입니다.",
+  "legendSentence": "지도에서 청색은 국군·프랑스군, 적색은 중공군입니다.",
   "base": {
     "title": "Mapzen Terrain Tiles (Terrarium)",
     "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
@@ -104,7 +104,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 국가보훈부 '2025년 7월의 6·25전쟁영웅 롤랑 가브릴로프 프랑스 육군 상사' 공적자료 · 영어 위키백과 'Battle of Arrowhead Hill'·'Battle of White Horse Hill'(국방부 1974 공간사·Hermes 인용 — 단서용, 2026-12-04 열람)",
       "elements": 7,
-      "bytes": 201419
+      "bytes": 201413
     },
     {
       "n": 2,
@@ -125,7 +125,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 국가보훈부 '2024년 7월의 6·25전쟁영웅 김웅수 육군 소장' 공적자료 · Hermes, Truce Tent and Fighting Front (미 육군 군사사센터, 1966), 지도 'The Eighth Army Front, The West Sector, 31 March 1953' · 한국어 위키백과 '화살머리고지 전투 (1953년)'(국방일보 2009 연재·『6·25전쟁 60대전투』 인용 — 단서용, 2026-12-04 열람)",
       "elements": 6,
-      "bytes": 209188
+      "bytes": 209351
     },
     {
       "n": 3,
@@ -150,7 +150,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 국가보훈부 '2024년 7월의 6·25전쟁영웅 김웅수 육군 소장' 공적자료",
       "elements": 6,
-      "bytes": 175141
+      "bytes": 175133
     },
     {
       "n": 4,
@@ -198,6 +198,6 @@
     }
   ],
   "checked": "2026-12-05",
-  "sourceHash": "b10a2a8597fd530a",
-  "generatedAt": "2026-12-05T04:43:43.140Z"
+  "sourceHash": "e66a39151bcd02be",
+  "generatedAt": "2026-12-05T04:46:12.544Z"
 }
