@@ -1,7 +1,7 @@
 {
   "id": "kang-jae-gu",
   "source": "research/heroes/k25-kang-jae-gu.md",
-  "sourceHash": "836b9b7bb5a042c1",
+  "sourceHash": "86fa54cc48572aed",
   "kind": "hero",
   "scope": "국내",
   "title": "강재구",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.410Z",
+  "generatedAt": "2026-12-05T04:39:45.325Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

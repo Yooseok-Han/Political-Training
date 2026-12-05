@@ -1,7 +1,7 @@
 {
   "id": "desert-storm",
   "source": "research/battles/55-desert-storm.md",
-  "sourceHash": "19c0bc72585512ec",
+  "sourceHash": "86e1107fa99d9dad",
   "kind": "battle",
   "scope": "국제",
   "title": "걸프전 '사막의 폭풍' 작전",
@@ -26,7 +26,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:43.131Z",
+  "generatedAt": "2026-12-05T04:39:44.211Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

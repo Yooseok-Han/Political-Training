@@ -1,7 +1,7 @@
 {
   "id": "avigdor-kahalani",
   "source": "research/heroes/w15-avigdor-kahalani.md",
-  "sourceHash": "28f41acccd182be5",
+  "sourceHash": "4fff252dc44f9efb",
   "kind": "hero",
   "scope": "국제",
   "title": "아비그도르 카할라니",
@@ -24,7 +24,7 @@
   ],
   "living": true,
   "version": 1,
-  "generatedAt": "2026-12-03T11:26:43.162Z",
+  "generatedAt": "2026-12-05T04:39:46.111Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

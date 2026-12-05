@@ -1,8 +1,8 @@
 {
   "id": "choi-gyu-sik-jung-jong-su",
   "source": "research/heroes/k27-choi-gyu-sik-jung-jong-su.md",
-  "sourceHash": "dbbe0fc24bc19cab",
-  "generatedAt": "2026-12-03T11:16:20.056Z",
+  "sourceHash": "76e589d1e71a286d",
+  "generatedAt": "2026-12-04T17:36:38.382Z",
   "map": {
     "file": "img/generated/choi-gyu-sik-jung-jong-su-map.png",
     "width": 1500,
@@ -24,7 +24,7 @@
   "timeline": {
     "file": "img/generated/choi-gyu-sik-jung-jong-su-timeline.png",
     "width": 1600,
-    "height": 587,
+    "height": 617,
     "items": [
       {
         "when": "1967-04",

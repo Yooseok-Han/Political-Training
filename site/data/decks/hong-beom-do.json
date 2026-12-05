@@ -1,7 +1,7 @@
 {
   "id": "hong-beom-do",
   "source": "research/heroes/k20-hong-beom-do.md",
-  "sourceHash": "0efc3f19d1591817",
+  "sourceHash": "ac823f59f167d08f",
   "kind": "hero",
   "scope": "국내",
   "title": "홍범도",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.329Z",
+  "generatedAt": "2026-12-05T04:39:45.237Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

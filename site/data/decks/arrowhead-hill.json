@@ -1,7 +1,7 @@
 {
   "id": "arrowhead-hill",
   "source": "research/battles/13-arrowhead-hill.md",
-  "sourceHash": "0ac86247ede6e078",
+  "sourceHash": "5a9003b5f97b148a",
   "kind": "battle",
   "scope": "국내",
   "title": "화살머리고지 전투",
@@ -22,7 +22,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:38.772Z",
+  "generatedAt": "2026-12-05T04:39:39.216Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

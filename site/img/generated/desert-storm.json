@@ -1,8 +1,8 @@
 {
   "id": "desert-storm",
   "source": "research/battles/55-desert-storm.md",
-  "sourceHash": "7d0c2711fc81dead",
-  "generatedAt": "2026-12-03T11:16:02.855Z",
+  "sourceHash": "5dcb65a99d45e0d8",
+  "generatedAt": "2026-12-04T17:36:21.828Z",
   "map": {
     "file": "img/generated/desert-storm-map.png",
     "width": 1500,

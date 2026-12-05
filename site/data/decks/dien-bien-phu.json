@@ -1,7 +1,7 @@
 {
   "id": "dien-bien-phu",
   "source": "research/battles/52-dien-bien-phu.md",
-  "sourceHash": "8cd2e02f1fa70416",
+  "sourceHash": "2da3fde900336e6d",
   "kind": "battle",
   "scope": "국제",
   "title": "디엔비엔푸 전투",
@@ -22,7 +22,7 @@
     "공군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:42.606Z",
+  "generatedAt": "2026-12-05T04:39:43.649Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

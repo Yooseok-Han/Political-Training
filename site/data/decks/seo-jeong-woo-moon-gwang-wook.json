@@ -1,7 +1,7 @@
 {
   "id": "seo-jeong-woo-moon-gwang-wook",
   "source": "research/heroes/k34-seo-jeong-woo-moon-gwang-wook.md",
-  "sourceHash": "86b6f738a04856f2",
+  "sourceHash": "799128df410e9cd8",
   "kind": "hero",
   "scope": "국내",
   "title": "서정우 하사·문광욱 일병",
@@ -24,7 +24,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:26:42.546Z",
+  "generatedAt": "2026-12-05T04:39:45.486Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -243,7 +243,7 @@
       "image": {
         "src": "img/generated/seo-jeong-woo-moon-gwang-wook-timeline.png",
         "width": 1600,
-        "height": 596,
+        "height": 630,
         "alt": "생애 연표",
         "caption": "생애 연표",
         "credit": "연구 자료 timeline 기준(생성 도표)",

@@ -1,8 +1,8 @@
 {
   "id": "im-byeong-rae-hong-si-uk",
   "source": "research/heroes/k05-im-byeong-rae-hong-si-uk.md",
-  "sourceHash": "317b4e93dcd9a0f8",
-  "generatedAt": "2026-12-03T11:16:07.194Z",
+  "sourceHash": "5445a23c69a4b3e3",
+  "generatedAt": "2026-12-04T17:36:25.337Z",
   "map": {
     "file": "img/generated/im-byeong-rae-hong-si-uk-map.png",
     "width": 1500,
@@ -24,7 +24,7 @@
   "timeline": {
     "file": "img/generated/im-byeong-rae-hong-si-uk-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 587,
     "items": [
       {
         "when": "1950-04-20",

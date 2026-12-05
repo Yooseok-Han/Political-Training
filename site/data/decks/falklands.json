@@ -1,7 +1,7 @@
 {
   "id": "falklands",
   "source": "research/battles/54-falklands.md",
-  "sourceHash": "b7505edc2cecf866",
+  "sourceHash": "62b194cb010a1fed",
   "kind": "battle",
   "scope": "국제",
   "title": "포클랜드 전쟁",
@@ -27,7 +27,7 @@
     "공군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:42.953Z",
+  "generatedAt": "2026-12-05T04:39:44.031Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

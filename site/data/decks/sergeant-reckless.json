@@ -1,7 +1,7 @@
 {
   "id": "sergeant-reckless",
   "source": "research/heroes/w07-sergeant-reckless.md",
-  "sourceHash": "86d491583f722dec",
+  "sourceHash": "2b5f3b5e9ab1378a",
   "kind": "hero",
   "scope": "국제",
   "title": "레클리스",
@@ -23,7 +23,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:45.069Z",
+  "generatedAt": "2026-12-05T04:39:45.940Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

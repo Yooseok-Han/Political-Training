@@ -1,7 +1,7 @@
 {
   "id": "ralph-monclar",
   "source": "research/heroes/w01-ralph-monclar.md",
-  "sourceHash": "86f3bb808593d72f",
+  "sourceHash": "dd3fde7015b165c4",
   "kind": "hero",
   "scope": "국제",
   "title": "랄프 몽클라르",
@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:26:42.877Z",
+  "generatedAt": "2026-12-05T04:39:45.840Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

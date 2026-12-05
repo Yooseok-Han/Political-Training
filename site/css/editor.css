@@ -85,6 +85,7 @@ small { color: var(--ed-muted); font-weight: normal; }
 .ed-center { min-width: 0; }
 .ed-preview { border-radius: var(--ed-radius); overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
 .ed-hint { color: var(--ed-muted); font-size: .85rem; margin: .4rem 0; }
+.ed-font-link { font-size: .85rem; color: var(--ed-muted); align-self: center; white-space: nowrap; }
 .ed-proposal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding: .7rem .9rem; margin-bottom: .6rem; border-radius: var(--ed-radius); border: 2px solid var(--ed-changed); background: var(--ed-surface); }
 .ed-proposal p { margin: .25rem 0 0; white-space: pre-wrap; }
 .ed-proposal-actions { display: flex; gap: .4rem; align-items: center; }

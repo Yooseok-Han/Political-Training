@@ -8,21 +8,20 @@
      [밝은 테마] 기준 배경 bg #F5F6F8 / surface #FFFFFF / sunken #EEF0F3
      [어두운 테마] 기준 배경 bg #141619 / surface #1C1F23 / sunken #24282D
 
-   웹폰트 불러오기(페이지 <head>에 넣는다, 버전 고정):
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard-gov@1.3.9/dist/web/static/pretendard-gov-dynamic-subset.css">
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.3.0/korean-400.css">
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.3.0/latin-400.css">
+   글꼴: 나눔스퀘어 네오(NAVER, SIL OFL 1.1). 사이트가 직접 제공한다(외부 CDN 없음).
+     페이지 <head>에 tokens.css보다 먼저 넣는다:  <link rel="stylesheet" href="css/fonts.css">
+     굵기 400 본문 · 700 굵게 · 800 제목·표어
    ===================================================================== */
 
 :root {
   color-scheme: light;
 
   /* ---------- 글꼴 ---------- */
-  --font-body: "Pretendard GOV", "Pretendard", -apple-system, BlinkMacSystemFont,
+  --font-body: "NanumSquare Neo", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", system-ui, sans-serif;
   --font-heading: var(--font-body);            /* 페이지·목록 제목: 본문 글꼴 700~800 */
-  --font-fallback-display: "Pretendard GOV", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-display: "Black Han Sans", var(--font-fallback-display); /* 표어·핵심 문구·표지 제목 전용 */
+  --font-fallback-display: "NanumSquare Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: "NanumSquare Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; /* 표어·핵심 문구·표지 제목 전용: 같은 글꼴 800(ExtraBold) */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* 글자 크기 단계 (본문 17px — KRDS 기본값) */

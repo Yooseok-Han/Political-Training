@@ -1,7 +1,7 @@
 {
   "id": "kim-si-min",
   "source": "research/heroes/k18-kim-si-min.md",
-  "sourceHash": "16fb32d6ddb0e347",
+  "sourceHash": "2bad0392adc644c1",
   "kind": "hero",
   "scope": "국내",
   "title": "김시민",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.261Z",
+  "generatedAt": "2026-12-05T04:39:45.159Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

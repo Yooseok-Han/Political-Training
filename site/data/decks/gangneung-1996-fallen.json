@@ -1,7 +1,7 @@
 {
   "id": "gangneung-1996-fallen",
   "source": "research/heroes/k28-gangneung-1996-fallen.md",
-  "sourceHash": "6cf9eb3bc703757d",
+  "sourceHash": "d5e5b7e455341b70",
   "kind": "hero",
   "scope": "국내",
   "title": "1996 강릉 무장공비 소탕작전 전사 장병",
@@ -25,7 +25,7 @@
     "합동"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.444Z",
+  "generatedAt": "2026-12-05T04:39:45.365Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -244,7 +244,7 @@
       "image": {
         "src": "img/generated/gangneung-1996-fallen-timeline.png",
         "width": 1600,
-        "height": 557,
+        "height": 617,
         "alt": "생애 연표",
         "caption": "생애 연표",
         "credit": "연구 자료 timeline 기준(생성 도표)",

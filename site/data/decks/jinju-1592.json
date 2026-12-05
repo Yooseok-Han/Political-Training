@@ -1,7 +1,7 @@
 {
   "id": "jinju-1592",
   "source": "research/battles/04-jinju-1592.md",
-  "sourceHash": "b08436149c861893",
+  "sourceHash": "10a1a71029d76716",
   "kind": "battle",
   "scope": "국내",
   "title": "진주성 전투(제1차, 진주대첩)",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:37.914Z",
+  "generatedAt": "2026-12-05T04:39:38.217Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

@@ -1,7 +1,7 @@
 {
   "id": "park-jeong-mo",
   "source": "research/heroes/k06-park-jeong-mo.md",
-  "sourceHash": "d4777d802a9616b5",
+  "sourceHash": "49f1675b18a4468c",
   "kind": "hero",
   "scope": "국내",
   "title": "박정모",
@@ -23,7 +23,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:43.905Z",
+  "generatedAt": "2026-12-05T04:39:44.857Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

@@ -1,7 +1,7 @@
 {
   "id": "kim-o-rang",
   "source": "research/heroes/k44-kim-o-rang.md",
-  "sourceHash": "e69d9ece2b816fb9",
+  "sourceHash": "fc86b2043ed3770e",
   "kind": "hero",
   "scope": "국내",
   "title": "김오랑",
@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.843Z",
+  "generatedAt": "2026-12-05T04:39:45.720Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

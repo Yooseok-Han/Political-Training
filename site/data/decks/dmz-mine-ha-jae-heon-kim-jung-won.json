@@ -1,7 +1,7 @@
 {
   "id": "dmz-mine-ha-jae-heon-kim-jung-won",
   "source": "research/heroes/k36-dmz-mine-ha-jae-heon-kim-jung-won.md",
-  "sourceHash": "0446403dc9e15de7",
+  "sourceHash": "1962208b7fa40afd",
   "kind": "hero",
   "scope": "국내",
   "title": "하재헌·김정원",
@@ -25,7 +25,7 @@
   ],
   "living": true,
   "version": 1,
-  "generatedAt": "2026-12-03T11:26:42.601Z",
+  "generatedAt": "2026-12-05T04:39:45.548Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

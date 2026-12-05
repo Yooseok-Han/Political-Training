@@ -1,7 +1,7 @@
 {
   "id": "lee-dae-jun",
   "source": "research/heroes/k48-lee-dae-jun.md",
-  "sourceHash": "b797d3967b5d9b34",
+  "sourceHash": "d47ccdc900403ca1",
   "kind": "hero",
   "scope": "국내",
   "title": "이대준",
@@ -22,7 +22,7 @@
     "민간"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.953Z",
+  "generatedAt": "2026-12-05T04:39:45.811Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
@@ -272,7 +272,7 @@
       "image": {
         "src": "img/generated/lee-dae-jun-timeline.png",
         "width": 1600,
-        "height": 528,
+        "height": 562,
         "alt": "생애 연표",
         "caption": "생애 연표",
         "credit": "연구 자료 timeline 기준(생성 도표)",

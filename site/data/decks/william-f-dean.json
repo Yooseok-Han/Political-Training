@@ -1,7 +1,7 @@
 {
   "id": "william-f-dean",
   "source": "research/heroes/w19-william-f-dean.md",
-  "sourceHash": "ae205943d9a3ea91",
+  "sourceHash": "775772721603666d",
   "kind": "hero",
   "scope": "국제",
   "title": "윌리엄 F. 딘",
@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:45.343Z",
+  "generatedAt": "2026-12-05T04:39:46.261Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

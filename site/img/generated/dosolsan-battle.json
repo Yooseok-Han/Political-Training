@@ -1,8 +1,8 @@
 {
   "id": "dosolsan-battle",
   "source": "research/battles/29-dosolsan-battle.md",
-  "sourceHash": "4791a80f681cac01",
-  "generatedAt": "2026-12-03T11:15:48.432Z",
+  "sourceHash": "d7ce7237c36f5c0c",
+  "generatedAt": "2026-12-04T17:36:07.270Z",
   "map": {
     "file": "img/generated/dosolsan-battle-map.png",
     "width": 1500,

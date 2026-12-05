@@ -1,7 +1,7 @@
 {
   "id": "tra-binh-dong-battle",
   "source": "research/battles/30-tra-binh-dong-battle.md",
-  "sourceHash": "4a302aee88b15f56",
+  "sourceHash": "3d689971579f488f",
   "kind": "battle",
   "scope": "국내",
   "title": "짜빈동 전투",
@@ -22,7 +22,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:40.322Z",
+  "generatedAt": "2026-12-05T04:39:41.076Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

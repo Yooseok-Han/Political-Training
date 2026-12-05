@@ -1,8 +1,8 @@
 {
   "id": "baekmagoji-three-heroes",
   "source": "research/heroes/k08-baekmagoji-three-heroes.md",
-  "sourceHash": "31c8552e9328c814",
-  "generatedAt": "2026-12-03T11:16:08.810Z",
+  "sourceHash": "2f8ae51ab73b824b",
+  "generatedAt": "2026-12-04T17:36:27.154Z",
   "map": {
     "file": "img/generated/baekmagoji-three-heroes-map.png",
     "width": 1500,

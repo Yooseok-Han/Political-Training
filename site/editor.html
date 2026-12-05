@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>슬라이드 편집기</title>
   <meta name="description" content="정신전력교육 슬라이드·발표 대본을 직접 고치거나 Claude에게 문장으로 수정 요청하고 PPTX로 내려받는 편집기">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard-gov@1.3.9/dist/web/static/pretendard-gov-dynamic-subset.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.3.0/korean-400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.3.0/latin-400.css">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/editor.css">
 </head>
@@ -31,6 +29,7 @@
     <a id="scriptLink" class="btn" href="script.html">발표 대본 보기·인쇄</a>
     <span class="ed-spacer"></span>
     <button id="exportPptx" type="button" class="primary">PPTX 내려받기</button>
+    <a class="ed-font-link" href="https://campaign.naver.com/nanumsquare_neo" target="_blank" rel="noopener" title="슬라이드 글꼴(나눔스퀘어 네오, 무료·상업적 이용 가능)이 발표 PC에 없으면 맑은 고딕으로 대신 보입니다. 공식 페이지에서 받아 설치하세요.">글꼴 받기</a>
     <button id="exportJson" type="button">덱 JSON 내려받기</button>
     <label class="btn file-btn">덱 JSON 불러오기<input id="importJson" type="file" accept="application/json,.json" hidden></label>
     <button id="resetBtn" type="button" class="ghost" title="브라우저에 저장된 수정본을 지우고 원본을 다시 불러옵니다">원본으로</button>

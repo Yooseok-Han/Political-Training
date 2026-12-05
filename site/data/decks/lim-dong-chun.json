@@ -1,7 +1,7 @@
 {
   "id": "lim-dong-chun",
   "source": "research/heroes/k24-lim-dong-chun.md",
-  "sourceHash": "5759f73e7fef3063",
+  "sourceHash": "1204f9b4341e69bc",
   "kind": "hero",
   "scope": "국내",
   "title": "임동춘",
@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.399Z",
+  "generatedAt": "2026-12-05T04:39:45.312Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

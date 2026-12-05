@@ -1,7 +1,7 @@
 {
   "id": "dmz-mine-2015",
   "source": "research/battles/15-dmz-mine-2015.md",
-  "sourceHash": "1bb63bc7c28bbae0",
+  "sourceHash": "7219001c8c52c6f0",
   "kind": "battle",
   "scope": "국내",
   "title": "DMZ 목함지뢰 도발(2015) 대응",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:38.960Z",
+  "generatedAt": "2026-12-05T04:39:39.409Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

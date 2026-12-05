@@ -1,7 +1,7 @@
 {
   "id": "hill-351-air-support",
   "source": "research/battles/25-hill-351-air-support.md",
-  "sourceHash": "8d66546265a72e11",
+  "sourceHash": "d9d5960394295693",
   "kind": "battle",
   "scope": "국내",
   "title": "351고지 전투 근접항공지원 출격",
@@ -23,7 +23,7 @@
     "합동"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:39.884Z",
+  "generatedAt": "2026-12-05T04:39:40.543Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
