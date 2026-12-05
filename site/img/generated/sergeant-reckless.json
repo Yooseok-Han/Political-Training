@@ -1,8 +1,8 @@
 {
   "id": "sergeant-reckless",
   "source": "research/heroes/w07-sergeant-reckless.md",
-  "sourceHash": "e63f4249803f977c",
-  "generatedAt": "2026-12-03T11:16:36.199Z",
+  "sourceHash": "003ec08d802186df",
+  "generatedAt": "2026-12-04T17:36:52.914Z",
   "map": {
     "file": "img/generated/sergeant-reckless-map.png",
     "width": 1500,

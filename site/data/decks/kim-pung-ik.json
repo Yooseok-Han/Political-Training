@@ -1,7 +1,7 @@
 {
   "id": "kim-pung-ik",
   "source": "research/heroes/k01-kim-pung-ik.md",
-  "sourceHash": "96e85411f6c1ade8",
+  "sourceHash": "9fd91057fc633d2f",
   "kind": "hero",
   "scope": "국내",
   "title": "김풍익과 장세풍",
@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:43.729Z",
+  "generatedAt": "2026-12-05T04:39:44.738Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

@@ -696,7 +696,8 @@ function finalizeDeck(slides, meta, step) {
   const raw = w.map((x) => (x / sum) * units);
   // 최소 시간: 확장판 내용 장은 1분, 출처 장은 30초
   // 교관 참고 장(briefing)은 발표하지 않으므로 0분
-  const minU = slides.map((s) => (s.role === 'briefing' ? 0 : step < 1 && !/^(sources|credits)$/.test(s.role) ? Math.round(1 / step) : 1));
+  // 전술지도 전체 화면 장(stage-map)은 지도만 짚고 넘어가므로 최소 1단위(확장판 30초)
+  const minU = slides.map((s) => (s.role === 'briefing' ? 0 : step < 1 && !/^(sources|credits|stage-map)$/.test(s.role) ? Math.round(1 / step) : 1));
   const mins = raw.map((x, i) => Math.max(minU[i], Math.floor(x)));
   let left = units - mins.reduce((a, b) => a + b, 0);
   const order = raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]);
@@ -737,7 +738,7 @@ const DEEP = {
 const MAX_SLIDES = 32;
 const W2 = {
   title: 1, objectives: 1.5, intro: 2.5, era: 2, strategy: 2, forces: 2, 'forces-chart': 1, terrain: 2, weapons: 1.5, chronology: 1.5,
-  stage: 1.6, decisive: 2.5, 'decisive-quote': 1.5, person: 2, result: 2, aftermath: 1.5, memory: 1.5, lesson: 2.5, learn: 2, today: 2,
+  stage: 1.6, 'stage-map': 0.6, decisive: 2.5, 'decisive-quote': 1.5, person: 2, result: 2, aftermath: 1.5, memory: 1.5, lesson: 2.5, learn: 2, today: 2,
   case: 3.5, discussion: 4, quiz: 2, tips: 1, summary: 1.5, sources: 0.5, credits: 0.5,
   production: 1.5, history: 1.8, photo: 1, cast: 2, scenes: 2.5, facts: 2, branches: 1.5,
   // 전쟁영웅 덱
@@ -996,6 +997,7 @@ function fitsUnderImage(body) {
  * 넣지 못한 그림은 GFX_UNUSED에 적어 보고한다.
  */
 const GFX_UNUSED = [];
+const MAP_UNUSED = [];
 function applyGraphicSlots(deckId, slides, gfx, leftover) {
   const free = (sl) => sl && !(sl.image && sl.image.src);
   const addNote = (sl, g) => { sl.notes = (sl.notes ? sl.notes + '\n' : '') + `[그래픽 — ${GFX_KIND[g.kind] || g.kind}] ${g.title}${g.desc ? ': ' + g.desc : ''} (${g.image.credit})`; };
@@ -1037,7 +1039,8 @@ function buildExpanded(ctx) {
   let slides;
   for (let guard = 0; guard < 40; guard++) {
     slides = ctx.kind === 'film' ? expandedFilm(ctx, knobs) : expandedBattle(ctx, knobs);
-    if (slides.length <= MAX_SLIDES) break;
+    // 전술지도 전체 화면 장(stage-map)은 장 수에 넣지 않는다(지도가 있어도 다른 내용을 빼지 않게)
+    if (slides.filter((x) => x.role !== 'stage-map').length <= MAX_SLIDES) break;
     let reduced = false;
     for (const r of reducers) if (r()) { reduced = true; break; }
     if (!reduced) break;
@@ -1225,7 +1228,7 @@ function expandedBattle(ctx, knobs) {
   const gen = loadGenerated(fm.id);
   const pool = imagePool(loadImages(fm.id));
   const maps = loadMaps(fm.id);
-  const displaced = [];   // 전술지도에 자리를 내준 전개 장 사진
+  const displaced = [];   // 개념도에 자리를 내준 전개 장 사진
   const gfx = loadGraphics(fm.id);
   const gfxLeft = [];
   const steps = entriesOf(secs['상세 전개']).length ? entriesOf(secs['상세 전개']) : entriesOf(secs['전개']);
@@ -1357,14 +1360,30 @@ function expandedBattle(ctx, knobs) {
     });
     const empty = stageImgs.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0);
     free.forEach((p, i) => { if (empty.length) stageImgs[empty[Math.min(empty.length - 1, Math.round(i * empty.length / free.length))]] = p; });
-    // 전술지도 단계(steps)·개념도(그래픽 slot stage, basis의 '상세 전개' 번호)는 단계 번호가 가장 많이 겹치는 장에 넣는다(지도 먼저).
-    // 자리를 내준 사진: 날짜 없는 사진은 그림 없는 단계로 옮기고, 날짜가 있거나 빈 단계가 없으면 돌려놓는다.
+    // 전술지도 단계(steps): 단계 번호가 가장 많이 겹치는 전개 장 바로 앞에 '전술지도 전체 화면' 장(stage-map)을 넣는다.
+    //   지도가 장 하나를 다 쓰므로 전개 장의 사진은 그대로 둔다. 겹치는 장이 없으면 steps가 가장 가까운 장 앞에.
+    // 개념도(그래픽 slot stage, basis의 '상세 전개' 번호)는 단계 번호가 가장 많이 겹치는 전개 장의 그림 자리에 넣는다.
+    //   자리를 내준 사진: 날짜 없는 사진은 그림 없는 단계로 옮기고, 날짜가 있거나 빈 단계가 없으면 돌려놓는다.
     const over = groups.map(() => null);
+    const mapAt = groups.map(() => []);
     const stageGfx = gfx.filter((x) => x.slot === 'stage');
-    if (maps || stageGfx.length) {
-      const ranges = [];
-      groups.reduce((o, g) => { ranges.push([o + 1, o + g.length]); return o + g.length; }, 0);
-      // 지도는 겹치는 단계 수가 큰 짝부터, 개념도는 그림 번호 순서대로(①→②→③ 차례가 장 순서와 같게)
+    const ranges = [];
+    groups.reduce((o, g) => { ranges.push([o + 1, o + g.length]); return o + g.length; }, 0);
+    if (maps) {
+      maps.stages.forEach((st) => {
+        const steps = (st.steps || []).map(Number).filter(Number.isFinite);
+        if (!steps.length || !ranges.length) { MAP_UNUSED.push(`${fm.id}: ${st.file} (steps 없음)`); return; }
+        const score = ranges.map(([lo2, hi2]) => steps.filter((x) => x >= lo2 && x <= hi2).length);
+        const best = Math.max(...score);
+        const mid = steps.reduce((a, b) => a + b, 0) / steps.length;
+        const gi = best > 0 ? score.indexOf(best)
+          : ranges.map(([lo2, hi2], i) => [Math.min(Math.abs(mid - lo2), Math.abs(mid - hi2)), i]).sort((x, y) => x[0] - y[0])[0][1];
+        mapAt[gi].push(st);
+      });
+      mapAt.forEach((a) => a.sort((x, y) => x.n - y.n));
+    }
+    if (stageGfx.length) {
+      // 개념도는 그림 번호 순서대로(①→②→③ 차례가 장 순서와 같게)
       const assign = (cands, make, miss, inOrder) => {
         const pairs = [];
         cands.forEach((c, ci) => ranges.forEach(([lo2, hi2], gi) => { const k = c.steps.filter((x) => x >= lo2 && x <= hi2).length; if (k) pairs.push([k, ci, gi]); }));
@@ -1373,7 +1392,6 @@ function expandedBattle(ctx, knobs) {
         for (const [, ci, gi] of pairs) if (!done.has(ci) && !over[gi]) { over[gi] = make(cands[ci]); done.add(ci); }
         cands.forEach((c, ci) => { if (!done.has(ci)) miss(c); });
       };
-      if (maps) assign(maps.stages.map((st) => ({ st, steps: (st.steps || []).map(Number) })), (c) => ({ map: c.st }), () => {});
       assign(stageGfx, (c) => ({ gfx: c }), (c) => gfxLeft.push(c), true);
       over.forEach((x, i) => {
         if (!x || !stageImgs[i]) return;
@@ -1391,26 +1409,28 @@ function expandedBattle(ctx, knobs) {
       const body = g.length === 1
         ? [g[0].text ? { text: short(g[0].text, 170) } : null, ...(g[0].fields || []).map((f) => ({ ...(f.label ? { label: f.label } : {}), text: short(f.text, 140) }))].filter(Boolean)
         : g.map((e, k) => ({ label: `${a + k}. ${stripStep(e.label) || '단계'}`, text: short(e.text || (e.fields || []).map((f) => f.text).find(Boolean) || '', 120) }));
-      const sayIntro = gi === 0 ? '이제 전투를 단계별로 자세히 보겠습니다. ' : '';
+      let sayIntro = gi === 0 ? '이제 전투를 단계별로 자세히 보겠습니다. ' : '';
       const sayBody = g.map((e, k) => sayEntry(e, (ORD[a - 1 + k] || (a + k) + '번째') + ' 단계,')).join(' ');
-      const say = sayIntro + sayBody;
+      // 이 묶음의 전술지도 장(전체 화면)을 먼저: 지도로 흐름을 보고 → 다음 장에서 자세히
+      mapAt[gi].forEach((st) => {
+        // 지도 읽기 한 문장(첫 지도 장): 색과 등급(근사·개념도)
+        const lead = !mapSaid ? `지도를 보겠습니다. ${maps.legendSentence} ${maps.tier === 'C' ? '전해지는 기록을 바탕으로 그린 개념도라서 위치와 화살표는 대략적인 것입니다.' : '부대 위치와 화살표는 원본 작전도를 옮긴 근사입니다.'} `
+          : st.zoom ? '이번 지도는 싸움이 벌어진 곳을 확대한 것입니다. ' : '';
+        const mcues = !mapSaid ? ['지도에서 청색(아군)·적색(적군) 화살표를 손으로 따라가며 설명', maps.tier === 'C' ? '개념도: 위치·경로는 전해지는 서술에 따른 근사임을 안내' : '작전 경과도(근사): 원본 작전도를 옮긴 근사임을 안내'] : ['지도에서 이 단계의 화살표를 따라가며 설명'];
+        mapSaid = true;
+        const stTitle = stripTraces(st.title || '');
+        S('stage-map', 'map-full', `작전 경과도 ${st.n}/${maps.stages.length}${stTitle ? ' · ' + shortTitle(stTitle, 40) : ''}`, [], mapNotes(maps, st),
+          sayIntro + lead + (stTitle ? speakLabel(stTitle) + ' ' : '') + speak(stripTraces(st.caption || '')), [...mcues, '세부 내용은 다음 장에서 설명'], { image: mapImage(maps, st) });
+        sayIntro = '';
+      });
+      const say = (mapAt[gi].length ? '지도에서 본 장면을 자세히 보겠습니다. ' : sayIntro) + sayBody;
       const cues = gi === 0 ? ['단계 번호를 말하며 연표와 연결', '중간에 “여기서 가장 중요한 순간은?” 묻기'] : ['이 단계의 의미를 한 문장으로 정리'];
       const ov = over[gi];
       if (ov) {
         const bd = body.length ? body : [{ text: '' }];
         const layout = fitsUnderImage(bd) ? 'image-full' : 'image-side';
-        if (ov.map) {
-          const st = ov.map;
-          // 지도 읽기 한 문장(첫 지도 장): 색과 등급(근사·개념도)
-          const lead = !mapSaid ? `지도를 보겠습니다. ${maps.legendSentence} ${maps.tier === 'C' ? '전해지는 기록을 바탕으로 그린 개념도라서 위치와 화살표는 대략적인 것입니다.' : '부대 위치와 화살표는 원본 작전도를 옮긴 근사입니다.'} `
-            : st.zoom ? '이번 지도는 싸움이 벌어진 곳을 확대한 것입니다. ' : '';
-          const mcues = !mapSaid ? ['지도에서 청색(아군)·적색(적군) 화살표를 손으로 따라가며 설명', maps.tier === 'C' ? '개념도: 위치·경로는 전해지는 서술에 따른 근사임을 안내' : '작전 경과도(근사): 원본 작전도를 옮긴 근사임을 안내'] : ['지도에서 이 단계의 화살표를 따라가며 설명'];
-          mapSaid = true;
-          S('stage', layout, head, bd, notesOf(g) + '\n' + mapNotes(maps, st), sayIntro + lead + sayBody, [...cues, ...mcues], { image: mapImage(maps, st) });
-        } else {
-          const gx = ov.gfx;
-          S('stage', layout, head, bd, notesOf(g) + `\n[그래픽 — 개념도] ${gx.title}${gx.desc ? ': ' + gx.desc : ''} (${gx.image.credit})`, say, [...cues, '개념도: 배 기호의 수·위치는 단순화한 그림임을 안내'], { image: { ...gx.image } });
-        }
+        const gx = ov.gfx;
+        S('stage', layout, head, bd, notesOf(g) + `\n[그래픽 — 개념도] ${gx.title}${gx.desc ? ': ' + gx.desc : ''} (${gx.image.credit})`, say, [...cues, '개념도: 배 기호의 수·위치는 단순화한 그림임을 안내'], { image: { ...gx.image } });
         return;
       }
       const img = stageImgs[gi];
@@ -1492,7 +1512,7 @@ function expandedBattle(ctx, knobs) {
 
   commonTail(ctx, S, knobs);
   if (gfx.length) applyGraphicSlots(fm.id, slides, gfx, gfxLeft);
-  // 전술지도에 자리를 내준 전개 장 사진: 옮길 빈 전개 장이 없었으면 첫 장을 '결정적 순간 분석' 장 오른쪽에
+  // 개념도에 자리를 내준 전개 장 사진: 옮길 빈 전개 장이 없었으면 첫 장을 '결정적 순간 분석' 장 오른쪽에
   // (그래픽이 이미 들어갔거나, 그림을 넣으면 본문이 넘치거나 글자가 작아지면 넣지 않음 — 그 사진은 이 덱에서 빠짐)
   const dec = displaced.length && slides.find((x) => x.role === 'decisive' && x.layout === 'lesson' && !(x.image && x.image.src));
   const moved = dec && displaced.find((p) => pool.left.includes(p) && asideFits(dec, p.image));
@@ -1500,7 +1520,7 @@ function expandedBattle(ctx, knobs) {
     pool.left.splice(pool.left.indexOf(moved), 1);
     pool.used.push(moved);
     dec.image = moved.image;
-    dec.notes = (dec.notes ? dec.notes + '\n' : '') + `[사진] ${moved.image.caption || moved.title || ''} — 상세 전개 장에 전술지도를 넣으면서 이 장으로 옮김(${moved.image.credit || ''})`;
+    dec.notes = (dec.notes ? dec.notes + '\n' : '') + `[사진] ${moved.image.caption || moved.title || ''} — 상세 전개 장에 개념도를 넣으면서 이 장으로 옮김(${moved.image.credit || ''})`;
   }
   creditsSlide(S, slides, pool, maps || gfx.length ? { maps, gfx } : {});
   return slides;
@@ -2204,5 +2224,6 @@ console.log(`덱 생성·갱신 ${made.length}개${made.length ? ':\n  ' + made.
 if (same.length) console.log(`바뀐 내용 없음 ${same.length}개(그대로 둠)`);
 if (legacy.length) console.log(`예전 덱 그대로 둠 ${legacy.length}개(sourceHash 없음: 검증을 마친 덱 — research에서 다시 만들려면 --update): ${legacy.join(', ')}`);
 if (kept.length) console.log(`교관 수정본이라 건너뜀(--force로 덮어쓰기): ${kept.join(', ')}`);
+if (MAP_UNUSED.length) console.log(`넣을 장을 찾지 못한 전술지도 단계 ${MAP_UNUSED.length}개:\n  ` + MAP_UNUSED.join('\n  '));
 if (GFX_UNUSED.length) console.log(`넣을 장을 찾지 못한 그래픽 ${GFX_UNUSED.length}개:\n  ` + GFX_UNUSED.join('\n  '));
 if (skipped.length) console.log(`미완성 자료 건너뜀 ${skipped.length}개:\n  ` + skipped.map((s) => `${s.rel} — 없음: ${s.missing.join(', ')}`).join('\n  '));

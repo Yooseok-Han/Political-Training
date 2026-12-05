@@ -1,8 +1,8 @@
 {
   "id": "dabudong",
   "source": "research/battles/09-dabudong.md",
-  "sourceHash": "3bb5677c4f3bd4cb",
-  "generatedAt": "2026-12-03T11:15:35.379Z",
+  "sourceHash": "cec4c62718b01a3e",
+  "generatedAt": "2026-12-04T17:35:57.549Z",
   "map": {
     "file": "img/generated/dabudong-map.png",
     "width": 1500,
@@ -46,7 +46,7 @@
       },
       {
         "when": "1950-08-18",
-        "what": "가산 침투 북한군 박격포탄 대구역 낙탄, 정부 부산 이동·피난령"
+        "what": "북한군 포탄 대구역 부근 낙탄, 정부 부산 이동·피난령"
       },
       {
         "when": "1950-08-18~25",

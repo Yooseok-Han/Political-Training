@@ -1,7 +1,7 @@
 {
   "id": "horatio-nelson",
   "source": "research/heroes/w13-horatio-nelson.md",
-  "sourceHash": "d22a93eedc5f8cb0",
+  "sourceHash": "3f0808c49c1a9268",
   "kind": "hero",
   "scope": "국제",
   "title": "호레이쇼 넬슨",
@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:45.184Z",
+  "generatedAt": "2026-12-05T04:39:46.071Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

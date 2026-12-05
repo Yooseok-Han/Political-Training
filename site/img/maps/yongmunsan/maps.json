@@ -1,0 +1,297 @@
+{
+  "id": "yongmunsan",
+  "battle": "research/battles/11-yongmunsan.md",
+  "title": "용문산 전투 작전 경과도",
+  "tier": "A",
+  "tierLabel": "작전 경과도(근사)",
+  "tierNote": "미 육군 군사사센터(CMH) 공간사 모스먼, 『썰물과 밀물(Ebb and Flow, November 1950–July 1951)』(1990)의 지도 29·37과 미 육군사관학교 지도 19를 도시 위치에 맞춰 판독해 한국어로 다시 그림. 용문산 방어전(2~5단계)의 제2연대 전초와 중공군 공격은 원본 지도에 없어 한국민족문화대백과사전 서술의 상대 위치로 근사(B등급 수준)",
+  "approximation": "지역 상황(1·6·7단계)은 원본 지도를 도시에 맞춰 판독한 값으로 오차 1~2.5km다. 용문산 방어전(2~5단계)의 전초진지 범위와 중공군 위치·공격 방향은 서술에 따른 근사이며, 나산·353고지·427고지 등 대대 진지는 위치를 확인하지 못해 그리지 않았다. 화살표는 기동 방향을 나타내며 정확한 경로가 아니다.",
+  "notes": [
+    "지도 단계는 덱의 '1~2·3~4·5~6·7~8·9·10·11' 묶음과 맞췄다(7단계).",
+    "모스먼 지도 37은 5월 20일 전선만 보여 준다. 이를 용문산 주저항선(노네임선)으로 썼다 — 이 선은 용문산 정상 북쪽 2km 안팎을 지나 백과사전의 '용문산 주저항선'과 맞는다. 5월 17~19일 당시 주저항선의 정확한 위치는 지도로 확인하지 못했다.",
+    "제2연대 전초진지는 원본 작전도에 없다. 백과사전의 '청평호 남쪽'·'북한강과 홍천강의 합류점 부근'과 좌인접 제31연대(화야산), 지도 37 주저항선 사이의 지형으로 범위를 근사했다(가평군 설악면 북부).",
+    "나산·353고지·427고지·울업산·방하리 계곡과 두능산(미 제7사단 제31연대 진지)은 위치를 확인하지 못해 그리지 않았다. 4단계 '사주방어' 표시와 포병 표시는 전초진지 일대 안에 놓은 것으로 고지 위치가 아니다. 427고지가 연대 지휘소 부근이었다는 회고 인용(인터넷 게시글)은 출처가 불확실해 쓰지 않았다.",
+    "중공군 제63군·제187·188·189사단의 위치는 원본 지도에 없다. 북한강(청평호) 북쪽에 두고, 백과사전의 우전방·좌전방 서술에 따라 화살표 방향만 그렸다.",
+    "5월 17일 정찰대의 방하리 계곡 교전, 20일 새벽 일부 진지 돌파·통신 두절, 사단 반격의 세부 경로(연대별)는 위치 근거가 없어 표시하지 않았다.",
+    "1단계 공격 화살표는 웨스트포인트 지도 19의 화살표(화천 남쪽~가평 방향)를 옮긴 것이다. 이 지도는 부대 부호를 모스먼 지도 29보다 동쪽으로 3~5km 치우쳐 그려, 제6사단 위치와 작전 지역은 지도 29를 따랐다. 지도 29는 제6사단 정면 북쪽에 중공군 제9병단 제20군, 동쪽(미 제1해병사단 정면)에 제13병단 제40군을 그린다. 본문은 '제9병단'만 적어 그대로 따랐다.",
+    "석룡산은 위치를 확정하지 못해 지명으로 찍지 않았다. 23일 새벽 집결 표시는 '석룡산~화악산 후방'을 화악산 서북쪽 능선에 근사한 것이다.",
+    "6단계의 사단 부호는 지도 37의 사단 부호가 가리키는 5월 20일 전선 구간 위에 놓았다(원본은 지면 사정으로 부호를 전선에서 3~7km 뒤에 그림. 미 제7사단은 원본 위치). 진격 화살표는 군단의 공격 방향(목표 화천)만 나타낸다(실제 경로 아님). 캔자스선은 지도 37에서 판독했고, 도로 중심 목표(타원)를 지나는 구간은 서·동 구간을 이어 그린 것이다.",
+    "7단계의 차단 부대 위치는 지도 37의 화천 도로 중심 목표 안, 가평~지암리 도로와 춘천~화천 도로가 만나는 교차점(판독)에 두었다. 백과사전은 '화천저수지 서쪽의 도로 교차점'이라고만 쓴다. 삼각형 포위망은 이 교차점, 지암리 남쪽, 춘천 북쪽 도로를 꼭짓점으로 근사한 개념 표시다.",
+    "[본문과 다른 기록] 영어 위키백과 'Battle of Paro Lake'(모스먼 1988 인용)는 5월 26일 제6사단 주력이 군단 동쪽 측방으로 옮겨 미 제7사단과 함께 화천 도로 중심으로 진격했고, 제19연대는 중앙에 남아 지암리 쪽을 직접 공격했다고 쓴다. 본문·백과사전은 제19연대가 미 제21·17연대와 함께 도로 교차점에 투입되었다고 쓴다. 지도는 본문을 따랐다.",
+    "[본문과 다른 기록] 백과사전 '파로호전투'는 28일 '국군의 주력'이 캔자스선(구만리발전소~병풍산)으로 진출했다고 쓴다. 병풍산 위치를 확인하지 못해 캔자스선은 화천댐(구만리발전소)에서 지도 37의 선을 따라 그렸다.",
+    "청평호(1943년 청평댐 준공)와 화천저수지(1944년 화천댐 준공)는 1951년에도 있었다. 강·호수 물길은 오늘날 고도 자료로 추적한 근사선이며, 춘천호·의암호 등 전후에 생긴 호수 구간도 같은 선으로 그렸다."
+  ],
+  "sides": {
+    "friendly": "국군·유엔군",
+    "enemy": "중공군"
+  },
+  "legendSentence": "지도에서 청색은 국군·유엔군, 적색은 중공군입니다.",
+  "base": {
+    "title": "Mapzen Terrain Tiles (Terrarium)",
+    "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "license": "SRTM 등 퍼블릭 도메인 자료 기반(자료별 출처 표기: tilezen/joerd attribution)",
+    "zoom": 10,
+    "available": true,
+    "contourInterval": 100
+  },
+  "sources": [
+    {
+      "id": "y1",
+      "title": "Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 37 'Eighth Army Advance, 20 May–1 July 1951' — 위키미디어 공용 'UN May-June 1951 counteroffensive map.jpg'",
+      "url": "https://commons.wikimedia.org/wiki/File:UN_May-June_1951_counteroffensive_map.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "5월 20일 전선(용문산 주저항선), 미 제24사단·국군 제2·6사단·미 제7사단 위치, 캔자스선, 미 제9군단 도로 중심 목표(화천), 지암리 위치 — 도시 12곳에 맞춰 판독(오차 1~2.5km)"
+    },
+    {
+      "id": "y2",
+      "title": "Mossman, Ebb and Flow (CMH, 1990), 지도 29 'The Rugged and Dauntless Operations, Western Front, 1–22 April 1951' — 위키미디어 공용 'Operations Rugged and Dauntless western front map.jpg'",
+      "url": "https://commons.wikimedia.org/wiki/File:Operations_Rugged_and_Dauntless_western_front_map.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "4월 22일 저녁 제6사단 전방 진지와 작전 지역(I·IX군단 경계~제6사단·미 제1해병사단 경계), 중공군 제9병단(제20군) 위치, 캔자스선 — 도시 6곳에 맞춰 판독(오차 1km 안팎)"
+    },
+    {
+      "id": "y3",
+      "title": "미 육군사관학교 역사학과, 한국전쟁 지도 19 'Central Korea, 1951: Communist Spring Offensive (First Impulse)' — 위키미디어 공용 'Central Korea during Communist Spring Offensive 1951.jpg'",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Korea_during_Communist_Spring_Offensive_1951.jpg",
+      "license": "퍼블릭 도메인(미국 정부 저작물)",
+      "used_for": "4월 22일 중공군의 화천 남쪽~가평 방향 공격 화살표"
+    },
+    {
+      "id": "y4",
+      "title": "한국민족문화대백과사전 '용문산전투'(양영조 집필)",
+      "url": "https://encykorea.aks.ac.kr/Article/E0039489",
+      "license": "공공누리(출처 표시)",
+      "used_for": "북한강·홍천강 합류점 부근 제6사단 지역, 인접 제2사단 제31연대(화야산)·미 제7사단 제31연대 철수, 제2연대 청평호 남쪽 전초, 18일 도하 공격, 19일 제187·188사단 우전방·제189사단 좌전방(울업산) 공격, 대대별 사주방어(나산·353·427고지), 조명 지원, 20일 연결·반격과 전과"
+    },
+    {
+      "id": "y5",
+      "title": "한국민족문화대백과사전 '사창리전투'",
+      "url": "https://encykorea.aks.ac.kr/Article/E0025992",
+      "license": "공공누리(출처 표시)",
+      "used_for": "4월 22일 17시 중공군 제9병단 공격(화천~가평 축선), 무질서한 철수, 23일 새벽 석룡산~화악산 후방 2,500여 명 집결, 캔자스선 저지 명령, 가평 계곡 철수, 24일 영연방 제27여단 엄호 아래 가평 남서쪽 재편성"
+    },
+    {
+      "id": "y6",
+      "title": "한국민족문화대백과사전 '파로호전투'(박동찬 집필)",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059559",
+      "license": "공공누리(출처 표시)",
+      "used_for": "5월 20일 미 제9군단 병진 공격(좌로부터 미 제24사단·국군 제2사단·국군 제6사단·미 제7사단), 화천저수지 서쪽 도로 교차점 차단(미 제21·17연대, 국군 제19연대), 춘천~화천·가평~지암리 도로와 지암리 남쪽 국군 전선의 삼각형 포위, 28일 화천읍 점령·캔자스선(구만리발전소~병풍산) 진출, 2만 5천 명 이상 사상"
+    },
+    {
+      "id": "y7",
+      "title": "위키백과 지명 좌표(GeoHack) — 영어 'Hwayasan'·'Hwaaksan'·'Cheongpyeong Dam'·'Battle of Kapyong'(가평 전투 위치), 한국어 위키백과 위치 검색의 사내초등학교·사내중학교(사창리 = 사내면사무소 소재지), 군청 소재지 좌표",
+      "url": "https://en.wikipedia.org/wiki/Hwayasan",
+      "license": "CC BY-SA(사실 정보 인용)",
+      "used_for": "화야산·화악산·청평댐·사창리·가평·양평·춘천·홍천·화천 위치, 영연방 제27여단(가평 전투) 위치"
+    },
+    {
+      "id": "y8",
+      "title": "Mapzen Terrain Tiles(Terrarium, AWS Open Data) 고도 자료로 추적한 강 골짜기와 고지 정점",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "공개 자료(SRTM 등 퍼블릭 도메인 기반)",
+      "used_for": "북한강·청평호·홍천강·화천저수지 물길(오늘날 호수 수면 포함), 용문산 정점"
+    },
+    {
+      "id": "y9",
+      "title": "영어 위키백과 'Battle of Paro Lake'(모스먼 1988 인용 — 단서용)",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Paro_Lake",
+      "license": "CC BY-SA(사실 정보 인용)",
+      "used_for": "26일 장도영 사단장이 사단 주력을 춘천 일대에 모아 27일 이동 준비"
+    },
+    {
+      "id": "y10",
+      "title": "전투 자료 research/battles/11-yongmunsan.md '전개'·'상세 전개' 1~11",
+      "url": "",
+      "license": "",
+      "used_for": "단계 구분과 부대 표기"
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "steps": [
+        1,
+        2
+      ],
+      "title": "4월 22~24일 — 사창리 패전과 재편성",
+      "when": "1951-04-22~24",
+      "caption": "4월 22일 중공군 제9병단의 공격에 사창리의 제6사단은 지휘통제를 잃고 무너졌다. 23일 새벽 화악산 일대에 2,500여 명만 모였고, 24일 영연방 제27여단의 엄호 속에 가평 남서쪽에서 재편성했다.",
+      "file": "img/maps/yongmunsan/stage-1.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.77,
+        127.156,
+        38.23,
+        127.924
+      ],
+      "sources": [
+        "y2",
+        "y3",
+        "y5"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow (CMH, 1990), 지도 29 'The Rugged and Dauntless Operations, Western Front, 1–22 April 1951' — 위키미디어 공용 'Operations Rugged and Dauntless western front map.jpg' · 미 육군사관학교 역사학과, 한국전쟁 지도 19 'Central Korea, 1951: Communist Spring Offensive (First Impulse)' — 위키미디어 공용 'Central Korea during Communist Spring Offensive 1951.jpg' · 한국민족문화대백과사전 '사창리전투'",
+      "elements": 10,
+      "bytes": 361560
+    },
+    {
+      "n": 2,
+      "steps": [
+        3,
+        4
+      ],
+      "title": "5월 16~17일 — 5월 공세, 홀로 남은 전초",
+      "when": "1951-05-16~17",
+      "caption": "5월 16일 중공군이 5월 공세를 시작하자 좌우 인접 연대가 주저항선으로 물러났다. 제6사단 주력은 용문산 주저항선을 지키고, 제2연대만 청평호 남쪽 전초진지에 홀로 남았다.",
+      "file": "img/maps/yongmunsan/stage-2.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.54,
+        127.2989,
+        37.8,
+        127.7311
+      ],
+      "sources": [
+        "y1",
+        "y4"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 37 'Eighth Army Advance, 20 May–1 July 1951' — 위키미디어 공용 'UN May-June 1951 counteroffensive map.jpg' · 한국민족문화대백과사전 '용문산전투'(양영조 집필)",
+      "elements": 8,
+      "bytes": 309331
+    },
+    {
+      "n": 3,
+      "steps": [
+        5,
+        6
+      ],
+      "title": "5월 18~19일 새벽 — 도하 공격과 적의 오판",
+      "when": "1951-05-18~19",
+      "caption": "18일 중공군의 중대 규모 도하 공격은 모두 격퇴되었다. 19일 새벽 중공군은 전초진지를 주저항선으로 잘못 알고 제187·188사단 주력을 제2연대 우전방에 쏟아부었다.",
+      "file": "img/maps/yongmunsan/stage-3.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.54,
+        127.2989,
+        37.8,
+        127.7311
+      ],
+      "sources": [
+        "y4",
+        "y1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 37 'Eighth Army Advance, 20 May–1 July 1951' — 위키미디어 공용 'UN May-June 1951 counteroffensive map.jpg' · 한국민족문화대백과사전 '용문산전투'(양영조 집필)",
+      "elements": 10,
+      "bytes": 311943
+    },
+    {
+      "n": 4,
+      "steps": [
+        7,
+        8
+      ],
+      "title": "5월 19일 밤~20일 새벽 — 사주방어와 백병전",
+      "when": "1951-05-19~20",
+      "caption": "예비 제189사단까지 좌전방 제2대대의 울업산을 공격했다. 탄약과 식량이 떨어진 제2연대는 대대별로 나산·353고지·427고지에 사주방어 진지를 짜고 조명 지원 아래 백병전으로 버텼다.",
+      "file": "img/maps/yongmunsan/stage-4.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.54,
+        127.2989,
+        37.8,
+        127.7311
+      ],
+      "sources": [
+        "y4",
+        "y1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 37 'Eighth Army Advance, 20 May–1 July 1951' — 위키미디어 공용 'UN May-June 1951 counteroffensive map.jpg' · 한국민족문화대백과사전 '용문산전투'(양영조 집필)",
+      "elements": 10,
+      "bytes": 313939
+    },
+    {
+      "n": 5,
+      "steps": [
+        9
+      ],
+      "title": "5월 20일 — 사단 반격",
+      "when": "1951-05-20",
+      "caption": "20일 사단 주력이 고립된 제2연대와 연결해 곧바로 반격으로 나섰다. 이날 07시부터 18시까지만 중공군 사살 4,912명, 포로 9명을 보고했다.",
+      "file": "img/maps/yongmunsan/stage-5.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.54,
+        127.2989,
+        37.8,
+        127.7311
+      ],
+      "sources": [
+        "y4",
+        "y1"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 37 'Eighth Army Advance, 20 May–1 July 1951' — 위키미디어 공용 'UN May-June 1951 counteroffensive map.jpg' · 한국민족문화대백과사전 '용문산전투'(양영조 집필)",
+      "elements": 6,
+      "bytes": 308024
+    },
+    {
+      "n": 6,
+      "steps": [
+        10
+      ],
+      "title": "5월 20일 — 유엔군 제3차 반격작전",
+      "when": "1951-05-20~",
+      "caption": "5월 20일 유엔군 제3차 반격작전이 시작되었다. 미 제9군단은 미 제24사단, 국군 제2·6사단, 미 제7사단을 나란히 세워 중공군의 퇴로인 화천을 향해 북진했다.",
+      "file": "img/maps/yongmunsan/stage-6.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.5,
+        127.0953,
+        38.13,
+        128.1447
+      ],
+      "sources": [
+        "y1",
+        "y6"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 37 'Eighth Army Advance, 20 May–1 July 1951' — 위키미디어 공용 'UN May-June 1951 counteroffensive map.jpg' · 한국민족문화대백과사전 '파로호전투'(박동찬 집필)",
+      "elements": 8,
+      "bytes": 366216
+    },
+    {
+      "n": 7,
+      "steps": [
+        11
+      ],
+      "title": "5월 26~28일 — 파로호 포위",
+      "when": "1951-05-26~28",
+      "caption": "26일 국군 제19연대와 미 제21·17연대가 화천저수지 서쪽 도로 교차점을 막아 중공군을 삼각형 포위망에 가뒀다. 28일 퇴로가 막힌 중공군은 저수지에 빠지거나 포로가 되었다.",
+      "file": "img/maps/yongmunsan/stage-7.png",
+      "width": 1600,
+      "height": 900,
+      "zoom": [
+        37.86,
+        127.4761,
+        38.17,
+        127.9939
+      ],
+      "sources": [
+        "y6",
+        "y1",
+        "y9"
+      ],
+      "footer": "작전 경과도(근사) — 원본: Mossman, Ebb and Flow, November 1950–July 1951 (CMH, 1990), 지도 37 'Eighth Army Advance, 20 May–1 July 1951' — 위키미디어 공용 'UN May-June 1951 counteroffensive map.jpg' · 한국민족문화대백과사전 '파로호전투'(박동찬 집필) · 영어 위키백과 'Battle of Paro Lake'(모스먼 1988 인용 — 단서용)",
+      "elements": 9,
+      "bytes": 355565
+    }
+  ],
+  "checked": "2026-12-04",
+  "sourceHash": "78a62bd170b98504",
+  "generatedAt": "2026-12-04T23:19:51.785Z"
+}

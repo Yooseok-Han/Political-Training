@@ -1,7 +1,7 @@
 {
   "id": "january-21-raid",
   "source": "research/battles/14-january-21-raid.md",
-  "sourceHash": "5a2781a31dad99d8",
+  "sourceHash": "ee1828354269f089",
   "kind": "battle",
   "scope": "국내",
   "title": "1·21 사태(북한 무장공비 청와대 기습 미수 사건) 대응",
@@ -24,7 +24,7 @@
     "합동"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:38.869Z",
+  "generatedAt": "2026-12-05T04:39:39.318Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

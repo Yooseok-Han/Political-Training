@@ -1,8 +1,8 @@
 {
   "id": "baekmagoji",
   "source": "research/battles/12-baekmagoji.md",
-  "sourceHash": "77f291ab9c8eb648",
-  "generatedAt": "2026-12-03T11:15:37.265Z",
+  "sourceHash": "895bb5412d7bd29b",
+  "generatedAt": "2026-12-04T17:35:59.302Z",
   "map": {
     "file": "img/generated/baekmagoji-map.png",
     "width": 1500,

@@ -26,8 +26,9 @@
  *   지도 제목·단계 글에 나오지 않는 '배경 지명'과 강·도로 이름은 다른 글자·부호를 덮을 자리밖에 없으면 뺀다(콘솔 '참고'에 적음).
  * 선·화살표·지역은 지도 칸 + 여유 40px로 잘라 SVG에 넣는다(멀리 뻗은 좌표는 resvg가 패닉함).
  * 다시 그리기: maps.json의 sourceHash(지도 데이터·그리기 코드 판)가 같고 그림이 다 있으면 건너뛴다. PNG는 내용이 같으면 쓰지 않는다.
- * 색·글꼴: site/css/tokens.css(아군 --color-accent, 적군 --color-danger, 글자색), deck-render.js의 군별 강조색, 저장소 fonts/ 의 Pretendard.
+ * 색·글꼴: site/css/tokens.css(아군 --color-accent, 적군 --color-danger, 글자색), deck-render.js의 군별 강조색, 저장소 fonts/ 의 나눔스퀘어 네오.
  */
+import { loadCmap, useFallback } from './font-fallback.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -43,6 +44,7 @@ const MAPS = optArg('maps', path.join(ROOT, 'research/maps'));
 const OUT = optArg('out', path.join(ROOT, 'site/img/maps'));
 const CACHE = optArg('cache', path.join(ROOT, 'research/maps/.cache'));
 const FONTS = path.join(ROOT, 'fonts');
+const FALLBACK_FONTS = path.join(ROOT, 'tools', 'fonts');
 const FILTERS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const UPDATE = process.argv.includes('--update');
 const OFFLINE = process.argv.includes('--offline');
@@ -91,8 +93,15 @@ const C = {
   }
 };
 const SIDE_COLOR = { friendly: C.friendly, enemy: C.enemy, neutral: C.neutral };
-const FONT = 'Pretendard';
-const fontFiles = ['Pretendard-Regular.otf', 'Pretendard-Medium.otf', 'Pretendard-SemiBold.otf', 'Pretendard-Bold.otf', 'Pretendard-ExtraBold.otf'].map((f) => path.join(FONTS, f)).filter((f) => fs.existsSync(f));
+// 나눔스퀘어 네오(굵기 400·700·800·900). resvg는 글꼴 가족 이름 'NanumSquare Neo'와 font-weight로 굵기를 고른다(500→400, 600→700).
+const FONT = 'NanumSquare Neo';
+const fontFiles = ['NanumSquareNeo-bRg.ttf', 'NanumSquareNeo-cBd.ttf', 'NanumSquareNeo-dEb.ttf', 'NanumSquareNeo-eHv.ttf'].map((f) => path.join(FONTS, f)).filter((f) => fs.existsSync(f))
+  // 나눔스퀘어 네오에 없는 글자(é·ô 같은 악센트 라틴, 키릴·그리스 문자)가 든 글은 tools/fonts 의 Pretendard로 그린다(font-fallback.mjs)
+  .concat(['Pretendard-Regular.otf', 'Pretendard-Bold.otf'].map((f) => path.join(FALLBACK_FONTS, f)).filter((f) => fs.existsSync(f)));
+const FONT_CMAP = fs.existsSync(path.join(FONTS, 'NanumSquareNeo-bRg.ttf')) ? loadCmap(path.join(FONTS, 'NanumSquareNeo-bRg.ttf')) : null;
+const FALLBACK_FILE = fontFiles.find((f) => /Pretendard-Regular/.test(f));
+const FALLBACK_FAMILY = FALLBACK_FILE ? 'Pretendard' : null;
+const FALLBACK_CMAP = FALLBACK_FILE ? loadCmap(FALLBACK_FILE) : null;
 
 function mix(hex, to, t) {
   const a = parseInt(hex.replace('#', ''), 16), b = parseInt(to.replace('#', ''), 16);
@@ -102,8 +111,8 @@ function mix(hex, to, t) {
 const rgb = (hex) => { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const f1 = (v) => (Math.round(v * 10) / 10).toString();
-// 글자 폭 추정(배치·줄바꿈용, 약간 넉넉히): 한글 1em, 대문자·숫자 0.62em, 소문자 0.55em, 공백 0.3em
-function em(s) { let w = 0; for (const ch of String(s)) { const c = ch.codePointAt(0); w += c === 32 ? 0.3 : c >= 0x1100 ? 1 : /[A-Z0-9]/.test(ch) ? 0.62 : /[.,·:;'()\-~]/.test(ch) ? 0.36 : 0.55; } return w; }
+// 글자 폭 추정(배치·줄바꿈용, 약간 넉넉히, 나눔스퀘어 네오 Bold 실측 기준): 한글 1em(실측 0.95), 대문자 0.74em, 숫자 0.69em, 소문자 0.6em, 공백 0.3em
+function em(s) { let w = 0; for (const ch of String(s)) { const c = ch.codePointAt(0); w += c === 32 ? 0.3 : c >= 0x1100 ? 1 : /[A-Z]/.test(ch) ? 0.74 : /[0-9]/.test(ch) ? 0.69 : /[.,·:;'()\-~]/.test(ch) ? 0.36 : 0.6; } return w; }
 function wrap(text, size, width, maxLines) {
   const words = String(text).split(/\s+/).filter(Boolean);
   const lines = [];
@@ -1152,7 +1161,8 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     }
     const base = y + th * 0.8;
     const sp = lb.spacing ? ` letter-spacing="${lb.spacing}"` : '';
-    const sub = lb.sub ? `<tspan font-size="${f1(lb.size * 0.75)}" font-weight="600" fill="#5C5346"> ${esc(lb.sub)}</tspan>` : '';
+    // 앞 공백은 SVG 글 처리에서 지워지므로 dx로 띄운다
+    const sub = lb.sub ? `<tspan dx="${f1(lb.size * 0.3)}" font-size="${f1(lb.size * 0.75)}" font-weight="600" fill="#5C5346">${esc(lb.sub)}</tspan>` : '';
     layers.label += `<text x="${f1(x)}" y="${f1(base)}" font-size="${lb.size}" font-weight="${lb.weight}" fill="${lb.color}"${sp} stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${esc(lb.text)}${sub}</text>`;
   }
 
@@ -1292,6 +1302,7 @@ function shrinkPng(buf) {
   try { const out = execFileSync('python3', ['-I', '-c', QUANT_PY], { input: buf, maxBuffer: 64 * 1024 * 1024 }); return out.length && out.length < buf.length ? out : buf; } catch { return buf; }
 }
 function toPng(svg, file) {
+  [svg] = useFallback(svg, FONT_CMAP, FALLBACK_FAMILY, FALLBACK_CMAP); // 나눔스퀘어 네오에 없는 글자(é 등)가 든 글은 글 전체를 Pretendard로
   const r = new Resvg(svg, { font: { fontFiles, loadSystemFonts: fontFiles.length === 0, defaultFontFamily: FONT }, fitTo: { mode: 'original' }, background: '#FFFFFF' });
   const png = shrinkPng(r.render().asPng());
   const changed = !fs.existsSync(file) || !fs.readFileSync(file).equals(png);
@@ -1406,6 +1417,6 @@ if (!FILTERS.length && fs.existsSync(OUT)) {
   }
 }
 console.log(`전술지도: 데이터 ${files.length}개 — 그림 ${drawn}개(PNG 새로 씀 ${written}장), 바뀐 내용 없음 ${skipped}개${report.length ? '\n  ' + report.join('\n  ') : ''}`);
-if (!fontFiles.length) console.log('경고: fonts/ 에 Pretendard가 없어 시스템 글꼴로 그렸습니다.');
+if (!fontFiles.length) console.log('경고: fonts/ 에 나눔스퀘어 네오가 없어 시스템 글꼴로 그렸습니다.');
 if (infos.length) console.log(`참고 ${infos.length}건:\n  ` + infos.join('\n  '));
 if (warnings.length) console.log(`경고 ${warnings.length}건:\n  ` + warnings.join('\n  '));

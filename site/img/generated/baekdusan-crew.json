@@ -1,8 +1,8 @@
 {
   "id": "baekdusan-crew",
   "source": "research/heroes/k04-baekdusan-crew.md",
-  "sourceHash": "009f3043798f0544",
-  "generatedAt": "2026-12-03T11:16:06.303Z",
+  "sourceHash": "c04405dd991485f8",
+  "generatedAt": "2026-12-04T17:36:24.711Z",
   "map": {
     "file": "img/generated/baekdusan-crew-map.png",
     "width": 1500,

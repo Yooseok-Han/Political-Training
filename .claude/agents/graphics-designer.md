@@ -19,7 +19,8 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 
 ## 디자인
 - 사이트·슬라이드와 같은 색: `site/js/deck-render.js`의 theme(BASE, BRANCH_COLORS)과 `site/css/site.css`의 색 변수를 읽고 맞춘다. 아군 청색, 적군 적색.
-- 글꼴: 'Pretendard'(본문), 'Black Han Sans'(제목). 저장소 `fonts/`에 있다.
+- 글꼴: 'NanumSquare Neo'(나눔스퀘어 네오) 한 가족만 쓴다. 본문 font-weight 400, 강조 700, 제목·표어 800(900은 아주 큰 표어만). 저장소 `fonts/`에 있다.
+  이 글꼴에는 한자가 없다. 한자 문구는 font-family에 'Pretendard JP', 'Noto Sans CJK KR' 같은 한자 글꼴을 따로 적고, PNG로 바꿀 때 그 글꼴 파일을 fontFiles에 더한다.
 - 16:9(1600×900) 또는 정사각(1080×1080). 글자는 슬라이드에 넣었을 때 읽히는 크기(본문 28px 이상).
 - SVG는 외부 파일을 불러오지 않는다(글꼴은 이름으로만 지정).
 

@@ -1,7 +1,7 @@
 {
   "id": "kim-jwa-jin",
   "source": "research/heroes/k19-kim-jwa-jin.md",
-  "sourceHash": "63aeda9c6862a29d",
+  "sourceHash": "7e1ca7905b51d207",
   "kind": "hero",
   "scope": "국내",
   "title": "김좌진",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.296Z",
+  "generatedAt": "2026-12-05T04:39:45.206Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

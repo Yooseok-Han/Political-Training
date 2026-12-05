@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:17:48.344Z",
+  "generatedAt": "2026-12-05T04:40:10.550Z",
   "decks": [
     {
       "id": "1917",
@@ -675,7 +675,7 @@
         "#춘천대첩"
       ],
       "source": "research/battles/08-chuncheon-hongcheon.md",
-      "slides": 32,
+      "slides": 38,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/chuncheon-hongcheon.json",
@@ -707,7 +707,7 @@
         "#낙동강방어선"
       ],
       "source": "research/battles/09-dabudong.md",
-      "slides": 32,
+      "slides": 38,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dabudong.json",
@@ -2000,7 +2000,7 @@
         "#프랑스대대"
       ],
       "source": "research/battles/10-jipyeongri.md",
-      "slides": 32,
+      "slides": 39,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/jipyeongri.json",
@@ -2813,7 +2813,7 @@
         "#정유재란"
       ],
       "source": "research/battles/18-myeongnyang-naval-battle.md",
-      "slides": 32,
+      "slides": 37,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/myeongnyang-naval-battle.json",
@@ -2943,7 +2943,7 @@
         "#오마하해변"
       ],
       "source": "research/battles/50-normandy.md",
-      "slides": 32,
+      "slides": 37,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/normandy.json",
@@ -4187,7 +4187,7 @@
         "#파로호"
       ],
       "source": "research/battles/11-yongmunsan.md",
-      "slides": 32,
+      "slides": 39,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/yongmunsan.json",

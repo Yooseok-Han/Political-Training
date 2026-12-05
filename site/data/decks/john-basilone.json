@@ -1,7 +1,7 @@
 {
   "id": "john-basilone",
   "source": "research/heroes/w12-john-basilone.md",
-  "sourceHash": "e6e2ec78ea30ce49",
+  "sourceHash": "60b0af07d530f9df",
   "kind": "hero",
   "scope": "국제",
   "title": "존 바실론",
@@ -23,7 +23,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:45.138Z",
+  "generatedAt": "2026-12-05T04:39:46.020Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

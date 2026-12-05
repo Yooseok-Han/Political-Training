@@ -205,13 +205,14 @@
             "chart",
             "table",
             "case",
-            "credits"
+            "credits",
+            "map-full"
           ],
-          "description": "장 모양. objectives=학습 목표, image-full=사진+캡션, image-side=사진+본문, map=위치도+설명, chart=막대·연표 그림+설명, table=표(전력 비교·인물 표), case=사례 토의(body[0]=상황, 나머지=질문), credits=이미지 출처 목록."
+          "description": "장 모양. objectives=학습 목표, image-full=사진+캡션, image-side=사진+본문, map=위치도+설명, chart=막대·연표 그림+설명, table=표(전력 비교·인물 표), case=사례 토의(body[0]=상황, 나머지=질문), credits=이미지 출처 목록, map-full=전술지도 전체 화면(그림이 장을 꽉 채움 — 제목·설명·범례·출처가 그림 안에 있음. 제목·본문은 화면에 그리지 않는다)."
         },
         "role": {
           "type": "string",
-          "description": "장의 역할(intro, objectives, era, strategy, forces, forces-chart, terrain, weapons, chronology, stage, decisive, person, result, aftermath, memory, lesson, learn, today, case, discussion, quiz, summary, sources, credits, production, history, cast, scenes, facts, branches, tips, 전쟁영웅: briefing(교관 참고·발표용 아님·PPTX 슬라이드 쇼에서 숨김·0분), life, place, moment, companions, quote, honors, leadership, pledge, related 등). 추천 프롬프트 선택에 쓴다."
+          "description": "장의 역할(intro, objectives, era, strategy, forces, forces-chart, terrain, weapons, chronology, stage-map(전술지도 전체 화면 — 해당 상세 전개 장 바로 앞), stage, decisive, person, result, aftermath, memory, lesson, learn, today, case, discussion, quiz, summary, sources, credits, production, history, cast, scenes, facts, branches, tips, 전쟁영웅: briefing(교관 참고·발표용 아님·PPTX 슬라이드 쇼에서 숨김·0분), life, place, moment, companions, quote, honors, leadership, pledge, related 등). 추천 프롬프트 선택에 쓴다."
         },
         "title": {
           "type": "string"

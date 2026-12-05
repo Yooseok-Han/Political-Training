@@ -1,8 +1,8 @@
 {
   "id": "gallipoli",
   "source": "research/battles/45-gallipoli.md",
-  "sourceHash": "3cfdf271f80881b5",
-  "generatedAt": "2026-12-03T11:15:54.504Z",
+  "sourceHash": "8c3f437e4167be02",
+  "generatedAt": "2026-12-04T17:36:13.734Z",
   "map": {
     "file": "img/generated/gallipoli-map.png",
     "width": 1500,

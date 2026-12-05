@@ -1,7 +1,7 @@
 {
   "id": "noor-inayat-khan",
   "source": "research/heroes/w17-noor-inayat-khan.md",
-  "sourceHash": "537f4675d7e3c59b",
+  "sourceHash": "8373c5706d8b145f",
   "kind": "hero",
   "scope": "국제",
   "title": "누르 이나야트 칸",
@@ -23,7 +23,7 @@
     "공군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:45.245Z",
+  "generatedAt": "2026-12-05T04:39:46.139Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

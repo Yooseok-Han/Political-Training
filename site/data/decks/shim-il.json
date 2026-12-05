@@ -1,7 +1,7 @@
 {
   "id": "shim-il",
   "source": "research/heroes/k41-shim-il.md",
-  "sourceHash": "e83aa38671dcf94e",
+  "sourceHash": "858a0a9e3be5768e",
   "kind": "hero",
   "scope": "국내",
   "title": "심일",
@@ -22,7 +22,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.729Z",
+  "generatedAt": "2026-12-05T04:39:45.626Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

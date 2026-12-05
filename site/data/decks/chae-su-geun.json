@@ -1,7 +1,7 @@
 {
   "id": "chae-su-geun",
   "source": "research/heroes/k47-chae-su-geun.md",
-  "sourceHash": "c34278373dc0ef95",
+  "sourceHash": "457af8eb9936b8e2",
   "kind": "hero",
   "scope": "국내",
   "title": "채수근",
@@ -23,7 +23,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.907Z",
+  "generatedAt": "2026-12-05T04:39:45.769Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

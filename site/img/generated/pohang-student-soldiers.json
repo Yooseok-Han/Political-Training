@@ -1,8 +1,8 @@
 {
   "id": "pohang-student-soldiers",
   "source": "research/heroes/k07-pohang-student-soldiers.md",
-  "sourceHash": "ba9babeddfa97f66",
-  "generatedAt": "2026-12-03T11:16:08.238Z",
+  "sourceHash": "7ac19799535485e4",
+  "generatedAt": "2026-12-04T17:36:26.498Z",
   "map": {
     "file": "img/generated/pohang-student-soldiers-map.png",
     "width": 1500,
@@ -24,7 +24,7 @@
   "timeline": {
     "file": "img/generated/pohang-student-soldiers-timeline.png",
     "width": 1600,
-    "height": 557,
+    "height": 587,
     "items": [
       {
         "when": "1950-06-29",

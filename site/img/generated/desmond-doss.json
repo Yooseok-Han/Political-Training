@@ -1,8 +1,8 @@
 {
   "id": "desmond-doss",
   "source": "research/heroes/w09-desmond-doss.md",
-  "sourceHash": "839b12050a56c689",
-  "generatedAt": "2026-12-03T11:16:37.308Z",
+  "sourceHash": "804325f4e740e39b",
+  "generatedAt": "2026-12-04T17:36:54.193Z",
   "map": {
     "file": "img/generated/desmond-doss-map.png",
     "width": 1500,

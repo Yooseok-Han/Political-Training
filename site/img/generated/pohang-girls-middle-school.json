@@ -1,8 +1,8 @@
 {
   "id": "pohang-girls-middle-school",
   "source": "research/battles/34-pohang-girls-middle-school.md",
-  "sourceHash": "1acc3c42a449229d",
-  "generatedAt": "2026-12-03T11:15:51.281Z",
+  "sourceHash": "1b589e2551838685",
+  "generatedAt": "2026-12-04T17:36:10.577Z",
   "map": {
     "file": "img/generated/pohang-girls-middle-school-map.png",
     "width": 1500,
@@ -22,7 +22,7 @@
   "timeline": {
     "file": "img/generated/pohang-girls-middle-school-timeline.png",
     "width": 1600,
-    "height": 527,
+    "height": 557,
     "items": [
       {
         "when": "1950-06-29",

@@ -1,7 +1,7 @@
 {
   "id": "carl-brashear",
   "source": "research/heroes/w18-carl-brashear.md",
-  "sourceHash": "326dc40e6bef48d9",
+  "sourceHash": "a0ecda82a01812ec",
   "kind": "hero",
   "scope": "국제",
   "title": "칼 브래셔",
@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:45.262Z",
+  "generatedAt": "2026-12-05T04:39:46.159Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

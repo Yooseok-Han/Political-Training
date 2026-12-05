@@ -1,7 +1,7 @@
 {
   "id": "baekmagoji-three-heroes",
   "source": "research/heroes/k08-baekmagoji-three-heroes.md",
-  "sourceHash": "0a59c827502b862d",
+  "sourceHash": "1d2273bc33a0eb29",
   "kind": "hero",
   "scope": "국내",
   "title": "강승우와 백마고지 3용사 안영권·오규봉",
@@ -24,7 +24,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:43.963Z",
+  "generatedAt": "2026-12-05T04:39:44.901Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

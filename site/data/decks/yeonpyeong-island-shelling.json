@@ -1,7 +1,7 @@
 {
   "id": "yeonpyeong-island-shelling",
   "source": "research/battles/31-yeonpyeong-island-shelling.md",
-  "sourceHash": "753ae5ffcf5e975a",
+  "sourceHash": "396a56df813b2c6f",
   "kind": "battle",
   "scope": "국내",
   "title": "연평도 포격전",
@@ -23,7 +23,7 @@
     "해병대"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:40.430Z",
+  "generatedAt": "2026-12-05T04:39:41.204Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

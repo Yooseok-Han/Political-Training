@@ -1,8 +1,8 @@
 {
   "id": "lee-dae-jun",
   "source": "research/heroes/k48-lee-dae-jun.md",
-  "sourceHash": "aaabc1de0c3deb3e",
-  "generatedAt": "2026-12-03T11:16:32.234Z",
+  "sourceHash": "b7a44d073b06a205",
+  "generatedAt": "2026-12-04T17:36:48.890Z",
   "map": {
     "file": "img/generated/lee-dae-jun-map.png",
     "width": 1500,
@@ -24,7 +24,7 @@
   "timeline": {
     "file": "img/generated/lee-dae-jun-timeline.png",
     "width": 1600,
-    "height": 528,
+    "height": 562,
     "items": [
       {
         "when": "2020-09-21 새벽",

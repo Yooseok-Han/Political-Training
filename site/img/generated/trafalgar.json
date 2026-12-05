@@ -1,8 +1,8 @@
 {
   "id": "trafalgar",
   "source": "research/battles/44-trafalgar.md",
-  "sourceHash": "4cbf1ccfb680b3a6",
-  "generatedAt": "2026-12-03T11:15:53.580Z",
+  "sourceHash": "02ad2b2bb0dd3e39",
+  "generatedAt": "2026-12-04T17:36:13.097Z",
   "map": {
     "file": "img/generated/trafalgar-map.png",
     "width": 1500,

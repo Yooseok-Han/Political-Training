@@ -114,7 +114,10 @@ timeline:
 - **기상 결단**: 원래 6월 5일이었으나 4일 강풍과 구름으로 연기되었다. 스태그 대령(영국 공군)의 기상팀은 6일에 잠깐 날씨가 나아진다고 예보했다. 다음 조건은 6월 18~20일이었고 보름달도 아니었다. 아이젠하워는 6일 결행을 결정했다. 실제로 6월 19일부터 해협에 큰 폭풍이 불어 오마하의 인공항구가 부서졌다.
 - **독일의 오판**: 대서양 기상 정보가 부족했던 독일 기상팀은 2주간 폭풍을 예보했다. 많은 지휘관이 렌의 도상 연습에 참석하러 자리를 비웠고, 롬멜은 아내 생일과 히틀러 면담을 위해 독일에 가 있었다.
 - **보카주**: 내륙은 두껍고 높은 관목 울타리로 둘러싸인 작은 밭이 이어지는 보카주 지형이었다. 방어하기 좋고 공격하기 어려워 6~7월 진격이 매우 더뎠다.
-- **바람과 해류**: 강한 바람과 해류로 상륙정이 계획보다 동쪽으로 밀렸다. 유타에서는 약 1,800m 남쪽에 내렸는데 오히려 방어가 약한 곳이었다.
+- **바람과 해류**: 강한 바람과 해류로 상륙정이 계획보다 동쪽으로 밀렸다. 유타에서는 계획한 곳(출구 3 앞)보다 약 2,000야드(약 1.8km) 남쪽, 출구 2 앞에 내렸는데 오히려 방어가 약한 곳이었다.
+<!-- 교관용 -->
+- 미 육군 공간사 『Utah Beach to Cherbourg』(1947)는 제8보병연대 제2대대가 출구 3 맞은편(언클 레드 구역)에 상륙할 계획이었으나 실제로는 출구 2를 사이에 두고 약 2,000야드 남쪽에 내렸고, 그 원인은 꼬집어 말하기 어렵다고 적는다(원문은 이 환경에서 열리지 않아 검색 결과 발췌로 확인). Ford·Zaloga(2009, 영어 위키백과 인용)는 강한 해류에 밀려 약 2,000야드(1,800m) 남쪽에 내렸다고 쓰고, 다른 자료는 연막·먼지로 지형지물이 가려진 점이나 항법 착오를 든다. 교육 때 원인을 '해류' 하나로 단정하지 않는다.
+<!-- /교관용 -->
 
 ## 주요 무기와 장비
 - **상륙정(LCVP 히긴스 보트 등)**: 앞문이 내려가는 소형 상륙정. 병력 약 30여 명을 해변 가까이 실어 날랐다. 많은 상륙정이 모래톱에 걸려 병사들이 목까지 차는 물을 50~100m 걸어야 했다.
@@ -131,7 +134,10 @@ timeline:
 5. **새벽 — 폭격과 함포**: 폭격기 2,200여 대가 해안을 폭격했으나, 오마하에서는 낮은 구름과 아군 상륙정 오폭을 우려해 폭탄을 늦게 떨어뜨려 해변 방어를 거의 부수지 못했다.
 6. **06:30 — 유타**: 미 제4보병사단은 해류에 밀려 남쪽에 내렸지만 방어가 약했다. 루스벨트 준장의 판단으로 그 자리에서 전투를 시작했다. 사상자는 200명이 안 되었다.
 7. **06:30 — 오마하**: 미 제1·29보병사단은 예상보다 강한 독일 제352보병사단과 맞닥뜨렸다. 장애물은 그대로였고 DD 전차 대부분이 가라앉았다. 08:30 차량 상륙이 중단되었다. 사상자는 약 2,000명이었다. 늦은 오전까지 절벽 위로 올라간 병력은 600명 정도였다.
-8. **아침 — 푸앵트 뒤 오크**: 러더 중령의 제2레인저대대 약 200명이 30m 절벽을 갈고리와 밧줄로 올랐다. 포는 이미 옮겨져 있었으나, 레인저들은 약 550m 남쪽 과수원에서 포를 찾아 무력화했다. 고립된 채 반격을 막았고, 7일 새벽 싸울 수 있는 인원은 90명뿐이었다.
+8. **아침 — 푸앵트 뒤 오크**: 러더 중령의 제2레인저대대 약 200명이 30m 절벽을 갈고리와 밧줄로 올랐다. 포는 이미 내륙으로 옮겨져 있었으나, 레인저 정찰조가 남쪽 농로 옆 과수원에 숨겨진 포를 찾아 무력화했다.
+<!-- 교관용 -->
+   옮겨진 포까지의 거리는 자료마다 다르다. 영어 위키백과 'Normandy landings'(Beevor 2009 인용)는 곶에서 남쪽으로 약 550m, 브리태니커는 포대 진지에서 약 500m(550야드)로 적는 반면, Project MUSE에 실린 단행본 발췌(ISBN 9781603442640, 저자·서명은 확인하지 못함)는 4월 25일 폭격 뒤 독일군이 포를 '약 1마일(약 1.6km) 내륙'의 사과 과수원 옆 농로에 흩어 두었다고 적는다. 미 전쟁기념물위원회(ABMC)는 포를 곶 남쪽 산울타리(hedgerow)로 옮겼다고만 적는다(브리태니커·단행본·ABMC는 이 환경에서 열리지 않아 검색 결과 발췌로 확인). 기준점(곶 끝·포대 진지·해안도로)도 자료마다 달라, 본문은 '남쪽 과수원'으로만 적었다.
+<!-- /교관용 --> 고립된 채 반격을 막았고, 7일 새벽 싸울 수 있는 인원은 90명뿐이었다.
 9. **오전 — 골드·주노·소드**: 영국군은 골드에서 르아멜 거점과 싸우며 내륙으로 나아갔고, 스탠리 홀리스 상사는 D-Day 유일의 빅토리아 십자훈장을 받았다. 캐나다군은 주노에서 파도 때문에 지원 전차보다 먼저 내려 큰 피해를 입었지만 마을을 하나씩 소탕했다. 소드의 영국군은 오후에 공수부대와 연결했다.
 10. **정오 이후 — 오마하 돌파**: 구축함들이 해변 가까이 들어와 직접 사격을 했고, 소부대들이 절벽과 골짜기의 독일 진지를 하나씩 없애 골짜기 출구를 열었다.
 11. **D-Day 저녁**: 다섯 해변 모두 교두보를 마련했지만 첫날 목표(캉, 바이외, 생로, 카랑탕)는 하나도 점령하지 못했다. 독일 제21기갑사단의 반격은 소드와 주노 사이 틈으로 바다까지 닿았다가 물러났다.
@@ -254,6 +260,9 @@ timeline:
 - IWM, "Falaise Pocket": https://www.iwm.org.uk/history/second-world-war/north-west-europe/falaise / "Why D-Day Was So Important to Allied Victory": https://www.iwm.org.uk/history/second-world-war/d-day/why-d-day-was-so-important-to-allied-victory / "How The D-Day Landings Were Delayed By A Weather Forecast": https://www.iwm.org.uk/history/second-world-war/d-day/how-d-day-was-delayed-by-a-weather-forecast
 - 미국 국립2차대전박물관, "Pressure, the D-Day Weather Forecast Story": https://www.nationalww2museum.org/war/articles/pressure-d-day-weather-forecast-story
 - 미 육군, "D-Day - Operation Overlord Heritage Site": https://www.army.mil/d-day/history.html
+- 미 육군 전사부, *Utah Beach to Cherbourg (6–27 June 1944)*(American Forces in Action, 1947), 'The Seaborne Assault'(유타 상륙 위치: 출구 3 앞 계획 → 출구 2 앞 약 2,000야드 남쪽 — HyperWar 전사본 주소, 이 환경에서 열리지 않아 검색 결과 발췌로 확인, 2026-12-04): https://ibiblio.org/hyperwar/USA/USA-A-Utah/USA-A-Utah-3.html
+- (단서) 영어 위키백과 "Normandy landings" 'Utah Beach'·'Pointe du Hoc'·'Omaha Beach' 절(Ford·Zaloga 2009: 약 2,000야드 남쪽 상륙, 오마하에서 예상한 1개 연대 대신 제352보병사단과 대치 / Beevor 2009: 옮겨진 포는 곶 남쪽 약 550m 과수원 — 2026-12-04 열람): https://en.wikipedia.org/wiki/Normandy_landings
+- (검색 결과 발췌만 확인) 브리태니커 'Pointe du Hoc'(포대 진지에서 약 500m): https://www.britannica.com/place/Omaha-Beach/Pointe-du-Hoc / ABMC 사진 설명(포를 곶 남쪽 산울타리로 옮김): https://www.abmc.gov/multimedia/the-germans-after-suffering-bombardment-before-d-day-moved-the-surviving-155mm-guns-from-pointe-du-hoc-and-re-positioned-them-in-a-hedgerow-south-of-this-location-they-erected-dummy-guns-made-from / Project MUSE 단행본 발췌(약 1마일 내륙, 서지 미확인): https://muse.jhu.edu/books/9781603442640/9781603442640-16.pdf
 - 캐나다 보훈부, "The Dieppe Raid": https://www.veterans.gc.ca/en/remembrance/military-history/second-world-war/dieppe-raid / 주노 비치 센터, "Modern Memory": https://www.junobeach.org/dieppe/modern-memory/
 - 미국 국립문서기록관리청(NARA), "Eisenhower's Two D-Day Messages", *Prologue* 2004년 여름호: https://www.archives.gov/publications/prologue/2004/summer/ike-two-d-day-messages
 - 아이젠하워 대통령도서관, "World War II: D-Day, The Invasion of Normandy": https://www.eisenhowerlibrary.gov/research/online-documents/world-war-ii-d-day-invasion-normandy
@@ -264,6 +273,8 @@ timeline:
 ※ 작성 기준일 2026-11-17. 원문 페이지 직접 열람이 차단되어 웹 검색 결과 요약으로 교차 확인했다. 교재 확정 전 원문 대조를 권장한다.
 
 > 검증 메모(2026-11-24 갱신): 미확인 표시 9건을 처리했다(확정 7, 정정 1, 범위 1, 확인 불가 0, 삭제 0). 디에프 교훈(논쟁 병기), 기상 연기·포티튜드, 전역 사상자 범위, 아이젠하워 'In Case of Failure' 메모, 루스벨트 2세 발언, 노르망디 미군 묘지 안장자 수(9,389명), 2026년 세계유산 등재, ABMC 주소를 대조했다. IWM·국립2차대전박물관·미 육군 군사사센터는 직접 열람이 차단되어 검색 결과 요약으로 확인했다. 기록: research/verification/50-normandy.md
+
+> 검증 메모(2026-12-04, 지도 제작 중 발견된 자료 간 차이 검증): 미확인 표시 대상 아님(표시 수 0 → 0). 범위 1(푸앵트 뒤 오크의 옮겨진 포 위치 — 본문의 '약 550m 남쪽'을 '남쪽 과수원'으로 고치고 약 500m~약 1마일의 자료별 차이를 교관용에 정리), 확정 1(미 제4보병사단 유타 상륙 위치 — 약 2,000야드(1.8km) 남쪽·출구 2 앞, 원인 단정하지 않도록 교관용 보완), 확정 1(독일 제352사단 관련 서술은 오마하 대치만 적고 있어 그대로 둠. 제91사단 위치 서술은 본문에 없음). 미 육군 군사사센터·ABMC·브리태니커 원문은 이 환경에서 열리지 않아 검색 결과 발췌로 확인했다. 기록: research/verification/discrepancies-2026-12-04.md
 
 ## 해시태그
 #국제전투사 #합동작전 #연합작전 #2차세계대전 #상륙작전 #기만작전 #동맹 #준비태세 #디데이 #아이젠하워 #오마하해변

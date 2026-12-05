@@ -1,7 +1,7 @@
 {
   "id": "haeinsa-bombing-refusal",
   "source": "research/battles/27-haeinsa-bombing-refusal.md",
-  "sourceHash": "be9198953684e1e2",
+  "sourceHash": "4abb4064756c9b5d",
   "kind": "battle",
   "scope": "국내",
   "title": "해인사 폭격 명령 거부와 팔만대장경 수호 (김영환)",
@@ -23,7 +23,7 @@
     "공군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:40.082Z",
+  "generatedAt": "2026-12-05T04:39:40.780Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

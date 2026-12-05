@@ -1,7 +1,7 @@
 {
   "id": "first-yeonpyeong-naval-battle",
   "source": "research/battles/21-first-yeonpyeong-naval-battle.md",
-  "sourceHash": "7e00713959310a8d",
+  "sourceHash": "e32de7a9f12ac218",
   "kind": "battle",
   "scope": "국내",
   "title": "제1연평해전",
@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:39.499Z",
+  "generatedAt": "2026-12-05T04:39:40.112Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

@@ -1,7 +1,7 @@
 {
   "id": "james-van-fleet",
   "source": "research/heroes/w06-james-van-fleet.md",
-  "sourceHash": "fc19cbf359b23b6b",
+  "sourceHash": "5dd3f16a0b2f662d",
   "kind": "hero",
   "scope": "국제",
   "title": "제임스 밴플리트",
@@ -23,7 +23,7 @@
     "육군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:45.056Z",
+  "generatedAt": "2026-12-05T04:39:45.926Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

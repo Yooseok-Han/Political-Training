@@ -1,7 +1,7 @@
 {
   "id": "baekdusan-crew",
   "source": "research/heroes/k04-baekdusan-crew.md",
-  "sourceHash": "5be685b7a614e7ce",
+  "sourceHash": "2613a246e7d45137",
   "kind": "hero",
   "scope": "국내",
   "title": "백두산함(PC-701) 용사들",
@@ -23,7 +23,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:43.843Z",
+  "generatedAt": "2026-12-05T04:39:44.810Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

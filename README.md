@@ -4,7 +4,7 @@
 빌드 도구 없이 `site/` 폴더만 웹 서버에 올리면 동작하고, 모든 경로는 상대 경로라 GitHub Pages에 바로 배포할 수 있습니다.
 
 - 내용은 `research/`의 검증 자료에서만 가져옵니다. 원 자료의 `[확인 필요]` 표시는 화면에 노란 표시로 그대로 보입니다.
-- 디자인 기준: `docs/DESIGN_REFERENCES.md`의 '디자인 결정'과 `site/css/tokens.css`(본문 Pretendard GOV, 표어·짧은 제목 Black Han Sans).
+- 디자인 기준: `docs/DESIGN_REFERENCES.md`의 '디자인 결정'과 `site/css/tokens.css`(글꼴 나눔스퀘어 네오 한 가족: 본문 400, 굵게 700, 표어·짧은 제목 800).
 
 ## 사이트 구조
 
@@ -24,7 +24,8 @@ tools/
   build-slides.mjs        npm run slides 덱 JSON → site/slides/<id>.pptx
   build-index.mjs         npm run index  research → research/INDEX.md (자료 목록 표)
   check-slides.py         npm run check:slides  PPTX 장 수·노트·글 넘침·글꼴·그림 포함·파일 크기(30MB) 점검
-fonts/                    교육장 PC 설치용 글꼴(Black Han Sans, Pretendard)과 OFL 라이선스 전문
+fonts/                    교육장 PC 설치용 글꼴(나눔스퀘어 네오 Regular·Bold·ExtraBold·Heavy TTF)과 OFL 라이선스 전문
+tools/fonts/              그림·지도 생성용 대체 글꼴(Pretendard, OFL) — 나눔스퀘어 네오에 없는 é·키릴 문자가 든 글에만 쓴다(tools/font-fallback.mjs)
 firestore.rules           좋아요·문의 Firestore 보안 규칙
 docs/
   DESIGN_REFERENCES.md    디자인 조사와 결정
@@ -126,7 +127,7 @@ npx serve site        # http://localhost:3000
 
 ### 교육장 PC에 글꼴 설치
 
-슬라이드 제목·표지·핵심 문구는 **Black Han Sans**, 본문은 **Pretendard**로 만들어집니다. 교육장 PC에 이 글꼴이 없으면 PowerPoint가 맑은 고딕으로 대신 보여 주므로 내용은 그대로 읽히지만 제목의 인상이 달라집니다. 저장소의 `fonts/` 폴더에 있는 `BlackHanSans-Regular.ttf`와 `Pretendard-*.otf`(Regular·Medium·SemiBold·Bold·ExtraBold)를 모두 선택해 마우스 오른쪽 버튼 → **[모든 사용자용으로 설치]**(Windows) 또는 서체 관리자(macOS)로 설치한 뒤 PowerPoint를 다시 여세요. 두 글꼴 모두 SIL Open Font License 1.1이라 교육용 배포·설치가 자유롭습니다(라이선스 전문: `fonts/OFL-BlackHanSans.txt`, `fonts/OFL-Pretendard.txt`). 외부로 파일을 보낼 때는 `fonts/` 폴더를 함께 넘기면 됩니다.
+슬라이드는 **나눔스퀘어 네오**(NAVER) 한 가족으로 만들어집니다 — 본문 `NanumSquare Neo Regular`, 굵은 글 `NanumSquare Neo Bold`, 제목·표지·핵심 문구 `NanumSquare Neo ExtraBold`. 교육장 PC에 이 글꼴이 없으면 PowerPoint가 맑은 고딕(굵은 글은 맑은 고딕 굵게)으로 대신 보여 주므로 내용은 그대로 읽히지만 인상이 달라집니다. 저장소의 `fonts/` 폴더에 있는 `NanumSquareNeo-*.ttf` 4개(bRg Regular·cBd Bold·dEb ExtraBold·eHv Heavy)를 모두 선택해 마우스 오른쪽 버튼 → **[모든 사용자용으로 설치]**(Windows) 또는 서체 관리자(macOS)로 설치한 뒤 PowerPoint를 다시 여세요. 네이버 공식 페이지(https://campaign.naver.com/nanumsquare_neo)에서 받아도 같습니다. SIL Open Font License 1.1이라 상업적 이용·교육용 배포·설치가 자유롭고, PowerPoint의 '파일에 글꼴 포함'도 허용됩니다(글꼴 자체 판매만 금지, 라이선스 전문: `fonts/OFL-NanumSquareNeo.txt`). 외부로 파일을 보낼 때는 `fonts/` 폴더를 함께 넘기면 됩니다. 이 글꼴에는 한자가 없어 한자는 맑은 고딕 등 시스템 글꼴로 보입니다.
 
 ### Claude Code로 슬라이드 고치기
 
@@ -149,8 +150,9 @@ npx serve site        # http://localhost:3000
   node tools/build-maps.mjs --maps=<폴더> --out=<폴더>   # 시험용 데이터·출력 폴더(시험 데이터는 저장소에 넣지 않음)
   ```
   지도 데이터를 고친 뒤에는 `npm run maps && npm run decks && npm run slides`. 글자가 다른 글자·부호를 덮을 수밖에 없으면 콘솔 '참고'에 '자리가 좁아' 안내가, 단계 요소가 지도 일부에만 몰려 있으면 단계 `bbox` 제안이 나옵니다. 지도 제목·단계 글(제목·설명·요소 글자)에 나오지 않는 '배경 지명'과 강·도로 이름은 자리가 없으면 그 단계 그림에서 빼고(강·도로 선은 남김) 그 사실을 '참고'에 적습니다. 선 이름은 선 옆에 자리가 없으면 지시선을 달아 조금 떨어진 곳에 둡니다. 선·화살표·지역은 보이는 범위(+여유)로 잘라 그리므로 단계 `bbox`를 좁게 잡아도 됩니다.
-- **덱 연결**(`npm run decks`): 확장판 전투 덱의 '상세 전개' 장 가운데 `steps`가 겹치는 장에 단계 지도를 넣습니다(본문이 짧으면 그림 위주 image-full, 길면 image-side). 그 장에 있던 사진은 날짜가 없으면 빈 단계 장으로 옮기고, 옮길 곳이 없으면 첫 장을 '결정적 순간 분석' 장 오른쪽에 넣으며(본문이 넘치거나 글자가 작아지면 넣지 않음), 나머지는 빼서 이미지 출처 장과 맞춥니다. 첫 지도 장 대본에 범례 읽기 한 문장과 근사 안내가, 노트에 `[전술지도]` 블록(근거 자료·라이선스·근사 설명·바탕 고도)이 붙고, '이미지 출처' 장에 지도 근거 자료와 바탕 고도 출처가 들어갑니다. 지도·그래픽이 없는 덱은 바뀌지 않습니다.
-- **자체 제작 그래픽**(`research/graphics/<id>/manifest.json`): `slot`에 따라 상세 전개 장(`stage`, `basis`의 단계 번호), 도입(`intro`), 사례 토의(`case-N`), 교훈·퀴즈·토의(`lesson`/`quiz`/`discussion`, 글 오른쪽에 그림), 인용(`quote`)에 넣습니다. 아이콘(`_icons`)은 쓰지 않습니다.
+- **덱 연결**(`npm run decks`): 단계 지도마다 '전술지도 전체 화면' 장(role `stage-map`, layout `map-full`)을 만들어 `steps`가 가장 많이 겹치는 '상세 전개' 장 바로 앞에 넣습니다. 지도 그림(16:9) 안에 제목·설명·범례·출처 띠가 있으므로 장을 꽉 채우고 장 번호만 작게 적습니다. 상세 전개 장은 원래 사진을 그대로 씁니다. 지도 장은 확장판 장 수(32장)에 넣지 않으므로(지도가 있어도 다른 내용을 빼지 않음) 지도가 있는 덱은 37~38장이 되고, 지도 장 대본은 30초입니다. 첫 지도 장 대본에 범례 읽기 한 문장과 근사 안내가, 노트에 `[전술지도]` 블록(근거 자료·라이선스·근사 설명·바탕 고도)이 붙고, '이미지 출처' 장에 지도 근거 자료와 바탕 고도 출처가 들어갑니다. 지도·그래픽이 없는 덱은 바뀌지 않습니다.
+- **자체 제작 그래픽**(`research/graphics/<id>/manifest.json`): `slot`에 따라 상세 전개 장(`stage`, `basis`의 단계 번호), 도입(`intro`), 사례 토의(`case-N`), 교훈·퀴즈·토의(`lesson`/`quiz`/`discussion`, 글 오른쪽에 그림), 인용(`quote`)에 넣습니다. 개념도가 상세 전개 장 그림 자리에 들어가면 그 장 사진은 날짜가 없으면 빈 단계 장으로, 옮길 곳이 없으면 '결정적 순간 분석' 장 오른쪽으로 옮깁니다.
+- **장 구분 아이콘**(`research/graphics/_icons`): `npm run graphics`가 흰색 256px PNG(`site/img/icons/<slot>.png`)로 다시 그리고, 렌더러(`deck-render.js`)가 퀴즈·토의 질문·정신전력 교훈·사례 토의 장(role `quiz`/`discussion`/`lesson`/`case`) 제목 왼쪽에 군별 강조색 사각형과 함께 그립니다. 덱 JSON은 바뀌지 않으며, 덱에 `"noIcons": true`를 두면 그리지 않습니다.
 - **사이트**: 전투 상세 페이지 '전개' 절에 단계별 지도 보기(이전·다음, 단계 제목·시각·설명·근거·근사 안내·바탕 고도 출처)가 붙습니다(`site/data/battles.json`의 `maps`).
 
 ## 좋아요·1:1 문의 (Firebase)
@@ -184,6 +186,6 @@ npx serve site        # http://localhost:3000
 ## 점검
 
 - `npm run test:editor` — 편집기·대본 페이지 점검(Playwright, 전역 설치).
-- `npm run check:slides` — PPTX 장 수·발표 대본 노트·글 넘침(fonts/의 실제 글꼴 폭으로 계산)·글꼴 지정과 맑은 고딕 대체 지정, 전술지도 장(그림 폭·비율·출처·노트·이미지 출처 장)과 그래픽 장 출처 점검.
-- `npm run test:editor`는 전술지도 덱이 있으면 편집기 지도 장 미리보기와 전투 상세 페이지의 단계별 지도(이전·다음, 360px 가로 스크롤 없음)도 봅니다.
-- 웹폰트는 jsDelivr(`pretendard-gov@1.3.9`, `@fontsource/black-han-sans@5.3.0`)에서 버전을 고정해 불러옵니다. 막힌 망에서는 시스템 글꼴(맑은 고딕 등)로 대체됩니다.
+- `npm run check:slides` — PPTX 장 수·발표 대본 노트·글 넘침(fonts/의 실제 글꼴 폭으로 계산)·글꼴 지정과 맑은 고딕 대체 지정, 전술지도 장(그림 폭·비율·출처·노트·이미지 출처 장, 전체 화면 장은 그림이 장을 채우는지)과 그래픽 장 출처 점검.
+- `npm run test:editor`는 장 구분 아이콘(퀴즈 장에 있고 상세 전개 장에 없는지, PPTX 그림 수), 전술지도 덱이 있으면 편집기 지도 장 미리보기와 전투 상세 페이지의 단계별 지도(이전·다음, 360px 가로 스크롤 없음)도 봅니다.
+- 웹폰트는 사이트가 직접 제공합니다: `site/fonts/NanumSquareNeo-{bRg,cBd,dEb}.woff2`(저장소 `fonts/`의 TTF를 손실 없이 woff2로만 바꾼 것, 굵기 400·700·800)와 `site/css/fonts.css`. 외부 CDN을 쓰지 않아 막힌 망에서도 같은 모양으로 보입니다. 그림·지도 생성 도구(build-graphics·build-maps)와 check-slides도 `fonts/`의 같은 글꼴을 씁니다.

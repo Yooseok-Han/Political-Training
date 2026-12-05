@@ -1,7 +1,7 @@
 {
   "id": "second-yeonpyeong-six-heroes",
   "source": "research/heroes/k29-second-yeonpyeong-six-heroes.md",
-  "sourceHash": "d06d331dc6c37daa",
+  "sourceHash": "a24b1fb05e04e49e",
   "kind": "hero",
   "scope": "국내",
   "title": "제2연평해전 6용사",
@@ -24,7 +24,7 @@
     "해군"
   ],
   "version": 1,
-  "generatedAt": "2026-12-04T01:48:10.735Z",
+  "generatedAt": "2026-12-05T04:39:45.422Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",

@@ -3,10 +3,10 @@
 
 - python-pptx로 파일을 열어 장 수가 덱 JSON과 같은지, 모든 장에 발표자 노트(대본 포함)가 있는지 본다.
 - 글 상자마다 실제 글꼴 폭(PIL)으로 줄바꿈을 계산해 상자 높이를 넘는지 본다.
-  글꼴은 글자 조각(run)에 지정된 것(Pretendard·Black Han Sans, 저장소 fonts/ 폴더)으로 재고,
+  글꼴은 글자 조각(run)에 지정된 것(나눔스퀘어 네오 Regular·Bold·ExtraBold, 저장소 fonts/ 폴더)으로 재고,
   없으면 맑은 고딕 → 시스템 한글 글꼴 순으로 잰다. (deck-render.js의 추정과 별개인 독립 점검)
 - 그림 점검: manifest의 "exclude": true 그림을 덱이 쓰지 않는지, 덱 JSON에 그림이 있는 장은 PPTX에 그림이 실제로 들어갔는지, 파일 하나가 30MB를 넘지 않는지 본다.
-- 글꼴 지정 점검: 본문 Pretendard·제목 Black Han Sans가 쓰였는지, 글꼴이 없을 때 맑은 고딕으로
+- 글꼴 지정 점검: 본문 NanumSquare Neo Regular·제목 NanumSquare Neo ExtraBold가 쓰였는지, 글꼴이 없을 때 맑은 고딕으로
   대체되도록 한글 문자 집합(charset -127)과 맑은 고딕 PANOSE가 붙어 있는지 본다.
 - 발표 내용 점검: 슬라이드 본문(제목·항목·표·캡션)과 대본(글·진행 신호·연결 멘트)에 '확인 필요'·'검색 요약'·'교관용'
   문자열이 없는지 본다(검증 흔적·교관용 블록이 피교육생 화면·대본으로 새지 않게). 교관 참고 장(role briefing, 발표용 아님)은
@@ -105,11 +105,14 @@ def check_presented(stem, deck, prs, problems):
                 if bad:
                     problems.append(f"{stem} #{i}: PPTX 글 상자에 '{bad[0]}' — «{sh.text_frame.text[:40]}»")
 FONTS_DIR = ROOT / "fonts"
+# 나눔스퀘어 네오는 굵기마다 글꼴 이름이 따로다(Windows). 굵은 글은 bold도 켜지만 글꼴 자체가 굵어 덧칠하지 않는다.
 FACE_FILES = {
-    ("Pretendard", False): FONTS_DIR / "Pretendard-Regular.otf",
-    ("Pretendard", True): FONTS_DIR / "Pretendard-Bold.otf",
-    ("Black Han Sans", False): FONTS_DIR / "BlackHanSans-Regular.ttf",
-    ("Black Han Sans", True): FONTS_DIR / "BlackHanSans-Regular.ttf",
+    ("NanumSquare Neo Regular", False): FONTS_DIR / "NanumSquareNeo-bRg.ttf",
+    ("NanumSquare Neo Regular", True): FONTS_DIR / "NanumSquareNeo-cBd.ttf",
+    ("NanumSquare Neo Bold", False): FONTS_DIR / "NanumSquareNeo-cBd.ttf",
+    ("NanumSquare Neo Bold", True): FONTS_DIR / "NanumSquareNeo-cBd.ttf",
+    ("NanumSquare Neo ExtraBold", False): FONTS_DIR / "NanumSquareNeo-dEb.ttf",
+    ("NanumSquare Neo ExtraBold", True): FONTS_DIR / "NanumSquareNeo-dEb.ttf",
 }
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/malgun/malgun.ttf",
@@ -185,6 +188,11 @@ def check_maps(stem, deck, prs, problems):
             except Exception:
                 pass
         ptext = " ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame)
+        # 전술지도 전체 화면 장(map-full)은 출처 띠가 지도 그림 안에 있다(build-maps가 그림 아래 띠에 원본·바탕 고도를 적음)
+        if sd.get("layout") == "map-full":
+            if not pics or pics and max(pics, key=lambda p: p.width).width / 914400 < 13.0:
+                problems.append(f"{stem} #{i}: 지도 전체 화면 장인데 그림이 장을 채우지 않음")
+            continue
         if "Mapzen" not in ptext:
             problems.append(f"{stem} #{i}: PPTX 지도 장에 출처(바탕 고도) 글 없음")
     if map_slides:
@@ -196,7 +204,7 @@ def check_maps(stem, deck, prs, problems):
                 problems.append(f"{stem}: 이미지 출처 장에 지도 «{meta['title']}» 없음")
 
 
-LINE_FACTOR = 1.2 * 1.1  # 글꼴 기본 줄 높이 × PPTX 줄 간격 배수(1.1)
+LINE_FACTOR = 1.2 * 1.15  # 글꼴 기본 줄 높이(넉넉히 1.2em; 나눔스퀘어 네오 실측 1.105em) × PPTX 줄 간격 배수(deck-render.js LINE 1.15)
 
 _font_cache = {}
 
@@ -218,13 +226,45 @@ def face_path(face=None, bold=False):
     return FONT_PATH
 
 
-def text_width_pt(text, size_pt, path=None):
-    path = path or FONT_PATH
+_cmap_cache = {}
+
+
+def font_cmap(path):
+    """글꼴의 글자 코드 집합(fontTools가 없으면 None — 글자별 대체 없이 잰다)."""
+    if path not in _cmap_cache:
+        try:
+            from fontTools.ttLib import TTFont
+            _cmap_cache[path] = set(TTFont(path, fontNumber=0, lazy=True).getBestCmap() or {})
+        except Exception:
+            _cmap_cache[path] = None
+    return _cmap_cache[path]
+
+
+def _measure(text, size_pt, path):
     if not path:
         return sum(size_pt if ord(c) > 0x2E80 else size_pt * 0.55 for c in text)
     if path not in _font_cache:
         _font_cache[path] = ImageFont.truetype(path, 400)  # 400px 기준으로 재고 비례 환산
     return _font_cache[path].getlength(text) * size_pt / 400
+
+
+def text_width_pt(text, size_pt, path=None):
+    path = path or FONT_PATH
+    # 나눔스퀘어 네오에 없는 글자(é·키릴·한자 등)는 PowerPoint가 다른 글꼴로 대신 그리므로 시스템 글꼴로 잰다
+    cm = font_cmap(path) if path and path != FONT_PATH else None
+    if not cm or all(ord(c) in cm or c.isspace() for c in text):
+        return _measure(text, size_pt, path)
+    w, run, run_ok = 0.0, "", True
+    for c in text:
+        ok = ord(c) in cm or c.isspace()
+        if run and ok != run_ok:
+            w += _measure(run, size_pt, path if run_ok else FONT_PATH)
+            run = ""
+        run_ok = ok
+        run += c
+    if run:
+        w += _measure(run, size_pt, path if run_ok else FONT_PATH)
+    return w
 
 
 def wrap_lines(text, size_pt, width_pt, path=None):
@@ -332,9 +372,9 @@ def main():
                 need, have = frame_overflow(sh)
                 if need > have * 1.02 + 1:
                     problems.append(f"{f.stem} #{i}: 글 넘침 추정 {need:.0f}pt > {have:.0f}pt  «{sh.text_frame.text[:30]}»")
-    print(f"점검 파일 {len(files)}개, 총 {total_slides}장 (측정 글꼴: fonts/ 의 Pretendard·Black Han Sans, 그 밖 {FONT_PATH or '근사치'})")
+    print(f"점검 파일 {len(files)}개, 총 {total_slides}장 (측정 글꼴: fonts/ 의 나눔스퀘어 네오, 그 밖 {FONT_PATH or '근사치'})")
     print("쓰인 글꼴(글자 조각 수): " + ", ".join(f"{k} {v}" for k, v in sorted(faces.items(), key=lambda x: -x[1])))
-    for need in ("Pretendard", "Black Han Sans"):
+    for need in ("NanumSquare Neo Regular", "NanumSquare Neo ExtraBold"):
         if files and need not in faces:
             problems.append(f"글꼴 {need}이(가) 쓰이지 않음")
     if problems:

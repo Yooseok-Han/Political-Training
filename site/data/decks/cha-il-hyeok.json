@@ -1,7 +1,7 @@
 {
   "id": "cha-il-hyeok",
   "source": "research/heroes/k11-cha-il-hyeok.md",
-  "sourceHash": "3945a6a5147c08a0",
+  "sourceHash": "eebb7a2556defba6",
   "kind": "hero",
   "scope": "국내",
   "title": "차일혁",
@@ -24,7 +24,7 @@
     "경찰"
   ],
   "version": 1,
-  "generatedAt": "2026-12-03T11:23:44.019Z",
+  "generatedAt": "2026-12-05T04:39:44.942Z",
   "deckPrompts": [
     {
       "label": "20분용으로 줄이기",
