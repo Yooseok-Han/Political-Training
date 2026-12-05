@@ -6,6 +6,7 @@
   "title": "인천상륙작전과 9·28 서울 수복 작전 경과도",
   "bbox": [33.0, 124.4, 39.3, 130.2],
   "land_threshold": 1,
+  "sides": { "friendly": "국군·유엔군", "enemy": "북한군" },
   "places": [
     { "name": "서울", "coord": [37.566, 126.978], "kind": "town", "source": "s12" },
     { "name": "인천", "coord": [37.468, 126.636], "kind": "town", "source": "s12" },
@@ -20,18 +21,12 @@
     { "name": "비어수로", "coord": [37.315, 126.415], "kind": "strait", "source": "s3" },
     { "name": "월미도", "coord": [37.4725, 126.6024], "kind": "island", "source": "s2" },
     { "name": "소월미도", "coord": [37.4633, 126.6003], "kind": "island", "source": "s2" },
-    { "name": "응봉산(관측고지)", "coord": [37.4762, 126.6219], "kind": "hill", "ele": 69, "source": "s4" },
-    { "name": "묘지고지", "coord": [37.481, 126.6173], "kind": "hill", "source": "s4" },
-    { "name": "문학산(233고지)", "coord": [37.4314, 126.6771], "kind": "peak", "ele": 233, "source": "s5" },
-    { "name": "부평(애스컴 시티)", "coord": [37.495, 126.721], "kind": "town", "source": "s6" },
     { "name": "소사", "coord": [37.4855, 126.787], "kind": "town", "source": "s7" },
-    { "name": "김포비행장", "coord": [37.558, 126.791], "kind": "town", "source": "s12" },
     { "name": "행주산성(125고지)", "coord": [37.5969, 126.8319], "kind": "hill", "ele": 125, "source": "s8" },
     { "name": "영등포", "coord": [37.5156, 126.9078], "kind": "town", "source": "s12" },
     { "name": "안산(296고지)", "coord": [37.577, 126.9463], "kind": "peak", "ele": 296, "source": "s10" },
     { "name": "인왕산(338고지)", "coord": [37.5849, 126.9577], "kind": "peak", "ele": 338, "source": "s10" },
     { "name": "남산", "coord": [37.5517, 126.9875], "kind": "peak", "ele": 262, "source": "s10" },
-    { "name": "중앙청", "coord": [37.5774, 126.9773], "kind": "town", "source": "s12" },
     { "name": "서울역", "coord": [37.5532, 126.9726], "kind": "town", "source": "s12" },
     { "name": "마포", "coord": [37.5405, 126.946], "kind": "town", "source": "s10" },
     { "name": "한강", "kind": "river", "path": [[37.640, 126.745], [37.625, 126.775], [37.612, 126.794], [37.600, 126.815], [37.592, 126.832], [37.582, 126.848], [37.570, 126.864], [37.558, 126.880], [37.548, 126.895], [37.541, 126.908], [37.538, 126.925], [37.532, 126.938], [37.524, 126.950], [37.517, 126.958], [37.511, 126.972], [37.511, 126.982], [37.514, 126.996], [37.522, 127.008], [37.530, 127.018], [37.540, 127.030], [37.546, 127.045]], "source": "s10" }
@@ -51,7 +46,7 @@
       ],
       "moves": [
         { "unit": "jtf7", "side": "friendly", "kind": "naval", "label": "부산에서 출항", "path": [[35.05, 129.05], [34.55, 128.55], [34.15, 127.6], [34.05, 126.4], [34.5, 125.6], [35.6, 125.35], [36.6, 125.5], [37.12, 125.95], [37.40, 126.45]], "source": "s1" },
-        { "side": "friendly", "kind": "naval", "label": "일본(요코하마·고베·사세보)에서", "path": [[33.35, 130.15], [33.45, 128.6], [33.0, 127.2], [33.1, 125.8], [34.2, 125.15], [35.4, 125.1]], "source": "s1" }
+        { "side": "friendly", "kind": "naval", "label": "일본(요코하마·고베·사세보)에서", "path": [[33.35, 130.15], [33.45, 128.6], [33.0, 127.2], [33.1, 125.8], [34.2, 125.15], [35.1, 125.1]], "source": "s1" }
       ],
       "lines": [],
       "areas": [
@@ -61,7 +56,7 @@
         { "label": "9.12 군산 기습(양동)", "kind": "event", "coord": [35.983, 126.68], "source": "s11" },
         { "label": "9.14~15 삼척 포격(양동)", "kind": "fire", "coord": [37.45, 129.165], "source": "s11" },
         { "label": "9.15 장사상륙작전", "kind": "event", "coord": [36.282, 129.376], "source": "s11" },
-        { "label": "월미도 사전 폭격·함포 사격", "kind": "air", "coord": [37.4725, 126.6024], "source": "s11" }
+        { "label": "월미도 사전 폭격", "kind": "air", "coord": [37.4725, 126.6024], "source": "s11" }
       ]
     },
     {
@@ -78,15 +73,13 @@
         { "id": "m35", "side": "friendly", "label": "미 해병 제5연대 3대대", "echelon": "battalion", "type": "marine", "coord": [37.4745, 126.6024], "source": "s2" }
       ],
       "moves": [
-        { "unit": "jtf7", "side": "friendly", "kind": "naval", "label": "9.15 새벽 비어수로 진입", "path": [[37.235, 126.365], [37.30, 126.43], [37.37, 126.525], [37.425, 126.56], [37.458, 126.578]], "source": "s3" },
-        { "unit": "m35", "side": "friendly", "kind": "landing", "label": "06:30 월미도 상륙", "path": [[37.476, 126.572], [37.478, 126.588], [37.4785, 126.599]], "source": "s2" }
+        { "unit": "jtf7", "side": "friendly", "kind": "naval", "label": "9.15 새벽 비어수로 진입", "path": [[37.235, 126.365], [37.30, 126.43], [37.37, 126.525], [37.425, 126.56], [37.458, 126.578]], "source": "s3" }
       ],
       "lines": [],
       "areas": [],
       "marks": [
         { "label": "9.14 새벽 피습 — 임병래 중위·홍시욱 이등병조 자결", "kind": "event", "coord": [37.255, 126.47], "source": "s11" },
-        { "label": "팔미도 등대 점등 — 함대 길잡이", "kind": "event", "coord": [37.3577, 126.5121], "source": "s11" },
-        { "label": "함포 사격", "kind": "fire", "coord": [37.469, 126.606], "source": "s3" }
+        { "label": "팔미도 등대 점등 — 함대 길잡이", "kind": "event", "coord": [37.3577, 126.5121], "source": "s11" }
       ]
     },
     {
@@ -124,7 +117,7 @@
       "bbox": [37.425, 126.575, 37.50, 126.685],
       "units": [
         { "id": "m35", "side": "friendly", "label": "미 해병 제5연대 3대대", "echelon": "battalion", "type": "marine", "coord": [37.4725, 126.6024], "source": "s2" },
-        { "id": "m5", "side": "friendly", "label": "미 해병 제5연대", "echelon": "regiment", "type": "marine", "coord": [37.4762, 126.6235], "source": "s4" },
+        { "id": "m5", "side": "friendly", "label": "미 해병 제5연대(응봉산 점령)", "echelon": "regiment", "type": "marine", "coord": [37.4762, 126.6235], "source": "s4" },
         { "id": "kmc3", "side": "friendly", "label": "한국 해병 제3대대", "echelon": "battalion", "type": "marine", "coord": [37.4815, 126.6168], "source": "s11" },
         { "id": "m1", "side": "friendly", "label": "미 해병 제1연대", "echelon": "regiment", "type": "marine", "coord": [37.4505, 126.6535], "source": "s5" },
         { "id": "nk87", "side": "enemy", "label": "북한군 제87연대", "echelon": "regiment", "type": "infantry", "coord": [37.4655, 126.6455], "source": "s11" }
@@ -148,12 +141,12 @@
       "title": "9월 16~18일 — 교두보 확장과 김포비행장 확보",
       "when": "1950-09-16 ~ 09-18",
       "caption": "16일 해병대는 교두보선까지 나아갔고 17일 새벽 북한군 전차 반격을 물리쳤다. 18일 미 해병 제5연대는 김포비행장을, 제1연대는 소사를 차지했고, 미 제7사단이 인천에 후속 상륙했다.",
-      "bbox": [37.42, 126.615, 37.625, 126.90],
+      "bbox": [37.42, 126.645, 37.625, 126.90],
       "units": [
         { "id": "m5", "side": "friendly", "label": "미 해병 제5연대", "echelon": "regiment", "type": "marine", "coord": [37.537, 126.797], "source": "s7" },
         { "id": "m1", "side": "friendly", "label": "미 해병 제1연대", "echelon": "regiment", "type": "marine", "coord": [37.470, 126.806], "source": "s7" },
         { "id": "kmc3", "side": "friendly", "label": "한국 해병 제3대대", "echelon": "battalion", "type": "marine", "coord": [37.580, 126.756], "source": "s7" },
-        { "id": "us7", "side": "friendly", "label": "미 제7보병사단", "echelon": "division", "type": "infantry", "coord": [37.458, 126.711], "source": "s7" },
+        { "id": "us7", "side": "friendly", "label": "미 제7사단(9.18 상륙)", "echelon": "division", "type": "infantry", "coord": [37.458, 126.711], "source": "s7" },
         { "id": "nkydp", "side": "enemy", "label": "북한군 집결(영등포)", "echelon": "regiment", "type": "infantry", "coord": [37.525, 126.869], "source": "s7" },
         { "id": "nkhj", "side": "enemy", "label": "북한군(행주)", "echelon": "battalion", "type": "infantry", "coord": [37.612, 126.814], "source": "s7" }
       ],
@@ -167,9 +160,8 @@
       ],
       "areas": [],
       "marks": [
-        { "label": "9.17 새벽 북한군 전차 반격 격퇴", "kind": "fire", "coord": [37.4665, 126.708], "source": "s6" },
-        { "label": "9.18 김포비행장 확보", "kind": "event", "coord": [37.558, 126.791], "source": "s7" },
-        { "label": "9.18 미 제7사단 인천항 상륙", "kind": "event", "coord": [37.466, 126.62], "source": "s7" }
+        { "label": "9.17 적 전차 반격 격퇴", "kind": "fire", "coord": [37.4665, 126.708], "source": "s6" },
+        { "label": "9.18 김포비행장 확보", "kind": "event", "coord": [37.558, 126.791], "source": "s7" }
       ]
     },
     {
@@ -178,12 +170,12 @@
       "title": "9월 20~22일 — 한강 도하와 영등포 탈환",
       "when": "1950-09-20 ~ 09-22",
       "caption": "20일 아침 미 해병 제5연대와 한국 해병대가 행주나루에서 한강을 건너 서울 서쪽 연희고지의 북한군 주저항선과 격전을 벌였다. 강 남쪽에서는 미 해병 제1연대가 22일 영등포를 되찾았다.",
-      "bbox": [37.49, 126.78, 37.625, 126.98],
+      "bbox": [37.49, 126.78, 37.625, 126.965],
       "units": [
         { "id": "m5", "side": "friendly", "label": "미 해병 제5연대", "echelon": "regiment", "type": "marine", "coord": [37.580, 126.905], "source": "s8" },
         { "id": "kmc", "side": "friendly", "label": "한국 해병대(1개 대대)", "echelon": "battalion", "type": "marine", "coord": [37.562, 126.912], "source": "s9" },
         { "id": "m1", "side": "friendly", "label": "미 해병 제1연대", "echelon": "regiment", "type": "marine", "coord": [37.522, 126.876], "source": "s9" },
-        { "id": "nkmlr", "side": "enemy", "label": "북한군(연희고지)", "echelon": "regiment", "type": "infantry", "coord": [37.568, 126.950], "source": "s9" },
+        { "id": "nkmlr", "side": "enemy", "label": "북한군", "echelon": "regiment", "type": "infantry", "coord": [37.568, 126.950], "source": "s9" },
         { "id": "nkydp", "side": "enemy", "label": "북한군(영등포)", "echelon": "regiment", "type": "infantry", "coord": [37.509, 126.920], "source": "s7" }
       ],
       "moves": [
@@ -213,14 +205,14 @@
         { "id": "m1", "side": "friendly", "label": "미 해병 제1연대", "echelon": "regiment", "type": "marine", "coord": [37.547, 126.958], "source": "s10" },
         { "id": "m7", "side": "friendly", "label": "미 해병 제7연대", "echelon": "regiment", "type": "marine", "coord": [37.592, 126.943], "source": "s10" },
         { "id": "us32", "side": "friendly", "label": "미 제7사단 제32연대", "echelon": "regiment", "type": "infantry", "coord": [37.546, 126.997], "source": "s10" },
-        { "id": "rok17", "side": "friendly", "label": "국군 제17연대", "echelon": "regiment", "type": "infantry", "coord": [37.531, 127.020], "source": "s10" },
+        { "id": "rok17", "side": "friendly", "label": "국군 제17연대", "echelon": "regiment", "type": "infantry", "coord": [37.542, 127.027], "source": "s10" },
         { "id": "nkseoul", "side": "enemy", "label": "북한군(서울 시가지)", "echelon": "division", "type": "infantry", "coord": [37.566, 127.000], "source": "s7" }
       ],
       "moves": [
         { "unit": "m5", "side": "friendly", "kind": "attack", "label": "연희동 방면", "path": [[37.572, 126.940], [37.5725, 126.955], [37.5755, 126.967]], "source": "s10" },
         { "unit": "m1", "side": "friendly", "kind": "attack", "label": "마포 방면", "path": [[37.527, 126.925], [37.540, 126.942], [37.553, 126.960], [37.567, 126.976], [37.571, 126.998]], "source": "s10" },
-        { "unit": "us32", "side": "friendly", "kind": "attack", "label": "9.25 한강 도하 — 남산 방면", "path": [[37.511, 127.008], [37.528, 127.006], [37.545, 126.993]], "source": "s10" },
-        { "unit": "rok17", "side": "friendly", "kind": "advance", "path": [[37.512, 127.018], [37.524, 127.020]], "source": "s10" },
+        { "unit": "us32", "side": "friendly", "kind": "attack", "label": "9.25 한강 도하", "path": [[37.511, 127.008], [37.528, 127.006], [37.545, 126.993]], "source": "s10" },
+        { "unit": "rok17", "side": "friendly", "kind": "advance", "path": [[37.513, 127.010], [37.527, 127.016], [37.537, 127.023]], "source": "s10" },
         { "unit": "nkseoul", "side": "enemy", "kind": "attack", "label": "9.25~26 야간 역습", "path": [[37.562, 126.992], [37.554, 126.991]], "source": "s10" }
       ],
       "lines": [],
@@ -241,18 +233,17 @@
         { "id": "m1", "side": "friendly", "label": "미 해병 제1연대", "echelon": "regiment", "type": "marine", "coord": [37.566, 126.990], "source": "s10" },
         { "id": "m7", "side": "friendly", "label": "미 해병 제7연대", "echelon": "regiment", "type": "marine", "coord": [37.592, 126.943], "source": "s10" },
         { "id": "us32", "side": "friendly", "label": "미 제7사단 제32연대", "echelon": "regiment", "type": "infantry", "coord": [37.553, 127.028], "source": "s10" },
-        { "id": "rok17", "side": "friendly", "label": "국군 제17연대", "echelon": "regiment", "type": "infantry", "coord": [37.535, 127.005], "source": "s10" }
+        { "id": "rok17", "side": "friendly", "label": "국군 제17연대", "echelon": "regiment", "type": "infantry", "coord": [37.542, 127.022], "source": "s10" }
       ],
       "moves": [
-        { "unit": "rok17", "side": "friendly", "kind": "advance", "label": "9.28 시내 잔적 소탕", "path": [[37.537, 127.012], [37.552, 127.012], [37.565, 127.016]], "source": "s11" }
+        { "unit": "rok17", "side": "friendly", "kind": "advance", "label": "9.28 시내 잔적 소탕", "path": [[37.546, 127.020], [37.556, 127.018], [37.566, 127.016]], "source": "s11" }
       ],
       "lines": [
         { "label": "9.27 24시 미 제10군단 전선", "side": "friendly", "style": "front", "path": [[37.6006, 126.9824], [37.5977, 126.9731], [37.5951, 126.9648], [37.5911, 126.9588], [37.5867, 126.9575], [37.5842, 126.9614], [37.5834, 126.9668], [37.5817, 126.9764], [37.5797, 126.9862], [37.5776, 126.9948], [37.5785, 127.0001], [37.5808, 127.0053], [37.5773, 127.0060], [37.5705, 127.0061], [37.5654, 127.0061], [37.5604, 127.0068], [37.5620, 127.0131], [37.5638, 127.0235], [37.5655, 127.0340], [37.5668, 127.0435]], "source": "s10" }
       ],
       "areas": [],
       "marks": [
-        { "label": "9.28 서울 완전 탈환", "kind": "event", "coord": [37.566, 126.978], "source": "s11" },
-        { "label": "9.29 12:00 환도식(중앙청)", "kind": "event", "coord": [37.5774, 126.9773], "source": "s11" }
+        { "label": "9.29 정오 중앙청 환도식", "kind": "event", "coord": [37.5774, 126.9773], "source": "s11" }
       ]
     }
   ],
@@ -275,7 +266,7 @@
     "상세 전개 1~2(블루하츠 계획 무산, 크로마이트 채택)는 도쿄의 계획 과정이라 지도 단계를 두지 않았다. 지도 단계는 덱 묶음 '3~4 · 5~6(2장) · 7~8(2장) · 9~10(2장) · 11'에 맞췄다. 같은 묶음 안에서도 축척이 크게 다른 장면(월미도·적색/청색 해안과 김포, 행주 도하와 서울 시가전)은 지도를 나눴다.",
     "바탕 고도 자료(2000년 무렵)에는 1950년 이후의 매립지가 육지로 나온다. 월미도는 지금 육지와 붙어 있고, 적색 해안은 지금 해안선에서 약 1km, 청색 해안은 약 2km 안쪽이다. 그래서 3·4단계에 원본 작전도(s2·s3·s5)의 1950년 해안선으로 '1950년 당시 바다(지금은 매립지)' 범위를 근사로 표시했다. 남쪽 항만 범위는 개략 지도(s3)를 따라 오차가 수백 m다.",
     "한강 도하(9.20)를 함께한 한국 해병대 대대를 전투 자료 본문은 '한국 해병 제1대대'로, 미 해병대 공간사 지도(s8)는 '2/1 KMC(제1연대 제2대대)'로 적는다. 지도에는 대대 번호 없이 '한국 해병대(1개 대대)'로 적었다.",
-    "본문 상세 전개 8은 국군 제17연대가 미 제7사단과 함께 16~18일에 후속 상륙했다고 쓰지만, 9월 18일 상황도(s7)에는 국군 제17연대가 없고 서울 공격 계획도(s10, 9.26)에야 남산 남쪽에 나온다. 상륙 날짜를 확인하지 못해 5단계에는 그리지 않고 7~8단계에만 그렸다.",
+    "본문 상세 전개 8은 국군 제17연대가 미 제7사단과 함께 16~18일에 후속 상륙했다고 쓰지만, 9월 18일 상황도(s7)에는 국군 제17연대가 없고, 서울 전투도(s10)에 미 제32연대와 함께 한강을 건너 북쪽 강변을 따라 동쪽으로 나아간 것으로 나온다. 상륙 날짜를 확인하지 못해 5단계에는 그리지 않고 7~8단계에만 그렸다.",
     "1단계의 북한군 주력·국군 낙동강 방어선 부호는 본문 서술(김광수 2010)에 따른 위치 개념 표시다. 낙동강 방어선 자체는 근거 지도를 받지 않아 선으로 그리지 않았다. 서해안 폭격 구역도 본문의 '평양~군산 서해안 상륙 가능 지역'을 해안 띠로 근사한 것이다.",
     "1단계 함대 항로는 s1의 소축척 개략도를 옮긴 것이다(지점 이름 Point California·Arkansas·Iowa는 생략). 2단계 비어수로 진입로는 s3의 접근 항로 방향과 고도 자료의 물길을 따른 근사다.",
     "영흥도를 공격한 북한군 1개 대대의 출발 방향은 근거가 없어 화살표를 그리지 않고 섬 위에 부호만 두었다. 팔미도 등대 점등 시각(00:50)은 본문이 '단서'로만 적어 지도에는 시각을 쓰지 않았다.",

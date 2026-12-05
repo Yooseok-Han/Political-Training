@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:17:48.344Z",
+  "generatedAt": "2026-12-05T04:52:40.354Z",
   "decks": [
     {
       "id": "1917",
@@ -707,7 +707,7 @@
         "#낙동강방어선"
       ],
       "source": "research/battles/09-dabudong.md",
-      "slides": 32,
+      "slides": 38,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/dabudong.json",
@@ -1874,7 +1874,7 @@
         "#문산호"
       ],
       "source": "research/battles/33-jangsa-landing.md",
-      "slides": 32,
+      "slides": 37,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/jangsa-landing.json",
@@ -2813,7 +2813,7 @@
         "#정유재란"
       ],
       "source": "research/battles/18-myeongnyang-naval-battle.md",
-      "slides": 32,
+      "slides": 37,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/myeongnyang-naval-battle.json",
@@ -2943,7 +2943,7 @@
         "#오마하해변"
       ],
       "source": "research/battles/50-normandy.md",
-      "slides": 32,
+      "slides": 37,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/normandy.json",
@@ -3877,7 +3877,7 @@
         "#김성은"
       ],
       "source": "research/battles/28-tongyeong-landing.md",
-      "slides": 32,
+      "slides": 38,
       "minutes": 50,
       "version": 1,
       "json": "data/decks/tongyeong-landing.json",

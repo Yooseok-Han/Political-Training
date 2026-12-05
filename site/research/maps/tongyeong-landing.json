@@ -1,0 +1,171 @@
+{
+  "id": "tongyeong-landing",
+  "battle": "research/battles/28-tongyeong-landing.md",
+  "tier": "B",
+  "tier_note": "통영상륙작전을 그린 퍼블릭 도메인 원본 작전도는 찾지 못했다. 한국민족문화대백과사전 「통영상륙작전」(해군본부 허윤택 집필, 『해병전투사』·『대한민국해군사』 바탕)의 상대 위치(통영반도 동북방 1km의 지도, 동북방의 장평리, 고성에서 이어지는 좁은 육로의 원문고개, 통영항의 매일봉·남망산·부두)를 고도 자료의 해안선·지형에 맞춰 그린 작전 경과도(근사)다.",
+  "title": "통영상륙작전 작전 경과도",
+  "bbox": [34.74, 128.18, 35.24, 128.80],
+  "land_threshold": 1,
+  "sides": { "friendly": "해병대·해군", "enemy": "북한군" },
+  "places": [
+    { "name": "고성", "coord": [34.9754, 128.3199], "kind": "town", "source": "s3" },
+    { "name": "통영", "coord": [34.8467, 128.4175], "kind": "town", "source": "s3" },
+    { "name": "마산", "coord": [35.1833, 128.55], "kind": "town", "source": "s3" },
+    { "name": "진해", "coord": [35.15, 128.6667], "kind": "town", "source": "s3" },
+    { "name": "거제도", "coord": [34.858, 128.618], "kind": "island", "source": "s3" },
+    { "name": "한산도", "coord": [34.7818, 128.485], "kind": "island", "source": "s3" },
+    { "name": "진해만", "coord": [35.03, 128.60], "kind": "sea", "source": "s4" },
+    { "name": "통영항", "coord": [34.8365, 128.437], "kind": "sea", "source": "s4" },
+    { "name": "원문고개", "coord": [34.866, 128.427], "kind": "pass", "source": "s1" },
+    { "name": "장평리", "coord": [34.872, 128.452], "kind": "town", "source": "s1" }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "steps": [1, 2],
+      "title": "8월 16~17일 — 북한군의 통영 점령",
+      "when": "1950-08-16 미명 ~ 08-17 01:00",
+      "caption": "해병대의 반격으로 마산·진해 쪽 직접 침입이 막히자, 북한군 1개 대대가 고성에서 출발해 17일 새벽 1시 경찰을 몰아내고 거의 무방비인 통영 시내로 들어왔다. 다음 목표는 거제도를 차지해 마산항과 진해만을 봉쇄하는 것이었다.",
+      "units": [
+        { "id": "nk", "side": "enemy", "label": "북한군 1개 대대", "echelon": "battalion", "type": "infantry", "coord": [34.848, 128.42], "source": "s5" }
+      ],
+      "moves": [
+        { "unit": "nk", "side": "enemy", "kind": "attack", "label": "8.16 미명 고성 출발 → 17일 01:00 통영 진입", "path": [[34.972, 128.325], [34.93, 128.36], [34.895, 128.395], [34.872, 128.42], [34.855, 128.42]], "source": "s1" }
+      ],
+      "lines": [],
+      "areas": [],
+      "marks": [
+        { "label": "북한군 다음 목표 — 거제도 점령, 마산항·진해만 봉쇄", "kind": "event", "coord": [34.90, 128.60], "source": "s1" }
+      ]
+    },
+    {
+      "n": 2,
+      "steps": [3, 4],
+      "title": "8월 17일 03시 — 지도 도착과 결심 변경",
+      "when": "1950-08-17 03:00",
+      "caption": "김성은 부대는 거제도에 상륙해 건너오려는 적을 막으라는 명령을 받고 512호정과 평택호에 나눠 타 통영반도 동북방의 지도에 도착했다. 부대는 거제도 해안을 지키기보다 통영반도에 상륙해 적을 섬멸하는 편이 유리하다고 판단했다.",
+      "bbox": [34.822, 128.375, 34.92, 128.50],
+      "units": [
+        { "id": "kim", "side": "friendly", "label": "김성은 부대(512호정·평택호)", "echelon": "battalion", "type": "marine", "coord": [34.905, 128.462], "source": "s1" },
+        { "id": "nk", "side": "enemy", "label": "북한군(통영 시내)", "echelon": "regiment", "type": "infantry", "coord": [34.848, 128.42], "source": "s1" }
+      ],
+      "moves": [],
+      "lines": [],
+      "areas": [],
+      "marks": [
+        { "label": "최초 임무 — 거제도 상륙·방어", "kind": "event", "coord": [34.876, 128.484], "source": "s1" },
+        { "label": "03:00 지도 도착 — 통영 상륙으로 결심", "kind": "event", "coord": [34.912, 128.452], "source": "s1" }
+      ]
+    },
+    {
+      "n": 3,
+      "steps": [5, 6],
+      "title": "8월 17일 18시 — 기만 포격과 장평리 상륙",
+      "when": "1950-08-17 18:00",
+      "caption": "해군 함정들이 통영항 안으로 들어가 매일봉·남망산·부두를 포격하자, 적은 해병대가 항구 정면으로 올 것으로 보고 고지의 병력을 남쪽 해안선으로 옮겼다. 그 사이 해병대는 통영반도 동북방 장평리에 접전 없이 상륙했다.",
+      "bbox": [34.822, 128.375, 34.92, 128.50],
+      "units": [
+        { "id": "navy", "side": "friendly", "label": "해군 함정(703·901·504·302·307호정)", "echelon": "squadron", "type": "naval", "coord": [34.844, 128.466], "source": "s1" },
+        { "id": "kim", "side": "friendly", "label": "김성은 부대", "echelon": "battalion", "type": "marine", "coord": [34.8725, 128.4505], "source": "s1" },
+        { "id": "nk", "side": "enemy", "label": "북한군", "echelon": "regiment", "type": "infantry", "coord": [34.8425, 128.4195], "source": "s1" }
+      ],
+      "moves": [
+        { "unit": "navy", "side": "friendly", "kind": "naval", "label": "통영항 안으로", "path": [[34.83, 128.48], [34.842, 128.46], [34.8395, 128.443]], "source": "s1" },
+        { "unit": "kim", "side": "friendly", "kind": "landing", "label": "18:00 장평리 상륙(접전 없음)", "path": [[34.866, 128.4615], [34.869, 128.4575], [34.8715, 128.4535]], "source": "s1" },
+        { "unit": "kim", "side": "friendly", "kind": "naval", "label": "512호정·평택호 남하, 포격 가담", "path": [[34.862, 128.462], [34.852, 128.464], [34.843, 128.452]], "source": "s1" },
+        { "unit": "nk", "side": "enemy", "kind": "advance", "label": "고지 병력을 해안선으로", "path": [[34.856, 128.425], [34.85, 128.423], [34.845, 128.421]], "source": "s1" }
+      ],
+      "lines": [],
+      "areas": [],
+      "marks": [
+        { "label": "통영항 기만 포격", "kind": "fire", "coord": [34.8415, 128.4305], "source": "s1" }
+      ]
+    },
+    {
+      "n": 4,
+      "steps": [7],
+      "title": "8월 17일 밤~18일 새벽 — 원문고개 차단",
+      "when": "1950-08-17 밤 ~ 08-18 새벽",
+      "caption": "상륙한 해병대는 밤새 공격을 이어 갔다. 18일 새벽 제2중대가 고성에서 통영으로 들어오는 유일한 육로인 원문고개로 나아가 방어진을 쳐, 시내의 적이 증원을 받거나 빠져나갈 길을 끊었다.",
+      "bbox": [34.822, 128.375, 34.92, 128.50],
+      "units": [
+        { "id": "co2", "side": "friendly", "label": "제2중대", "echelon": "company", "type": "marine", "coord": [34.8685, 128.4275], "source": "s1" },
+        { "id": "kim", "side": "friendly", "label": "김성은 부대 주력", "echelon": "battalion", "type": "marine", "coord": [34.8725, 128.4505], "source": "s1" },
+        { "id": "nk", "side": "enemy", "label": "북한군(통영 시내)", "echelon": "regiment", "type": "infantry", "coord": [34.846, 128.42], "source": "s1" }
+      ],
+      "moves": [
+        { "unit": "co2", "side": "friendly", "kind": "advance", "label": "밤새 진격", "path": [[34.8725, 128.4478], [34.8715, 128.439], [34.869, 128.431]], "source": "s1" }
+      ],
+      "lines": [
+        { "label": "18일 새벽 원문고개 방어진", "side": "friendly", "style": "defense", "path": [[34.8672, 128.4192], [34.868, 128.4275], [34.8688, 128.4375], [34.868, 128.4475]], "source": "s1" }
+      ],
+      "areas": [],
+      "marks": []
+    },
+    {
+      "n": 5,
+      "steps": [9],
+      "title": "8월 18일 12시~19일 10시 — 시내 소탕",
+      "when": "1950-08-18 12:00 ~ 08-19 10:00",
+      "caption": "해병대는 18일 정오부터 해군 함정의 지원 사격을 받으며 통영 시내의 잔적을 소탕해 19일 10시 완전히 탈환했다. 퇴로가 끊긴 적은 목선 3척으로 바다로 달아나다 504·512호정에 격침되었다.",
+      "bbox": [34.822, 128.375, 34.92, 128.50],
+      "units": [
+        { "id": "kim", "side": "friendly", "label": "김성은 부대", "echelon": "battalion", "type": "marine", "coord": [34.858, 128.4325], "source": "s1" },
+        { "id": "co2", "side": "friendly", "label": "제2중대(원문고개)", "echelon": "company", "type": "marine", "coord": [34.8685, 128.4275], "source": "s1" },
+        { "id": "nk", "side": "enemy", "label": "북한군 잔적", "echelon": "battalion", "type": "infantry", "coord": [34.8445, 128.4195], "source": "s1" },
+        { "id": "pk", "side": "friendly", "label": "504·512호정", "echelon": "squadron", "type": "naval", "coord": [34.8345, 128.452], "source": "s1" }
+      ],
+      "moves": [
+        { "unit": "kim", "side": "friendly", "kind": "attack", "label": "시내 소탕", "path": [[34.856, 128.429], [34.851, 128.425], [34.847, 128.4225]], "source": "s1" }
+      ],
+      "lines": [],
+      "areas": [],
+      "marks": [
+        { "label": "해군 함정 지원 사격", "kind": "fire", "coord": [34.8505, 128.4165], "source": "s1" },
+        { "label": "도주하던 목선 3척 격침", "kind": "sinking", "coord": [34.8355, 128.4415], "source": "s1" }
+      ]
+    },
+    {
+      "n": 6,
+      "steps": [10],
+      "title": "8월 19일~9월 23일 — 원문고개 방어와 통영 확보",
+      "when": "1950-08-19 ~ 09-23",
+      "caption": "해병대는 적의 유일한 공격로이자 통영 방어의 요지인 원문고개에 강력한 방어진을 쌓고, 자주 습격해 온 적의 대부대를 육박전으로 물리쳤다. 9월 23일 서울탈환작전에 참가하려고 인천으로 떠날 때까지 통영을 지켰다.",
+      "bbox": [34.83, 128.33, 34.96, 128.48],
+      "units": [
+        { "id": "kim", "side": "friendly", "label": "해병대(원문고개 방어진)", "echelon": "battalion", "type": "marine", "coord": [34.8665, 128.4275], "source": "s1" },
+        { "id": "nk2", "side": "enemy", "label": "북한군(고성 방면)", "type": "infantry", "coord": [34.912, 128.378], "source": "s1" }
+      ],
+      "moves": [
+        { "unit": "nk2", "side": "enemy", "kind": "attack", "label": "빈번한 습격 — 육박전으로 격퇴", "path": [[34.905, 128.386], [34.888, 128.402], [34.875, 128.418]], "source": "s1" }
+      ],
+      "lines": [
+        { "label": "원문고개 방어진", "side": "friendly", "style": "defense", "path": [[34.8672, 128.4192], [34.868, 128.4275], [34.8688, 128.4375], [34.868, 128.4475]], "source": "s1" }
+      ],
+      "areas": [],
+      "marks": [
+        { "label": "9.23 인천으로 출항할 때까지 통영 확보", "kind": "event", "coord": [34.8467, 128.4175], "source": "s1" }
+      ]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "한국민족문화대백과사전 「통영상륙작전」(허윤택 집필, 해군본부; 참고문헌 『해병전투사』 1957·1962, 『대한민국해군사』 작전편)", "url": "https://encykorea.aks.ac.kr/Article/E0059368", "license": "공공누리(사실 정보 인용)", "used_for": "북한군 부대·병력과 이동(고성→통영), 거제도·마산항·진해만 봉쇄 의도, 김성은 부대의 최초 명령, 지도·장평리·원문고개의 상대 위치, 해군 함정 번호와 기만 포격 목표, 512호정·평택호의 남하, 제2중대 원문고개 방어진, 시내 소탕 시각, 목선 3척 격침, 원문고개 방어와 9월 23일 출항" },
+    { "id": "s2", "title": "전투 자료 research/battles/28-tongyeong-landing.md", "url": "research/battles/28-tongyeong-landing.md", "license": "저장소 자료", "used_for": "단계 구분(상세 전개 1~10)과 부대 표기" },
+    { "id": "s3", "title": "영문·한국어 위키백과 지명 문서 좌표(GeoHack) — Goseong County(South Gyeongsang), Geojedo, Hansando, Masan, Jinhae District, 통영 충렬사(2026-12-05 API 조회)", "url": "https://en.wikipedia.org/wiki/Tongyeong", "license": "좌표 사실 정보(CC BY-SA 문서에서 좌표만 인용)", "used_for": "고성·통영(충렬사 기준 시내)·마산·진해·거제도·한산도 위치" },
+    { "id": "s4", "title": "Mapzen Terrain Tiles(AWS Open Data) 고도 자료 — 통영반도 해안선, 반도 목(원문 일대)의 좁은 육지와 능선, 통영항 물길, 항구 동쪽의 작은 봉우리, 진해만", "url": "https://registry.opendata.aws/terrain-tiles/", "license": "SRTM 등 퍼블릭 도메인 자료 기반", "used_for": "해안선 확인(함정은 바다, 부대는 육지), 원문고개·장평리 위치 추정, 바다 이름 위치" },
+    { "id": "s5", "title": "Roy E. Appleman, 『South to the Naktong, North to the Yalu』(미 육군 군사사센터, 1961) 366쪽 — 영문 위키백과 'Battle of Masan'에 옮겨 실린 서술로 확인(CMH 원문 접속 불가)", "url": "https://en.wikipedia.org/wiki/Battle_of_Masan", "license": "원저 퍼블릭 도메인(미국 정부 저작물), 위키백과 문서 CC BY-SA", "used_for": "대조용(지도에 직접 쓰지 않음) — 북한군 1개 대대, 거제도에서 온 해병 3개 중대, 북한군 약 350명 손실·진주 방면 퇴각" },
+    { "id": "s6", "title": "영문 위키백과 'Republic of Korea Marine Corps'(Daugherty 인용) — 'Kim Sung-un Unit (Marine Rifle Battalion)'", "url": "https://en.wikipedia.org/wiki/Republic_of_Korea_Marine_Corps", "license": "CC BY-SA(사실 정보 인용)", "used_for": "김성은 부대의 규모 표기(대대)" }
+  ],
+  "notes": [
+    "상세 전개 8(제7중대의 매일봉 점령)은 지도 단계를 두지 않았다. 매일봉은 '통영 시내를 내려다보는 고지'라고만 기록되어 있고, 지금 지명·좌표를 확인할 공개 자료를 찾지 못해 어느 봉우리인지 정할 수 없었다. 3단계의 기만 포격 표시에도 이름만 적었다.",
+    "지도(紙島)는 백과사전이 '통영반도 동북방 1km, 거제도 북방 연안'이라고만 적어 섬 위치를 확정하지 못했다. 2단계의 함정·표시는 통영반도 동북쪽 바다(용남면 북쪽 섬들 사이)에 둔 근사 위치다.",
+    "장평리는 '통영반도 동북방', 원문고개는 '고성에서 이어지는 좁은 육로(적의 유일한 공격로)'라는 상대 위치를 고도 자료의 해안선·반도 목에 맞춰 추정했다(오차 약 1km). 원문고개 방어진 선은 반도 목을 가로지르는 개념 표시다.",
+    "기만 포격 목표 가운데 남망산은 고도 자료에서 항구 동쪽의 작은 봉우리(해발 약 60~70m)로 보이나 확인 자료가 없어 지명으로 찍지 않고, 포격 표시를 그 근처 항구 쪽에 두었다. 매일봉·부두의 위치도 따로 표시하지 않았다.",
+    "북한군이 '고지의 병력을 통영 남해안 일대 해안선에 배치'한 위치와, 목선 3척이 격침된 바다 위치는 기록이 없어 시내 남쪽 해안과 항구 앞바다에 개념으로 표시했다. 6단계 북한군 습격 화살표는 원문고개가 고성에서 오는 유일한 육로라는 서술에 따라 고성 방면에서 그렸다.",
+    "김성은 부대가 지도에 오기 전 어디에서 출발했는지 본문·백과사전에 없어 항로를 그리지 않았다. 애플먼(s5)은 '거제도에서 온 해병 3개 중대'로 적는다.",
+    "북한군 규모·손실은 교육 책임자 결정(2026-12-05)에 따라 애플먼(s5: 1개 대대, 약 350명 손실)을 따랐다. 본문도 같은 기준으로 고쳤다. 백과사전(s1)은 제51연대·제104치안연대 650명, 사살 469명·포로 83명으로, 「국군」 항목은 '1천여 명'으로 적는다(본문 교관용 메모).",
+    "김성은 부대 규모는 애플먼(s5)의 '거제도에서 온 해병 3개 중대'(본문에도 반영)에 맞춰 대대 부호로 그렸다. 영문 위키백과(s6)도 '해병 소총 대대'로 적는다."
+  ],
+  "approximation": "원본 작전도가 없는 전투라 백과사전 서술의 상대 위치를 고도 자료의 해안선·지형에 맞춘 근사도다. 지도(섬)·장평리·원문고개 위치는 추정이며(오차 약 1km), 함정 위치·북한군 이동·목선 격침 지점은 개념 표시다.",
+  "checked": "2026-12-05"
+}
