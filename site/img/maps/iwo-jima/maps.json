@@ -167,7 +167,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: Bartley, 『Iwo Jima: Amphibious Epic』(미 해병대 본부 역사과, 1954), Map XX 'Progress of the Attack, VAC' · 전투 자료 research/battles/51-iwo-jima.md '상세 전개' 1~12(미 해병대 『Closing In』·미 해군역사유산사령부 H-Gram 042 등 인용)",
       "elements": 11,
-      "bytes": 153007
+      "bytes": 153723
     },
     {
       "n": 5,
@@ -193,7 +193,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: Bartley, 『Iwo Jima: Amphibious Epic』(미 해병대 본부 역사과, 1954), Map XX 'Progress of the Attack, VAC' · 전투 자료 research/battles/51-iwo-jima.md '상세 전개' 1~12(미 해병대 『Closing In』·미 해군역사유산사령부 H-Gram 042 등 인용)",
       "elements": 12,
-      "bytes": 153158
+      "bytes": 153751
     },
     {
       "n": 6,
@@ -223,6 +223,6 @@
     }
   ],
   "checked": "2026-12-05",
-  "sourceHash": "062fe1a81cd9f818",
-  "generatedAt": "2026-12-05T04:45:04.475Z"
+  "sourceHash": "e286752babd2191d",
+  "generatedAt": "2026-12-05T04:46:29.359Z"
 }
