@@ -12,10 +12,14 @@
   "title": "다부동 전투 작전 경과도",
   "bbox": [35.95, 128.35, 36.25, 128.75],    // [남, 서, 북, 동] — 지도에 그릴 범위
   "land_threshold": 1,                       // (선택) 이 고도(m)보다 높으면 육지로 그린다. 기본 1 — 얕은 바다·해협의 0~2m 잡음을 피함
+  "sides": { "friendly": "국군·유엔군", "enemy": "북한군" },   // (선택) 범례의 진영 이름('아군 — 국군·유엔군'). 없으면 부대 이름에서 짐작한다(어색하면 꼭 적는다)
   "places": [                                // 지형 이름(고지·강·마을·해협). 지도에 글자로 찍는다
     { "name": "유학산", "coord": [36.07, 128.47], "kind": "peak", "ele": 839, "source": "s1" },
-    { "name": "낙동강", "kind": "river", "path": [[36.2, 128.38], [36.1, 128.39]], "source": "s2" }
+    { "name": "낙동강", "kind": "river", "path": [[36.2, 128.38], [36.1, 128.39]], "source": "s2" },
+    { "name": "328고지", "coord": [36.05, 128.46], "kind": "hill", "stages": [3, 4], "source": "s1" }
     // kind: peak | hill | town | river | sea | strait | island | road | pass
+    // stages(선택): 이 지명을 찍을 단계 번호. 확대도에만 필요한 고지·마을은 넓은 지도에 찍히지 않게 적는다
+    // 그 단계의 제목·설명·요소 글자에 나오지 않는 지명은 '배경 지명' — 옆에 자리가 없으면 빠진다(지시선을 달고 멀리 놓지 않음)
     // 강·도로는 path(선)로 적는다. 바탕 지형 데이터에 강이 없으므로 교육에 꼭 필요한 강만 근사로 그린다
   ],
   "stages": [
@@ -34,7 +38,7 @@
         // type: infantry | armor | artillery | mechanized | airborne | marine | naval | air | engineer | hq | militia
       ],
       "moves": [
-        { "unit": "nk13", "side": "enemy", "kind": "attack", "path": [[36.2, 128.4], [36.1, 128.5]], "label": "(선택) 화살표 글자", "source": "s1" }
+        { "unit": "nk13", "side": "enemy", "kind": "attack", "path": [[36.2, 128.4], [36.1, 128.5]], "label": "(선택) 화살표 글자 — 자리가 없으면 빠진다(빌드 '참고'에 나옴)", "source": "s1" }
         // kind: attack | advance | withdraw | landing | naval | air | flank | current(조류·해류 — unit 없이 side neutral)
       ],
       "lines": [
@@ -42,7 +46,7 @@
         // style: front(전선) | defense(방어선) | objective(목표선) | boundary(경계)
       ],
       "areas": [
-        { "label": "볼링앨리", "side": "neutral", "polygon": [[36.1, 128.5], [36.1, 128.55], [36.05, 128.55]], "source": "s3" }
+        { "label": "볼링앨리", "side": "neutral", "polygon": [[36.1, 128.5], [36.1, 128.55], [36.05, 128.55]], "legend": "(선택) 범례 이름 — 없으면 '주요 지역'", "source": "s3" }
       ],
       "marks": [
         { "label": "융단폭격", "kind": "air", "coord": [36.1, 128.4], "source": "s1" }   // kind: air | fire | explosion | sinking | event

@@ -146,7 +146,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: Montross·Canzona, U.S. Marine Operations in Korea 1950–1953, Vol. II: The Inchon-Seoul Operation (미 해병대 역사과, 1955), 지도 'Movement to the Objective Area'(82쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 11,
-      "bytes": 166633
+      "bytes": 166617
     },
     {
       "n": 2,
@@ -278,7 +278,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽) · 같은 책, 지도 'Han River Crossing & Seizure of Hill 125, 5th Marines, 20 Sep'(189쪽) · 같은 책, 지도 'Assault of Yongdung-po, 1st Marines, 21 Sep'(224쪽)과 'Smashing the MLR, 5th Marines, 22–24 Sep'(242쪽)",
       "elements": 11,
-      "bytes": 186682
+      "bytes": 186681
     },
     {
       "n": 7,
@@ -333,6 +333,6 @@
     }
   ],
   "checked": "2026-12-04",
-  "sourceHash": "2443584ca103471b",
-  "generatedAt": "2026-12-05T04:40:15.926Z"
+  "sourceHash": "3d1551d8fc38ec2b",
+  "generatedAt": "2026-12-05T04:45:01.026Z"
 }

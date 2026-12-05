@@ -736,7 +736,7 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   const fixed = [];   // 부대 부호가 덮지 않게 피할 표시·지명 기호 [x, y, r]
   const labels = [];
   const usedSources = new Set();
-  const used = { sides: new Set(), moves: new Set(), lines: new Set(), area: false };
+  const used = { sides: new Set(), moves: new Set(), lines: new Set(), areas: new Map() };
   const srcOk = (el, what) => {
     if (!el.source) warn(`${data.id} ${stage.n}단계: ${what}에 source 없음`);
     else if (!(data.sources || []).some((s) => s.id === el.source)) warn(`${data.id} ${stage.n}단계: ${what}의 source '${el.source}'가 sources에 없음`);
@@ -748,6 +748,8 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   const stageText = [data.title, stage.title, stage.caption, ...['units', 'moves', 'lines', 'areas', 'marks'].flatMap((k) => (stage[k] || []).map((x) => x.label || ''))].join(' ');
   const mentioned = (name) => { const b = String(name).replace(/\s*[(（][^)）]*[)）]/g, '').replace(/\s*해변$/, '').trim(); return !!b && stageText.includes(b); };
   for (const pl of data.places || []) {
+    // (선택) stages: 이 지명을 찍을 단계 번호들 — 확대도에만 필요한 고지·마을이 넓은 지도에 찍히지 않게
+    if (Array.isArray(pl.stages) && !pl.stages.includes(stage.n)) continue;
     const bgPlace = !mentioned(pl.name);
     if (pl.path && pl.path.length >= 2) {
       const pts = pl.path.map(P);
@@ -806,8 +808,10 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
     if (pts.length < 3) continue;
     const ax0 = Math.min(...pts.map((q) => q[0])), ax1 = Math.max(...pts.map((q) => q[0])), ay0 = Math.min(...pts.map((q) => q[1])), ay1 = Math.max(...pts.map((q) => q[1]));
     if (ax1 < map.x || ax0 > map.x + map.w || ay1 < map.y || ay0 > map.y + map.h) continue;
-    used.area = true;
     const col = a.side === 'friendly' ? C.friendly : a.side === 'enemy' ? C.enemy : C.area;
+    // 범례 이름: a.legend(예: '1950년 당시 바다', '함포 화력 장막') — 없으면 '주요 지역'. 같은 이름·색은 한 번만
+    const legName = a.legend || '주요 지역';
+    if (!used.areas.has(legName + '|' + col)) used.areas.set(legName + '|' + col, { text: legName, color: col });
     layers.area += `<path d="${dOf(pts)} Z" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="3.5" stroke-dasharray="12 7" stroke-linejoin="round"/>`;
     const cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
     if (a.label && inMap([cx, cy], 20)) labels.push({ text: a.label, size: 23, weight: 700, color: col === C.area ? '#6B4600' : col, at: [cx, cy], r: 0, prio: 45, center: true, area: pts });
@@ -965,7 +969,7 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
   for (const k of ['attack', 'flank', 'advance', 'naval', 'landing', 'withdraw', 'air', 'current']) if (used.moves.has(k)) legend.push({ kind: 'move', move: k, text: MOVE_STYLE[k].name });
   const LINE_NAME = { front: '전선', defense: '방어선', objective: '목표선', boundary: '경계' };
   for (const k of ['front', 'defense', 'objective', 'boundary']) if (used.lines.has(k)) legend.push({ kind: 'line', style: k, text: LINE_NAME[k] });
-  if (used.area) legend.push({ kind: 'area', text: '주요 지역' });
+  for (const it of used.areas.values()) legend.push({ kind: 'area', text: it.text, color: it.color });
 
 
   // 확대한 단계: 전체 범위 안에서 이 그림이 어디인지 보여 주는 작은 위치 지도(가장 덜 겹치는 귀퉁이)
@@ -1082,6 +1086,8 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
       const bx = lb.box;
       const rr = lb.r;
       for (const [ring, k] of [[0, 0], [1, 14], [2, 32], [3, 56], [4, 90], [5, 130]]) {
+        // 배경 지명(이 단계 글에 안 나옴)은 지시선을 달고 멀리 놓지 않는다 — 옆에 자리가 없으면 뺀다
+        if (lb.bgPlace && ring >= 2) break;
         const d = ring;
         const gx = (bx ? bx.w / 2 : rr) + 6 + k, gy = (bx ? bx.h / 2 : rr) + 3 + k;
         const pos = [
@@ -1133,7 +1139,7 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
         }
       }
     }
-    if (lb.optional && best.cost >= WT.symbol) continue;
+    if (lb.optional && best.cost >= WT.symbol) { ctx.info(`${data.id} ${stage.n}단계: 화살표 글자 '${lb.text}'는 자리가 없어 뺌(화살표만 그림)`); continue; }
     // 가장 나은 자리도 다른 글자·부대 부호·지명 기호를 덮는가(선·화살표·강과 겹치는 건 괜찮음)
     // (놓인 글자가 둘레에 잡아 둔 여백 칸은 빼고 보려고 상자를 조금 줄여서 본다)
     const covers = best.cost >= WT.marker && (best.rot ? grid.maxSeg(best.rot.p0, best.rot.p1, th - 10) : grid.max(best.x + 9, best.y + 6, tw - 18, th - 12)) >= WT.marker;
@@ -1197,7 +1203,8 @@ function renderStage(data, stage, si, L, terrain, ctx, view = {}) {
       }
       s += `<text x="${x + 90}" y="${y + 8}" font-size="${fs}" fill="${C.ink}">${esc(it.text)}</text>`;
     } else if (it.kind === 'area') {
-      s += `<rect x="${x + 4}" y="${y - 12}" width="70" height="24" fill="${C.area}" fill-opacity="0.16" stroke="${C.area}" stroke-width="3" stroke-dasharray="10 6"/>`;
+      const ac = it.color || C.area;
+      s += `<rect x="${x + 4}" y="${y - 12}" width="70" height="24" fill="${ac}" fill-opacity="0.16" stroke="${ac}" stroke-width="3" stroke-dasharray="10 6"/>`;
       s += `<text x="${x + 90}" y="${y + 8}" font-size="${fs}" fill="${C.ink}">${esc(it.text)}</text>`;
     }
     return s;
