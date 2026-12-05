@@ -20,10 +20,10 @@
     "원본 지도 판독 오차: 대축척 지도(s2·s4·s5·s8, 축척 막대 있음)는 기준 고지에 맞춰 200~300m 안팎, 소축척 지도(s3·s7·s9·s10)는 0.5~1km. s10 서울 공격 계획도는 축척 막대와 실제 거리가 맞지 않아 위치는 '서울 전투도'에서 읽고 부대 식별에만 썼다."
   ],
   "sides": {
-    "friendly": "해군·미군·국군",
+    "friendly": "국군·유엔군",
     "enemy": "북한군"
   },
-  "legendSentence": "지도에서 청색은 해군·미군·국군, 적색은 북한군입니다.",
+  "legendSentence": "지도에서 청색은 국군·유엔군, 적색은 북한군입니다.",
   "base": {
     "title": "Mapzen Terrain Tiles (Terrarium)",
     "credit": "고도: Mapzen Terrain Tiles(AWS Open Data, SRTM 등 퍼블릭 도메인 자료 기반)",
@@ -146,7 +146,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: Montross·Canzona, U.S. Marine Operations in Korea 1950–1953, Vol. II: The Inchon-Seoul Operation (미 해병대 역사과, 1955), 지도 'Movement to the Objective Area'(82쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 11,
-      "bytes": 166640
+      "bytes": 166633
     },
     {
       "n": 2,
@@ -173,7 +173,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 7,
-      "bytes": 157966
+      "bytes": 157959
     },
     {
       "n": 3,
@@ -199,7 +199,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 9,
-      "bytes": 150907
+      "bytes": 150901
     },
     {
       "n": 4,
@@ -227,7 +227,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seizure of Wolmi-do, 3rd Bn, 5th Marines, 15 Sept 1950'(89쪽) · 같은 책, 지도 'Plan for Inchon Assault'(99쪽) · 같은 책, 지도 'Seizure of Red Beach, 5th Marines'(109쪽) · 같은 책, 지도 'Seizure of Blue Beach, 1st Marines'(119쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 11,
-      "bytes": 175744
+      "bytes": 175746
     },
     {
       "n": 5,
@@ -252,7 +252,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Marine Attacks D-plus 1'(137쪽)과 지도 목록의 'NK Counterattack Ascom City, 17 September'(149쪽) · 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽)",
       "elements": 12,
-      "bytes": 214109
+      "bytes": 214108
     },
     {
       "n": 6,
@@ -278,7 +278,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽) · 같은 책, 지도 'Han River Crossing & Seizure of Hill 125, 5th Marines, 20 Sep'(189쪽) · 같은 책, 지도 'Assault of Yongdung-po, 1st Marines, 21 Sep'(224쪽)과 'Smashing the MLR, 5th Marines, 22–24 Sep'(242쪽)",
       "elements": 11,
-      "bytes": 186687
+      "bytes": 186682
     },
     {
       "n": 7,
@@ -304,7 +304,7 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'General Situation, 18 September'(182쪽)과 'The Drive to Kimpo, 5th Marines, 17 September'(154쪽) · 같은 책, 지도 'Seoul Assault Plan, 26 Sep 50'(265쪽)과 'The Battle of Seoul'(266쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 13,
-      "bytes": 222753
+      "bytes": 222752
     },
     {
       "n": 8,
@@ -329,10 +329,10 @@
       ],
       "footer": "작전 경과도(근사) — 원본: 같은 책, 지도 'Seoul Assault Plan, 26 Sep 50'(265쪽)과 'The Battle of Seoul'(266쪽) · 전투 자료 research/battles/32-incheon-landing.md(한국민족문화대백과사전 '인천상륙작전'·'9·28 서울 수복'·'임병래'·'홍시욱'·'팔미도 등대' 등 인용)",
       "elements": 8,
-      "bytes": 220155
+      "bytes": 220151
     }
   ],
   "checked": "2026-12-04",
-  "sourceHash": "709e374548ded243",
-  "generatedAt": "2026-12-04T23:02:56.445Z"
+  "sourceHash": "2443584ca103471b",
+  "generatedAt": "2026-12-05T04:40:15.926Z"
 }

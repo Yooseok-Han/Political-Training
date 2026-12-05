@@ -6,6 +6,7 @@
   "title": "인천상륙작전과 9·28 서울 수복 작전 경과도",
   "bbox": [33.0, 124.4, 39.3, 130.2],
   "land_threshold": 1,
+  "sides": { "friendly": "국군·유엔군", "enemy": "북한군" },
   "places": [
     { "name": "서울", "coord": [37.566, 126.978], "kind": "town", "source": "s12" },
     { "name": "인천", "coord": [37.468, 126.636], "kind": "town", "source": "s12" },

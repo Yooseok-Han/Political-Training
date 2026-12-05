@@ -6,6 +6,7 @@
   "title": "장사상륙작전 작전 경과도",
   "bbox": [35.0, 128.75, 36.5, 130.0],
   "land_threshold": 1,
+  "sides": { "friendly": "국군·유엔군", "enemy": "북한군" },
   "places": [
     { "name": "부산", "coord": [35.18, 129.075], "kind": "town", "source": "s4" },
     { "name": "울산", "coord": [35.55, 129.317], "kind": "town", "source": "s4" },

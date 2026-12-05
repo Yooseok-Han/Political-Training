@@ -6,6 +6,7 @@
   "title": "통영상륙작전 작전 경과도",
   "bbox": [34.74, 128.18, 35.24, 128.80],
   "land_threshold": 1,
+  "sides": { "friendly": "해병대·해군", "enemy": "북한군" },
   "places": [
     { "name": "고성", "coord": [34.9754, 128.3199], "kind": "town", "source": "s3" },
     { "name": "통영", "coord": [34.8467, 128.4175], "kind": "town", "source": "s3" },
@@ -53,7 +54,7 @@
       "lines": [],
       "areas": [],
       "marks": [
-        { "label": "최초 명령 — 거제도 상륙, 건너오는 적 격멸", "kind": "event", "coord": [34.872, 128.492], "source": "s1" },
+        { "label": "최초 임무 — 거제도 상륙·방어", "kind": "event", "coord": [34.876, 128.484], "source": "s1" },
         { "label": "03:00 지도 도착 — 통영 상륙으로 결심", "kind": "event", "coord": [34.912, 128.452], "source": "s1" }
       ]
     },
@@ -65,12 +66,12 @@
       "caption": "해군 함정들이 통영항 안으로 들어가 매일봉·남망산·부두를 포격하자, 적은 해병대가 항구 정면으로 올 것으로 보고 고지의 병력을 남쪽 해안선으로 옮겼다. 그 사이 해병대는 통영반도 동북방 장평리에 접전 없이 상륙했다.",
       "bbox": [34.822, 128.375, 34.92, 128.50],
       "units": [
-        { "id": "navy", "side": "friendly", "label": "해군 함정(703·901·504·302·307호정)", "echelon": "squadron", "type": "naval", "coord": [34.836, 128.456], "source": "s1" },
+        { "id": "navy", "side": "friendly", "label": "해군 함정(703·901·504·302·307호정)", "echelon": "squadron", "type": "naval", "coord": [34.844, 128.466], "source": "s1" },
         { "id": "kim", "side": "friendly", "label": "김성은 부대", "echelon": "battalion", "type": "marine", "coord": [34.8725, 128.4505], "source": "s1" },
         { "id": "nk", "side": "enemy", "label": "북한군", "echelon": "regiment", "type": "infantry", "coord": [34.8425, 128.4195], "source": "s1" }
       ],
       "moves": [
-        { "unit": "navy", "side": "friendly", "kind": "naval", "label": "통영항 안으로", "path": [[34.828, 128.476], [34.834, 128.462], [34.8385, 128.443]], "source": "s1" },
+        { "unit": "navy", "side": "friendly", "kind": "naval", "label": "통영항 안으로", "path": [[34.83, 128.48], [34.842, 128.46], [34.8395, 128.443]], "source": "s1" },
         { "unit": "kim", "side": "friendly", "kind": "landing", "label": "18:00 장평리 상륙(접전 없음)", "path": [[34.866, 128.4615], [34.869, 128.4575], [34.8715, 128.4535]], "source": "s1" },
         { "unit": "kim", "side": "friendly", "kind": "naval", "label": "512호정·평택호 남하, 포격 가담", "path": [[34.862, 128.462], [34.852, 128.464], [34.843, 128.452]], "source": "s1" },
         { "unit": "nk", "side": "enemy", "kind": "advance", "label": "고지 병력을 해안선으로", "path": [[34.856, 128.425], [34.85, 128.423], [34.845, 128.421]], "source": "s1" }
@@ -78,7 +79,7 @@
       "lines": [],
       "areas": [],
       "marks": [
-        { "label": "기만 포격(매일봉·남망산·부두)", "kind": "fire", "coord": [34.8425, 128.4265], "source": "s1" }
+        { "label": "통영항 기만 포격", "kind": "fire", "coord": [34.8425, 128.4265], "source": "s1" }
       ]
     },
     {
